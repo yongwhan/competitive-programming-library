@@ -1,5 +1,7 @@
 # Pick an algorithm and submit it
 
+The [structured practice tracks](practice-tracks.md) give you three sequenced problems per topic, with worked solutions and tested submissions.
+
 Use zero-based indices in library calls. Convert one-based judge input at the boundary of your solution. Check the [contracts and complexities](headers.md) before choosing a header. The [verification and submission catalog](verification.md) lists all available problem IDs and their test evidence.
 
 | Contest task | Start here | Practice |

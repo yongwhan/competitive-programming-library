@@ -126,7 +126,8 @@
         ]
       },
       "submissions": [
-        "download_speed"
+        "download_speed",
+        "police_chase"
       ]
     },
     "graphs/min_cost_flow.hpp": {
@@ -163,6 +164,7 @@
         ]
       },
       "submissions": [
+        "investigation",
         "shortest_path"
       ]
     },
@@ -248,6 +250,7 @@
         ]
       },
       "submissions": [
+        "number_of_substrings",
         "suffixarray"
       ]
     },
@@ -303,6 +306,10 @@
       "title": "AtCoder ATC001 C",
       "url": "https://atcoder.jp/contests/atc001/tasks/fft_c"
     },
+    "investigation": {
+      "title": "CSES Investigation",
+      "url": "https://cses.fi/problemset/task/1202/"
+    },
     "lca": {
       "title": "Lowest Common Ancestor",
       "upstream": "tree/lca"
@@ -323,6 +330,10 @@
       "title": "Minimum Cost b-flow",
       "upstream": "graph/min_cost_b_flow"
     },
+    "number_of_substrings": {
+      "title": "Number of Substrings",
+      "upstream": "string/number_of_substrings"
+    },
     "persistent_unionfind": {
       "title": "Persistent Unionfind",
       "upstream": "data_structure/persistent_unionfind"
@@ -334,6 +345,10 @@
     "point_set_range_composite": {
       "title": "Point Set Range Composite",
       "upstream": "data_structure/point_set_range_composite"
+    },
+    "police_chase": {
+      "title": "CSES Police Chase",
+      "url": "https://cses.fi/problemset/task/1695/"
     },
     "range_add_range_sum": {
       "title": "AOJ Range Add Query",

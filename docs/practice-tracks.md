@@ -1,0 +1,27 @@
+# Structured practice tracks
+
+Pick a topic and solve its three problems in order. Read the judge statement and try the problem first. Use the worked solution to check your approach, then run the standalone submission against its fixture. Each step links to the judge, adapter source, and test evidence through the submission catalog.
+
+| Track | Apply | Choose | Combine |
+| --- | --- | --- | --- |
+| [Range queries](practice-tracks/range-queries.md) | Static minimum | Point updates and range sums | Affine updates and range sums |
+| [Connectivity](practice-tracks/connectivity.md) | Component queries | Minimum spanning tree | Rollback across versions |
+| [Shortest paths](practice-tracks/routes.md) | Unweighted route | Weighted route | Count and compare shortest routes |
+| [Tree queries](practice-tracks/tree-queries.md) | Lowest common ancestor | Subtree sums | Path sums |
+| [String search and indexing](practice-tracks/strings.md) | Pattern matches | Prefix match lengths | Count distinct substrings |
+| [Network flow](practice-tracks/flow.md) | Maximum throughput | Costed flow with balances | Recover a minimum street cut |
+| [Counting and convolution](practice-tracks/counting.md) | Binomial counts | Counts by summed price | Exact modular polynomial products |
+
+## Run a submission
+
+From the checkout, replace `staticrmq` with the submission ID from any step.
+
+```sh
+python3 tools/catalog.py export /tmp/cp-practice staticrmq
+c++ -std=c++17 -O2 /tmp/cp-practice/staticrmq.cpp -o /tmp/cp-practice/solution
+/tmp/cp-practice/solution < tests/fixtures/staticrmq.in
+```
+
+Compare the result with `tests/fixtures/staticrmq.out`. The ZIP has the same ready-to-submit C++17 files under `submissions/` and includes the fixtures. CI compiles every standalone file and runs its fixtures. The catalog marks which problems also run against pinned Library Checker generators and checkers.
+
+If you need to look up an API while working through a track, use the [header guide](headers.md). The [practice guide](practice.md) covers individual algorithms and how to reproduce the upstream checks.

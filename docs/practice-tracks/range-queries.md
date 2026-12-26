@@ -1,0 +1,27 @@
+# Range queries
+
+Work through an immutable array, point updates, and then updates over whole intervals. Keep ranges half-open throughout.
+
+## 1. Apply — Static RMQ
+
+**Submission** [`staticrmq`](../verification.md#staticrmq)
+
+**Worked solution.** Build a [sparse table](../reference/data-structures/sparse_table.md) of minima over blocks of power-of-two lengths. For an interval of length five, the first and last blocks of length four cover it. For example, querying `[1, 6)` of `[8, 5, 3, 7, 2, 6]` takes the minimum of 2 and 2. An element covered twice has no effect because minimum is idempotent.
+
+Build in `O(n log n)` time and answer in `O(1)`. A length-one interval uses a single array value. Every query must be nonempty.
+
+## 2. Choose — Point Add Range Sum
+
+**Submission** [`point_add_range_sum`](../verification.md#point-add-range-sum)
+
+**Worked solution.** Updates invalidate precomputed blocks, and sums can be recovered from the difference of two prefixes. Use a [Fenwick tree](../reference/data-structures/fenwick_tree.md). Adding 4 at index 1 in `[2, 1, 3]` gives `[2, 5, 3]`. Query `[1, 3)` by subtracting the first prefix (2) from the full prefix (10), giving 8. Each prefix query combines disjoint blocks that partition that prefix.
+
+The submission initializes the tree in `O(n log n)` with point additions and takes `O(log n)` per operation. Use a sum type wide enough for the whole array.
+
+## 3. Combine — Range Affine Range Sum
+
+**Submission** [`range_affine_range_sum`](../verification.md#range-affine-range-sum)
+
+**Worked solution.** Store a sum in a [lazy segment tree](../reference/data-structures/lazy_segment_tree.md) and use the segment length to apply each affine action. On `[1, 2, 3]`, apply `2x + 1` to `[0, 2)`, then `3x + 4` to `[1, 3)`. The result is `[3, 19, 13]`, so the whole sum is 35. At the overlapping index the composed action is `6x + 7`. In general `ax+b` followed by `cx+d` sends a segment of length `k` and sum `S` to `caS + (cb+d)k`. Pushing that composition yields the same values as both updates in order.
+
+Build in `O(n)` and take `O(log n)` per operation. Reduce sums and action coefficients modulo 998244353. Test an action with multiplier zero to catch reversed composition.

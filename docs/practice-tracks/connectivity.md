@@ -1,0 +1,27 @@
+# Connectivity
+
+Start with incremental components, then use them to make greedy edge choices and to traverse a history of versions.
+
+## 1. Apply — Unionfind
+
+**Submission** [`unionfind`](../verification.md#unionfind)
+
+**Worked solution.** Give each vertex its own set in a [disjoint-set union](../reference/data-structures/disjoint_set.md). After merging 0 with 1 and 2 with 3, querying 0 and 3 finds different representatives. Merging 1 with 2 makes all four share a representative. A merge combines exactly the two components joined by the new edge, so comparing representatives answers connectivity at every step.
+
+Initialization is `O(n)` and operations take amortized `O(α(n))` time. Duplicate merges change nothing.
+
+## 2. Choose — Road Reparation
+
+**Submission** [`road_reparation`](../verification.md#road-reparation)
+
+**Worked solution.** The goal is to connect every vertex cheaply, so run [Kruskal’s algorithm](../reference/graphs/minimum_spanning_forest.md). Sort edges by weight and use disjoint sets to skip edges whose endpoints are already connected. In a triangle with edge costs 2, 3, and 8, the first two edges connect all vertices at cost 5. At each accepted edge, the current component boundary is a cut and the chosen edge is a cheapest edge crossing it. The cut property makes that choice safe.
+
+Sorting takes `O(m log m)`, plus `O(n + m α(n))` for disjoint sets. If multiple components remain, print `IMPOSSIBLE`. Accumulate the total in 64 bits.
+
+## 3. Combine — Persistent Unionfind
+
+**Submission** [`persistent_unionfind`](../verification.md#persistent-unionfind)
+
+**Worked solution.** Treat each version-creating union as a child of the version it names. Attach queries to the versions they read. Traverse the version tree with a [rollback DSU](../reference/data-structures/rollback_disjoint_set.md), taking a snapshot on entry and restoring it on exit. If two children of the empty version add edges `0–1` and `1–2` respectively, the second child sees 1 connected to 2 while 0 is still separate. At any node the active merges are exactly the edges on the root-to-node version path.
+
+With `q` operations the traversal takes `O(n + q log n)` time and `O(n + q)` space. Use an explicit stack for deep version histories and keep answers in input order.
