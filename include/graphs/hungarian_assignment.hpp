@@ -3,27 +3,35 @@
 #define CP_HUNGARIAN_ASSIGNMENT_HPP
 
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
 #include <optional>
 #include <stdexcept>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
 namespace cp {
 
-struct HungarianAssignment {
-    std::int64_t cost = 0;
+template <class Cost>
+struct HungarianAssignmentResult {
+    Cost cost = 0;
     std::vector<std::size_t> column_for_row;
+    std::vector<Cost> row_potential, column_potential;
 };
+
+using HungarianAssignment = HungarianAssignmentResult<std::int64_t>;
 
 namespace detail {
 
+template <class Cost>
 class HungarianState {
-public:
-    using Cost = std::int64_t;
+    static_assert((std::is_integral_v<Cost> && std::is_signed_v<Cost>) ||
+                  std::is_floating_point_v<Cost>, "Hungarian costs must be signed integers or floating point");
 
+public:
     explicit HungarianState(std::size_t columns)
         : column_dual_(columns + 1), matched_row_(columns + 1) {}
 
@@ -31,6 +39,11 @@ public:
         const auto row = row_dual_.size();
         const auto columns = column_dual_.size() - 1;
         const auto& new_costs = costs[row - 1];
+        if constexpr (std::is_floating_point_v<Cost>) {
+            if (std::any_of(new_costs.begin(), new_costs.end(), [](Cost value) { return !std::isfinite(value); })) {
+                throw std::invalid_argument("Hungarian assignment costs must be finite");
+            }
+        }
         row_dual_.push_back(*std::min_element(new_costs.begin(), new_costs.end()));
 
         // Column zero is a dummy root for the next unmatched row.
@@ -79,8 +92,10 @@ public:
         }
     }
 
-    HungarianAssignment result(const std::vector<std::vector<Cost>>& costs) const {
-        HungarianAssignment result;
+    HungarianAssignmentResult<Cost> result(const std::vector<std::vector<Cost>>& costs) const {
+        HungarianAssignmentResult<Cost> result;
+        result.row_potential.assign(row_dual_.begin() + 1, row_dual_.end());
+        result.column_potential.assign(column_dual_.begin() + 1, column_dual_.end());
         result.column_for_row.resize(row_dual_.size() - 1);
         for (std::size_t c = 1; c < matched_row_.size(); ++c) {
             if (matched_row_[c] != 0) {
@@ -95,19 +110,35 @@ public:
 
 private:
     static Cost add(Cost a, Cost b) {
-        if ((b > 0 && a > std::numeric_limits<Cost>::max() - b) ||
-            (b < 0 && a < std::numeric_limits<Cost>::min() - b)) {
-            throw std::overflow_error("Hungarian assignment addition overflow");
+        if constexpr (std::is_integral_v<Cost>) {
+            if ((b > 0 && a > std::numeric_limits<Cost>::max() - b) ||
+                (b < 0 && a < std::numeric_limits<Cost>::min() - b)) {
+                throw std::overflow_error("Hungarian assignment addition overflow");
+            }
+            return static_cast<Cost>(a + b);
+        } else {
+            const Cost result = a + b;
+            if (!std::isfinite(result)) {
+                throw std::overflow_error("Hungarian assignment addition overflow");
+            }
+            return result;
         }
-        return a + b;
     }
 
     static Cost subtract(Cost a, Cost b) {
-        if ((b > 0 && a < std::numeric_limits<Cost>::min() + b) ||
-            (b < 0 && a > std::numeric_limits<Cost>::max() + b)) {
-            throw std::overflow_error("Hungarian assignment subtraction overflow");
+        if constexpr (std::is_integral_v<Cost>) {
+            if ((b > 0 && a < std::numeric_limits<Cost>::min() + b) ||
+                (b < 0 && a > std::numeric_limits<Cost>::max() + b)) {
+                throw std::overflow_error("Hungarian assignment subtraction overflow");
+            }
+            return static_cast<Cost>(a - b);
+        } else {
+            const Cost result = a - b;
+            if (!std::isfinite(result)) {
+                throw std::overflow_error("Hungarian assignment subtraction overflow");
+            }
+            return result;
         }
-        return a - b;
     }
 
     std::vector<Cost> row_dual_{0}, column_dual_;
@@ -117,11 +148,14 @@ private:
 }  // namespace detail
 
 // Append rows against a fixed set of columns and query the optimum of the current prefix.
-class IncrementalHungarianAssignment {
+template <class Cost>
+class BasicIncrementalHungarianAssignment {
 public:
-    explicit IncrementalHungarianAssignment(std::size_t columns) : columns_(columns), state_(columns) {}
+    explicit BasicIncrementalHungarianAssignment(std::size_t columns) : columns_(columns), state_(columns) {
+        result_.column_potential.resize(columns);
+    }
 
-    void add_row(std::vector<std::int64_t> costs) {
+    void add_row(std::vector<Cost> costs) {
         if (costs.size() != columns_ || costs_.size() == columns_) {
             throw std::invalid_argument("Hungarian assignment needs fixed-width rows and rows <= columns");
         }
@@ -139,17 +173,20 @@ public:
         }
     }
 
-    const HungarianAssignment& result() const { return result_; }
+    const HungarianAssignmentResult<Cost>& result() const { return result_; }
 
 private:
     std::size_t columns_;
-    detail::HungarianState state_;
-    HungarianAssignment result_;
-    std::vector<std::vector<std::int64_t>> costs_;
+    detail::HungarianState<Cost> state_;
+    HungarianAssignmentResult<Cost> result_;
+    std::vector<std::vector<Cost>> costs_;
 };
 
+using IncrementalHungarianAssignment = BasicIncrementalHungarianAssignment<std::int64_t>;
+
 // Minimum-cost injection of rows into columns in a complete rectangular matrix.
-inline HungarianAssignment hungarian_assignment(const std::vector<std::vector<std::int64_t>>& costs) {
+template <class Cost>
+HungarianAssignmentResult<Cost> hungarian_assignment(const std::vector<std::vector<Cost>>& costs) {
     const auto rows = costs.size();
     if (rows == 0) {
         return {};
@@ -161,11 +198,16 @@ inline HungarianAssignment hungarian_assignment(const std::vector<std::vector<st
         throw std::invalid_argument("Hungarian assignment needs a rectangular matrix with rows <= columns");
     }
 
-    detail::HungarianState state(columns);
+    detail::HungarianState<Cost> state(columns);
     for (std::size_t r = 0; r < rows; ++r) {
         state.augment(costs);
     }
     return state.result(costs);
+}
+
+// Preserve signed 64-bit deduction for braced matrix arguments.
+inline HungarianAssignment hungarian_assignment(const std::vector<std::vector<std::int64_t>>& costs) {
+    return hungarian_assignment<std::int64_t>(costs);
 }
 
 }  // namespace cp

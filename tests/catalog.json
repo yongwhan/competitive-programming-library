@@ -53,11 +53,16 @@
         "treap_and_incremental_assignment.cpp": [
           "test_treap_split_merge",
           "test_treap_split_merge_at_scale"
+        ],
+        "treap_navigation_and_assignment_duals.cpp": [
+          "test_treap_navigation",
+          "test_treap_navigation_at_scale"
         ]
       },
       "submissions": [
         "cut_and_paste",
-        "range_reverse_range_sum"
+        "range_reverse_range_sum",
+        "robotic_sort"
       ]
     },
     "data-structures/lazy_segment_tree.hpp": {
@@ -270,6 +275,10 @@
         "treap_and_incremental_assignment.cpp": [
           "test_incremental_hungarian",
           "test_incremental_hungarian_at_scale"
+        ],
+        "treap_navigation_and_assignment_duals.cpp": [
+          "test_hungarian_duals",
+          "test_hungarian_duals_at_scale"
         ]
       },
       "submissions": [
@@ -605,6 +614,10 @@
     "road_reparation": {
       "title": "CSES Road Reparation",
       "url": "https://cses.fi/problemset/task/1675/"
+    },
+    "robotic_sort": {
+      "title": "SPOJ CERC07S Robotic Sort",
+      "url": "https://www.spoj.com/problems/CERC07S/"
     },
     "scc": {
       "title": "Strongly Connected Components",

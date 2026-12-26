@@ -2,6 +2,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
+#include <numeric>
 #include <utility>
 #include <vector>
 
@@ -15,9 +16,9 @@ int main() {
     if (!(std::cin >> size)) {
         return 0;
     }
-    cp::IncrementalHungarianAssignment solver(size);
+    cp::BasicIncrementalHungarianAssignment<long double> solver(size);
     for (std::size_t row = 0; row < size; ++row) {
-        std::vector<std::int64_t> costs(size);
+        std::vector<long double> costs(size);
         for (auto& value : costs) {
             std::cin >> value;
         }
@@ -25,7 +26,10 @@ int main() {
     }
 
     const auto& result = solver.result();
-    std::cout << result.cost << '\n';
+    // The pinned problem uses integral costs small enough to compute exactly in long double.
+    const auto row_total = std::accumulate(result.row_potential.begin(), result.row_potential.end(), 0.0L);
+    const auto optimum = std::accumulate(result.column_potential.begin(), result.column_potential.end(), row_total);
+    std::cout << static_cast<std::int64_t>(optimum) << '\n';
     for (std::size_t row = 0; row < size; ++row) {
         if (row != 0) {
             std::cout << ' ';

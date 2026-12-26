@@ -6,7 +6,9 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <memory>
+#include <optional>
 #include <random>
 #include <stdexcept>
 #include <utility>
@@ -17,7 +19,24 @@ namespace cp {
 // A position-indexed sequence. Combine is associative and identity is neutral.
 template <class Value, class Combine>
 class ImplicitTreap {
+    struct Arena;
+
 public:
+    class NodeHandle {
+    public:
+        NodeHandle() = default;
+
+    private:
+        friend class ImplicitTreap;
+
+        NodeHandle(const std::shared_ptr<Arena>& arena, std::size_t index, std::uint64_t generation)
+            : arena_(arena), index_(index), generation_(generation) {}
+
+        std::weak_ptr<Arena> arena_;
+        std::size_t index_ = 0;
+        std::uint64_t generation_ = 0;
+    };
+
     ImplicitTreap(const std::vector<Value>& values, const Value& identity, Combine combine,
                   std::uint64_t seed = 0x91d45e3bULL)
         : arena_(std::make_shared<Arena>(identity, std::move(combine), seed)) {
@@ -61,6 +80,32 @@ public:
     }
 
     std::size_t size() const { return arena_->nodes_[root_].size; }
+
+    NodeHandle node_at(std::size_t position) {
+        assert(position < size());
+        const auto node = arena_->node_at(root_, position);
+        return NodeHandle(arena_, node, arena_->nodes_[node].generation);
+    }
+
+    // Returns an empty optional for a stale handle or a node in another sequence.
+    std::optional<std::size_t> position(const NodeHandle& handle) {
+        if (handle.arena_.lock() != arena_) {
+            return std::nullopt;
+        }
+        const auto& node = arena_->nodes_[handle.index_];
+        if (node.size == 0 || node.generation != handle.generation_) {
+            return std::nullopt;
+        }
+        return arena_->position(root_, handle.index_);
+    }
+
+    // Keep the longest prefix whose ordered fold satisfies a monotone predicate.
+    // The predicate must accept the identity and remain false after its first failure.
+    template <class Predicate>
+    ImplicitTreap split_by(Predicate&& predicate) {
+        assert(predicate(arena_->nodes_[0].forward));
+        return split(arena_->prefix_length(root_, predicate));
+    }
 
     // Keep the first count values and return the remaining sequence.
     ImplicitTreap split(std::size_t count) {
@@ -136,7 +181,8 @@ private:
 
             Value value, forward, backward;
             std::uint64_t priority;
-            std::size_t left = 0, right = 0, size = 1;
+            std::uint64_t generation = 1;
+            std::size_t left = 0, right = 0, parent = 0, size = 1;
             bool reversed = false;
         };
 
@@ -176,15 +222,26 @@ private:
             }
             const auto node = free_;
             const auto next = nodes_[node].left;
+            const auto generation = nodes_[node].generation;
+            if (generation == std::numeric_limits<std::uint64_t>::max()) {
+                throw std::length_error("treap node generation exhausted");
+            }
             nodes_[node] = Node(value, random_());
+            nodes_[node].generation = generation + 1;
             free_ = next;
             return node;
         }
 
         void pull(std::size_t node) {
             auto& entry = nodes_[node];
-            const auto& left = nodes_[entry.left];
-            const auto& right = nodes_[entry.right];
+            auto& left = nodes_[entry.left];
+            auto& right = nodes_[entry.right];
+            if (entry.left != 0) {
+                left.parent = node;
+            }
+            if (entry.right != 0) {
+                right.parent = node;
+            }
             entry.size = 1 + left.size + right.size;
             entry.forward = combine_(combine_(left.forward, entry.value), right.forward);
             entry.backward = combine_(combine_(right.backward, entry.value), left.backward);
@@ -209,6 +266,13 @@ private:
         }
 
         std::pair<std::size_t, std::size_t> split(std::size_t node, std::size_t count) {
+            const auto [left, right] = split_nodes(node, count);
+            nodes_[left].parent = 0;
+            nodes_[right].parent = 0;
+            return {left, right};
+        }
+
+        std::pair<std::size_t, std::size_t> split_nodes(std::size_t node, std::size_t count) {
             if (node == 0) {
                 return {0, 0};
             }
@@ -222,31 +286,94 @@ private:
             push(node);
             const auto left_size = nodes_[entry.left].size;
             if (count <= left_size) {
-                const auto [left, middle] = split(entry.left, count);
+                const auto [left, middle] = split_nodes(entry.left, count);
                 entry.left = middle;
                 pull(node);
                 return {left, node};
             }
-            const auto [middle, right] = split(entry.right, count - left_size - 1);
+            const auto [middle, right] = split_nodes(entry.right, count - left_size - 1);
             entry.right = middle;
             pull(node);
             return {node, right};
         }
 
         std::size_t merge(std::size_t left, std::size_t right) {
+            const auto root = merge_nodes(left, right);
+            nodes_[root].parent = 0;
+            return root;
+        }
+
+        std::size_t merge_nodes(std::size_t left, std::size_t right) {
             if (left == 0 || right == 0) {
                 return left == 0 ? right : left;
             }
             if (nodes_[left].priority > nodes_[right].priority) {
                 push(left);
-                nodes_[left].right = merge(nodes_[left].right, right);
+                nodes_[left].right = merge_nodes(nodes_[left].right, right);
                 pull(left);
                 return left;
             }
             push(right);
-            nodes_[right].left = merge(left, nodes_[right].left);
+            nodes_[right].left = merge_nodes(left, nodes_[right].left);
             pull(right);
             return right;
+        }
+
+        std::size_t node_at(std::size_t node, std::size_t position) {
+            while (true) {
+                push(node);
+                const auto& entry = nodes_[node];
+                const auto left_size = nodes_[entry.left].size;
+                if (position == left_size) {
+                    return node;
+                }
+                if (position < left_size) {
+                    node = entry.left;
+                } else {
+                    position -= left_size + 1;
+                    node = entry.right;
+                }
+            }
+        }
+
+        std::optional<std::size_t> position(std::size_t root, std::size_t node) {
+            ancestors_.clear();
+            for (auto at = node; at != 0; at = nodes_[at].parent) {
+                ancestors_.push_back(at);
+            }
+            if (ancestors_.back() != root) {
+                return std::nullopt;
+            }
+            for (auto it = ancestors_.rbegin(); it != ancestors_.rend(); ++it) {
+                push(*it);
+            }
+            auto rank = nodes_[nodes_[node].left].size;
+            for (std::size_t i = 1; i < ancestors_.size(); ++i) {
+                const auto& parent = nodes_[ancestors_[i]];
+                if (parent.right == ancestors_[i - 1]) {
+                    rank += nodes_[parent.left].size + 1;
+                }
+            }
+            return rank;
+        }
+
+        template <class Predicate>
+        std::size_t prefix_length(std::size_t node, Predicate& predicate) {
+            Value prefix = nodes_[0].forward;
+            std::size_t length = 0;
+            while (node != 0) {
+                push(node);
+                const auto& entry = nodes_[node];
+                auto through = combine_(combine_(prefix, nodes_[entry.left].forward), entry.value);
+                if (predicate(through)) {
+                    prefix = std::move(through);
+                    length += nodes_[entry.left].size + 1;
+                    node = entry.right;
+                } else {
+                    node = entry.left;
+                }
+            }
+            return length;
         }
 
         Value fold(std::size_t node, std::size_t begin, std::size_t end) {
@@ -279,14 +406,15 @@ private:
             }
         }
 
-        std::size_t clone(const Arena& source, std::size_t node) {
+        std::size_t clone(const Arena& source, std::size_t node, std::size_t parent = 0) {
             if (node == 0) {
                 return 0;
             }
             nodes_.push_back(source.nodes_[node]);
             const auto copy = nodes_.size() - 1;
-            const auto left = clone(source, source.nodes_[node].left);
-            const auto right = clone(source, source.nodes_[node].right);
+            const auto left = clone(source, source.nodes_[node].left, copy);
+            const auto right = clone(source, source.nodes_[node].right, copy);
+            nodes_[copy].parent = parent;
             nodes_[copy].left = left;
             nodes_[copy].right = right;
             return copy;
@@ -296,12 +424,14 @@ private:
             if (node != 0) {
                 recycle(nodes_[node].left);
                 recycle(nodes_[node].right);
+                nodes_[node].size = 0;
                 nodes_[node].left = free_;
                 free_ = node;
             }
         }
 
         std::vector<Node> nodes_;
+        std::vector<std::size_t> ancestors_;
         std::size_t free_ = 0;
         Combine combine_;
         std::mt19937_64 random_;
