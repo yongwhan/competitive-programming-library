@@ -195,14 +195,30 @@
         "dominatortree"
       ]
     },
+    "graphs/flow_decomposition.hpp": {
+      "tests": {
+        "assignment_and_decomposition.cpp": [
+          "test_flow_decomposition",
+          "test_flow_decomposition_at_scale"
+        ]
+      },
+      "submissions": [
+        "distinct_routes"
+      ]
+    },
     "graphs/flow_network.hpp": {
       "tests": {
         "algorithms.cpp": [
           "test_flow",
           "test_deep_flow"
+        ],
+        "assignment_and_decomposition.cpp": [
+          "test_flow_decomposition",
+          "test_flow_decomposition_at_scale"
         ]
       },
       "submissions": [
+        "distinct_routes",
         "download_speed",
         "police_chase"
       ]
@@ -227,6 +243,17 @@
       },
       "submissions": [
         "bipartitematching"
+      ]
+    },
+    "graphs/hungarian_assignment.hpp": {
+      "tests": {
+        "assignment_and_decomposition.cpp": [
+          "test_hungarian_assignment",
+          "test_hungarian_assignment_at_scale"
+        ]
+      },
+      "submissions": [
+        "assignment"
       ]
     },
     "graphs/min_cost_flow.hpp": {
@@ -414,6 +441,10 @@
       "title": "Aho Corasick",
       "upstream": "string/aho_corasick"
     },
+    "assignment": {
+      "title": "Assignment Problem",
+      "upstream": "graph/assignment"
+    },
     "biconnected_components": {
       "title": "Biconnected Components",
       "upstream": "graph/biconnected_components"
@@ -437,6 +468,10 @@
     "course_schedule": {
       "title": "CSES Course Schedule",
       "url": "https://cses.fi/problemset/task/1679/"
+    },
+    "distinct_routes": {
+      "title": "CSES Distinct Routes",
+      "url": "https://cses.fi/problemset/task/1711/"
     },
     "dominatortree": {
       "title": "Dominator Tree",

@@ -38,6 +38,8 @@ Use zero-based indices in library calls. Convert one-based judge input at the bo
 | Find the vertices every route from a source must pass through | [Dominator tree](reference/graphs/dominator_tree.md) computes each reachable vertex’s immediate dominator. | [Library Checker Dominator Tree](verification.md#dominatortree) |
 | Find a maximum matching in a graph with odd cycles | [Blossom matching](reference/graphs/blossom_matching.md) contracts alternating odd cycles during augmenting-path search. | [Library Checker Matching on General Graph](verification.md#general-matching) |
 | Answer many minimum cut queries in one undirected graph | [Gomory–Hu tree](reference/graphs/gomory_hu_tree.md) reduces pairwise cuts to path minima. | [Luogu P4897](verification.md#gomory-hu-min-cut) |
+| Assign each row a distinct column at minimum cost | [Hungarian assignment](reference/graphs/hungarian_assignment.md) works with signed costs in a complete rectangular matrix. | [Library Checker Assignment Problem](verification.md#assignment) |
+| Recover routes from integral flow | [Flow decomposition](reference/graphs/flow_decomposition.md) returns source-to-sink paths and cycles by original arc index. | [CSES Distinct Routes](verification.md#distinct-routes) |
 
 ## Affine updates and range sums
 

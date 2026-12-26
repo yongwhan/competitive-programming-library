@@ -6,8 +6,9 @@ Use for maximum flow or a minimum cut in a directed network with nonnegative int
 
 ## API
 
-- `cp::FlowNetwork(vertices)` creates an empty network. `add_arc(from, to, capacity)` takes an unsigned 64-bit capacity.
+- `cp::FlowNetwork(vertices)` creates an empty network. `add_arc(from, to, capacity)` takes an unsigned 64-bit capacity and returns an arc handle.
 - `send(source, sink, limit)` augments the current network and returns the additional flow sent during that call. The default limit is the largest unsigned 64-bit value.
+- `flow_on(handle)` reads the net flow on that original directed arc. Keep handles with the same network. Handles remain valid as more arcs are added.
 - `residual_reachable(source)` returns a Boolean vector. After the maximum flow is exhausted, its true entries form the source side of a minimum cut.
 
 ## Correctness sketch
