@@ -30,6 +30,9 @@ Use zero-based indices in library calls. Convert one-based judge input at the bo
 | Match many patterns in one text | [Aho–Corasick](reference/strings/aho_corasick.md) builds failure links once and counts overlapping matches. | [Library Checker Aho Corasick](verification.md#aho-corasick) |
 | Maximize the number of disjoint bipartite pairs | [Hopcroft–Karp](reference/graphs/hopcroft_karp.md) returns the matched partner on each side. | [Library Checker Matching on Bipartite Graph](verification.md#bipartitematching) |
 | Count paths of a target length in a tree | [Centroid decomposition](reference/trees/centroid_decomposition.md) combines depths across distinct branches. | [CSES Fixed-Length Paths I](verification.md#fixed-length-paths) |
+| Fold immutable ranges with an associative operation | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) combines two disjoint pieces in their original order. | [Library Checker Static Range Sum](verification.md#static-range-sum) |
+| Maintain a changing ordered set with ranks | [Splay tree](reference/data-structures/splay_tree.md) tracks subtree sizes to support rank and selection. | [Library Checker Ordered Set](verification.md#ordered-set) |
+| Fold a forest path as edges change | [Link-cut tree](reference/trees/link_cut_tree.md) exposes paths and supports linking and cutting. | [Library Checker Dynamic Tree Vertex Add Path Sum](verification.md#dynamic-tree-vertex-add-path-sum) |
 
 ## Affine updates and range sums
 
