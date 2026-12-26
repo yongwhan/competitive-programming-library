@@ -9,6 +9,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Segment tree](../include/data-structures/segment_tree.hpp) | O(n) build, O(log n) update and ordered fold, assuming constant-time combination |
 | Data structures | [Rollback disjoint set](../include/data-structures/rollback_disjoint_set.hpp) | O(log n) find and union, O(1) snapshot, O(k) undo of k successful unions |
 | Data structures | [Sparse table](../include/data-structures/sparse_table.hpp) | O(n log n) build and space, O(1) query with a constant-time operation |
+| Data structures | [Generic lazy segment tree](../include/data-structures/lazy_segment_tree.hpp) | O(n) build and space, O(log(n + 1)) range update, ordered range fold, and point replacement for constant-time operations |
 | Data structures | [Range add and sum](../include/data-structures/range_add_sum.hpp) | O(n) build and space, O(log n) update and query |
 | Graphs | [BFS, topological sort, SCC](../include/graphs/unweighted_graph.hpp) | O(V + E) time for each, O(V + E) additional space for SCC, O(V) for the other two |
 | Graphs | [Minimum spanning forest](../include/graphs/minimum_spanning_forest.hpp) | O(V + E log(E + 1)) time, O(V + E) extra space |
@@ -25,12 +26,14 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Convex hull](../include/geometry/convex_hull.hpp) | O(n log n) time and O(n) extra space |
 | Dynamic programming | [Longest common subsequence length](../include/dynamic-programming/longest_common_subsequence.hpp) | O(nm) time and O(min(n, m)) extra space |
 | Dynamic programming | [Longest increasing subsequence](../include/dynamic-programming/longest_increasing_subsequence.hpp) | O(n log(n + 1)) time and O(n) extra space |
+| Numerical algorithms | [Exact modular convolution](../include/numerical-algorithms/modular_convolution.hpp) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 | Numerical algorithms | [FFT convolution](../include/numerical-algorithms/convolution.hpp) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 
 ## Contracts
 
 - Fenwick partial sums and differences must fit in signed 64 bits. The segment tree requires an associative operation and a two-sided identity. It preserves operand order.
 - Rollback snapshots identify depths in the active history. Keep only snapshots from the current history. Failed unions leave the history unchanged.
+- The lazy segment tree uses an associative value combiner and a two-sided identity. Mapping an action across a combined segment must give the same result as mapping each half and combining in order. The mapping receives the segment length. `compose(newer, older)` must apply `older` first, then `newer`. Empty ranges fold to the identity, and `fold` can propagate pending actions. `all_fold` reads the complete aggregate in O(1).
 - Sparse table queries require a nonempty range and an associative, idempotent operation such as minimum. The lazy range-add tree accepts empty ranges. Signed 64-bit node sums, returned sums, pending deltas, and delta-times-length products must fit.
 - BFS returns disengaged distances for unreachable vertices. Topological sort returns a disengaged result on cycles, including self-loops. SCC components are numbered in topological order. Kruskal handles parallel edges and disconnected graphs, skips self-loops, and returns input edge indices. Sum the selected weights in a type suited to the problem.
 - Biconnectivity accepts a disconnected undirected graph via a list of endpoint pairs. The bridge flags follow the original edge order, including distinct parallel edges. Self-loops have no effect and their bridge flags are false. Singleton vertices appear in both kinds of components. Articulation vertices can occur in multiple vertex blocks. Edge components partition the vertices after removing all bridges.
@@ -44,6 +47,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 - LIS returns indices in input order for one strictly increasing longest subsequence. A caller-supplied comparator must be a strict weak ordering.
 - A binomial result of zero means k exceeds n. An empty result means the coefficient would overflow.
 - Convex hull accepts integer coordinates between −10⁹ and 10⁹, inclusive. Collinear edge points are omitted.
+- Exact modular convolution takes unsigned 32-bit coefficients and a positive 32-bit modulus. It reduces coefficients before multiplying, returns canonical residues, and returns an empty vector if either input is empty. A nonempty product can have at most 2²³ coefficients. It rejects a zero modulus with `std::invalid_argument` and an oversized product with `std::length_error`. Represent negative coefficients by their nonnegative residues, such as `modulus - 1` for −1.
 - FFT convolution is approximate. Finite, well-scaled input is appropriate when small rounding errors are acceptable.
 
 Run `tests/run.sh` with Python 3 and a C++17 compiler to check header self-containment, randomized and exhaustive reference comparisons, runnable examples, and independent compilation of bundled submissions. Set `SANITIZE=1 CXX=clang++` for AddressSanitizer and UndefinedBehaviorSanitizer.
