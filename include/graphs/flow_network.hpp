@@ -37,10 +37,16 @@ public:
         std::uint64_t total = 0;
         std::vector<std::size_t> level(graph_.size());
         std::vector<std::size_t> next(graph_.size());
-        while (total < limit && build_levels(source, sink, level)) {
+        std::vector<Step> path;
+        path.reserve(graph_.size());
+        while (total < limit) {
+            build_levels(source, level);
+            if (level[sink] == graph_.size()) {
+                break;
+            }
             std::fill(next.begin(), next.end(), 0);
             while (total < limit) {
-                const auto pushed = send_on_levels(source, sink, limit - total, level, next);
+                const auto pushed = send_on_levels(source, sink, limit - total, level, next, path);
                 if (pushed == 0) {
                     break;
                 }
@@ -50,14 +56,31 @@ public:
         return total;
     }
 
+    // After an unrestricted max flow, this marks the source side of a minimum cut.
+    std::vector<bool> residual_reachable(std::size_t source) const {
+        assert(source < graph_.size());
+        std::vector<std::size_t> level(graph_.size());
+        build_levels(source, level);
+        std::vector<bool> reached(graph_.size());
+        for (std::size_t vertex = 0; vertex < level.size(); ++vertex) {
+            reached[vertex] = level[vertex] != graph_.size();
+        }
+        return reached;
+    }
+
 private:
+    struct Step {
+        std::size_t vertex;
+        std::uint64_t available;
+    };
+
     struct Arc {
         std::size_t to;
         std::size_t reverse;
         std::uint64_t capacity;
     };
 
-    bool build_levels(std::size_t source, std::size_t sink, std::vector<std::size_t>& level) const {
+    void build_levels(std::size_t source, std::vector<std::size_t>& level) const {
         const auto unseen = graph_.size();
         std::fill(level.begin(), level.end(), unseen);
         std::queue<std::size_t> ready;
@@ -73,25 +96,39 @@ private:
                 }
             }
         }
-        return level[sink] != unseen;
     }
 
-    std::uint64_t send_on_levels(std::size_t vertex, std::size_t sink, std::uint64_t limit,
+    std::uint64_t send_on_levels(std::size_t source, std::size_t sink, std::uint64_t limit,
                                  const std::vector<std::size_t>& level,
-                                 std::vector<std::size_t>& next) {
-        if (vertex == sink) {
-            return limit;
-        }
-        for (auto& index = next[vertex]; index < graph_[vertex].size(); ++index) {
-            auto& arc = graph_[vertex][index];
-            if (arc.capacity == 0 || level[arc.to] != level[vertex] + 1) {
-                continue;
+                                 std::vector<std::size_t>& next, std::vector<Step>& path) {
+        path.clear();
+        path.push_back({source, limit});
+        while (!path.empty()) {
+            const auto [vertex, available] = path.back();
+            if (vertex == sink) {
+                path.pop_back();
+                for (const auto& step : path) {
+                    auto& arc = graph_[step.vertex][next[step.vertex]];
+                    arc.capacity -= available;
+                    graph_[arc.to][arc.reverse].capacity += available;
+                }
+                return available;
             }
-            const auto pushed = send_on_levels(arc.to, sink, std::min(limit, arc.capacity), level, next);
-            if (pushed != 0) {
-                arc.capacity -= pushed;
-                graph_[arc.to][arc.reverse].capacity += pushed;
-                return pushed;
+
+            auto& index = next[vertex];
+            for (; index < graph_[vertex].size(); ++index) {
+                const auto& arc = graph_[vertex][index];
+                if (arc.capacity > 0 && level[arc.to] == level[vertex] + 1) {
+                    path.push_back({arc.to, std::min(available, arc.capacity)});
+                    break;
+                }
+            }
+            if (index == graph_[vertex].size()) {
+                path.pop_back();
+                if (!path.empty()) {
+                    // The child has no route to the sink on this level graph.
+                    ++next[path.back().vertex];
+                }
             }
         }
         return 0;

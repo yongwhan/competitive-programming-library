@@ -1,28 +1,41 @@
 # C++17 headers
 
-Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Ranges are half-open and indices are zero-based.
+Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indices and string offsets start at zero. Ranges use the half-open convention `[begin, end)`. Invalid indices violate the API contract. See the [practice guide](practice.md) for runnable submissions and problem links.
 
 | Area | Header | Complexity |
 | --- | --- | --- |
 | Data structures | [Disjoint set](../include/data-structures/disjoint_set.hpp) | Amortized near-constant union and find |
 | Data structures | [Fenwick tree](../include/data-structures/fenwick_tree.hpp) | O(log n) update and range sum |
 | Data structures | [Segment tree](../include/data-structures/segment_tree.hpp) | O(n) build, O(log n) update and ordered fold, assuming constant-time combination |
+| Data structures | [Rollback disjoint set](../include/data-structures/rollback_disjoint_set.hpp) | O(log n) find and union, O(1) snapshot, O(k) undo of k successful unions |
+| Data structures | [Sparse table](../include/data-structures/sparse_table.hpp) | O(n log n) build and space, O(1) query with a constant-time operation |
+| Data structures | [Range add and sum](../include/data-structures/range_add_sum.hpp) | O(n) build and space, O(log n) update and query |
+| Graphs | [BFS, topological sort, SCC](../include/graphs/unweighted_graph.hpp) | O(V + E) time for each, O(V + E) additional space for SCC, O(V) for the other two |
+| Graphs | [Minimum spanning forest](../include/graphs/minimum_spanning_forest.hpp) | O(V + E log(E + 1)) time, O(V + E) extra space |
+| Trees | [Binary-lifting LCA](../include/trees/lowest_common_ancestor.hpp) | O(n log(n + 1)) build and space, O(log(n + 1)) ancestor, LCA and distance queries |
 | Graphs | [Dijkstra shortest paths](../include/graphs/shortest_paths.hpp) | O(V + E log(E + 1)) with a binary heap |
 | Graphs | [Dinic flow network](../include/graphs/flow_network.hpp) | O(V²E) worst case for general directed graphs |
-| Strings | [Suffix array](../include/strings/suffix_array.hpp) | O(n log² n) time and O(n) extra space |
+| Strings | [KMP, prefix function and Z-function](../include/strings/pattern_matching.hpp) | Linear in the length of the input strings |
+| Strings | [Suffix array and adjacent LCPs](../include/strings/suffix_array.hpp) | O(n log² n) suffix array, O(n) LCPs, O(n) extra space |
 | Mathematics | [Binomial coefficient](../include/mathematics/binomial.hpp) | O(min(k, n − k) log n) worst-case time |
 | Geometry | [Convex hull](../include/geometry/convex_hull.hpp) | O(n log n) time and O(n) extra space |
 | Dynamic programming | [Longest common subsequence length](../include/dynamic-programming/longest_common_subsequence.hpp) | O(nm) time and O(min(n, m)) extra space |
+| Dynamic programming | [Longest increasing subsequence](../include/dynamic-programming/longest_increasing_subsequence.hpp) | O(n log(n + 1)) time and O(n) extra space |
 | Numerical algorithms | [FFT convolution](../include/numerical-algorithms/convolution.hpp) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 
 ## Contracts
 
 - Fenwick partial sums and differences must fit in signed 64 bits. The segment tree requires an associative operation and a two-sided identity. It preserves operand order.
+- Rollback snapshots identify depths in the active history. Keep only snapshots from the current history. Failed unions leave the history unchanged.
+- Sparse table queries require a nonempty range and an associative, idempotent operation such as minimum. The lazy range-add tree accepts empty ranges. Signed 64-bit node sums, returned sums, pending deltas, and delta-times-length products must fit.
+- BFS returns disengaged distances for unreachable vertices. Topological sort returns a disengaged result on cycles, including self-loops. SCC components are numbered in topological order. Kruskal handles parallel edges and disconnected graphs, skips self-loops, and returns input edge indices. Sum the selected weights in a type suited to the problem.
+- LCA accepts a nonempty connected undirected tree and a root. An ancestor query beyond the root returns a disengaged result. Distances count edges.
 - Shortest paths use nonnegative 64-bit weights. An empty distance means the vertex has no representable distance from the source. A distance equal to `UINT64_MAX` is distinct from an empty result.
-- Flow uses unsigned 64-bit capacities and returns additional flow up to the supplied limit. Keep the same terminals across calls. The blocking-flow search uses up to O(V) recursive stack frames. The [matching example](../examples/bipartite_matching.cpp) uses unit capacities.
-- Suffix arrays compare unsigned bytes. UTF-8 input is ordered by its encoded bytes.
+- Flow uses unsigned 64-bit capacities and returns additional flow up to the supplied limit. Keep the same terminals across calls. The blocking-flow search uses O(V) heap space. After exhausting all augmenting paths, the vertices reachable from the source in the residual network give the source side of a minimum cut. If a call stops at its flow limit, check whether the sink is still reachable. The [matching example](../examples/bipartite_matching.cpp) uses unit capacities.
+- String algorithms work on bytes. The empty KMP pattern matches every boundary, including the end of the text. The Z-function uses `z[0] == 0`. Suffix arrays compare unsigned bytes. Pass the suffix array of the same text to `longest_common_prefixes`.
+- LIS returns indices in input order for one strictly increasing longest subsequence. A caller-supplied comparator must be a strict weak ordering.
 - A binomial result of zero means k exceeds n. An empty result means the coefficient would overflow.
 - Convex hull accepts integer coordinates between −10⁹ and 10⁹, inclusive. Collinear edge points are omitted.
 - FFT convolution is approximate. Finite, well-scaled input is appropriate when small rounding errors are acceptable.
 
-The test runner checks both shipped examples, compares disjoint-set and Fenwick operations against simple reference models, compares flow to enumerated cuts on small graphs, verifies suffix order exhaustively for short binary strings, and compares FFT output with direct convolution.
+Run `tests/run.sh` with Python 3 and a C++17 compiler to check header self-containment, randomized and exhaustive reference comparisons, runnable examples, and independent compilation of bundled submissions. Set `SANITIZE=1 CXX=clang++` for AddressSanitizer and UndefinedBehaviorSanitizer.

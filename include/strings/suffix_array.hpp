@@ -4,6 +4,7 @@
 #define CP_SUFFIX_ARRAY_HPP
 
 #include <algorithm>
+#include <cassert>
 #include <cstddef>
 #include <numeric>
 #include <string_view>
@@ -40,6 +41,39 @@ inline std::vector<std::size_t> suffix_array(std::string_view text) {
         width *= 2;
     }
     return order;
+}
+
+// Entry i is the common-prefix length of suffixes order[i] and order[i + 1].
+inline std::vector<std::size_t> longest_common_prefixes(
+    std::string_view text, const std::vector<std::size_t>& order) {
+    const auto size = text.size();
+    assert(order.size() == size);
+    if (size == 0) {
+        return {};
+    }
+    std::vector<std::size_t> rank(size);
+    for (std::size_t i = 0; i < size; ++i) {
+        assert(order[i] < size);
+        rank[order[i]] = i;
+    }
+    std::vector<std::size_t> result(size - 1);
+    std::size_t length = 0;
+    for (std::size_t i = 0; i < size; ++i) {
+        const auto position = rank[i];
+        if (position == size - 1) {
+            length = 0;
+            continue;
+        }
+        const auto next = order[position + 1];
+        while (length < size - i && length < size - next && text[i + length] == text[next + length]) {
+            ++length;
+        }
+        result[position] = length;
+        if (length > 0) {
+            --length;
+        }
+    }
+    return result;
 }
 
 }  // namespace cp

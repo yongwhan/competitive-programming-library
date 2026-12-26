@@ -85,7 +85,29 @@ void test_flow() {
             minimum_cut = std::min(minimum_cut, cut);
         }
         assert(network.send(0, count - 1) == minimum_cut);
+        const auto reachable = network.residual_reachable(0);
+        assert(reachable[0] && !reachable[count - 1]);
+        std::uint64_t actual_cut = 0;
+        for (unsigned i = 0; i < count; ++i) {
+            for (unsigned j = 0; j < count; ++j) {
+                if (reachable[i] && !reachable[j]) {
+                    actual_cut += capacities[i][j];
+                }
+            }
+        }
+        assert(actual_cut == minimum_cut);
     }
+}
+
+void test_deep_flow() {
+    constexpr std::size_t vertices = 200'000;
+    cp::FlowNetwork chain(vertices);
+    for (std::size_t i = 1; i < vertices; ++i) {
+        chain.add_arc(i - 1, i, 5);
+    }
+    assert(chain.send(0, vertices - 1, 2) == 2);
+    assert(chain.send(0, vertices - 1) == 3);
+    assert(!chain.residual_reachable(0).back());
 }
 
 void test_suffix_array() {
@@ -172,6 +194,7 @@ int main() {
     test_segment_tree();
     test_shortest_paths();
     test_flow();
+    test_deep_flow();
     test_suffix_array();
     test_binomial();
     test_convex_hull();

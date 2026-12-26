@@ -6,22 +6,25 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 [Download the MIT-licensed v1.0.0 release](https://github.com/yongwhan/competitive-programming-library/releases/tag/v1.0.0).
 
-The [header guide](docs/headers.md) covers all seven areas and records complexity and input contracts. The library includes segment and Fenwick trees, disjoint sets, shortest paths, maximum flow, suffix arrays, binomial coefficients, convex hulls, longest common subsequences, and FFT convolution.
+Use the [header guide](docs/headers.md) to pick a data structure or algorithm and check its complexity and input contract. The [practice guide](docs/practice.md) pairs common contest tasks with headers, runnable submissions, and problems.
 
-Try the [connectivity example](examples/dynamic_connectivity.cpp) on its own:
+Compile the [connectivity example](examples/dynamic_connectivity.cpp) with any supported C++17 compiler.
 
 ```sh
 c++ -std=c++17 -Iinclude examples/dynamic_connectivity.cpp -o /tmp/cp-connectivity
 /tmp/cp-connectivity
 ```
 
-The output is `true` then `false`. [See the GCC and Clang checks and the legacy smoke tests](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) or [report a failing case](CONTRIBUTING.md).
-
-Run the test suite and both [examples](examples/) with:
+The output is `true` then `false`. To create a single-file submission from this checkout, use Python 3.
 
 ```sh
-CXX=c++ tests/run.sh
+python3 tools/bundle.py --source examples/library-checker/lca.cpp -o /tmp/submit.cpp
+c++ -std=c++17 -O2 /tmp/submit.cpp -o /tmp/submit
 ```
+
+Use `python3 tools/bundle.py --all -o /tmp/cp.hpp` for one header containing the whole library, or `python3 tools/package.py /tmp/cp-library.zip` for the maintained source distribution. CI also [builds the ZIP](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) on each run.
+
+Run all maintained checks with `CXX=c++ tests/run.sh`. See [Contributing](CONTRIBUTING.md) to report a failing case.
 
 To time a fixed workload of balanced unions and connectivity queries, use the [disjoint set benchmark](benchmarks/disjoint_set.cpp):
 
