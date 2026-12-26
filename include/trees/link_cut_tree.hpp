@@ -25,6 +25,64 @@ public:
 
     std::size_t size() const { return nodes_.size() - 1; }
 
+    // Adds an isolated vertex without changing existing vertex indices.
+    std::size_t add_vertex(const Value& value) {
+        const auto vertex = size();
+        nodes_.emplace_back(value);
+        return vertex;
+    }
+
+    void reroot(std::size_t vertex) { make_root(index(vertex)); }
+
+    std::size_t root(std::size_t vertex) { return find_root(index(vertex)) - 1; }
+
+    std::optional<std::size_t> parent(std::size_t vertex) {
+        vertex = index(vertex);
+        access(vertex);
+        const auto ancestors = nodes_[vertex].child[0];
+        if (ancestors == 0) {
+            return std::nullopt;
+        }
+        return splay_extreme(ancestors, true) - 1;
+    }
+
+    // Attaches a component root below parent without rerooting either component.
+    bool link_root(std::size_t child, std::size_t parent) {
+        child = index(child);
+        parent = index(parent);
+        access(child);
+        if (nodes_[child].child[0] != 0 || find_root(parent) == child) {
+            return false;
+        }
+        nodes_[child].parent = parent;
+        return true;
+    }
+
+    bool cut_parent(std::size_t vertex) {
+        vertex = index(vertex);
+        access(vertex);
+        const auto ancestors = nodes_[vertex].child[0];
+        if (ancestors == 0) {
+            return false;
+        }
+        nodes_[ancestors].parent = 0;
+        nodes_[vertex].child[0] = 0;
+        pull(vertex);
+        return true;
+    }
+
+    std::optional<std::size_t> lca(std::size_t u, std::size_t v) {
+        if (!connected(u, v)) {
+            return std::nullopt;
+        }
+        access(index(u));
+        return access(index(v)) - 1;
+    }
+
+    bool is_ancestor(std::size_t ancestor, std::size_t vertex) {
+        return lca(ancestor, vertex) == ancestor;
+    }
+
     bool connected(std::size_t u, std::size_t v) {
         u = index(u);
         v = index(v);
@@ -39,9 +97,12 @@ public:
     bool link(std::size_t u, std::size_t v) {
         u = index(u);
         v = index(v);
-        make_root(u);
-        if (find_root(v) == u) {
+        const auto u_root = find_root(u);
+        if (find_root(v) == u_root) {
             return false;
+        }
+        if (u != u_root) {
+            make_root(u);
         }
         nodes_[u].parent = v;
         return true;
@@ -54,9 +115,15 @@ public:
         if (u == v) {
             return false;
         }
-        make_root(u);
+        const auto u_root = find_root(u);
+        if (u != u_root) {
+            make_root(u);
+        }
         access(v);
         if (nodes_[v].child[0] != u || nodes_[u].child[1] != 0) {
+            if (u != u_root) {
+                make_root(u_root);
+            }
             return false;
         }
         nodes_[v].child[0] = 0;
@@ -76,12 +143,19 @@ public:
     std::optional<Value> path_fold(std::size_t u, std::size_t v) {
         u = index(u);
         v = index(v);
-        make_root(u);
-        if (find_root(v) != u) {
+        const auto u_root = find_root(u);
+        if (find_root(v) != u_root) {
             return std::nullopt;
         }
+        if (u != u_root) {
+            make_root(u);
+        }
         access(v);
-        return nodes_[v].forward;
+        auto value = nodes_[v].forward;
+        if (u != u_root) {
+            make_root(u_root);
+        }
+        return value;
     }
 
 private:
@@ -174,7 +248,7 @@ private:
         }
     }
 
-    void access(std::size_t vertex) {
+    std::size_t access(std::size_t vertex) {
         std::size_t preferred = 0;
         for (auto current = vertex; current != 0; current = nodes_[current].parent) {
             splay(current);
@@ -184,6 +258,8 @@ private:
             preferred = current;
         }
         splay(vertex);
+        // After exposing another path in this component, this is their intersection.
+        return preferred;
     }
 
     void make_root(std::size_t vertex) {
@@ -193,9 +269,13 @@ private:
 
     std::size_t find_root(std::size_t vertex) {
         access(vertex);
+        return splay_extreme(vertex, false);
+    }
+
+    std::size_t splay_extreme(std::size_t vertex, bool right) {
         push(vertex);
-        while (nodes_[vertex].child[0] != 0) {
-            vertex = nodes_[vertex].child[0];
+        while (nodes_[vertex].child[right] != 0) {
+            vertex = nodes_[vertex].child[right];
             push(vertex);
         }
         splay(vertex);

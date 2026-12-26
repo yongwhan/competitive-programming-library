@@ -195,6 +195,17 @@
         "dominatortree"
       ]
     },
+    "graphs/eulerian_trail.hpp": {
+      "tests": {
+        "eulerian_and_rooted_trees.cpp": [
+          "test_eulerian_trail",
+          "test_eulerian_trail_at_scale"
+        ]
+      },
+      "submissions": [
+        "eulerian_trail_directed"
+      ]
+    },
     "graphs/flow_decomposition.hpp": {
       "tests": {
         "assignment_and_decomposition.cpp": [
@@ -419,9 +430,14 @@
         "dynamic_trees_and_static_ranges.cpp": [
           "test_link_cut_tree",
           "test_link_cut_tree_at_scale"
+        ],
+        "eulerian_and_rooted_trees.cpp": [
+          "test_rooted_link_cut_tree",
+          "test_rooted_link_cut_tree_at_scale"
         ]
       },
       "submissions": [
+        "dynamic_lca",
         "dynamic_tree_vertex_add_path_sum"
       ]
     },
@@ -481,9 +497,17 @@
       "title": "CSES Download Speed",
       "url": "https://cses.fi/problemset/task/1694/"
     },
+    "dynamic_lca": {
+      "title": "SPOJ DYNALCA Dynamic LCA",
+      "url": "https://www.spoj.com/problems/DYNALCA/"
+    },
     "dynamic_tree_vertex_add_path_sum": {
       "title": "Dynamic Tree Vertex Add Path Sum",
       "upstream": "tree/dynamic_tree_vertex_add_path_sum"
+    },
+    "eulerian_trail_directed": {
+      "title": "Eulerian Trail (Directed)",
+      "upstream": "graph/eulerian_trail_directed"
     },
     "fft_polynomial_product": {
       "title": "AtCoder ATC001 C",

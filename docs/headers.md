@@ -18,9 +18,10 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [BFS, topological sort, SCC](reference/graphs/unweighted_graph.md) | O(V + E) time for each, O(V + E) additional space for SCC, O(V) for the other two |
 | Graphs | [Dominator tree](reference/graphs/dominator_tree.md) | O((V + E) log(V+1)) time and O(V + E) space for immediate dominators |
 | Graphs | [Minimum spanning forest](reference/graphs/minimum_spanning_forest.md) | O(V + E log(E + 1)) time, O(V + E) extra space |
+| Graphs | [Eulerian traversal](reference/graphs/eulerian_trail.md) | O(V + E) directed or undirected trail construction |
 | Graphs | [Biconnectivity](reference/graphs/biconnectivity.md) | O(V + E) time and space for vertex blocks, articulation points, bridges, and bridge-free components |
 | Trees | [Heavy-light decomposition](reference/trees/heavy_light.md) | O(n) build and space, O(log(n + 1)) time and segments for paths, O(1) subtree interval |
-| Trees | [Link-cut tree](reference/trees/link_cut_tree.md) | Amortized O(log n) link, cut, point assignment, and ordered path fold for constant-time operations |
+| Trees | [Link-cut tree](reference/trees/link_cut_tree.md) | Amortized O(log n) link, cut, rooted LCA, and ordered path fold for constant-time value operations |
 | Trees | [Centroid decomposition](reference/trees/centroid_decomposition.md) | O(n log n) decomposition and fixed-distance path counting |
 | Trees | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | O(n log(n + 1)) build and space, O(log(n + 1)) ancestor, LCA and distance queries |
 | Graphs | [Bellman–Ford](reference/graphs/bellman_ford.md) | O(VE + V) time, signed distances and reachable negative cycles |

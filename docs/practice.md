@@ -40,6 +40,8 @@ Use zero-based indices in library calls. Convert one-based judge input at the bo
 | Answer many minimum cut queries in one undirected graph | [Gomory–Hu tree](reference/graphs/gomory_hu_tree.md) reduces pairwise cuts to path minima. | [Luogu P4897](verification.md#gomory-hu-min-cut) |
 | Assign each row a distinct column at minimum cost | [Hungarian assignment](reference/graphs/hungarian_assignment.md) works with signed costs in a complete rectangular matrix. | [Library Checker Assignment Problem](verification.md#assignment) |
 | Recover routes from integral flow | [Flow decomposition](reference/graphs/flow_decomposition.md) returns source-to-sink paths and cycles by original arc index. | [CSES Distinct Routes](verification.md#distinct-routes) |
+| Traverse every edge exactly once | [Eulerian traversal](reference/graphs/eulerian_trail.md) checks degrees and follows edge IDs through loops and parallel edges. | [Library Checker Eulerian Trail](verification.md#eulerian-trail-directed) |
+| Find LCAs while a rooted forest changes | [Link-cut tree](reference/trees/link_cut_tree.md) links roots below new parents and detaches subtrees. | [SPOJ DYNALCA](verification.md#dynamic-lca) |
 
 ## Affine updates and range sums
 
