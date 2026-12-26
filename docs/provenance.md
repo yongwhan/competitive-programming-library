@@ -1,6 +1,6 @@
 # Source notes
 
-The original files and their in-file credit are retained at their historical paths. Review the applicable terms and source revision before reusing or redistributing a snippet. Attribution and redistribution rights are tracked per implementation. A repository-wide license has yet to be established.
+The original files and their in-file credit are retained at their historical paths. Review the applicable terms and source revision before reusing or redistributing a snippet. Attribution and redistribution rights are tracked per implementation. The MIT license for the new headers and their supporting files does not cover the legacy snippets.
 
 | Files | Evidence and review status |
 | --- | --- |

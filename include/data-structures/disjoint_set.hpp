@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 #ifndef CP_DISJOINT_SET_HPP
 #define CP_DISJOINT_SET_HPP
 

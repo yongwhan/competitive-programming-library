@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 #include <cassert>
 
 #include "data-structures/disjoint_set.hpp"

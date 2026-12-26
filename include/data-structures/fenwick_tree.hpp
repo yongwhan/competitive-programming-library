@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 #ifndef CP_FENWICK_TREE_HPP
 #define CP_FENWICK_TREE_HPP
 

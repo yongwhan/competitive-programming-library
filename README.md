@@ -15,14 +15,17 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 [Browse the complete algorithm index](docs/index.md).
 
-## Reusable headers
+## Reusable C++17 headers
 
-The `include/` directory contains self-contained C++17 components. Include a header with `-Iinclude`.
+The [header guide](docs/headers.md) covers all seven areas and records complexity and input contracts. The library includes segment and Fenwick trees, disjoint sets, shortest paths, maximum flow, suffix arrays, binomial coefficients, convex hulls, longest common subsequences, and FFT convolution.
 
-- [Disjoint set](include/data-structures/disjoint_set.hpp) supports union, connectivity, and component size in amortized near-constant time.
-- [Fenwick tree](include/data-structures/fenwick_tree.hpp) supports point updates and half-open range sums in logarithmic time.
+Run the test suite and both [examples](examples/) with:
 
-Try the [connectivity example](examples/dynamic_connectivity.cpp):
+```sh
+CXX=c++ tests/run.sh
+```
+
+Try the [connectivity example](examples/dynamic_connectivity.cpp) on its own:
 
 ```sh
 c++ -std=c++17 -Iinclude examples/dynamic_connectivity.cpp -o /tmp/cp-connectivity
@@ -36,6 +39,10 @@ c++ -O3 -std=c++17 -Iinclude benchmarks/disjoint_set.cpp -o /tmp/cp-benchmark
 /tmp/cp-benchmark
 ```
 
+### License
+
+The [MIT license](LICENSES/MIT.txt) applies to the newly written C++17 headers, their examples, benchmark, tests, and release documentation. The original root-level snippets retain their existing terms. See the [source notes](docs/provenance.md) for attribution and review status.
+
 ## Run a historical example
 
 This disjoint-set example uses the standalone program in [union_find.cpp](union_find.cpp). A line beginning with `0` joins two elements. A line beginning with `1` asks whether they are connected.
@@ -45,7 +52,7 @@ g++ -std=gnu++17 union_find.cpp -o /tmp/cp-union-find
 printf '4 5\n1 1 2\n0 1 2\n0 2 3\n1 1 3\n1 1 4\n' | /tmp/cp-union-find
 ```
 
-The answers are `NO`, `YES`, and `NO`. Run `bash tests/smoke.sh` to check the reusable headers, this example, and the KMP demonstration. Set `CXX` if GNU GCC is installed under a versioned binary name.
+The answers are `NO`, `YES`, and `NO`. Run `bash tests/smoke.sh` to check this example, the historical KMP demonstration, and the original data-structure tests. The C++17 release suite uses `tests/run.sh`. Set `CXX` if GNU GCC is installed under a versioned binary name.
 
 Entries have different input conventions and dependencies. Some have a `main` function and some require caller-provided data or helpers. Check the source before combining snippets. See [source notes](docs/provenance.md) for known attributions and review status.
 
