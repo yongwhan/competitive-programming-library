@@ -1,0 +1,160 @@
+# Verification and submission catalog
+
+Every row links a public header to named regression tests and a complete judge solution. CI compiles headers independently and exercises those tests with GCC, Clang, and sanitizers.
+
+All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Fixtures** means CI checks the input/output fixtures locally.
+
+The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
+
+| Public header | Regression tests | Judge submissions |
+| --- | --- | --- |
+| [`data-structures/disjoint_set.hpp`](../include/data-structures/disjoint_set.hpp) | [data_structures.cpp](../tests/data_structures.cpp) (`test_known_cases`, `test_against_reference_models`) | [`unionfind`](#unionfind) |
+| [`data-structures/fenwick_tree.hpp`](../include/data-structures/fenwick_tree.hpp) | [data_structures.cpp](../tests/data_structures.cpp) (`test_known_cases`, `test_against_reference_models`) | [`point_add_range_sum`](#point-add-range-sum) |
+| [`data-structures/lazy_segment_tree.hpp`](../include/data-structures/lazy_segment_tree.hpp) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_lazy_small`, `test_lazy_constraint_scale`) | [`range_affine_range_sum`](#range-affine-range-sum) |
+| [`data-structures/range_add_sum.hpp`](../include/data-structures/range_add_sum.hpp) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`range_add_range_sum`](#range-add-range-sum) |
+| [`data-structures/rollback_disjoint_set.hpp`](../include/data-structures/rollback_disjoint_set.hpp) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_rollback`) | [`persistent_unionfind`](#persistent-unionfind) |
+| [`data-structures/segment_tree.hpp`](../include/data-structures/segment_tree.hpp) | [algorithms.cpp](../tests/algorithms.cpp) (`test_segment_tree`) | [`point_set_range_composite`](#point-set-range-composite) |
+| [`data-structures/sparse_table.hpp`](../include/data-structures/sparse_table.hpp) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`staticrmq`](#staticrmq) |
+| [`dynamic-programming/longest_common_subsequence.hpp`](../include/dynamic-programming/longest_common_subsequence.hpp) | [algorithms.cpp](../tests/algorithms.cpp) (`test_lcs`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_lcs_subsets`) | [`longest_common_subsequence`](#longest-common-subsequence) |
+| [`dynamic-programming/longest_increasing_subsequence.hpp`](../include/dynamic-programming/longest_increasing_subsequence.hpp) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`longest_increasing_subsequence`](#longest-increasing-subsequence) |
+| [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
+| [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
+| [`graphs/flow_network.hpp`](../include/graphs/flow_network.hpp) | [algorithms.cpp](../tests/algorithms.cpp) (`test_flow`, `test_deep_flow`) | [`download_speed`](#download-speed) |
+| [`graphs/min_cost_flow.hpp`](../include/graphs/min_cost_flow.hpp) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_min_cost_flow`, `test_large_capacities`) | [`min_cost_b_flow`](#min-cost-b-flow) |
+| [`graphs/minimum_spanning_forest.hpp`](../include/graphs/minimum_spanning_forest.hpp) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_forest_prim`) | [`road_reparation`](#road-reparation) |
+| [`graphs/shortest_paths.hpp`](../include/graphs/shortest_paths.hpp) | [algorithms.cpp](../tests/algorithms.cpp) (`test_shortest_paths`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_dijkstra_floyd_warshall`) | [`shortest_path`](#shortest-path) |
+| [`graphs/two_sat.hpp`](../include/graphs/two_sat.hpp) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_two_sat`, `test_deep_implications`) | [`two_sat`](#two-sat) |
+| [`graphs/unweighted_graph.hpp`](../include/graphs/unweighted_graph.hpp) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`) | [`message_route`](#message-route), [`course_schedule`](#course-schedule), [`scc`](#scc) |
+| [`mathematics/binomial.hpp`](../include/mathematics/binomial.hpp) | [algorithms.cpp](../tests/algorithms.cpp) (`test_binomial`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_binomial_pascal`) | [`combinations`](#combinations) |
+| [`numerical-algorithms/convolution.hpp`](../include/numerical-algorithms/convolution.hpp) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convolution`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_fft_judge_scale`) | [`fft_polynomial_product`](#fft-polynomial-product) |
+| [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007) |
+| [`strings/pattern_matching.hpp`](../include/strings/pattern_matching.hpp) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`string_matching`](#string-matching), [`zalgorithm`](#zalgorithm) |
+| [`strings/suffix_array.hpp`](../include/strings/suffix_array.hpp) | [algorithms.cpp](../tests/algorithms.cpp) (`test_suffix_array`)<br>[contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`suffixarray`](#suffixarray) |
+| [`trees/heavy_light.hpp`](../include/trees/heavy_light.hpp) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_heavy_light`, `test_long_chain`) | [`vertex_add_path_sum`](#vertex-add-path-sum), [`vertex_add_subtree_sum`](#vertex-add-subtree-sum) |
+| [`trees/lowest_common_ancestor.hpp`](../include/trees/lowest_common_ancestor.hpp) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`) | [`lca`](#lca) |
+
+## Submissions
+
+### biconnected-components
+
+Upstream Library Checker and local fixtures. [Biconnected Components](https://judge.yosupo.jp/problem/biconnected_components) · [Adapter source](../examples/library-checker/biconnected_components.cpp)
+
+### combinations
+
+Local fixtures. [UVa 369 Combinations](https://onlinejudge.org/external/3/369.pdf) · [Adapter source](../examples/judges/combinations.cpp)
+
+### convolution-mod
+
+Upstream Library Checker and local fixtures. [Convolution mod 998244353](https://judge.yosupo.jp/problem/convolution_mod) · [Adapter source](../examples/library-checker/convolution_mod.cpp)
+
+### convolution-mod-1000000007
+
+Upstream Library Checker and local fixtures. [Convolution mod 1,000,000,007](https://judge.yosupo.jp/problem/convolution_mod_1000000007) · [Adapter source](../examples/library-checker/convolution_mod_1000000007.cpp)
+
+### course-schedule
+
+Local fixtures. [CSES Course Schedule](https://cses.fi/problemset/task/1679/) · [Adapter source](../examples/judges/course_schedule.cpp)
+
+### download-speed
+
+Local fixtures. [CSES Download Speed](https://cses.fi/problemset/task/1694/) · [Adapter source](../examples/judges/download_speed.cpp)
+
+### fft-polynomial-product
+
+Local fixtures. [AtCoder ATC001 C](https://atcoder.jp/contests/atc001/tasks/fft_c) · [Adapter source](../examples/judges/fft_polynomial_product.cpp)
+
+### lca
+
+Upstream Library Checker and local fixtures. [Lowest Common Ancestor](https://judge.yosupo.jp/problem/lca) · [Adapter source](../examples/library-checker/lca.cpp)
+
+### longest-common-subsequence
+
+Local fixtures. [AOJ Longest Common Subsequence](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_10_C) · [Adapter source](../examples/judges/longest_common_subsequence.cpp)
+
+### longest-increasing-subsequence
+
+Upstream Library Checker and local fixtures. [Longest Increasing Subsequence](https://judge.yosupo.jp/problem/longest_increasing_subsequence) · [Adapter source](../examples/library-checker/longest_increasing_subsequence.cpp)
+
+### message-route
+
+Local fixtures. [CSES Message Route](https://cses.fi/problemset/task/1667/) · [Adapter source](../examples/judges/message_route.cpp)
+
+### min-cost-b-flow
+
+Upstream Library Checker and local fixtures. [Minimum Cost b-flow](https://judge.yosupo.jp/problem/min_cost_b_flow) · [Adapter source](../examples/library-checker/min_cost_b_flow.cpp)
+
+### persistent-unionfind
+
+Upstream Library Checker and local fixtures. [Persistent Unionfind](https://judge.yosupo.jp/problem/persistent_unionfind) · [Adapter source](../examples/library-checker/persistent_unionfind.cpp)
+
+### point-add-range-sum
+
+Upstream Library Checker and local fixtures. [Point Add Range Sum](https://judge.yosupo.jp/problem/point_add_range_sum) · [Adapter source](../examples/library-checker/point_add_range_sum.cpp)
+
+### point-set-range-composite
+
+Upstream Library Checker and local fixtures. [Point Set Range Composite](https://judge.yosupo.jp/problem/point_set_range_composite) · [Adapter source](../examples/library-checker/point_set_range_composite.cpp)
+
+### range-add-range-sum
+
+Local fixtures. [AOJ Range Add Query](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_G) · [Adapter source](../examples/judges/range_add_range_sum.cpp)
+
+### range-affine-range-sum
+
+Upstream Library Checker and local fixtures. [Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) · [Adapter source](../examples/library-checker/range_affine_range_sum.cpp)
+
+### road-reparation
+
+Local fixtures. [CSES Road Reparation](https://cses.fi/problemset/task/1675/) · [Adapter source](../examples/judges/road_reparation.cpp)
+
+### scc
+
+Upstream Library Checker and local fixtures. [Strongly Connected Components](https://judge.yosupo.jp/problem/scc) · [Adapter source](../examples/library-checker/scc.cpp)
+
+### shortest-path
+
+Upstream Library Checker and local fixtures. [Shortest Path](https://judge.yosupo.jp/problem/shortest_path) · [Adapter source](../examples/library-checker/shortest_path.cpp)
+
+### static-convex-hull
+
+Upstream Library Checker and local fixtures. [Static Convex Hull](https://judge.yosupo.jp/problem/static_convex_hull) · [Adapter source](../examples/library-checker/static_convex_hull.cpp)
+
+### staticrmq
+
+Upstream Library Checker and local fixtures. [Static RMQ](https://judge.yosupo.jp/problem/staticrmq) · [Adapter source](../examples/library-checker/staticrmq.cpp)
+
+### string-matching
+
+Local fixtures. [CSES String Matching](https://cses.fi/problemset/task/1753/) · [Adapter source](../examples/judges/string_matching.cpp)
+
+### suffixarray
+
+Upstream Library Checker and local fixtures. [Suffix Array](https://judge.yosupo.jp/problem/suffixarray) · [Adapter source](../examples/library-checker/suffixarray.cpp)
+
+### two-edge-connected-components
+
+Upstream Library Checker and local fixtures. [Two-Edge-Connected Components](https://judge.yosupo.jp/problem/two_edge_connected_components) · [Adapter source](../examples/library-checker/two_edge_connected_components.cpp)
+
+### two-sat
+
+Upstream Library Checker and local fixtures. [2-SAT](https://judge.yosupo.jp/problem/two_sat) · [Adapter source](../examples/library-checker/two_sat.cpp)
+
+### unionfind
+
+Upstream Library Checker and local fixtures. [Unionfind](https://judge.yosupo.jp/problem/unionfind) · [Adapter source](../examples/library-checker/unionfind.cpp)
+
+### vertex-add-path-sum
+
+Upstream Library Checker and local fixtures. [Vertex Add Path Sum](https://judge.yosupo.jp/problem/vertex_add_path_sum) · [Adapter source](../examples/library-checker/vertex_add_path_sum.cpp)
+
+### vertex-add-subtree-sum
+
+Upstream Library Checker and local fixtures. [Vertex Add Subtree Sum](https://judge.yosupo.jp/problem/vertex_add_subtree_sum) · [Adapter source](../examples/library-checker/vertex_add_subtree_sum.cpp)
+
+### zalgorithm
+
+Upstream Library Checker and local fixtures. [Z Algorithm](https://judge.yosupo.jp/problem/zalgorithm) · [Adapter source](../examples/library-checker/zalgorithm.cpp)
+
+## Maintaining the matrix
+
+Update [the catalog](../tests/catalog.json) when adding a header, a regression, or a submission. Regenerate this page with `python3 tools/catalog.py render > docs/verification.md` and run `tests/run.sh`.

@@ -8,6 +8,8 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 Use the [header guide](docs/headers.md) to pick a data structure or algorithm and check its complexity and input contract. The [practice guide](docs/practice.md) pairs common contest tasks with headers, runnable submissions, and problems.
 
+The [verification and submission catalog](docs/verification.md) maps every public header to named regression tests and complete judge solutions. Export all standalone submissions with `python3 tools/catalog.py export /tmp/cp-submissions`.
+
 Compile the [connectivity example](examples/dynamic_connectivity.cpp) with any supported C++17 compiler.
 
 ```sh
@@ -39,12 +41,12 @@ The [practice guide](docs/practice.md) also includes instructions for reproducin
 | Path | Contents |
 | --- | --- |
 | `include/` | Public C++17 headers grouped by topic |
-| `examples/`, `examples/library-checker/` | Runnable examples and standalone judge adapters |
+| `examples/` | Worked examples and judge adapters for Library Checker, CSES, AOJ, AtCoder, and UVa |
 | `tests/`, `benchmarks/` | Verification, fixtures, and reproducible workloads |
 | `tools/`, `docs/` | Submission and packaging tools, API guidance, and source notes |
 | [`legacy/`](legacy/) | Historical snippets and contest templates, grouped by topic |
 
-The release ZIP contains the maintained directories and adds the generated `cp.hpp` at its root.
+The packaging tool adds the generated `cp.hpp` at the root of the ZIP and prebundled judge solutions under `submissions/`.
 
 ### License
 

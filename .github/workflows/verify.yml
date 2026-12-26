@@ -58,13 +58,27 @@ jobs:
           path: cp-library.zip
           if-no-files-found: error
 
+  judge-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      categories: ${{ steps.catalog.outputs.categories }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: catalog
+        run: |
+          categories="$(python3 tools/catalog.py categories)"
+          printf 'categories=%s\n' "$categories" >> "$GITHUB_OUTPUT"
+
   library-checker:
+    needs: judge-matrix
     runs-on: ubuntu-latest
     timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        category: [convolution, data_structure, graph, other, string, tree]
+        category: ${{ fromJSON(needs.judge-matrix.outputs.categories) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

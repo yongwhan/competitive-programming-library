@@ -6,6 +6,7 @@ import argparse
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from bundle import ROOT, bundle
+from catalog import exported_sources, load
 
 
 def main():
@@ -18,23 +19,27 @@ def main():
         *sorted((ROOT / "benchmarks").glob("*.cpp")),
         *sorted((ROOT / "examples").glob("*.cpp")),
         *sorted((ROOT / "examples/library-checker").glob("*.cpp")),
+        *sorted((ROOT / "examples/judges").glob("*.cpp")),
         *sorted((ROOT / "tests/fixtures").glob("*.*")),
         *sorted((ROOT / "tests").glob("*.cpp")),
         *(ROOT / path for path in (
-            "LICENSES/MIT.txt", "docs/headers.md", "docs/practice.md",
-            "tools/bundle.py", "tools/package.py", "tools/verify_judge.sh",
-            "tests/run.sh", "tests/library-checker.txt", "benchmarks/run.sh", "benchmarks/README.md",
+            "LICENSES/MIT.txt", "docs/headers.md", "docs/practice.md", "docs/verification.md",
+            "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/verify_judge.sh",
+            "tests/run.sh", "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
         )),
     ]
     members = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in paths}
     members["cp.hpp"] = bundle(
         [path.relative_to(ROOT / "include").as_posix() for path in headers], None
     ).encode("utf-8")
+    for name, content in exported_sources(load()).items():
+        members["submissions/" + name] = content.encode("utf-8")
     members["README.md"] = (
         "# Competitive Programming Library\n\n"
         "Compile with C++17. Use `cp.hpp` or add `-Iinclude` and select topic headers.\n\n"
         "- [Header reference](docs/headers.md)\n"
         "- [Practice and submission workflow](docs/practice.md)\n"
+        "- [Verification and submission catalog](docs/verification.md) with standalone files in `submissions/`\n"
         "- [Benchmarks](benchmarks/README.md)\n"
         "- [MIT license](LICENSES/MIT.txt)\n\n"
         "Verify with `bash tests/run.sh` (requires Python 3).\n"

@@ -13,14 +13,15 @@ compiler="${CXX:-g++}"
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 total=0
+python3 "$root/tools/catalog.py" upstream > "$build/problems"
 
 while IFS= read -r problem; do
   if [[ -n "$category" && "$problem" != "$category/"* ]]; then
     continue
   fi
   name="${problem##*/}"
-  python3 "$root/tools/bundle.py" --source "$root/examples/library-checker/$name.cpp" -o "$build/submission.cpp"
-  "$compiler" -O2 -std=c++17 "$build/submission.cpp" -o "$build/submission"
+  python3 "$root/tools/catalog.py" export "$build" "$name"
+  "$compiler" -O2 -std=c++17 "$build/$name.cpp" -o "$build/submission"
 
   # The upstream runner generates hashed inputs, reference answers, and the checker.
   if ! (
@@ -48,7 +49,7 @@ while IFS= read -r problem; do
   done
   total=$((total + count))
   printf '%s: %s upstream cases passed\n' "$name" "$count"
-done < "$root/tests/library-checker.txt"
+done < "$build/problems"
 
 if [[ "$total" == 0 ]]; then
   echo "No matching Library Checker cases" >&2

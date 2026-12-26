@@ -1,29 +1,29 @@
 # Pick an algorithm and submit it
 
-Use zero-based indices in library calls. Convert one-based judge input at the boundary of your solution. Check the [contracts and complexities](headers.md) before choosing a header.
+Use zero-based indices in library calls. Convert one-based judge input at the boundary of your solution. Check the [contracts and complexities](headers.md) before choosing a header. The [verification and submission catalog](verification.md) lists all available problem IDs and their test evidence.
 
 | Contest task | Start here | Practice |
 | --- | --- | --- |
 | Connect vertices as edges arrive | [DisjointSet](../include/data-structures/disjoint_set.hpp) and the [Unionfind adapter](../examples/library-checker/unionfind.cpp) | [Library Checker Unionfind](https://judge.yosupo.jp/problem/unionfind) |
-| Temporarily merge components and undo merges | [RollbackDisjointSet](../include/data-structures/rollback_disjoint_set.hpp). Save a snapshot before adding temporary edges and roll back to it when leaving that branch. | [Library Checker Persistent Unionfind](https://judge.yosupo.jp/problem/persistent_unionfind) can be solved offline by traversing the version tree |
+| Temporarily merge components and undo merges | [RollbackDisjointSet](../include/data-structures/rollback_disjoint_set.hpp) and the [persistent union-find adapter](../examples/library-checker/persistent_unionfind.cpp). Save a snapshot on entry to each branch and roll back when leaving it. | [Library Checker Persistent Unionfind](https://judge.yosupo.jp/problem/persistent_unionfind) can be solved offline by traversing the version tree |
 | Apply affine updates and query range aggregates | [LazySegmentTree](../include/data-structures/lazy_segment_tree.hpp), the [worked example](#affine-updates-and-range-sums), and [affine-sum adapter](../examples/library-checker/range_affine_range_sum.cpp) | [Library Checker Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) |
 | Multiply polynomials modulo an integer | [convolve_mod](../include/numerical-algorithms/modular_convolution.hpp), the [dice example](#exact-modular-convolution), and adapters for [998244353](../examples/library-checker/convolution_mod.cpp) and [1000000007](../examples/library-checker/convolution_mod_1000000007.cpp) | [Library Checker Convolution](https://judge.yosupo.jp/problem/convolution_mod), [Convolution mod 1,000,000,007](https://judge.yosupo.jp/problem/convolution_mod_1000000007) |
 | Query an immutable range minimum | [SparseTable](../include/data-structures/sparse_table.hpp) with minimum as the combiner, as in the [Static RMQ adapter](../examples/library-checker/staticrmq.cpp) | [Library Checker Static RMQ](https://judge.yosupo.jp/problem/staticrmq) |
-| Add to an interval and query its sum | [RangeAddSum](../include/data-structures/range_add_sum.hpp). Use the same half-open interval for an update and its corresponding query. | [CSES Range Updates and Sums](https://cses.fi/problemset/task/1735/) adds range assignment as a follow-on exercise |
-| Find the best order for prerequisites | [Topological order](../include/graphs/unweighted_graph.hpp) | [CSES Course Schedule](https://cses.fi/problemset/task/1679/) |
+| Add to an interval and query its sum | [RangeAddSum](../include/data-structures/range_add_sum.hpp) and the [AOJ adapter](../examples/judges/range_add_range_sum.cpp). Convert the judge's one-based inclusive range to a zero-based half-open interval. | [AOJ RSQ and RAQ](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_G) |
+| Find the best order for prerequisites | [Topological order](../include/graphs/unweighted_graph.hpp) and the [Course Schedule adapter](../examples/judges/course_schedule.cpp) | [CSES Course Schedule](https://cses.fi/problemset/task/1679/) |
 | Find groups of mutually reachable vertices | [Strongly connected components](../include/graphs/unweighted_graph.hpp) and the [SCC adapter](../examples/library-checker/scc.cpp) | [Library Checker SCC](https://judge.yosupo.jp/problem/scc) |
-| Connect as cheaply as possible | [Minimum spanning forest](../include/graphs/minimum_spanning_forest.hpp). Check the component count when a single tree is required. | [CSES Road Reparation](https://cses.fi/problemset/task/1675/) |
+| Connect as cheaply as possible | [Minimum spanning forest](../include/graphs/minimum_spanning_forest.hpp) and the [Road Reparation adapter](../examples/judges/road_reparation.cpp). Check the component count when a single tree is required. | [CSES Road Reparation](https://cses.fi/problemset/task/1675/) |
 | Query ancestors or distances on a tree | [LowestCommonAncestor](../include/trees/lowest_common_ancestor.hpp) and the [LCA adapter](../examples/library-checker/lca.cpp) | [Library Checker LCA](https://judge.yosupo.jp/problem/lca) |
 | Update vertices and query a tree path or subtree | [HeavyLight](../include/trees/heavy_light.hpp) plus a Fenwick or segment tree, with [path](../examples/library-checker/vertex_add_path_sum.cpp) and [subtree](../examples/library-checker/vertex_add_subtree_sum.cpp) adapters | [Vertex Add Path Sum](https://judge.yosupo.jp/problem/vertex_add_path_sum), [Vertex Add Subtree Sum](https://judge.yosupo.jp/problem/vertex_add_subtree_sum) |
 | Find bridge-free components or vertex blocks | [Biconnectivity](../include/graphs/biconnectivity.hpp), with [edge](../examples/library-checker/two_edge_connected_components.cpp) and [vertex](../examples/library-checker/biconnected_components.cpp) adapters | [Two-Edge-Connected Components](https://judge.yosupo.jp/problem/two_edge_connected_components), [Biconnected Components](https://judge.yosupo.jp/problem/biconnected_components) |
 | Update one position and sum a range | [Fenwick](../include/data-structures/fenwick_tree.hpp) and the [Point Add Range Sum adapter](../examples/library-checker/point_add_range_sum.cpp) | [Point Add Range Sum](https://judge.yosupo.jp/problem/point_add_range_sum) |
 | Sort all suffixes of a string | [Suffix array](../include/strings/suffix_array.hpp) and the [suffix array adapter](../examples/library-checker/suffixarray.cpp) | [Suffix Array](https://judge.yosupo.jp/problem/suffixarray) |
-| Match one pattern, including overlaps | [KMP](../include/strings/pattern_matching.hpp) | [CSES String Matching](https://cses.fi/problemset/task/1753/) |
+| Match one pattern, including overlaps | [KMP](../include/strings/pattern_matching.hpp) and the [String Matching adapter](../examples/judges/string_matching.cpp) | [CSES String Matching](https://cses.fi/problemset/task/1753/) |
 | Compare every suffix to the text's prefix | [Z-function](../include/strings/pattern_matching.hpp) and the [Z Algorithm adapter](../examples/library-checker/zalgorithm.cpp) | [Library Checker Z Algorithm](https://judge.yosupo.jp/problem/zalgorithm) |
 | Reconstruct a strictly increasing subsequence | [LIS](../include/dynamic-programming/longest_increasing_subsequence.hpp) and the [reconstruction adapter](../examples/library-checker/longest_increasing_subsequence.cpp) | [Library Checker Longest Increasing Subsequence](https://judge.yosupo.jp/problem/longest_increasing_subsequence) |
 | Choose a Boolean assignment under pairwise clauses | [TwoSat](../include/graphs/two_sat.hpp), the [scheduling walkthrough](#2-sat-schedule), and the [DIMACS adapter](../examples/library-checker/two_sat.cpp) | [Library Checker 2 Sat](https://judge.yosupo.jp/problem/two_sat) |
 | Route required supply at minimum cost | [MinCostFlow](../include/graphs/min_cost_flow.hpp), the [shipping walkthrough](#minimum-cost-shipping), and the [minimum-cost b-flow adapter](../examples/library-checker/min_cost_b_flow.cpp) | [Library Checker Minimum Cost b-flow](https://judge.yosupo.jp/problem/min_cost_b_flow) |
-| Find a max flow or extract a cut | [FlowNetwork](../include/graphs/flow_network.hpp). With unit capacities, see the [matching example](../examples/bipartite_matching.cpp). | [CSES Download Speed](https://cses.fi/problemset/task/1694/), then [Police Chase](https://cses.fi/problemset/task/1695/) |
+| Find a max flow or extract a cut | [FlowNetwork](../include/graphs/flow_network.hpp) and the [Download Speed adapter](../examples/judges/download_speed.cpp). With unit capacities, see the [matching example](../examples/bipartite_matching.cpp). | [CSES Download Speed](https://cses.fi/problemset/task/1694/), then [Police Chase](https://cses.fi/problemset/task/1695/) |
 
 ## Affine updates and range sums
 
@@ -81,7 +81,19 @@ c++ -std=c++17 -Iinclude examples/min_cost_shipping.cpp -o /tmp/cp-shipping
 
 Use an exact-flow request when the value is fixed. For a minimum-cost maximum-flow task with zero lower bounds, find the maximum value with `FlowNetwork` first, then solve for that value with `send_exact`. The solver uses cost scaling and can also improve the total through bounded negative-cost circulations. [Network Flow Algorithms, cost scaling](https://www.cs.cornell.edu/~eva/Network.Flow.Algorithms.pdf)
 
-## Bundle a submission
+## Export a submission
+
+To export one complete solution, use its ID from the [catalog](verification.md). Omit the ID to export the whole catalog.
+
+```sh
+python3 tools/catalog.py export /tmp/cp-submissions shortest_path
+c++ -std=c++17 -O2 /tmp/cp-submissions/shortest_path.cpp -o /tmp/shortest-path
+/tmp/shortest-path < tests/fixtures/shortest_path.in
+```
+
+The generated `.cpp` includes the required library code and the MIT notice. The ZIP produced by the packaging workflow also contains these files under `submissions/`.
+
+## Bundle your own solution
 
 Write a normal `.cpp` with a `main` and include your chosen headers using their paths relative to `include/`. Put quoted library includes at file scope outside conditional blocks. The bundler follows maintained dependencies and includes the MIT notice.
 
@@ -95,7 +107,7 @@ Upload `submit.cpp` to a C++17 judge. The shipped adapters are exercised against
 
 ## Run the upstream cases
 
-The normal test suite checks the bundled adapters against local fixtures. This command set also generates the official inputs and reference outputs and checks each bundled solution against the upstream checker.
+All cataloged submissions run against local fixtures. Library Checker entries also run against the pinned upstream suite in CI. This command set also generates the official inputs and reference outputs and checks each bundled solution against the upstream checker.
 
 ```sh
 git clone https://github.com/yosupo06/library-checker-problems.git /tmp/library-checker-problems
