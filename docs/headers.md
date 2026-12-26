@@ -9,7 +9,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [2D Fenwick tree](reference/data-structures/fenwick_tree_2d.md) | O(log²(P+1)) point additions and rectangle sums over P declared sites |
 | Data structures | [Segment tree](reference/data-structures/segment_tree.md) | O(n) build, O(log n) update and ordered fold, assuming constant-time combination |
 | Data structures | [Rollback disjoint set](reference/data-structures/rollback_disjoint_set.md) | O(log n) find and union, O(1) snapshot, O(k) undo of k successful unions |
-| Data structures | [Implicit treap](reference/data-structures/implicit_treap.md) | Expected O(log(n+1)) sequence edits, reversal, and ordered folds for constant-time operations |
+| Data structures | [Implicit treap](reference/data-structures/implicit_treap.md) | Expected O(log(n+1)) edits, reversal, ordered folds, and split and merge within shared storage |
 | Data structures | [Splay tree](reference/data-structures/splay_tree.md) | Amortized O(log n) ordered-set operations, ranks, and selection |
 | Data structures | [Sparse table](reference/data-structures/sparse_table.md) | O(n log n) build and space, O(1) query with a constant-time operation |
 | Data structures | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) | O(n log n) build and space, O(1) associative range fold for constant-time operations |
@@ -28,7 +28,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Dijkstra shortest paths](reference/graphs/shortest_paths.md) | O(V + E log(E + 1)) with a binary heap |
 | Graphs | [2-SAT](reference/graphs/two_sat.md) | O(V + C) time and space, where V is the number of variables and C is the number of clauses |
 | Graphs | [Minimum-cost flow](reference/graphs/min_cost_flow.md) | O(V²(V + E) log(VC + 2)) worst-case time and O(V + E) space, where C bounds the absolute arc cost |
-| Graphs | [Hungarian assignment](reference/graphs/hungarian_assignment.md) | O(R²C) minimum-cost assignment of R rows to distinct columns |
+| Graphs | [Hungarian assignment](reference/graphs/hungarian_assignment.md) | O(R²C) minimum-cost assignment of R rows to distinct columns, with incremental row insertion |
 | Graphs | [Blossom matching](reference/graphs/blossom_matching.md) | O(V³ + VE) maximum-cardinality matching in an undirected graph |
 | Graphs | [Hopcroft–Karp](reference/graphs/hopcroft_karp.md) | O((V + E) sqrt(V)) time for maximum bipartite matching |
 | Graphs | [Gomory–Hu tree](reference/graphs/gomory_hu_tree.md) | V−1 max-flow runs, O(log V) pairwise minimum cut queries |

@@ -49,9 +49,14 @@
         "fenwick_treap_dominators.cpp": [
           "test_implicit_treap",
           "test_implicit_treap_at_scale"
+        ],
+        "treap_and_incremental_assignment.cpp": [
+          "test_treap_split_merge",
+          "test_treap_split_merge_at_scale"
         ]
       },
       "submissions": [
+        "cut_and_paste",
         "range_reverse_range_sum"
       ]
     },
@@ -261,6 +266,10 @@
         "assignment_and_decomposition.cpp": [
           "test_hungarian_assignment",
           "test_hungarian_assignment_at_scale"
+        ],
+        "treap_and_incremental_assignment.cpp": [
+          "test_incremental_hungarian",
+          "test_incremental_hungarian_at_scale"
         ]
       },
       "submissions": [
@@ -484,6 +493,10 @@
     "course_schedule": {
       "title": "CSES Course Schedule",
       "url": "https://cses.fi/problemset/task/1679/"
+    },
+    "cut_and_paste": {
+      "title": "CSES Cut and Paste",
+      "url": "https://cses.fi/problemset/task/2072/"
     },
     "distinct_routes": {
       "title": "CSES Distinct Routes",
