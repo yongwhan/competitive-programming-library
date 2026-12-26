@@ -9,7 +9,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [2D Fenwick tree](reference/data-structures/fenwick_tree_2d.md) | O(log²(P+1)) point additions and rectangle sums over P declared sites |
 | Data structures | [Segment tree](reference/data-structures/segment_tree.md) | O(n) build, O(log n) update and ordered fold, assuming constant-time combination |
 | Data structures | [Rollback disjoint set](reference/data-structures/rollback_disjoint_set.md) | O(log n) find and union, O(1) snapshot, O(k) undo of k successful unions |
-| Data structures | [Implicit treap](reference/data-structures/implicit_treap.md) | Expected O(log(n+1)) edits, reversal, ordered folds, predicate splits, and node-position lookup |
+| Data structures | [Implicit treap](reference/data-structures/implicit_treap.md) | Expected O(log(n+1)) edits, reversal, ordered folds, lazy updates, predicate splits, and node-position lookup |
+| Data structures | [Lazy action](reference/data-structures/lazy_action.md) | Shared mapping and composition policy for treap and link-cut tree updates |
 | Data structures | [Splay tree](reference/data-structures/splay_tree.md) | Amortized O(log n) ordered-set operations, ranks, and selection |
 | Data structures | [Sparse table](reference/data-structures/sparse_table.md) | O(n log n) build and space, O(1) query with a constant-time operation |
 | Data structures | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) | O(n log n) build and space, O(1) associative range fold for constant-time operations |
@@ -21,7 +22,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Eulerian traversal](reference/graphs/eulerian_trail.md) | O(V + E) directed or undirected trail construction |
 | Graphs | [Biconnectivity](reference/graphs/biconnectivity.md) | O(V + E) time and space for vertex blocks, articulation points, bridges, and bridge-free components |
 | Trees | [Heavy-light decomposition](reference/trees/heavy_light.md) | O(n) build and space, O(log(n + 1)) time and segments for paths, O(1) subtree interval |
-| Trees | [Link-cut tree](reference/trees/link_cut_tree.md) | Amortized O(log n) link, cut, rooted LCA, and ordered path fold for constant-time value operations |
+| Trees | [Link-cut tree](reference/trees/link_cut_tree.md) | Amortized O(log n) link, cut, rooted LCA, ordered path folds, and lazy path updates for constant-time value operations |
 | Trees | [Centroid decomposition](reference/trees/centroid_decomposition.md) | O(n log n) decomposition and fixed-distance path counting |
 | Trees | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | O(n log(n + 1)) build and space, O(log(n + 1)) ancestor, LCA and distance queries |
 | Graphs | [Bellman–Ford](reference/graphs/bellman_ford.md) | O(VE + V) time, signed distances and reachable negative cycles |
