@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <optional>
+#include <type_traits>
 #include <utility>
 
 namespace cp {
@@ -25,6 +26,29 @@ auto make_lazy_action(Map map, Compose compose) {
 }
 
 namespace detail {
+struct PositionDependentAction {};
+}  // namespace detail
+
+// Shift(action, offset) rebases a tag at a later position.
+// Reverse(action, length) describes the same update in reverse order.
+template <class Tag, class Map, class Compose, class Shift, class Reverse>
+struct PositionDependentLazyAction : detail::PositionDependentAction {
+    using Action = Tag;
+    static constexpr bool enabled = true;
+
+    Map map;
+    Compose compose;
+    Shift shift;
+    Reverse reverse;
+};
+
+template <class Tag, class Map, class Compose, class Shift, class Reverse>
+auto make_position_dependent_lazy_action(Map map, Compose compose, Shift shift, Reverse reverse) {
+    return PositionDependentLazyAction<Tag, Map, Compose, Shift, Reverse>{
+        {}, std::move(map), std::move(compose), std::move(shift), std::move(reverse)};
+}
+
+namespace detail {
 
 struct NoLazyAction {
     struct Action {};
@@ -34,14 +58,20 @@ struct NoLazyAction {
 template <class Update>
 struct LazyActionSlot {
     using Action = typename Update::Action;
+    static constexpr bool position_dependent = std::is_base_of_v<PositionDependentAction, Update>;
     std::optional<Action> pending;
 
     template <class Value>
-    void apply(Update& update, const Action& action, std::size_t length,
+    void apply(Update& update, const Action& action, std::size_t length, std::size_t left_length,
                Value& value, Value& forward, Value& backward) {
-        value = update.map(action, value, 1);
         forward = update.map(action, forward, length);
-        backward = update.map(action, backward, length);
+        if constexpr (position_dependent) {
+            value = update.map(update.shift(action, left_length), value, 1);
+            backward = update.map(update.reverse(action, length), backward, length);
+        } else {
+            value = update.map(action, value, 1);
+            backward = update.map(action, backward, length);
+        }
         if (length > 1) {
             if (pending) {
                 pending = update.compose(action, *pending);
@@ -49,6 +79,31 @@ struct LazyActionSlot {
                 pending = action;
             }
         }
+    }
+
+    void reverse_pending(Update& update, std::size_t length) {
+        if constexpr (position_dependent) {
+            if (pending) {
+                pending = update.reverse(*pending, length);
+            }
+        }
+    }
+
+    template <class Apply>
+    void push_pending(Update& update, std::size_t left, std::size_t right, std::size_t left_length,
+                      Apply apply_to) {
+        if (!pending) {
+            return;
+        }
+        apply_to(left, *pending);
+        if (right != 0) {
+            if constexpr (position_dependent) {
+                apply_to(right, update.shift(*pending, left_length + 1));
+            } else {
+                apply_to(right, *pending);
+            }
+        }
+        pending.reset();
     }
 };
 

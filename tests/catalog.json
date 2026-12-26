@@ -61,11 +61,16 @@
         "lazy_treap_and_link_cut.cpp": [
           "test_lazy_treap",
           "test_lazy_treap_at_scale"
+        ],
+        "position_dependent_lazy.cpp": [
+          "test_position_dependent_treap",
+          "test_position_dependent_treap_at_scale"
         ]
       },
       "submissions": [
         "cut_and_paste",
         "dynamic_sequence_range_affine_range_sum",
+        "polynomial_queries",
         "range_reverse_range_sum",
         "robotic_sort"
       ]
@@ -75,10 +80,16 @@
         "lazy_treap_and_link_cut.cpp": [
           "test_lazy_treap",
           "test_lazy_link_cut"
+        ],
+        "position_dependent_lazy.cpp": [
+          "test_position_dependent_treap",
+          "test_position_dependent_link_cut"
         ]
       },
       "submissions": [
         "dynamic_sequence_range_affine_range_sum",
+        "heavy_snowfall",
+        "polynomial_queries",
         "tree_path_affine_sum"
       ]
     },
@@ -473,11 +484,16 @@
         "lazy_treap_and_link_cut.cpp": [
           "test_lazy_link_cut",
           "test_lazy_link_cut_at_scale"
+        ],
+        "position_dependent_lazy.cpp": [
+          "test_position_dependent_link_cut",
+          "test_position_dependent_link_cut_at_scale"
         ]
       },
       "submissions": [
         "dynamic_lca",
         "dynamic_tree_vertex_add_path_sum",
+        "heavy_snowfall",
         "tree_path_affine_sum"
       ]
     },
@@ -573,6 +589,10 @@
       "title": "Luogu P4897 Gomory-Hu Tree",
       "url": "https://www.luogu.com.cn/problem/P4897"
     },
+    "heavy_snowfall": {
+      "title": "IPSC 2016 Heavy Snowfall",
+      "url": "https://ipsc.ksp.sk/2016/real/problems/h.html"
+    },
     "investigation": {
       "title": "CSES Investigation",
       "url": "https://cses.fi/problemset/task/1202/"
@@ -624,6 +644,10 @@
     "police_chase": {
       "title": "CSES Police Chase",
       "url": "https://cses.fi/problemset/task/1695/"
+    },
+    "polynomial_queries": {
+      "title": "CSES Polynomial Queries",
+      "url": "https://cses.fi/problemset/task/1736/"
     },
     "range_add_range_sum": {
       "title": "AOJ Range Add Query",
