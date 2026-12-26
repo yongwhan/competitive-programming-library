@@ -1,6 +1,6 @@
 # Competitive Programming Library
 
-C++ reference implementations and contest snippets for data structures, graphs, strings, geometry, and dynamic programming. I use this collection to look up an approach, check how it works, and adapt it to a problem's constraints.
+C++ reference implementations and contest snippets for data structures, graphs, strings, geometry, and dynamic programming. Start with the C++17 release for runnable examples, or use the historical index to find the older standalone programs.
 
 ## Quickstart
 
@@ -15,7 +15,7 @@ c++ -std=c++17 -Iinclude examples/dynamic_connectivity.cpp -o /tmp/cp-connectivi
 /tmp/cp-connectivity
 ```
 
-The output is `true` then `false`. [See the GCC and Clang checks](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) or [report a failing case](CONTRIBUTING.md).
+The output is `true` then `false`. [See the GCC and Clang checks and the legacy smoke tests](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) or [report a failing case](CONTRIBUTING.md).
 
 Run the test suite and both [examples](examples/) with:
 
