@@ -1,0 +1,12 @@
+6 11
+lca 1 1
+link 2 1
+link 3 1
+link 4 2
+lca 4 3
+cut 2
+link 2 3
+lca 4 3
+lca 4 2
+cut 4
+lca 4 4
