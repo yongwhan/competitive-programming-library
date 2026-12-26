@@ -26,9 +26,11 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) · [Guide](reference/graphs/biconnectivity.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
 | [`graphs/blossom_matching.hpp`](../include/graphs/blossom_matching.hpp) · [Guide](reference/graphs/blossom_matching.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_blossom_matching`, `test_blossom_matching_at_scale`) | [`general_matching`](#general-matching) |
 | [`graphs/dominator_tree.hpp`](../include/graphs/dominator_tree.hpp) · [Guide](reference/graphs/dominator_tree.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_dominator_tree`, `test_dominator_tree_at_scale`) | [`dominatortree`](#dominatortree) |
-| [`graphs/flow_network.hpp`](../include/graphs/flow_network.hpp) · [Guide](reference/graphs/flow_network.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_flow`, `test_deep_flow`) | [`download_speed`](#download-speed), [`police_chase`](#police-chase) |
+| [`graphs/flow_decomposition.hpp`](../include/graphs/flow_decomposition.hpp) · [Guide](reference/graphs/flow_decomposition.md) | [assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_flow_decomposition`, `test_flow_decomposition_at_scale`) | [`distinct_routes`](#distinct-routes) |
+| [`graphs/flow_network.hpp`](../include/graphs/flow_network.hpp) · [Guide](reference/graphs/flow_network.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_flow`, `test_deep_flow`)<br>[assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_flow_decomposition`, `test_flow_decomposition_at_scale`) | [`distinct_routes`](#distinct-routes), [`download_speed`](#download-speed), [`police_chase`](#police-chase) |
 | [`graphs/gomory_hu_tree.hpp`](../include/graphs/gomory_hu_tree.hpp) · [Guide](reference/graphs/gomory_hu_tree.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_gomory_hu_tree`, `test_gomory_hu_tree_at_scale`) | [`gomory_hu_min_cut`](#gomory-hu-min-cut) |
 | [`graphs/hopcroft_karp.hpp`](../include/graphs/hopcroft_karp.hpp) · [Guide](reference/graphs/hopcroft_karp.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_hopcroft_karp`, `test_hopcroft_karp_at_scale`) | [`bipartitematching`](#bipartitematching) |
+| [`graphs/hungarian_assignment.hpp`](../include/graphs/hungarian_assignment.hpp) · [Guide](reference/graphs/hungarian_assignment.md) | [assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_hungarian_assignment`, `test_hungarian_assignment_at_scale`) | [`assignment`](#assignment) |
 | [`graphs/min_cost_flow.hpp`](../include/graphs/min_cost_flow.hpp) · [Guide](reference/graphs/min_cost_flow.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_min_cost_flow`, `test_large_capacities`) | [`min_cost_b_flow`](#min-cost-b-flow) |
 | [`graphs/minimum_spanning_forest.hpp`](../include/graphs/minimum_spanning_forest.hpp) · [Guide](reference/graphs/minimum_spanning_forest.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_forest_prim`) | [`road_reparation`](#road-reparation) |
 | [`graphs/shortest_paths.hpp`](../include/graphs/shortest_paths.hpp) · [Guide](reference/graphs/shortest_paths.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_shortest_paths`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_dijkstra_floyd_warshall`) | [`investigation`](#investigation), [`shortest_path`](#shortest-path) |
@@ -50,6 +52,10 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 ### aho-corasick
 
 Upstream Library Checker and local fixtures. [Aho Corasick](https://judge.yosupo.jp/problem/aho_corasick) · [Adapter source](../examples/library-checker/aho_corasick.cpp)
+
+### assignment
+
+Upstream Library Checker and local fixtures. [Assignment Problem](https://judge.yosupo.jp/problem/assignment) · [Adapter source](../examples/library-checker/assignment.cpp)
 
 ### biconnected-components
 
@@ -74,6 +80,10 @@ Upstream Library Checker and local fixtures. [Convolution mod 1,000,000,007](htt
 ### course-schedule
 
 Local fixtures. [CSES Course Schedule](https://cses.fi/problemset/task/1679/) · [Adapter source](../examples/judges/course_schedule.cpp)
+
+### distinct-routes
+
+Local fixtures. [CSES Distinct Routes](https://cses.fi/problemset/task/1711/) · [Adapter source](../examples/judges/distinct_routes.cpp)
 
 ### dominatortree
 

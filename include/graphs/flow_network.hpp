@@ -15,18 +15,34 @@ namespace cp {
 
 class FlowNetwork {
 public:
+    struct ArcHandle {
+        std::size_t from, index;
+    };
+
     explicit FlowNetwork(std::size_t vertices) : graph_(vertices) {}
 
-    void add_arc(std::size_t from, std::size_t to, std::uint64_t capacity) {
+    ArcHandle add_arc(std::size_t from, std::size_t to, std::uint64_t capacity) {
         assert(from < graph_.size() && to < graph_.size());
         // A self-loop cannot carry any net source-to-sink flow.
         if (from == to) {
-            return;
+            return {from, std::numeric_limits<std::size_t>::max()};
         }
         const auto forward = graph_[from].size();
         const auto reverse = graph_[to].size();
         graph_[from].push_back({to, reverse, capacity});
         graph_[to].push_back({from, forward, 0});
+        return {from, forward};
+    }
+
+    // Net flow on the original directed arc. The handle belongs to this network.
+    std::uint64_t flow_on(ArcHandle handle) const {
+        assert(handle.from < graph_.size());
+        if (handle.index == std::numeric_limits<std::size_t>::max()) {
+            return 0;
+        }
+        assert(handle.index < graph_[handle.from].size());
+        const auto& arc = graph_[handle.from][handle.index];
+        return graph_[arc.to][arc.reverse].capacity;
     }
 
     // Sends additional flow through the current residual network using Dinic's algorithm.
