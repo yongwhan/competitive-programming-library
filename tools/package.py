@@ -16,6 +16,7 @@ def main():
     headers = sorted((ROOT / "include").rglob("*.hpp"))
     paths = [
         *headers,
+        *sorted((ROOT / "docs/reference").rglob("*.md")),
         *sorted((ROOT / "benchmarks").glob("*.cpp")),
         *sorted((ROOT / "examples").glob("*.cpp")),
         *sorted((ROOT / "examples/library-checker").glob("*.cpp")),
@@ -24,7 +25,8 @@ def main():
         *sorted((ROOT / "tests").glob("*.cpp")),
         *(ROOT / path for path in (
             "LICENSES/MIT.txt", "docs/headers.md", "docs/practice.md", "docs/verification.md",
-            "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/verify_judge.sh",
+            "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
+            "tools/verify_judge.sh",
             "tests/run.sh", "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
         )),
     ]
