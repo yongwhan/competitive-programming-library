@@ -11,6 +11,17 @@
         "unionfind"
       ]
     },
+    "data-structures/disjoint_sparse_table.hpp": {
+      "tests": {
+        "dynamic_trees_and_static_ranges.cpp": [
+          "test_disjoint_sparse_table",
+          "test_disjoint_sparse_table_at_scale"
+        ]
+      },
+      "submissions": [
+        "static_range_sum"
+      ]
+    },
     "data-structures/fenwick_tree.hpp": {
       "tests": {
         "data_structures.cpp": [
@@ -71,6 +82,17 @@
       },
       "submissions": [
         "staticrmq"
+      ]
+    },
+    "data-structures/splay_tree.hpp": {
+      "tests": {
+        "dynamic_trees_and_static_ranges.cpp": [
+          "test_splay_tree",
+          "test_splay_tree_at_scale"
+        ]
+      },
+      "submissions": [
+        "ordered_set"
       ]
     },
     "dynamic-programming/longest_common_subsequence.hpp": {
@@ -310,6 +332,17 @@
         "vertex_add_subtree_sum"
       ]
     },
+    "trees/link_cut_tree.hpp": {
+      "tests": {
+        "dynamic_trees_and_static_ranges.cpp": [
+          "test_link_cut_tree",
+          "test_link_cut_tree_at_scale"
+        ]
+      },
+      "submissions": [
+        "dynamic_tree_vertex_add_path_sum"
+      ]
+    },
     "trees/lowest_common_ancestor.hpp": {
       "tests": {
         "contest_algorithms.cpp": [
@@ -354,6 +387,10 @@
       "title": "CSES Download Speed",
       "url": "https://cses.fi/problemset/task/1694/"
     },
+    "dynamic_tree_vertex_add_path_sum": {
+      "title": "Dynamic Tree Vertex Add Path Sum",
+      "upstream": "tree/dynamic_tree_vertex_add_path_sum"
+    },
     "fft_polynomial_product": {
       "title": "AtCoder ATC001 C",
       "url": "https://atcoder.jp/contests/atc001/tasks/fft_c"
@@ -389,6 +426,10 @@
     "number_of_substrings": {
       "title": "Number of Substrings",
       "upstream": "string/number_of_substrings"
+    },
+    "ordered_set": {
+      "title": "Ordered Set",
+      "upstream": "data_structure/ordered_set"
     },
     "persistent_unionfind": {
       "title": "Persistent Unionfind",
@@ -433,6 +474,10 @@
     "static_convex_hull": {
       "title": "Static Convex Hull",
       "upstream": "geo/static_convex_hull"
+    },
+    "static_range_sum": {
+      "title": "Static Range Sum",
+      "upstream": "data_structure/static_range_sum"
     },
     "staticrmq": {
       "title": "Static RMQ",
