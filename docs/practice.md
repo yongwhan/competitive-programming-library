@@ -26,6 +26,10 @@ Use zero-based indices in library calls. Convert one-based judge input at the bo
 | Choose a Boolean assignment under pairwise clauses | [TwoSat](../include/graphs/two_sat.hpp), the [scheduling walkthrough](#2-sat-schedule), and the [DIMACS adapter](../examples/library-checker/two_sat.cpp) | [Library Checker 2 Sat](https://judge.yosupo.jp/problem/two_sat) |
 | Route required supply at minimum cost | [MinCostFlow](../include/graphs/min_cost_flow.hpp), the [shipping walkthrough](#minimum-cost-shipping), and the [minimum-cost b-flow adapter](../examples/library-checker/min_cost_b_flow.cpp) | [Library Checker Minimum Cost b-flow](https://judge.yosupo.jp/problem/min_cost_b_flow) |
 | Find a max flow or extract a cut | [FlowNetwork](../include/graphs/flow_network.hpp) and the [Download Speed adapter](../examples/judges/download_speed.cpp). With unit capacities, see the [matching example](../examples/bipartite_matching.cpp). | [CSES Download Speed](https://cses.fi/problemset/task/1694/), then [Police Chase](https://cses.fi/problemset/task/1695/) |
+| Find routes with negative edge costs | [Bellman–Ford](reference/graphs/bellman_ford.md) distinguishes unreachable destinations and vertices affected by reachable negative cycles. | [AOJ Single Source Shortest Path](verification.md#shortest-path-negative-edges) |
+| Match many patterns in one text | [Aho–Corasick](reference/strings/aho_corasick.md) builds failure links once and counts overlapping matches. | [Library Checker Aho Corasick](verification.md#aho-corasick) |
+| Maximize the number of disjoint bipartite pairs | [Hopcroft–Karp](reference/graphs/hopcroft_karp.md) returns the matched partner on each side. | [Library Checker Matching on Bipartite Graph](verification.md#bipartitematching) |
+| Count paths of a target length in a tree | [Centroid decomposition](reference/trees/centroid_decomposition.md) combines depths across distinct branches. | [CSES Fixed-Length Paths I](verification.md#fixed-length-paths) |
 
 ## Affine updates and range sums
 
