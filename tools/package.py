@@ -15,13 +15,15 @@ def main():
     headers = sorted((ROOT / "include").rglob("*.hpp"))
     paths = [
         *headers,
+        *sorted((ROOT / "benchmarks").glob("*.cpp")),
         *sorted((ROOT / "examples").glob("*.cpp")),
         *sorted((ROOT / "examples/library-checker").glob("*.cpp")),
         *sorted((ROOT / "tests/fixtures").glob("*.*")),
         *sorted((ROOT / "tests").glob("*.cpp")),
         *(ROOT / path for path in (
             "LICENSES/MIT.txt", "docs/headers.md", "docs/practice.md",
-            "tools/bundle.py", "tools/package.py", "tests/run.sh",
+            "tools/bundle.py", "tools/package.py", "tools/verify_judge.sh",
+            "tests/run.sh", "tests/library-checker.txt", "benchmarks/run.sh", "benchmarks/README.md",
         )),
     ]
     members = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in paths}
@@ -33,6 +35,7 @@ def main():
         "Compile with C++17. Use `cp.hpp` or add `-Iinclude` and select topic headers.\n\n"
         "- [Header reference](docs/headers.md)\n"
         "- [Practice and submission workflow](docs/practice.md)\n"
+        "- [Benchmarks](benchmarks/README.md)\n"
         "- [MIT license](LICENSES/MIT.txt)\n\n"
         "Verify with `bash tests/run.sh` (requires Python 3).\n"
     ).encode("utf-8")
@@ -40,7 +43,7 @@ def main():
         for name, content in sorted(members.items()):
             entry = ZipInfo(name)
             entry.create_system = 3
-            entry.external_attr = (0o100755 if name == "tests/run.sh" else 0o100644) << 16
+            entry.external_attr = (0o100755 if name.endswith(".sh") else 0o100644) << 16
             archive.writestr(entry, content, compress_type=ZIP_DEFLATED)
 
 

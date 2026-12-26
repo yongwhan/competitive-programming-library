@@ -40,13 +40,20 @@ printf '#include "cp.hpp"\nint main() { cp::DisjointSet sets(2); return !sets.un
 "$compiler" "${flags[@]}" "$build_dir/all.cpp" -o "$build_dir/all"
 "$build_dir/all"
 
+while IFS= read -r problem; do
+  printf '%s\n' "${problem##*/}"
+done < "$root/tests/library-checker.txt" | LC_ALL=C sort > "$build_dir/judge.manifest"
 for file in "$root/examples/library-checker/"*.cpp; do
   name="${file##*/}"
   name="${name%.cpp}"
+  printf '%s\n' "$name" >> "$build_dir/judge.adapters"
   python3 "$root/tools/bundle.py" --source "$file" -o "$build_dir/submission.cpp"
   "$compiler" "${flags[@]}" "$build_dir/submission.cpp" -o "$build_dir/submission"
   "$build_dir/submission" < "$root/tests/fixtures/$name.in" > "$build_dir/actual"
   diff -u "$root/tests/fixtures/$name.out" "$build_dir/actual"
 done
+
+LC_ALL=C sort "$build_dir/judge.adapters" > "$build_dir/judge.sorted"
+diff -u "$build_dir/judge.manifest" "$build_dir/judge.sorted"
 
 printf 'Library tests and examples passed (%s).\n' "$compiler"

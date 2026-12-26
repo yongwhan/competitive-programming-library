@@ -26,16 +26,17 @@ Use `python3 tools/bundle.py --all -o /tmp/cp.hpp` for one header containing the
 
 Run all maintained checks with `CXX=c++ tests/run.sh`. See [Contributing](CONTRIBUTING.md) to report a failing case.
 
-To time a fixed workload of balanced unions and connectivity queries, use the [disjoint set benchmark](benchmarks/disjoint_set.cpp):
+Run the [benchmarks](benchmarks/README.md) for disjoint sets, heavy-light paths, biconnectivity, lazy ranges, and suffix arrays.
 
 ```sh
-c++ -O3 -std=c++17 -Iinclude benchmarks/disjoint_set.cpp -o /tmp/cp-benchmark
-/tmp/cp-benchmark
+BENCH_REPETITIONS=3 bash benchmarks/run.sh
 ```
+
+The [practice guide](docs/practice.md) also includes instructions for reproducing CI's upstream Library Checker runs.
 
 ### License
 
-The [MIT license](LICENSES/MIT.txt) applies to the newly written C++17 headers, their examples, benchmark, tests, and release documentation. The original root-level snippets retain their existing terms. See the [source notes](docs/provenance.md) for attribution and review status.
+The [MIT license](LICENSES/MIT.txt) applies to the newly written C++17 headers, their examples, benchmark, tests, and release documentation. The original root-level snippets retain their existing terms. See the [source notes](docs/provenance.md) and [per-file inventory](docs/legacy-audit.md) for attribution and review status.
 
 ## Historical reference index
 
