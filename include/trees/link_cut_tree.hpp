@@ -216,6 +216,9 @@ private:
             std::swap(node.child[0], node.child[1]);
             std::swap(node.forward, node.backward);
             node.reversed = !node.reversed;
+            if constexpr (Update::enabled) {
+                node.reverse_pending(update_, node.length);
+            }
         }
     }
 
@@ -223,7 +226,8 @@ private:
     void apply_to(std::size_t vertex, const Action& action) {
         if (vertex != 0) {
             auto& node = nodes_[vertex];
-            node.apply(update_, action, node.length, node.value, node.forward, node.backward);
+            node.apply(update_, action, node.length, nodes_[node.child[0]].length,
+                       node.value, node.forward, node.backward);
         }
     }
 
@@ -235,11 +239,8 @@ private:
             node.reversed = false;
         }
         if constexpr (Update::enabled) {
-            if (node.pending) {
-                apply_to(node.child[0], *node.pending);
-                apply_to(node.child[1], *node.pending);
-                node.pending.reset();
-            }
+            node.push_pending(update_, node.child[0], node.child[1], nodes_[node.child[0]].length,
+                              [this](std::size_t child, const Action& action) { apply_to(child, action); });
         }
     }
 

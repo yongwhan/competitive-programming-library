@@ -14,6 +14,7 @@ Maintain a dynamic sequence with position-based edits, range reversal, and order
 - `left.merge(std::move(right))` appends the right sequence and leaves it empty. `to_vector()` returns the values in sequence order.
 - `reverse(begin, end)` reverses the half-open interval `[begin, end)`. `fold(begin, end)` combines that interval in sequence order and returns the identity for an empty interval.
 - To enable updates, construct `cp::ImplicitTreap(values, identity, combine, update)` with a [lazy action](lazy_action.md). Pass an optional seed after the policy. `apply(begin, end, action)` updates every element in the half-open range, and an empty range is valid.
+- For a position-dependent policy, offset zero is the element at `begin`. A later reversal moves values with their applied updates.
 
 ## Correctness sketch
 
@@ -21,9 +22,11 @@ The in-order traversal is the sequence, and parent priorities are at least their
 
 An update maps the node value and both cached fold orders when it is attached to a subtree. Pending actions compose in chronological order and are pushed before changing the subtree’s children, so later splits and merges cannot change which items an earlier action covered.
 
+Pending position-dependent tags are stored in current traversal order. Reversing the node reverses the tag. Pushing rebases it past the left child and the node itself for the right child.
+
 ## Runnable example
 
-Apply `2x + 1` to the first three items, assign 6 to the last three, and reverse the whole sequence. The result is `[6, 6, 6, 3]`. Print the whole sum and then the sum of the first three items.
+Start with four zeroes. Add `2, 5, 8, 11`, reverse the sequence, and add `1, 0, -1` starting at index 1. The final values are `[11, 9, 5, 1]`. Print the first two values’ sum and the whole sum.
 
 ```cpp
 #include <functional>
@@ -32,33 +35,38 @@ Apply `2x + 1` to the first three items, assign 6 to the last three, and reverse
 
 #include "data-structures/implicit_treap.hpp"
 
-struct Affine {
-    long long multiplier;
-    long long offset;
+struct Progression {
+    long long first, step;
 };
 
 int main() {
-    const auto update = cp::make_lazy_action<Affine>(
-        [](Affine action, long long sum, std::size_t length) {
-            return action.multiplier * sum + action.offset * static_cast<long long>(length);
+    const auto update = cp::make_position_dependent_lazy_action<Progression>(
+        [](Progression tag, long long sum, std::size_t length) {
+            const auto n = static_cast<long long>(length);
+            return sum + n * tag.first + (n * (n - 1) / 2) * tag.step;
         },
-        [](Affine newer, Affine older) {
-            return Affine{newer.multiplier * older.multiplier,
-                          newer.multiplier * older.offset + newer.offset};
+        [](Progression newer, Progression older) {
+            return Progression{newer.first + older.first, newer.step + older.step};
+        },
+        [](Progression tag, std::size_t offset) {
+            return Progression{tag.first + static_cast<long long>(offset) * tag.step, tag.step};
+        },
+        [](Progression tag, std::size_t length) {
+            return Progression{tag.first + (static_cast<long long>(length) - 1) * tag.step, -tag.step};
         });
 
-    cp::ImplicitTreap sequence(std::vector<long long>{1, 2, 3, 4}, 0LL, std::plus<>{}, update);
-    sequence.apply(0, 3, {2, 1});
-    sequence.apply(1, 4, {0, 6});
+    cp::ImplicitTreap sequence(std::vector<long long>(4, 0), 0LL, std::plus<>{}, update);
+    sequence.apply(0, 4, {2, 3});
     sequence.reverse(0, 4);
+    sequence.apply(1, 4, {1, -1});
+    std::cout << sequence.fold(0, 2) << '\n';
     std::cout << sequence.fold(0, 4) << '\n';
-    std::cout << sequence.fold(0, 3) << '\n';
 }
 ```
 
 ```text
-21
-18
+20
+26
 ```
 
 ## Contest edge cases
@@ -70,3 +78,4 @@ int main() {
 - Predicate monotonicity concerns the successive prefix folds. For example, a nonnegative prefix sum can use a budget threshold. A sum with signed updates may cross that threshold more than once.
 - Fold queries can push lazy flags, so they take a mutable sequence. Use a wide enough value type for sums. [Library Checker reversal adapter](../../../examples/library-checker/range_reverse_range_sum.cpp) · [CSES Cut and Paste adapter](../../../examples/judges/cut_and_paste.cpp) · [SPOJ Robotic Sort adapter](../../../examples/judges/robotic_sort.cpp)
 - An enabled range update takes expected `O(log(n+1))` time with constant-time callbacks. Pieces that share storage must use equivalent update callbacks when rejoined. [Library Checker affine updates adapter](../../../examples/library-checker/dynamic_sequence_range_affine_range_sum.cpp)
+- A position-dependent tag is relative to the range at the time of the call. Later inserts get their own initial values. [CSES Polynomial Queries adapter](../../../examples/judges/polynomial_queries.cpp)

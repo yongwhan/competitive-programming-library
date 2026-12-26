@@ -281,6 +281,9 @@ private:
                 std::swap(entry.left, entry.right);
                 std::swap(entry.forward, entry.backward);
                 entry.reversed = !entry.reversed;
+                if constexpr (Update::enabled) {
+                    entry.reverse_pending(update_, entry.size);
+                }
             }
         }
 
@@ -288,7 +291,8 @@ private:
         void apply_to(std::size_t node, const Action& action) {
             if (node != 0) {
                 auto& entry = nodes_[node];
-                entry.apply(update_, action, entry.size, entry.value, entry.forward, entry.backward);
+                entry.apply(update_, action, entry.size, nodes_[entry.left].size,
+                            entry.value, entry.forward, entry.backward);
             }
         }
 
@@ -300,11 +304,8 @@ private:
                 entry.reversed = false;
             }
             if constexpr (Update::enabled) {
-                if (entry.pending) {
-                    apply_to(entry.left, *entry.pending);
-                    apply_to(entry.right, *entry.pending);
-                    entry.pending.reset();
-                }
+                entry.push_pending(update_, entry.left, entry.right, nodes_[entry.left].size,
+                                   [this](std::size_t child, const Action& action) { apply_to(child, action); });
             }
         }
 

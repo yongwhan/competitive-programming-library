@@ -13,6 +13,7 @@ Maintain a dynamic forest with ordered path folds and rooted queries and updates
 - `add_vertex(value)` appends an isolated vertex and returns its new zero-based index. Existing indices remain valid.
 - `connected(u, v)` checks component membership. `set(v, value)` replaces one vertex value. `path_fold(u, v)` returns an optional result in order from `u` to `v`, including both endpoints. Disconnected endpoints yield an empty optional. The fold preserves the current root.
 - To enable updates, pass a [lazy action](../data-structures/lazy_action.md) as the fourth constructor argument. `apply_path(u, v, action)` updates every vertex on the path, including both endpoints. It returns false for disconnected endpoints and preserves the component root.
+- For a position-dependent policy, offset zero is `u` in `apply_path(u, v, action)`. Offsets increase by one per vertex toward `v`.
 
 ## Correctness sketch
 
@@ -22,9 +23,11 @@ For rooted operations, exposing a vertex puts all its ancestors on the left. Det
 
 A path update maps the value and both fold orders of the exposed auxiliary tree using its vertex count. Splaying pushes the pending action before rotating or replacing preferred children. The auxiliary tree contains only vertices on the exposed path, so off-path branches keep their values.
 
+Pending position-dependent tags are stored in current traversal order. Reversing the node reverses the tag. Pushing rebases it past the left child and the node itself for the right child.
+
 ## Runnable example
 
-Start with the path `0–1–2` and isolated vertex 3. Apply `2x + 1` to the path from 0 to 2, then add 4 from 2 to 1. The path values are now 3, 9, and 11. Move vertex 2 next to vertex 3 and query the new path sum.
+On the chain `0–1–2`, apply `2, 5, 8` from 2 to 0, then apply `1, 2` from 0 to 1. The values at 0, 1, and 2 become 9, 7, and 2. Move vertex 2 next to vertex 3 and query its new path sum.
 
 ```cpp
 #include <functional>
@@ -33,28 +36,32 @@ Start with the path `0–1–2` and isolated vertex 3. Apply `2x + 1` to the pat
 
 #include "trees/link_cut_tree.hpp"
 
-struct Affine {
-    long long multiplier;
-    long long offset;
+struct Progression {
+    long long first, step;
 };
 
 int main() {
-    const auto update = cp::make_lazy_action<Affine>(
-        [](Affine action, long long sum, std::size_t length) {
-            return action.multiplier * sum + action.offset * static_cast<long long>(length);
+    const auto update = cp::make_position_dependent_lazy_action<Progression>(
+        [](Progression tag, long long sum, std::size_t length) {
+            const auto n = static_cast<long long>(length);
+            return sum + n * tag.first + (n * (n - 1) / 2) * tag.step;
         },
-        [](Affine newer, Affine older) {
-            return Affine{newer.multiplier * older.multiplier,
-                          newer.multiplier * older.offset + newer.offset};
+        [](Progression newer, Progression older) {
+            return Progression{newer.first + older.first, newer.step + older.step};
+        },
+        [](Progression tag, std::size_t offset) {
+            return Progression{tag.first + static_cast<long long>(offset) * tag.step, tag.step};
+        },
+        [](Progression tag, std::size_t length) {
+            return Progression{tag.first + (static_cast<long long>(length) - 1) * tag.step, -tag.step};
         });
 
-    cp::LinkCutTree forest(std::vector<long long>{1, 2, 3, 4}, 0LL, std::plus<>{}, update);
+    cp::LinkCutTree forest(std::vector<long long>(4, 0), 0LL, std::plus<>{}, update);
     forest.link(0, 1);
     forest.link(1, 2);
-    forest.apply_path(0, 2, {2, 1});
-    forest.apply_path(2, 1, {1, 4});
-    std::cout << forest.path_fold(0, 2).value() << '\n';
-
+    forest.apply_path(2, 0, {2, 3});
+    forest.apply_path(0, 1, {1, 1});
+    std::cout << forest.path_fold(0, 1).value() << '\n';
     forest.cut(1, 2);
     forest.link(2, 3);
     std::cout << forest.path_fold(2, 3).value() << '\n';
@@ -62,8 +69,8 @@ int main() {
 ```
 
 ```text
-23
-15
+16
+2
 ```
 
 ## Contest edge cases
@@ -72,3 +79,4 @@ int main() {
 - Linking a vertex to itself or forming a cycle fails. Cutting a nonedge fails. A path from a vertex to itself folds just that vertex.
 - Queries can change the auxiliary trees. Use a sufficiently wide value type for sums with repeated updates. [Library Checker path-sum adapter](../../../examples/library-checker/dynamic_tree_vertex_add_path_sum.cpp) · [SPOJ DYNALCA adapter](../../../examples/judges/dynamic_lca.cpp)
 - An enabled path update takes amortized `O(log n)` time with constant-time callbacks. Each vertex on the path is updated once, including on a singleton path. [Luogu Tree II adapter](../../../examples/judges/tree_path_affine_sum.cpp)
+- A singleton path gets just the first term. Swapping endpoints reverses which vertices receive the terms. [IPSC 2016 Heavy Snowfall adapter](../../../examples/judges/heavy_snowfall.cpp)
