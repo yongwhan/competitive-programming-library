@@ -42,33 +42,24 @@ The [practice guide](docs/practice.md) also includes instructions for reproducin
 | `examples/`, `examples/library-checker/` | Runnable examples and standalone judge adapters |
 | `tests/`, `benchmarks/` | Verification, fixtures, and reproducible workloads |
 | `tools/`, `docs/` | Submission and packaging tools, API guidance, and source notes |
-| Root-level C++ files | Historical snippets at their published paths |
+| [`legacy/`](legacy/) | Historical snippets and contest templates, grouped by topic |
 
-The release ZIP follows the maintained layout above and adds the generated `cp.hpp` at its root.
+The release ZIP contains the maintained directories and adds the generated `cp.hpp` at its root.
 
 ### License
 
-The [MIT license](LICENSES/MIT.txt) applies to the newly written C++17 headers, their examples, benchmark, tests, and release documentation. The original root-level snippets retain their existing terms. See the [source notes](docs/provenance.md) and [per-file inventory](docs/legacy-audit.md) for attribution and review status.
+The [MIT license](LICENSES/MIT.txt) applies to the newly written C++17 headers, their examples, benchmark, tests, and release documentation. The historical snippets under `legacy/` retain their existing terms. See the [source notes](docs/provenance.md) and [per-file inventory](docs/legacy-audit.md) for attribution and review status.
 
-## Historical reference index
+## Historical snippets
 
-| Area | Starting points |
-| --- | --- |
-| Data structures | [Fenwick tree](bit.cpp), [disjoint sets](union_find.cpp), [segment tree](segtree.cpp) |
-| Graphs and trees | [Strongly connected components](scc.cpp), [maximum flow](maxflow.cpp), [lowest common ancestor](lca.cpp) |
-| Strings | [KMP](kmp.cpp), [suffix array](suffix-array.cpp), [Z-function](z_function.cpp) |
-| Mathematics and numerics | [Euclid](euclid.cpp), [FFT](fft.cpp), [matrix exponentiation](matmul_logn.cpp) |
-| Geometry | [Convex hull](convex_hull.cpp), [point in polygon](point_in_polygon.cpp) |
-| Dynamic programming | [Edit distance](editdist.cpp), [longest increasing subsequence](lis.cpp), [subset sums](subset_sum_counter.cpp) |
-
-[Browse the complete algorithm index](docs/index.md).
+Browse the [algorithm index](docs/index.md) for descriptive names, topic folders, and a lookup from the former root filenames. The [v1.1.0 source tree](https://github.com/yongwhan/competitive-programming-library/tree/v1.1.0) provides the earlier paths.
 
 ## Run a historical example
 
-This disjoint-set example uses the standalone program in [union_find.cpp](union_find.cpp). A line beginning with `0` joins two elements. A line beginning with `1` asks whether they are connected.
+This disjoint-set example uses the standalone program in [the disjoint-set program](legacy/data-structures/disjoint_set.cpp). A line beginning with `0` joins two elements. A line beginning with `1` asks whether they are connected.
 
 ```sh
-g++ -std=gnu++17 union_find.cpp -o /tmp/cp-union-find
+g++ -std=gnu++17 legacy/data-structures/disjoint_set.cpp -o /tmp/cp-union-find
 printf '4 5\n1 1 2\n0 1 2\n0 2 3\n1 1 3\n1 1 4\n' | /tmp/cp-union-find
 ```
 
