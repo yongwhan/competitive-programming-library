@@ -4,7 +4,7 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 ## Quickstart
 
-[Download the MIT-licensed v1.0.0 release](https://github.com/yongwhan/competitive-programming-library/releases/tag/v1.0.0).
+[Download the latest release](https://github.com/yongwhan/competitive-programming-library/releases/latest). Choose the `cp-library` ZIP in Assets for the maintained MIT-licensed library.
 
 Use the [header guide](docs/headers.md) to pick a data structure or algorithm and check its complexity and input contract. The [practice guide](docs/practice.md) pairs common contest tasks with headers, runnable submissions, and problems.
 
@@ -33,6 +33,18 @@ BENCH_REPETITIONS=3 bash benchmarks/run.sh
 ```
 
 The [practice guide](docs/practice.md) also includes instructions for reproducing CI's upstream Library Checker runs.
+
+## Directory layout
+
+| Path | Contents |
+| --- | --- |
+| `include/` | Public C++17 headers grouped by topic |
+| `examples/`, `examples/library-checker/` | Runnable examples and standalone judge adapters |
+| `tests/`, `benchmarks/` | Verification, fixtures, and reproducible workloads |
+| `tools/`, `docs/` | Submission and packaging tools, API guidance, and source notes |
+| Root-level C++ files | Historical snippets at their published paths |
+
+The release ZIP follows the maintained layout above and adds the generated `cp.hpp` at its root.
 
 ### License
 
