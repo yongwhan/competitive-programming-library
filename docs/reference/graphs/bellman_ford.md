@@ -1,0 +1,40 @@
+# Bellman–Ford
+
+[Header source](../../../include/graphs/bellman_ford.hpp) · [All reference guides](../../headers.md)
+
+Find distances from one source when edge weights can be negative, and identify vertices reachable through a negative cycle.
+
+## API
+
+- Supply directed edges as `cp::BellmanFordEdge{from, to, weight}` using signed 64-bit weights.
+- `cp::bellman_ford(vertices, edges, source)` returns `distance` as optional signed 64-bit values and `negative_infinite` as a flag per vertex. An absent distance with a false flag means the vertex is unreachable. A true flag means no finite shortest distance exists.
+
+## Correctness sketch
+
+After `p` full passes, every walk of at most `p` edges has had a chance to improve its destination. Any finite shortest distance has a simple shortest path, so `V-1` passes suffice for those vertices. If a reachable negative cycle had no relaxable edge afterward, summing the non-improving edge inequalities around it would contradict its negative total weight. An endpoint that can still improve is downstream of a reachable negative cycle. Reachability from all such endpoints marks exactly the vertices whose distance has no lower bound.
+
+## Runnable example
+
+The cheapest route from 0 to 3 goes through 1 and 2. The edge `1→2` makes its total cost `4 - 3 + 2 = 3`. Vertex 4 is unreachable.
+
+```cpp
+#include <iostream>
+
+#include "graphs/bellman_ford.hpp"
+
+int main() {
+    const auto result = cp::bellman_ford(
+        5, {{0, 1, 4}, {0, 2, 7}, {1, 2, -3}, {2, 3, 2}}, 0);
+    std::cout << *result.distance[3] << ' ' << result.distance[4].has_value() << '\n';
+}
+```
+
+```text
+3 0
+```
+
+## Contest edge cases
+
+- A negative cycle in an unreachable component leaves all source distances unaffected. A reachable cycle affects only vertices reachable from that cycle.
+- All attempted relaxation sums must fit in signed 64 bits. An out-of-range sum throws `std::overflow_error` even if a different route to that vertex would fit. Both signed limits can be returned as exact distances.
+- Worst-case time is `O(VE + V)`. Extra space is `O(V + E)` when propagating negative-cycle effects. For nonnegative weights, [Dijkstra](shortest_paths.md) scales better. [Judge adapter](../../../examples/judges/shortest_path_negative_edges.cpp)

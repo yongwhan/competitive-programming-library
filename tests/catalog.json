@@ -106,6 +106,17 @@
         "static_convex_hull"
       ]
     },
+    "graphs/bellman_ford.hpp": {
+      "tests": {
+        "advanced_algorithms.cpp": [
+          "test_bellman_ford",
+          "test_bellman_ford_at_scale"
+        ]
+      },
+      "submissions": [
+        "shortest_path_negative_edges"
+      ]
+    },
     "graphs/biconnectivity.hpp": {
       "tests": {
         "tree_connectivity.cpp": [
@@ -128,6 +139,17 @@
       "submissions": [
         "download_speed",
         "police_chase"
+      ]
+    },
+    "graphs/hopcroft_karp.hpp": {
+      "tests": {
+        "advanced_algorithms.cpp": [
+          "test_hopcroft_karp",
+          "test_hopcroft_karp_at_scale"
+        ]
+      },
+      "submissions": [
+        "bipartitematching"
       ]
     },
     "graphs/min_cost_flow.hpp": {
@@ -229,6 +251,17 @@
         "convolution_mod_1000000007"
       ]
     },
+    "strings/aho_corasick.hpp": {
+      "tests": {
+        "advanced_algorithms.cpp": [
+          "test_aho_corasick",
+          "test_aho_corasick_at_scale"
+        ]
+      },
+      "submissions": [
+        "aho_corasick"
+      ]
+    },
     "strings/pattern_matching.hpp": {
       "tests": {
         "contest_algorithms.cpp": [
@@ -252,6 +285,17 @@
       "submissions": [
         "number_of_substrings",
         "suffixarray"
+      ]
+    },
+    "trees/centroid_decomposition.hpp": {
+      "tests": {
+        "advanced_algorithms.cpp": [
+          "test_centroid_decomposition",
+          "test_centroid_decomposition_at_scale"
+        ]
+      },
+      "submissions": [
+        "fixed_length_paths"
       ]
     },
     "trees/heavy_light.hpp": {
@@ -278,9 +322,17 @@
     }
   },
   "submissions": {
+    "aho_corasick": {
+      "title": "Aho Corasick",
+      "upstream": "string/aho_corasick"
+    },
     "biconnected_components": {
       "title": "Biconnected Components",
       "upstream": "graph/biconnected_components"
+    },
+    "bipartitematching": {
+      "title": "Matching on Bipartite Graph",
+      "upstream": "graph/bipartitematching"
     },
     "combinations": {
       "title": "UVa 369 Combinations",
@@ -305,6 +357,10 @@
     "fft_polynomial_product": {
       "title": "AtCoder ATC001 C",
       "url": "https://atcoder.jp/contests/atc001/tasks/fft_c"
+    },
+    "fixed_length_paths": {
+      "title": "CSES Fixed-Length Paths I",
+      "url": "https://cses.fi/problemset/task/2080/"
     },
     "investigation": {
       "title": "CSES Investigation",
@@ -369,6 +425,10 @@
     "shortest_path": {
       "title": "Shortest Path",
       "upstream": "graph/shortest_path"
+    },
+    "shortest_path_negative_edges": {
+      "title": "AOJ Single Source Shortest Path (Negative Edges)",
+      "url": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_1_B"
     },
     "static_convex_hull": {
       "title": "Static Convex Hull",
