@@ -11,17 +11,22 @@
 #include <optional>
 #include <random>
 #include <stdexcept>
+#include <type_traits>
 #include <utility>
 #include <vector>
+
+#include "data-structures/lazy_action.hpp"
 
 namespace cp {
 
 // A position-indexed sequence. Combine is associative and identity is neutral.
-template <class Value, class Combine>
+template <class Value, class Combine, class Update = detail::NoLazyAction>
 class ImplicitTreap {
     struct Arena;
 
 public:
+    using Action = typename Update::Action;
+
     class NodeHandle {
     public:
         NodeHandle() = default;
@@ -39,13 +44,16 @@ public:
 
     ImplicitTreap(const std::vector<Value>& values, const Value& identity, Combine combine,
                   std::uint64_t seed = 0x91d45e3bULL)
-        : arena_(std::make_shared<Arena>(identity, std::move(combine), seed)) {
-        arena_->nodes_.reserve(values.size() + 1);
-        root_ = arena_->build(values);
-    }
+        : ImplicitTreap(values, identity, std::move(combine), seed, Update{}) {}
+
+    template <class U = Update, std::enable_if_t<U::enabled, int> = 0>
+    ImplicitTreap(const std::vector<Value>& values, const Value& identity, Combine combine,
+                  Update update, std::uint64_t seed = 0x91d45e3bULL)
+        : ImplicitTreap(values, identity, std::move(combine), seed, std::move(update)) {}
 
     ImplicitTreap(const ImplicitTreap& other)
-        : arena_(std::make_shared<Arena>(other.arena_->nodes_[0].forward, other.arena_->combine_, 0)) {
+        : arena_(std::make_shared<Arena>(other.arena_->nodes_[0].forward, other.arena_->combine_,
+                                         other.arena_->update_, 0)) {
         arena_->random_ = other.arena_->random_;
         arena_->nodes_.reserve(other.size() + 1);
         root_ = arena_->clone(*other.arena_, other.root_);
@@ -160,6 +168,18 @@ public:
         root_ = arena_->merge(arena_->merge(left, middle), right);
     }
 
+    void apply(std::size_t begin, std::size_t end, const Action& action) {
+        static_assert(Update::enabled, "treap updates require a lazy action");
+        assert(begin <= end && end <= size());
+        if (begin == end) {
+            return;
+        }
+        const auto [left, rest] = arena_->split(root_, begin);
+        const auto [middle, right] = arena_->split(rest, end - begin);
+        arena_->apply_to(middle, action);
+        root_ = arena_->merge(arena_->merge(left, middle), right);
+    }
+
     // Fold [begin, end) in sequence order, returning identity for an empty range.
     Value fold(std::size_t begin, std::size_t end) {
         assert(begin <= end && end <= size());
@@ -174,8 +194,15 @@ public:
     }
 
 private:
+    ImplicitTreap(const std::vector<Value>& values, const Value& identity, Combine combine,
+                  std::uint64_t seed, Update update)
+        : arena_(std::make_shared<Arena>(identity, std::move(combine), std::move(update), seed)) {
+        arena_->nodes_.reserve(values.size() + 1);
+        root_ = arena_->build(values);
+    }
+
     struct Arena {
-        struct Node {
+        struct Node : detail::LazyActionSlot<Update> {
             Node(const Value& value, std::uint64_t priority)
                 : value(value), forward(value), backward(value), priority(priority) {}
 
@@ -186,8 +213,8 @@ private:
             bool reversed = false;
         };
 
-        Arena(const Value& identity, Combine combine, std::uint64_t seed)
-            : combine_(std::move(combine)), random_(seed) {
+        Arena(const Value& identity, Combine combine, Update update, std::uint64_t seed)
+            : combine_(std::move(combine)), update_(std::move(update)), random_(seed) {
             nodes_.emplace_back(identity, 0);
             nodes_[0].size = 0;
         }
@@ -256,12 +283,26 @@ private:
             }
         }
 
+        void apply_to(std::size_t node, const Action& action) {
+            if (node != 0) {
+                auto& entry = nodes_[node];
+                entry.apply(update_, action, entry.size, entry.value, entry.forward, entry.backward);
+            }
+        }
+
         void push(std::size_t node) {
             auto& entry = nodes_[node];
             if (entry.reversed) {
                 reverse_node(entry.left);
                 reverse_node(entry.right);
                 entry.reversed = false;
+            }
+            if constexpr (Update::enabled) {
+                if (entry.pending) {
+                    apply_to(entry.left, *entry.pending);
+                    apply_to(entry.right, *entry.pending);
+                    entry.pending.reset();
+                }
             }
         }
 
@@ -434,6 +475,7 @@ private:
         std::vector<std::size_t> ancestors_;
         std::size_t free_ = 0;
         Combine combine_;
+        Update update_;
         std::mt19937_64 random_;
     };
 

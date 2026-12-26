@@ -57,12 +57,29 @@
         "treap_navigation_and_assignment_duals.cpp": [
           "test_treap_navigation",
           "test_treap_navigation_at_scale"
+        ],
+        "lazy_treap_and_link_cut.cpp": [
+          "test_lazy_treap",
+          "test_lazy_treap_at_scale"
         ]
       },
       "submissions": [
         "cut_and_paste",
+        "dynamic_sequence_range_affine_range_sum",
         "range_reverse_range_sum",
         "robotic_sort"
+      ]
+    },
+    "data-structures/lazy_action.hpp": {
+      "tests": {
+        "lazy_treap_and_link_cut.cpp": [
+          "test_lazy_treap",
+          "test_lazy_link_cut"
+        ]
+      },
+      "submissions": [
+        "dynamic_sequence_range_affine_range_sum",
+        "tree_path_affine_sum"
       ]
     },
     "data-structures/lazy_segment_tree.hpp": {
@@ -452,11 +469,16 @@
         "eulerian_and_rooted_trees.cpp": [
           "test_rooted_link_cut_tree",
           "test_rooted_link_cut_tree_at_scale"
+        ],
+        "lazy_treap_and_link_cut.cpp": [
+          "test_lazy_link_cut",
+          "test_lazy_link_cut_at_scale"
         ]
       },
       "submissions": [
         "dynamic_lca",
-        "dynamic_tree_vertex_add_path_sum"
+        "dynamic_tree_vertex_add_path_sum",
+        "tree_path_affine_sum"
       ]
     },
     "trees/lowest_common_ancestor.hpp": {
@@ -522,6 +544,10 @@
     "dynamic_lca": {
       "title": "SPOJ DYNALCA Dynamic LCA",
       "url": "https://www.spoj.com/problems/DYNALCA/"
+    },
+    "dynamic_sequence_range_affine_range_sum": {
+      "title": "Dynamic Sequence Range Affine Range Sum",
+      "upstream": "data_structure/dynamic_sequence_range_affine_range_sum"
     },
     "dynamic_tree_vertex_add_path_sum": {
       "title": "Dynamic Tree Vertex Add Path Sum",
@@ -650,6 +676,10 @@
     "suffixarray": {
       "title": "Suffix Array",
       "upstream": "string/suffixarray"
+    },
+    "tree_path_affine_sum": {
+      "title": "Luogu P1501 Tree II",
+      "url": "https://www.luogu.com.cn/problem/P1501"
     },
     "two_edge_connected_components": {
       "title": "Two-Edge-Connected Components",

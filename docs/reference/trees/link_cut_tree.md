@@ -12,6 +12,7 @@ Maintain a dynamic forest with ordered path folds and rooted queries and updates
 - `reroot(vertex)` makes that vertex the root. `root(vertex)` reads the current root. `parent(vertex)` returns an optional parent. `lca(u, v)` returns an empty optional for different components. `is_ancestor(u, v)` includes equality.
 - `add_vertex(value)` appends an isolated vertex and returns its new zero-based index. Existing indices remain valid.
 - `connected(u, v)` checks component membership. `set(v, value)` replaces one vertex value. `path_fold(u, v)` returns an optional result in order from `u` to `v`, including both endpoints. Disconnected endpoints yield an empty optional. The fold preserves the current root.
+- To enable updates, pass a [lazy action](../data-structures/lazy_action.md) as the fourth constructor argument. `apply_path(u, v, action)` updates every vertex on the path, including both endpoints. It returns false for disconnected endpoints and preserves the component root.
 
 ## Correctness sketch
 
@@ -19,45 +20,50 @@ Auxiliary splay trees store preferred paths in path order. Exposing a vertex exc
 
 For rooted operations, exposing a vertex puts all its ancestors on the left. Detaching that left subtree removes just the represented edge to the vertex's parent. After exposing `u`, the final splice while exposing `v` occurs where the two root paths first meet, which is their lowest common ancestor.
 
+A path update maps the value and both fold orders of the exposed auxiliary tree using its vertex count. Splaying pushes the pending action before rotating or replacing preferred children. The auxiliary tree contains only vertices on the exposed path, so off-path branches keep their values.
+
 ## Runnable example
 
-Start with the path `0–1–2` and isolated vertex 3. Replace edge `1–2` with `1–3` and `3–2`. Both directions cover the same vertices, and concatenation shows their different orders. Then root the tree at 0. Moving the subtree at 3 from parent 1 to parent 0 changes the LCA of 1 and 2 from 1 to 0.
+Start with the path `0–1–2` and isolated vertex 3. Apply `2x + 1` to the path from 0 to 2, then add 4 from 2 to 1. The path values are now 3, 9, and 11. Move vertex 2 next to vertex 3 and query the new path sum.
 
 ```cpp
 #include <functional>
 #include <iostream>
-#include <string>
 #include <vector>
 
 #include "trees/link_cut_tree.hpp"
 
+struct Affine {
+    long long multiplier;
+    long long offset;
+};
+
 int main() {
-    const std::vector<std::string> values{"A", "B", "C", "D"};
-    cp::LinkCutTree forest(values, std::string{}, std::plus<>{});
+    const auto update = cp::make_lazy_action<Affine>(
+        [](Affine action, long long sum, std::size_t length) {
+            return action.multiplier * sum + action.offset * static_cast<long long>(length);
+        },
+        [](Affine newer, Affine older) {
+            return Affine{newer.multiplier * older.multiplier,
+                          newer.multiplier * older.offset + newer.offset};
+        });
+
+    cp::LinkCutTree forest(std::vector<long long>{1, 2, 3, 4}, 0LL, std::plus<>{}, update);
     forest.link(0, 1);
     forest.link(1, 2);
+    forest.apply_path(0, 2, {2, 1});
+    forest.apply_path(2, 1, {1, 4});
     std::cout << forest.path_fold(0, 2).value() << '\n';
 
     forest.cut(1, 2);
-    forest.link(1, 3);
-    forest.link(3, 2);
-    std::cout << forest.path_fold(0, 2).value() << '\n';
-    std::cout << forest.path_fold(2, 0).value() << '\n';
-
-    forest.reroot(0);
-    std::cout << forest.lca(1, 2).value() << '\n';
-    forest.cut_parent(3);
-    forest.link_root(3, 0);
-    std::cout << forest.lca(1, 2).value() << '\n';
+    forest.link(2, 3);
+    std::cout << forest.path_fold(2, 3).value() << '\n';
 }
 ```
 
 ```text
-ABC
-ABDC
-CDBA
-1
-0
+23
+15
 ```
 
 ## Contest edge cases
@@ -65,3 +71,4 @@ CDBA
 - Appending an isolated vertex takes amortized constant time with constant-time value operations. Tree operations take amortized `O(log n)` time with constant-time value operations and `O(n)` space. Splaying and propagation use iterative traversal. Individual operations can exceed the amortized bound.
 - Linking a vertex to itself or forming a cycle fails. Cutting a nonedge fails. A path from a vertex to itself folds just that vertex.
 - Queries can change the auxiliary trees. Use a sufficiently wide value type for sums with repeated updates. [Library Checker path-sum adapter](../../../examples/library-checker/dynamic_tree_vertex_add_path_sum.cpp) · [SPOJ DYNALCA adapter](../../../examples/judges/dynamic_lca.cpp)
+- An enabled path update takes amortized `O(log n)` time with constant-time callbacks. Each vertex on the path is updated once, including on a singleton path. [Luogu Tree II adapter](../../../examples/judges/tree_path_affine_sum.cpp)
