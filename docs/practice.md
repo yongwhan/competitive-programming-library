@@ -19,7 +19,41 @@ Use zero-based indices in library calls. Convert one-based judge input at the bo
 | Match one pattern, including overlaps | [KMP](../include/strings/pattern_matching.hpp) | [CSES String Matching](https://cses.fi/problemset/task/1753/) |
 | Compare every suffix to the text's prefix | [Z-function](../include/strings/pattern_matching.hpp) and the [Z Algorithm adapter](../examples/library-checker/zalgorithm.cpp) | [Library Checker Z Algorithm](https://judge.yosupo.jp/problem/zalgorithm) |
 | Reconstruct a strictly increasing subsequence | [LIS](../include/dynamic-programming/longest_increasing_subsequence.hpp) and the [reconstruction adapter](../examples/library-checker/longest_increasing_subsequence.cpp) | [Library Checker Longest Increasing Subsequence](https://judge.yosupo.jp/problem/longest_increasing_subsequence) |
+| Choose a Boolean assignment under pairwise clauses | [TwoSat](../include/graphs/two_sat.hpp), the [scheduling walkthrough](#2-sat-schedule), and the [DIMACS adapter](../examples/library-checker/two_sat.cpp) | [Library Checker 2 Sat](https://judge.yosupo.jp/problem/two_sat) |
+| Route required supply at minimum cost | [MinCostFlow](../include/graphs/min_cost_flow.hpp), the [shipping walkthrough](#minimum-cost-shipping), and the [minimum-cost b-flow adapter](../examples/library-checker/min_cost_b_flow.cpp) | [Library Checker Minimum Cost b-flow](https://judge.yosupo.jp/problem/min_cost_b_flow) |
 | Find a max flow or extract a cut | [FlowNetwork](../include/graphs/flow_network.hpp). With unit capacities, see the [matching example](../examples/bipartite_matching.cpp). | [CSES Download Speed](https://cses.fi/problemset/task/1694/), then [Police Chase](https://cses.fi/problemset/task/1695/) |
+
+## 2-SAT schedule
+
+Schedule activities A, B, and C in either the morning or afternoon. Use one variable per activity, with true meaning morning. A and B need different slots, A and C cannot both be in the morning, and A must be in the morning.
+
+| Rule | Clauses |
+| --- | --- |
+| A and B use different slots | `a ∨ b` and `¬a ∨ ¬b` |
+| A and C cannot both be in the morning | `¬a ∨ ¬c` |
+| A must be in the morning | `a ∨ a` |
+
+The first two clauses for A and B rule out both being in the afternoon and both being in the morning, respectively. Forcing A into the morning then forces B and C into the afternoon. In C++, call `add_clause` for clauses with two literals and `force` for the unit clause.
+
+```sh
+c++ -std=c++17 -Iinclude examples/two_sat_schedule.cpp -o /tmp/cp-two-sat
+/tmp/cp-two-sat
+```
+
+The program prints A in the morning, B in the afternoon, and C in the afternoon. Adding `force(b)` would make the instance infeasible. The solver implements each clause `a ∨ b` as implications `¬a → b` and `¬b → a`. A variable and its negation in the same strongly connected component imply a contradiction. [2-SAT reference](https://cp-algorithms.com/graph/2SAT.html)
+
+## Minimum-cost shipping
+
+Ship exactly three units from a warehouse to a customer. The warehouse-to-depot and depot-to-customer arcs each carry up to two units at cost one per unit for each leg. The direct arc carries up to three units at cost five per unit.
+
+Call `send_exact(warehouse, customer, 3)`. The minimum is two units through the depot at cost two per unit and one direct unit at cost five, for a total cost of nine. The arc IDs returned by `add_arc` index the flows in the result. For multiple supply and demand vertices or arcs with lower bounds, pass a signed supply vector to `solve`. Positive entries denote supply and negative entries denote demand.
+
+```sh
+c++ -std=c++17 -Iinclude examples/min_cost_shipping.cpp -o /tmp/cp-shipping
+/tmp/cp-shipping
+```
+
+Use an exact-flow request when the value is fixed. For a minimum-cost maximum-flow task with zero lower bounds, find the maximum value with `FlowNetwork` first, then solve for that value with `send_exact`. The solver uses cost scaling and can also improve the total through bounded negative-cost circulations. [Network Flow Algorithms, cost scaling](https://www.cs.cornell.edu/~eva/Network.Flow.Algorithms.pdf)
 
 ## Bundle a submission
 
