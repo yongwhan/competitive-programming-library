@@ -24,15 +24,13 @@ for file in "$root/tests/"*.cpp; do
   "$build_dir/test"
 done
 
-"$compiler" "${flags[@]}" "${include[@]}" "$root/examples/dynamic_connectivity.cpp" -o "$build_dir/connectivity"
-printf 'true\nfalse\n' > "$build_dir/connectivity.expected"
-"$build_dir/connectivity" > "$build_dir/connectivity.actual"
-diff -u "$build_dir/connectivity.expected" "$build_dir/connectivity.actual"
-
-"$compiler" "${flags[@]}" "${include[@]}" "$root/examples/bipartite_matching.cpp" -o "$build_dir/matching"
-printf '2\n' > "$build_dir/matching.expected"
-"$build_dir/matching" > "$build_dir/matching.actual"
-diff -u "$build_dir/matching.expected" "$build_dir/matching.actual"
+for file in "$root/examples/"*.cpp; do
+  name="${file##*/}"
+  name="${name%.cpp}"
+  "$compiler" "${flags[@]}" "${include[@]}" "$file" -o "$build_dir/example"
+  "$build_dir/example" > "$build_dir/actual"
+  diff -u "$root/tests/fixtures/$name.out" "$build_dir/actual"
+done
 
 python3 "$root/tools/bundle.py" --all -o "$build_dir/cp.hpp"
 printf '#include "cp.hpp"\nint main() { cp::DisjointSet sets(2); return !sets.unite(0, 1); }\n' \
