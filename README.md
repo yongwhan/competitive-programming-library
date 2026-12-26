@@ -17,6 +17,8 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 ## Reusable C++17 headers
 
+[Download the MIT-licensed v1.0.0 release](https://github.com/yongwhan/competitive-programming-library/releases/tag/v1.0.0).
+
 The [header guide](docs/headers.md) covers all seven areas and records complexity and input contracts. The library includes segment and Fenwick trees, disjoint sets, shortest paths, maximum flow, suffix arrays, binomial coefficients, convex hulls, longest common subsequences, and FFT convolution.
 
 Run the test suite and both [examples](examples/) with:
