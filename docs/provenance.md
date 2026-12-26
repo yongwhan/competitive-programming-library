@@ -1,12 +1,16 @@
 # Source notes
 
-The original files and their in-file credit are retained at their historical paths. Review the applicable terms and source revision before reusing or redistributing a snippet. Attribution and redistribution rights are tracked per implementation. The MIT license for the new headers and their supporting files does not cover the legacy snippets.
+The [per-file audit](legacy-audit.md) records the first visible repository commit, attribution evidence, GNU syntax results, and related maintained APIs for each historical file.
 
-| Files | Evidence and review status |
-| --- | --- |
-| `halim_*.cpp`, `ch4_*.cpp` | Several files resemble examples in the [Competitive Programming source repository](https://github.com/stevenhalim/cpbook-code), including the Fenwick and segment-tree family, union-find, Hierholzer, and chapter 4 graph examples. The compared CP4 snapshot has differences. Confirm the original edition and revision before applying the companion repository’s reuse guidance. |
-| `jongman_*.cpp` | Code comparison found substantial overlap with [Jongman Koo’s book source archive](https://book.algospot.com/src.html), particularly Fenwick tree, disjoint set, RMQ, and suffix array. The download page provides source code without stating terms for redistribution. Confirm those terms before including these files in a packaged release. |
-| [tourist_mincostmaxflow.cpp](../tourist_mincostmaxflow.cpp) | The file cites [Codeforces submission 237747038](https://codeforces.com/contest/1913/submission/237747038). Verify redistribution permission. |
-| [dinic.cpp](../dinic.cpp) | The file credits [CP-Algorithms](https://cp-algorithms.com/graph/dinic.html). The [current upstream license](https://github.com/cp-algorithms/cp-algorithms/blob/main/LICENSE) is CC BY-SA 4.0. Confirm the source revision and its terms before packaging the adapted file. |
-| [point_in_polygon.cpp](../point_in_polygon.cpp) | The file links to a [Kattis solution by meysamaghighi](https://github.com/meysamaghighi/Kattis/blob/master/Point%20in%20Polygon/a.cpp). Confirm the reused portion and applicable terms. |
-| Other files | Individual authorship and source review pending. |
+## Evidence and reuse terms
+
+| Compared source | What the audit established | Reuse evidence |
+| --- | --- | --- |
+| [CP4 source at b224316](https://github.com/stevenhalim/cpbook-code/tree/b22431664e67a618660f16c394694a983751ffab) | Book examples have overlapping routines, chapters, examples, and problem IDs. Several versions differ materially. | The [CP4 README](https://github.com/stevenhalim/cpbook-code/blob/b22431664e67a618660f16c394694a983751ffab/README.md) allows copying, adapting and using the code in that repository, requests credit, and mentions the UPL. The exact older editions and the parts derived from them remain unresolved. |
+| [Jongman Koo’s book archive](https://book.algospot.com/src.html) | Compared the public `algosrc.zip` archive, SHA-256 `d50459e0c35cc3dc201e8c7277da0c862714b9fa96bf6cb5b34a856801248e20`. | The download page carries a copyright notice. The inspected download and page did not establish redistribution terms for the snippets. |
+| [CP-Algorithms at 00b7b3f](https://github.com/cp-algorithms/cp-algorithms/tree/00b7b3fa52cb701bb03fdd29aeee89e19139d55a) | Compared named code blocks in the published article sources. Several matches extend beyond the original Dinic attribution. | The compared snapshot carries [CC BY-SA 4.0 terms](https://github.com/cp-algorithms/cp-algorithms/blob/00b7b3fa52cb701bb03fdd29aeee89e19139d55a/LICENSE). Review the source revision and applicable attribution and share-alike terms per adaptation. |
+| [Tourist’s flow template](https://github.com/the-tourist/algo/blob/27958d4a249b07f433cba601a4eee4d877f4caf1/flows/mcmf.cpp) | The flow core matches the archived min-cost-flow snippet. | The compared repository did not identify a reuse license. The commented submission supplies a source lead. |
+| [Point in Polygon submission](https://github.com/meysamaghighi/Kattis/blob/6282fdde5807ced4a2219e77d283d63cd85d0438/Point%20in%20Polygon/a.cpp) | The in-file credit resolves to a source with matching geometry routines. | The compared repository did not identify a reuse license. |
+| [BigInt fork](https://gist.github.com/syntaxhacker/e3e65ed1e61a06d8ad620cf6dba7d938#file-bigint-cpp) | Near-complete overlap points to a shared implementation. | The gist is itself a fork. Original authorship and reuse terms remain unresolved. |
+
+The MIT distribution is built from maintained sources by [the packaging tool](../tools/package.py). Historical files retain their in-file credit and individual terms. Source matching used file headers, commit history and token comparisons with the snapshots above, followed by inspection of the strongest candidate matches. Common formulas, generic algorithm names and import commits alone were treated as weak evidence.

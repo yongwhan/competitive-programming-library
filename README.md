@@ -4,35 +4,51 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 ## Quickstart
 
-[Download the MIT-licensed v1.0.0 release](https://github.com/yongwhan/competitive-programming-library/releases/tag/v1.0.0).
+[Download the latest release](https://github.com/yongwhan/competitive-programming-library/releases/latest). Choose the `cp-library` ZIP in Assets for the maintained MIT-licensed library.
 
-The [header guide](docs/headers.md) covers all seven areas and records complexity and input contracts. The library includes segment and Fenwick trees, disjoint sets, shortest paths, maximum flow, suffix arrays, binomial coefficients, convex hulls, longest common subsequences, and FFT convolution.
+Use the [header guide](docs/headers.md) to pick a data structure or algorithm and check its complexity and input contract. The [practice guide](docs/practice.md) pairs common contest tasks with headers, runnable submissions, and problems.
 
-Try the [connectivity example](examples/dynamic_connectivity.cpp) on its own:
+Compile the [connectivity example](examples/dynamic_connectivity.cpp) with any supported C++17 compiler.
 
 ```sh
 c++ -std=c++17 -Iinclude examples/dynamic_connectivity.cpp -o /tmp/cp-connectivity
 /tmp/cp-connectivity
 ```
 
-The output is `true` then `false`. [See the GCC and Clang checks and the legacy smoke tests](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) or [report a failing case](CONTRIBUTING.md).
-
-Run the test suite and both [examples](examples/) with:
+The output is `true` then `false`. To create a single-file submission from this checkout, use Python 3.
 
 ```sh
-CXX=c++ tests/run.sh
+python3 tools/bundle.py --source examples/library-checker/lca.cpp -o /tmp/submit.cpp
+c++ -std=c++17 -O2 /tmp/submit.cpp -o /tmp/submit
 ```
 
-To time a fixed workload of balanced unions and connectivity queries, use the [disjoint set benchmark](benchmarks/disjoint_set.cpp):
+Use `python3 tools/bundle.py --all -o /tmp/cp.hpp` for one header containing the whole library, or `python3 tools/package.py /tmp/cp-library.zip` for the maintained source distribution. CI also [builds the ZIP](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) on each run.
+
+Run all maintained checks with `CXX=c++ tests/run.sh`. See [Contributing](CONTRIBUTING.md) to report a failing case.
+
+Run the [benchmarks](benchmarks/README.md) for disjoint sets, heavy-light paths, biconnectivity, lazy ranges, and suffix arrays.
 
 ```sh
-c++ -O3 -std=c++17 -Iinclude benchmarks/disjoint_set.cpp -o /tmp/cp-benchmark
-/tmp/cp-benchmark
+BENCH_REPETITIONS=3 bash benchmarks/run.sh
 ```
+
+The [practice guide](docs/practice.md) also includes instructions for reproducing CI's upstream Library Checker runs.
+
+## Directory layout
+
+| Path | Contents |
+| --- | --- |
+| `include/` | Public C++17 headers grouped by topic |
+| `examples/`, `examples/library-checker/` | Runnable examples and standalone judge adapters |
+| `tests/`, `benchmarks/` | Verification, fixtures, and reproducible workloads |
+| `tools/`, `docs/` | Submission and packaging tools, API guidance, and source notes |
+| Root-level C++ files | Historical snippets at their published paths |
+
+The release ZIP follows the maintained layout above and adds the generated `cp.hpp` at its root.
 
 ### License
 
-The [MIT license](LICENSES/MIT.txt) applies to the newly written C++17 headers, their examples, benchmark, tests, and release documentation. The original root-level snippets retain their existing terms. See the [source notes](docs/provenance.md) for attribution and review status.
+The [MIT license](LICENSES/MIT.txt) applies to the newly written C++17 headers, their examples, benchmark, tests, and release documentation. The original root-level snippets retain their existing terms. See the [source notes](docs/provenance.md) and [per-file inventory](docs/legacy-audit.md) for attribution and review status.
 
 ## Historical reference index
 
