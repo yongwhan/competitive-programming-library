@@ -42,6 +42,7 @@ public:
         std::uint64_t generation_ = 0;
     };
 
+    template <class U = Update, std::enable_if_t<!U::enabled, int> = 0>
     ImplicitTreap(const std::vector<Value>& values, const Value& identity, Combine combine,
                   std::uint64_t seed = 0x91d45e3bULL)
         : ImplicitTreap(values, identity, std::move(combine), seed, Update{}) {}
@@ -168,8 +169,8 @@ public:
         root_ = arena_->merge(arena_->merge(left, middle), right);
     }
 
+    template <class U = Update, std::enable_if_t<U::enabled, int> = 0>
     void apply(std::size_t begin, std::size_t end, const Action& action) {
-        static_assert(Update::enabled, "treap updates require a lazy action");
         assert(begin <= end && end <= size());
         if (begin == end) {
             return;
@@ -283,6 +284,7 @@ private:
             }
         }
 
+        template <class U = Update, std::enable_if_t<U::enabled, int> = 0>
         void apply_to(std::size_t node, const Action& action) {
             if (node != 0) {
                 auto& entry = nodes_[node];

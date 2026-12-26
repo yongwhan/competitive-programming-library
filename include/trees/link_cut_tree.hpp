@@ -5,6 +5,7 @@
 #include <cassert>
 #include <cstddef>
 #include <optional>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -160,8 +161,8 @@ public:
     }
 
     // Updates both endpoints and every vertex between them. Returns false across components.
+    template <class U = Update, std::enable_if_t<U::enabled, int> = 0>
     bool apply_path(std::size_t u, std::size_t v, const Action& action) {
-        static_assert(Update::enabled, "link-cut path updates require a lazy action");
         u = index(u);
         v = index(v);
         const auto original_root = expose_path(u, v);
@@ -218,6 +219,7 @@ private:
         }
     }
 
+    template <class U = Update, std::enable_if_t<U::enabled, int> = 0>
     void apply_to(std::size_t vertex, const Action& action) {
         if (vertex != 0) {
             auto& node = nodes_[vertex];

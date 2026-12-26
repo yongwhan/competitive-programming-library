@@ -13,6 +13,10 @@
 #include <utility>
 #include <vector>
 
+// Default specializations can still be explicitly instantiated.
+template class cp::ImplicitTreap<int, std::plus<int>>;
+template class cp::LinkCutTree<int, std::plus<int>>;
+
 struct Affine {
     std::uint64_t multiplier, offset;
 };
