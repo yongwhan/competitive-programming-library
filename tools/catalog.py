@@ -62,7 +62,9 @@ def render(catalog):
             named = ", ".join(f"`{name}`" for name in functions)
             evidence.append(f"[{filename}](../tests/{filename}) ({named})")
         submissions = [f"[`{name}`](#{name.replace('_', '-')})" for name in row["submissions"]]
-        lines.append(f"| [`{header}`](../include/{header}) | {'<br>'.join(evidence)} "
+        guide = Path(header).with_suffix(".md").as_posix()
+        lines.append(f"| [`{header}`](../include/{header}) · [Guide](reference/{guide}) "
+                     f"| {'<br>'.join(evidence)} "
                      f"| {', '.join(submissions)} |")
 
     lines.extend(["", "## Submissions", ""])

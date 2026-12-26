@@ -34,6 +34,13 @@ for file in "$root/examples/"*.cpp; do
   diff -u "$root/tests/fixtures/$name.out" "$build_dir/actual"
 done
 
+python3 "$root/tools/reference_examples.py" "$build_dir/reference"
+while IFS= read -r -d '' file; do
+  "$compiler" "${flags[@]}" "${include[@]}" "$file" -o "$build_dir/example"
+  "$build_dir/example" > "$build_dir/actual"
+  diff -u "${file%.cpp}.out" "$build_dir/actual"
+done < <(find "$build_dir/reference" -name '*.cpp' -print0)
+
 python3 "$root/tools/bundle.py" --all -o "$build_dir/cp.hpp"
 printf '#include "cp.hpp"\nint main() { cp::DisjointSet sets(2); return !sets.unite(0, 1); }\n' \
   > "$build_dir/all.cpp"

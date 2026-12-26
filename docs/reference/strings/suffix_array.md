@@ -1,0 +1,43 @@
+# Suffix array and adjacent LCPs
+
+[Header source](../../../include/strings/suffix_array.hpp) · [All reference guides](../../headers.md)
+
+Use to sort all suffixes and compare neighboring suffixes by their common prefix lengths.
+
+## API
+
+- `cp::suffix_array(text)` returns text offsets sorted lexicographically by suffix, comparing unsigned bytes.
+- `cp::longest_common_prefixes(text, order)` requires the suffix array of that same text. Output index `i` is the common prefix length of suffixes `order[i]` and `order[i + 1]`.
+- The LCP vector has one fewer entry than the suffix array for nonempty text.
+
+## Correctness sketch
+
+After ranking length-`k` prefixes, a length-`2k` prefix is ordered lexicographically by the ranks of its two halves. Doubling and reranking eventually orders the entire suffixes. The LCP pass reuses a match when advancing a starting offset by one: up to its first byte disappears, so the next candidate common prefix is at least the previous length minus one. It extends that lower bound by comparing bytes.
+
+## Runnable example
+
+The smallest suffix of `banana` is `a` at offset 5. Its next neighbor is `ana` at offset 3.
+
+```cpp
+#include <iostream>
+
+#include "strings/suffix_array.hpp"
+
+int main() {
+    const auto order = cp::suffix_array("banana");
+    const auto prefixes = cp::longest_common_prefixes("banana", order);
+    std::cout << order[0] << ' ' << order[1] << '\n';
+    std::cout << prefixes[0] << ' ' << prefixes[1] << '\n';
+}
+```
+
+```text
+5 3
+1 3
+```
+
+## Contest edge cases
+
+- Both APIs return empty vectors for empty text. A one-byte string has one suffix and no adjacent pair.
+- The suffix array has no sentinel entry. High bytes are ordered as unsigned values.
+- Use a range minimum over adjacent LCP values when querying the LCP of arbitrary suffix ranks.
