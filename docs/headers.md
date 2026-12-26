@@ -1,6 +1,6 @@
 # C++17 headers
 
-Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indices and string offsets start at zero. Ranges use the half-open convention `[begin, end)`. Invalid indices violate the API contract. See the [practice guide](practice.md) for runnable submissions and problem links.
+Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indices and string offsets start at zero. Ranges use the half-open convention `[begin, end)`. Invalid indices violate the API contract. See the [practice guide](practice.md) for worked examples and the [verification matrix](verification.md) for each header's tests and judge submissions.
 
 | Area | Header | Complexity |
 | --- | --- | --- |

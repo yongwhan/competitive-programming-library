@@ -12,6 +12,8 @@ if [[ "${SANITIZE:-0}" == 1 ]]; then
 fi
 include=(-I"$root/include")
 
+python3 "$root/tools/catalog.py" check
+
 # Compile each public header independently so transitive includes cannot hide a dependency.
 while IFS= read -r -d '' header; do
   relative="${header#"$root/include/"}"
@@ -38,20 +40,20 @@ printf '#include "cp.hpp"\nint main() { cp::DisjointSet sets(2); return !sets.un
 "$compiler" "${flags[@]}" "$build_dir/all.cpp" -o "$build_dir/all"
 "$build_dir/all"
 
-while IFS= read -r problem; do
-  printf '%s\n' "${problem##*/}"
-done < "$root/tests/library-checker.txt" | LC_ALL=C sort > "$build_dir/judge.manifest"
-for file in "$root/examples/library-checker/"*.cpp; do
+python3 "$root/tools/catalog.py" export "$build_dir/submissions"
+if [[ -d "$root/submissions" ]]; then
+  diff -qr "$root/submissions" "$build_dir/submissions"
+fi
+for file in "$build_dir/submissions/"*.cpp; do
   name="${file##*/}"
   name="${name%.cpp}"
-  printf '%s\n' "$name" >> "$build_dir/judge.adapters"
-  python3 "$root/tools/bundle.py" --source "$file" -o "$build_dir/submission.cpp"
-  "$compiler" "${flags[@]}" "$build_dir/submission.cpp" -o "$build_dir/submission"
-  "$build_dir/submission" < "$root/tests/fixtures/$name.in" > "$build_dir/actual"
-  diff -u "$root/tests/fixtures/$name.out" "$build_dir/actual"
+  "$compiler" "${flags[@]}" "$file" -o "$build_dir/submission"
+  for input in "$root/tests/fixtures/$name.in" "$root/tests/fixtures/$name".*.in; do
+    if [[ -f "$input" ]]; then
+      "$build_dir/submission" < "$input" > "$build_dir/actual"
+      diff -u "${input%.in}.out" "$build_dir/actual"
+    fi
+  done
 done
-
-LC_ALL=C sort "$build_dir/judge.adapters" > "$build_dir/judge.sorted"
-diff -u "$build_dir/judge.manifest" "$build_dir/judge.sorted"
 
 printf 'Library tests and examples passed (%s).\n' "$compiler"

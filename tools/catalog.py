@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Validate verification evidence and export standalone judge submissions."""
+
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+
+from bundle import INCLUDE, LOCAL_INCLUDE, ROOT, bundle
+
+MANIFEST = ROOT / "tests/catalog.json"
+MATRIX = ROOT / "docs/verification.md"
+FIXTURES = ROOT / "tests/fixtures"
+NAME = re.compile(r"[a-z][a-z0-9_]*")
+
+
+def load():
+    return json.loads(MANIFEST.read_text(encoding="utf-8"))
+
+
+def source(name, submission):
+    directory = "library-checker" if "upstream" in submission else "judges"
+    return ROOT / "examples" / directory / (name + ".cpp")
+
+
+def exported_sources(catalog):
+    return {
+        name + ".cpp": bundle([], source(name, spec))
+        for name, spec in sorted(catalog["submissions"].items())
+    }
+
+
+def judge_link(name, submission):
+    if "upstream" in submission:
+        return f"https://judge.yosupo.jp/problem/{name}"
+    return submission["url"]
+
+
+def render(catalog):
+    lines = [
+        "# Verification and submission catalog",
+        "",
+        "Every row links a public header to named regression tests and a complete judge solution. "
+        "CI compiles headers independently and exercises those tests with GCC, Clang, and sanitizers.",
+        "",
+        "All submissions are bundled, compiled without the library include path, and run against "
+        "local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and "
+        "checkers. **Fixtures** means CI checks the input/output fixtures locally.",
+        "",
+        "The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a "
+        "checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the "
+        "directory to export one file.",
+        "",
+        "| Public header | Regression tests | Judge submissions |",
+        "| --- | --- | --- |",
+    ]
+    for header, row in sorted(catalog["headers"].items()):
+        evidence = []
+        for filename, functions in row["tests"].items():
+            named = ", ".join(f"`{name}`" for name in functions)
+            evidence.append(f"[{filename}](../tests/{filename}) ({named})")
+        submissions = [f"[`{name}`](#{name.replace('_', '-')})" for name in row["submissions"]]
+        lines.append(f"| [`{header}`](../include/{header}) | {'<br>'.join(evidence)} "
+                     f"| {', '.join(submissions)} |")
+
+    lines.extend(["", "## Submissions", ""])
+    for name, submission in sorted(catalog["submissions"].items()):
+        relative = source(name, submission).relative_to(ROOT).as_posix()
+        judge = judge_link(name, submission)
+        coverage = "Upstream Library Checker and local fixtures" if "upstream" in submission else "Local fixtures"
+        lines.extend([
+            f"### {name.replace('_', '-')}",
+            "",
+            f"{coverage}. [{submission['title']}]({judge}) · [Adapter source](../{relative})",
+            "",
+        ])
+    lines.extend([
+        "## Maintaining the matrix",
+        "",
+        "Update [the catalog](../tests/catalog.json) when adding a header, a regression, or a "
+        "submission. Regenerate this page with `python3 tools/catalog.py render > docs/verification.md` "
+        "and run `tests/run.sh`.",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def local_includes(path):
+    return {
+        match.group(1)
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if (match := LOCAL_INCLUDE.fullmatch(line))
+    }
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def check(catalog):
+    headers, submissions = catalog["headers"], catalog["submissions"]
+    available = {path.relative_to(INCLUDE).as_posix() for path in INCLUDE.rglob("*.hpp")}
+    require(headers.keys() == available,
+            f"header coverage mismatch; missing {sorted(available - headers.keys())}, "
+            f"stale {sorted(headers.keys() - available)}")
+
+    listed_sources = set()
+    for name, submission in submissions.items():
+        require(NAME.fullmatch(name), f"invalid submission ID: {name}")
+        upstream = submission.get("upstream")
+        url = submission.get("url", "")
+        require(bool(upstream) != bool(url), f"{name}: specify one judge location")
+        if upstream:
+            require(re.fullmatch(rf"[a-z0-9_]+/{re.escape(name)}", upstream),
+                    f"{name}: invalid upstream category or problem")
+        else:
+            require(url.startswith("https://"), f"{name}: provide an HTTPS judge URL")
+        filename = source(name, submission)
+        require(filename.is_file(), f"missing submission source: {filename.relative_to(ROOT)}")
+        listed_sources.add(filename)
+        inputs = set(FIXTURES.glob(f"{name}.*.in"))
+        outputs = set(FIXTURES.glob(f"{name}.*.out"))
+        require((FIXTURES / f"{name}.in").is_file() and (FIXTURES / f"{name}.out").is_file(),
+                f"{name}: missing primary input or output fixture")
+        require({path.with_suffix(".out") for path in inputs} == outputs,
+                f"{name}: unpaired additional fixtures")
+
+    available_sources = set((ROOT / "examples/library-checker").glob("*.cpp"))
+    available_sources.update((ROOT / "examples/judges").glob("*.cpp"))
+    require(listed_sources == available_sources,
+            f"unlisted submission sources: {sorted(str(path.relative_to(ROOT)) for path in available_sources - listed_sources)}")
+
+    used = set()
+    for header, row in headers.items():
+        require(row["tests"], f"{header}: missing regression evidence")
+        for filename, functions in row["tests"].items():
+            path = ROOT / "tests" / filename
+            require(path.parent == ROOT / "tests" and path.suffix == ".cpp" and path.is_file(),
+                    f"{header}: invalid regression file {filename}")
+            require(header in local_includes(path), f"{filename}: does not directly include {header}")
+            require(functions, f"{filename}: list the regression functions for {header}")
+            text = path.read_text(encoding="utf-8")
+            definitions, main = text.split("int main()", 1)
+            for function in functions:
+                require(NAME.fullmatch(function) and re.search(rf"\bvoid\s+{function}\s*\(", definitions)
+                        and re.search(rf"\b{function}\s*\(", main),
+                        f"{filename}: {function} must be defined and called from main")
+        require(row["submissions"], f"{header}: missing submission coverage")
+        for name in row["submissions"]:
+            require(name in submissions, f"{header}: unknown submission {name}")
+            require(header in local_includes(source(name, submissions[name])),
+                    f"{name}: does not directly include {header}")
+            used.add(name)
+
+    require(used == submissions.keys(), f"submissions missing from matrix: {sorted(submissions.keys() - used)}")
+    require(MATRIX.read_text(encoding="utf-8") == render(catalog),
+            "verification page is stale; run: python3 tools/catalog.py render > docs/verification.md")
+    print(f"Catalog covers {len(headers)} public headers and {len(submissions)} fixture-tested submissions.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("check", help="validate the catalog and generated matrix")
+    commands.add_parser("render", help="print the verification matrix")
+    commands.add_parser("upstream", help="print pinned Library Checker problem paths")
+    commands.add_parser("categories", help="print a JSON array of upstream categories")
+    export = commands.add_parser("export", help="write ready-to-submit standalone C++ files")
+    export.add_argument("directory", type=Path)
+    export.add_argument("name", nargs="?", help="export a single submission ID")
+    args = parser.parse_args()
+
+    try:
+        catalog = load()
+        if args.command == "check":
+            check(catalog)
+        elif args.command == "render":
+            sys.stdout.write(render(catalog))
+        elif args.command in {"upstream", "categories"}:
+            problems = sorted(spec["upstream"] for spec in catalog["submissions"].values() if "upstream" in spec)
+            if args.command == "upstream":
+                print("\n".join(problems))
+            else:
+                print(json.dumps(sorted({problem.split("/", 1)[0] for problem in problems})))
+        else:
+            if args.name is None:
+                contents = exported_sources(catalog)
+            else:
+                require(args.name in catalog["submissions"], f"unknown submission: {args.name}")
+                selected = source(args.name, catalog["submissions"][args.name])
+                contents = {args.name + ".cpp": bundle([], selected)}
+            args.directory.mkdir(parents=True, exist_ok=True)
+            for name, content in contents.items():
+                (args.directory / name).write_text(content, encoding="utf-8")
+    except (KeyError, OSError, ValueError) as error:
+        parser.exit(1, f"catalog: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

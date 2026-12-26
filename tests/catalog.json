@@ -1,0 +1,399 @@
+{
+  "headers": {
+    "data-structures/disjoint_set.hpp": {
+      "tests": {
+        "data_structures.cpp": [
+          "test_known_cases",
+          "test_against_reference_models"
+        ]
+      },
+      "submissions": [
+        "unionfind"
+      ]
+    },
+    "data-structures/fenwick_tree.hpp": {
+      "tests": {
+        "data_structures.cpp": [
+          "test_known_cases",
+          "test_against_reference_models"
+        ]
+      },
+      "submissions": [
+        "point_add_range_sum"
+      ]
+    },
+    "data-structures/lazy_segment_tree.hpp": {
+      "tests": {
+        "lazy_and_convolution.cpp": [
+          "test_lazy_small",
+          "test_lazy_constraint_scale"
+        ]
+      },
+      "submissions": [
+        "range_affine_range_sum"
+      ]
+    },
+    "data-structures/range_add_sum.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_ranges"
+        ]
+      },
+      "submissions": [
+        "range_add_range_sum"
+      ]
+    },
+    "data-structures/rollback_disjoint_set.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_rollback"
+        ]
+      },
+      "submissions": [
+        "persistent_unionfind"
+      ]
+    },
+    "data-structures/segment_tree.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_segment_tree"
+        ]
+      },
+      "submissions": [
+        "point_set_range_composite"
+      ]
+    },
+    "data-structures/sparse_table.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_ranges"
+        ]
+      },
+      "submissions": [
+        "staticrmq"
+      ]
+    },
+    "dynamic-programming/longest_common_subsequence.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_lcs"
+        ],
+        "catalog_references.cpp": [
+          "test_lcs_subsets"
+        ]
+      },
+      "submissions": [
+        "longest_common_subsequence"
+      ]
+    },
+    "dynamic-programming/longest_increasing_subsequence.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_strings_and_lis"
+        ]
+      },
+      "submissions": [
+        "longest_increasing_subsequence"
+      ]
+    },
+    "geometry/convex_hull.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_convex_hull"
+        ]
+      },
+      "submissions": [
+        "static_convex_hull"
+      ]
+    },
+    "graphs/biconnectivity.hpp": {
+      "tests": {
+        "tree_connectivity.cpp": [
+          "test_biconnectivity",
+          "test_long_chain"
+        ]
+      },
+      "submissions": [
+        "biconnected_components",
+        "two_edge_connected_components"
+      ]
+    },
+    "graphs/flow_network.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_flow",
+          "test_deep_flow"
+        ]
+      },
+      "submissions": [
+        "download_speed"
+      ]
+    },
+    "graphs/min_cost_flow.hpp": {
+      "tests": {
+        "constraint_algorithms.cpp": [
+          "test_min_cost_flow",
+          "test_large_capacities"
+        ]
+      },
+      "submissions": [
+        "min_cost_b_flow"
+      ]
+    },
+    "graphs/minimum_spanning_forest.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_graphs"
+        ],
+        "catalog_references.cpp": [
+          "test_forest_prim"
+        ]
+      },
+      "submissions": [
+        "road_reparation"
+      ]
+    },
+    "graphs/shortest_paths.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_shortest_paths"
+        ],
+        "catalog_references.cpp": [
+          "test_dijkstra_floyd_warshall"
+        ]
+      },
+      "submissions": [
+        "shortest_path"
+      ]
+    },
+    "graphs/two_sat.hpp": {
+      "tests": {
+        "constraint_algorithms.cpp": [
+          "test_two_sat",
+          "test_deep_implications"
+        ]
+      },
+      "submissions": [
+        "two_sat"
+      ]
+    },
+    "graphs/unweighted_graph.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_graphs"
+        ]
+      },
+      "submissions": [
+        "message_route",
+        "course_schedule",
+        "scc"
+      ]
+    },
+    "mathematics/binomial.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_binomial"
+        ],
+        "catalog_references.cpp": [
+          "test_binomial_pascal"
+        ]
+      },
+      "submissions": [
+        "combinations"
+      ]
+    },
+    "numerical-algorithms/convolution.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_convolution"
+        ],
+        "catalog_references.cpp": [
+          "test_fft_judge_scale"
+        ]
+      },
+      "submissions": [
+        "fft_polynomial_product"
+      ]
+    },
+    "numerical-algorithms/modular_convolution.hpp": {
+      "tests": {
+        "lazy_and_convolution.cpp": [
+          "test_modular_convolution_small",
+          "test_modular_convolution_constraint_scale"
+        ]
+      },
+      "submissions": [
+        "convolution_mod",
+        "convolution_mod_1000000007"
+      ]
+    },
+    "strings/pattern_matching.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_strings_and_lis"
+        ]
+      },
+      "submissions": [
+        "string_matching",
+        "zalgorithm"
+      ]
+    },
+    "strings/suffix_array.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_suffix_array"
+        ],
+        "contest_algorithms.cpp": [
+          "test_strings_and_lis"
+        ]
+      },
+      "submissions": [
+        "suffixarray"
+      ]
+    },
+    "trees/heavy_light.hpp": {
+      "tests": {
+        "tree_connectivity.cpp": [
+          "test_heavy_light",
+          "test_long_chain"
+        ]
+      },
+      "submissions": [
+        "vertex_add_path_sum",
+        "vertex_add_subtree_sum"
+      ]
+    },
+    "trees/lowest_common_ancestor.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_graphs"
+        ]
+      },
+      "submissions": [
+        "lca"
+      ]
+    }
+  },
+  "submissions": {
+    "biconnected_components": {
+      "title": "Biconnected Components",
+      "upstream": "graph/biconnected_components"
+    },
+    "combinations": {
+      "title": "UVa 369 Combinations",
+      "url": "https://onlinejudge.org/external/3/369.pdf"
+    },
+    "convolution_mod": {
+      "title": "Convolution mod 998244353",
+      "upstream": "convolution/convolution_mod"
+    },
+    "convolution_mod_1000000007": {
+      "title": "Convolution mod 1,000,000,007",
+      "upstream": "convolution/convolution_mod_1000000007"
+    },
+    "course_schedule": {
+      "title": "CSES Course Schedule",
+      "url": "https://cses.fi/problemset/task/1679/"
+    },
+    "download_speed": {
+      "title": "CSES Download Speed",
+      "url": "https://cses.fi/problemset/task/1694/"
+    },
+    "fft_polynomial_product": {
+      "title": "AtCoder ATC001 C",
+      "url": "https://atcoder.jp/contests/atc001/tasks/fft_c"
+    },
+    "lca": {
+      "title": "Lowest Common Ancestor",
+      "upstream": "tree/lca"
+    },
+    "longest_common_subsequence": {
+      "title": "AOJ Longest Common Subsequence",
+      "url": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_10_C"
+    },
+    "longest_increasing_subsequence": {
+      "title": "Longest Increasing Subsequence",
+      "upstream": "other/longest_increasing_subsequence"
+    },
+    "message_route": {
+      "title": "CSES Message Route",
+      "url": "https://cses.fi/problemset/task/1667/"
+    },
+    "min_cost_b_flow": {
+      "title": "Minimum Cost b-flow",
+      "upstream": "graph/min_cost_b_flow"
+    },
+    "persistent_unionfind": {
+      "title": "Persistent Unionfind",
+      "upstream": "data_structure/persistent_unionfind"
+    },
+    "point_add_range_sum": {
+      "title": "Point Add Range Sum",
+      "upstream": "data_structure/point_add_range_sum"
+    },
+    "point_set_range_composite": {
+      "title": "Point Set Range Composite",
+      "upstream": "data_structure/point_set_range_composite"
+    },
+    "range_add_range_sum": {
+      "title": "AOJ Range Add Query",
+      "url": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_G"
+    },
+    "range_affine_range_sum": {
+      "title": "Range Affine Range Sum",
+      "upstream": "data_structure/range_affine_range_sum"
+    },
+    "road_reparation": {
+      "title": "CSES Road Reparation",
+      "url": "https://cses.fi/problemset/task/1675/"
+    },
+    "scc": {
+      "title": "Strongly Connected Components",
+      "upstream": "graph/scc"
+    },
+    "shortest_path": {
+      "title": "Shortest Path",
+      "upstream": "graph/shortest_path"
+    },
+    "static_convex_hull": {
+      "title": "Static Convex Hull",
+      "upstream": "geo/static_convex_hull"
+    },
+    "staticrmq": {
+      "title": "Static RMQ",
+      "upstream": "data_structure/staticrmq"
+    },
+    "string_matching": {
+      "title": "CSES String Matching",
+      "url": "https://cses.fi/problemset/task/1753/"
+    },
+    "suffixarray": {
+      "title": "Suffix Array",
+      "upstream": "string/suffixarray"
+    },
+    "two_edge_connected_components": {
+      "title": "Two-Edge-Connected Components",
+      "upstream": "graph/two_edge_connected_components"
+    },
+    "two_sat": {
+      "title": "2-SAT",
+      "upstream": "other/two_sat"
+    },
+    "unionfind": {
+      "title": "Unionfind",
+      "upstream": "data_structure/unionfind"
+    },
+    "vertex_add_path_sum": {
+      "title": "Vertex Add Path Sum",
+      "upstream": "tree/vertex_add_path_sum"
+    },
+    "vertex_add_subtree_sum": {
+      "title": "Vertex Add Subtree Sum",
+      "upstream": "tree/vertex_add_subtree_sum"
+    },
+    "zalgorithm": {
+      "title": "Z Algorithm",
+      "upstream": "string/zalgorithm"
+    }
+  }
+}
