@@ -2,7 +2,39 @@
 
 C++ reference implementations and contest snippets for data structures, graphs, strings, geometry, and dynamic programming. I use this collection to look up an approach, check how it works, and adapt it to a problem's constraints.
 
-## Find an algorithm
+## Quickstart
+
+[Download the MIT-licensed v1.0.0 release](https://github.com/yongwhan/competitive-programming-library/releases/tag/v1.0.0).
+
+The [header guide](docs/headers.md) covers all seven areas and records complexity and input contracts. The library includes segment and Fenwick trees, disjoint sets, shortest paths, maximum flow, suffix arrays, binomial coefficients, convex hulls, longest common subsequences, and FFT convolution.
+
+Try the [connectivity example](examples/dynamic_connectivity.cpp) on its own:
+
+```sh
+c++ -std=c++17 -Iinclude examples/dynamic_connectivity.cpp -o /tmp/cp-connectivity
+/tmp/cp-connectivity
+```
+
+The output is `true` then `false`. [See the GCC and Clang checks](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) or [report a failing case](CONTRIBUTING.md).
+
+Run the test suite and both [examples](examples/) with:
+
+```sh
+CXX=c++ tests/run.sh
+```
+
+To time a fixed workload of balanced unions and connectivity queries, use the [disjoint set benchmark](benchmarks/disjoint_set.cpp):
+
+```sh
+c++ -O3 -std=c++17 -Iinclude benchmarks/disjoint_set.cpp -o /tmp/cp-benchmark
+/tmp/cp-benchmark
+```
+
+### License
+
+The [MIT license](LICENSES/MIT.txt) applies to the newly written C++17 headers, their examples, benchmark, tests, and release documentation. The original root-level snippets retain their existing terms. See the [source notes](docs/provenance.md) for attribution and review status.
+
+## Historical reference index
 
 | Area | Starting points |
 | --- | --- |
@@ -14,36 +46,6 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 | Dynamic programming | [Edit distance](editdist.cpp), [longest increasing subsequence](lis.cpp), [subset sums](subset_sum_counter.cpp) |
 
 [Browse the complete algorithm index](docs/index.md).
-
-## Reusable C++17 headers
-
-[Download the MIT-licensed v1.0.0 release](https://github.com/yongwhan/competitive-programming-library/releases/tag/v1.0.0).
-
-The [header guide](docs/headers.md) covers all seven areas and records complexity and input contracts. The library includes segment and Fenwick trees, disjoint sets, shortest paths, maximum flow, suffix arrays, binomial coefficients, convex hulls, longest common subsequences, and FFT convolution.
-
-Run the test suite and both [examples](examples/) with:
-
-```sh
-CXX=c++ tests/run.sh
-```
-
-Try the [connectivity example](examples/dynamic_connectivity.cpp) on its own:
-
-```sh
-c++ -std=c++17 -Iinclude examples/dynamic_connectivity.cpp -o /tmp/cp-connectivity
-/tmp/cp-connectivity
-```
-
-The output is `true` then `false`. To time a fixed workload of balanced unions and connectivity queries, use the [disjoint set benchmark](benchmarks/disjoint_set.cpp):
-
-```sh
-c++ -O3 -std=c++17 -Iinclude benchmarks/disjoint_set.cpp -o /tmp/cp-benchmark
-/tmp/cp-benchmark
-```
-
-### License
-
-The [MIT license](LICENSES/MIT.txt) applies to the newly written C++17 headers, their examples, benchmark, tests, and release documentation. The original root-level snippets retain their existing terms. See the [source notes](docs/provenance.md) for attribution and review status.
 
 ## Run a historical example
 

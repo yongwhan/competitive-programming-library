@@ -25,4 +25,4 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Rang
 - Convex hull accepts integer coordinates between −10⁹ and 10⁹, inclusive. Collinear edge points are omitted.
 - FFT convolution is approximate. Finite, well-scaled input is appropriate when small rounding errors are acceptable.
 
-The test runner checks both shipped examples, compares flow to enumerated cuts on small graphs, verifies suffix order exhaustively for short binary strings, and compares FFT output with direct convolution.
+The test runner checks both shipped examples, compares disjoint-set and Fenwick operations against simple reference models, compares flow to enumerated cuts on small graphs, verifies suffix order exhaustively for short binary strings, and compares FFT output with direct convolution.
