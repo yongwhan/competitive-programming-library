@@ -17,6 +17,7 @@ def main():
     paths = [
         *headers,
         *sorted((ROOT / "docs/reference").rglob("*.md")),
+        *sorted((ROOT / "docs/practice-tracks").glob("*.md")),
         *sorted((ROOT / "benchmarks").glob("*.cpp")),
         *sorted((ROOT / "examples").glob("*.cpp")),
         *sorted((ROOT / "examples/library-checker").glob("*.cpp")),
@@ -24,7 +25,8 @@ def main():
         *sorted((ROOT / "tests/fixtures").glob("*.*")),
         *sorted((ROOT / "tests").glob("*.cpp")),
         *(ROOT / path for path in (
-            "LICENSES/MIT.txt", "docs/headers.md", "docs/practice.md", "docs/verification.md",
+            "LICENSES/MIT.txt", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
+            "docs/verification.md",
             "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
             "tools/verify_judge.sh",
             "tests/run.sh", "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
@@ -40,6 +42,7 @@ def main():
         "# Competitive Programming Library\n\n"
         "Compile with C++17. Use `cp.hpp` or add `-Iinclude` and select topic headers.\n\n"
         "- [Header reference](docs/headers.md)\n"
+        "- [Structured practice tracks](docs/practice-tracks.md)\n"
         "- [Practice and submission workflow](docs/practice.md)\n"
         "- [Verification and submission catalog](docs/verification.md) with standalone files in `submissions/`\n"
         "- [Benchmarks](benchmarks/README.md)\n"

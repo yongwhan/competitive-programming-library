@@ -102,6 +102,39 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_practice_tracks(submissions):
+    index = ROOT / "docs/practice-tracks.md"
+    pages = sorted(index.with_suffix("").glob("*.md"))
+    index_links = re.findall(r"\]\(practice-tracks/([a-z-]+\.md)\)", index.read_text(encoding="utf-8"))
+    require(pages and sorted(index_links) == [page.name for page in pages],
+            "practice index must link to each track exactly once")
+
+    submission_link = re.compile(
+        r"^\*\*Submission\*\* \[`([a-z][a-z0-9_]*)`\]"
+        r"\(\.\./verification\.md#([a-z0-9-]+)\)$",
+        re.MULTILINE,
+    )
+    steps = 0
+    for page in pages:
+        body = page.read_text(encoding="utf-8")
+        sections = re.split(r"^## ([^\n]+)\n", body, flags=re.MULTILINE)
+        headings = [heading.split(" — ")[0] for heading in sections[1::2]]
+        require(headings == ["1. Apply", "2. Choose", "3. Combine"],
+                f"{page.name}: expected Apply, Choose, and Combine steps in order")
+        for heading, step in zip(sections[1::2], sections[2::2]):
+            matches = submission_link.findall(step)
+            require(len(matches) == 1, f"{page.name}: {heading} needs one catalog submission link")
+            name, anchor = matches[0]
+            require(name in submissions and anchor == name.replace("_", "-"),
+                    f"{page.name}: invalid catalog link for {name}")
+            require(re.search(r"^\*\*Worked solution\.\*\* \S", step, re.MULTILINE),
+                    f"{page.name}: {heading} needs a worked solution")
+            steps += 1
+        for link in re.findall(r"\]\((\.\./reference/[^)]+\.md)\)", body):
+            require((page.parent / link).is_file(), f"{page.name}: missing reference guide {link}")
+    print(f"Practice tracks cover {steps} tested steps across {len(pages)} topics.")
+
+
 def check(catalog):
     headers, submissions = catalog["headers"], catalog["submissions"]
     available = {path.relative_to(INCLUDE).as_posix() for path in INCLUDE.rglob("*.hpp")}
@@ -160,6 +193,7 @@ def check(catalog):
     require(used == submissions.keys(), f"submissions missing from matrix: {sorted(submissions.keys() - used)}")
     require(MATRIX.read_text(encoding="utf-8") == render(catalog),
             "verification page is stale; run: python3 tools/catalog.py render > docs/verification.md")
+    check_practice_tracks(submissions)
     print(f"Catalog covers {len(headers)} public headers and {len(submissions)} fixture-tested submissions.")
 
 

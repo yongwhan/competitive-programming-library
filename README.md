@@ -6,7 +6,7 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 [Download the latest release](https://github.com/yongwhan/competitive-programming-library/releases/latest). Choose the `cp-library` ZIP in Assets for the maintained MIT-licensed library.
 
-Use the [header guide](docs/headers.md) to pick a data structure or algorithm and check its complexity and input contract. The [practice guide](docs/practice.md) pairs common contest tasks with headers, runnable submissions, and problems.
+Use the [header guide](docs/headers.md) to pick a data structure or algorithm and check its complexity and input contract. Follow the [structured practice tracks](docs/practice-tracks.md) for worked problems in increasing difficulty or use the [practice guide](docs/practice.md) to look up individual algorithms.
 
 The [verification and submission catalog](docs/verification.md) maps every public header to named regression tests and complete judge solutions. Export all standalone submissions with `python3 tools/catalog.py export /tmp/cp-submissions`.
 
