@@ -24,8 +24,10 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
 | [`graphs/bellman_ford.hpp`](../include/graphs/bellman_ford.hpp) · [Guide](reference/graphs/bellman_ford.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bellman_ford`, `test_bellman_ford_at_scale`) | [`shortest_path_negative_edges`](#shortest-path-negative-edges) |
 | [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) · [Guide](reference/graphs/biconnectivity.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
+| [`graphs/blossom_matching.hpp`](../include/graphs/blossom_matching.hpp) · [Guide](reference/graphs/blossom_matching.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_blossom_matching`, `test_blossom_matching_at_scale`) | [`general_matching`](#general-matching) |
 | [`graphs/dominator_tree.hpp`](../include/graphs/dominator_tree.hpp) · [Guide](reference/graphs/dominator_tree.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_dominator_tree`, `test_dominator_tree_at_scale`) | [`dominatortree`](#dominatortree) |
 | [`graphs/flow_network.hpp`](../include/graphs/flow_network.hpp) · [Guide](reference/graphs/flow_network.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_flow`, `test_deep_flow`) | [`download_speed`](#download-speed), [`police_chase`](#police-chase) |
+| [`graphs/gomory_hu_tree.hpp`](../include/graphs/gomory_hu_tree.hpp) · [Guide](reference/graphs/gomory_hu_tree.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_gomory_hu_tree`, `test_gomory_hu_tree_at_scale`) | [`gomory_hu_min_cut`](#gomory-hu-min-cut) |
 | [`graphs/hopcroft_karp.hpp`](../include/graphs/hopcroft_karp.hpp) · [Guide](reference/graphs/hopcroft_karp.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_hopcroft_karp`, `test_hopcroft_karp_at_scale`) | [`bipartitematching`](#bipartitematching) |
 | [`graphs/min_cost_flow.hpp`](../include/graphs/min_cost_flow.hpp) · [Guide](reference/graphs/min_cost_flow.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_min_cost_flow`, `test_large_capacities`) | [`min_cost_b_flow`](#min-cost-b-flow) |
 | [`graphs/minimum_spanning_forest.hpp`](../include/graphs/minimum_spanning_forest.hpp) · [Guide](reference/graphs/minimum_spanning_forest.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_forest_prim`) | [`road_reparation`](#road-reparation) |
@@ -92,6 +94,14 @@ Local fixtures. [AtCoder ATC001 C](https://atcoder.jp/contests/atc001/tasks/fft_
 ### fixed-length-paths
 
 Local fixtures. [CSES Fixed-Length Paths I](https://cses.fi/problemset/task/2080/) · [Adapter source](../examples/judges/fixed_length_paths.cpp)
+
+### general-matching
+
+Upstream Library Checker and local fixtures. [Matching on General Graph](https://judge.yosupo.jp/problem/general_matching) · [Adapter source](../examples/library-checker/general_matching.cpp)
+
+### gomory-hu-min-cut
+
+Local fixtures. [Luogu P4897 Gomory-Hu Tree](https://www.luogu.com.cn/problem/P4897) · [Adapter source](../examples/judges/gomory_hu_min_cut.cpp)
 
 ### investigation
 

@@ -173,6 +173,17 @@
         "two_edge_connected_components"
       ]
     },
+    "graphs/blossom_matching.hpp": {
+      "tests": {
+        "matching_and_cuts.cpp": [
+          "test_blossom_matching",
+          "test_blossom_matching_at_scale"
+        ]
+      },
+      "submissions": [
+        "general_matching"
+      ]
+    },
     "graphs/dominator_tree.hpp": {
       "tests": {
         "fenwick_treap_dominators.cpp": [
@@ -194,6 +205,17 @@
       "submissions": [
         "download_speed",
         "police_chase"
+      ]
+    },
+    "graphs/gomory_hu_tree.hpp": {
+      "tests": {
+        "matching_and_cuts.cpp": [
+          "test_gomory_hu_tree",
+          "test_gomory_hu_tree_at_scale"
+        ]
+      },
+      "submissions": [
+        "gomory_hu_min_cut"
       ]
     },
     "graphs/hopcroft_karp.hpp": {
@@ -435,6 +457,14 @@
     "fixed_length_paths": {
       "title": "CSES Fixed-Length Paths I",
       "url": "https://cses.fi/problemset/task/2080/"
+    },
+    "general_matching": {
+      "title": "Matching on General Graph",
+      "upstream": "graph/general_matching"
+    },
+    "gomory_hu_min_cut": {
+      "title": "Luogu P4897 Gomory-Hu Tree",
+      "url": "https://www.luogu.com.cn/problem/P4897"
     },
     "investigation": {
       "title": "CSES Investigation",

@@ -36,6 +36,8 @@ Use zero-based indices in library calls. Convert one-based judge input at the bo
 | Add weights to sparse points and query rectangles | [2D Fenwick tree](reference/data-structures/fenwick_tree_2d.md) compresses each bucket using the update sites. | [Library Checker Point Add Rectangle Sum](verification.md#point-add-rectangle-sum) |
 | Edit and reverse parts of a sequence | [Implicit treap](reference/data-structures/implicit_treap.md) uses subtree sizes to isolate ranges. | [Library Checker Range Reverse Range Sum](verification.md#range-reverse-range-sum) |
 | Find the vertices every route from a source must pass through | [Dominator tree](reference/graphs/dominator_tree.md) computes each reachable vertex’s immediate dominator. | [Library Checker Dominator Tree](verification.md#dominatortree) |
+| Find a maximum matching in a graph with odd cycles | [Blossom matching](reference/graphs/blossom_matching.md) contracts alternating odd cycles during augmenting-path search. | [Library Checker Matching on General Graph](verification.md#general-matching) |
+| Answer many minimum cut queries in one undirected graph | [Gomory–Hu tree](reference/graphs/gomory_hu_tree.md) reduces pairwise cuts to path minima. | [Luogu P4897](verification.md#gomory-hu-min-cut) |
 
 ## Affine updates and range sums
 
