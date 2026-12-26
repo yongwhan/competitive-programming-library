@@ -11,6 +11,8 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/disjoint_set.hpp`](../include/data-structures/disjoint_set.hpp) · [Guide](reference/data-structures/disjoint_set.md) | [data_structures.cpp](../tests/data_structures.cpp) (`test_known_cases`, `test_against_reference_models`) | [`unionfind`](#unionfind) |
 | [`data-structures/disjoint_sparse_table.hpp`](../include/data-structures/disjoint_sparse_table.hpp) · [Guide](reference/data-structures/disjoint_sparse_table.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_disjoint_sparse_table`, `test_disjoint_sparse_table_at_scale`) | [`static_range_sum`](#static-range-sum) |
 | [`data-structures/fenwick_tree.hpp`](../include/data-structures/fenwick_tree.hpp) · [Guide](reference/data-structures/fenwick_tree.md) | [data_structures.cpp](../tests/data_structures.cpp) (`test_known_cases`, `test_against_reference_models`) | [`point_add_range_sum`](#point-add-range-sum) |
+| [`data-structures/fenwick_tree_2d.hpp`](../include/data-structures/fenwick_tree_2d.hpp) · [Guide](reference/data-structures/fenwick_tree_2d.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_fenwick_tree_2d`, `test_fenwick_tree_2d_at_scale`) | [`point_add_rectangle_sum`](#point-add-rectangle-sum) |
+| [`data-structures/implicit_treap.hpp`](../include/data-structures/implicit_treap.hpp) · [Guide](reference/data-structures/implicit_treap.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_implicit_treap`, `test_implicit_treap_at_scale`) | [`range_reverse_range_sum`](#range-reverse-range-sum) |
 | [`data-structures/lazy_segment_tree.hpp`](../include/data-structures/lazy_segment_tree.hpp) · [Guide](reference/data-structures/lazy_segment_tree.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_lazy_small`, `test_lazy_constraint_scale`) | [`range_affine_range_sum`](#range-affine-range-sum) |
 | [`data-structures/range_add_sum.hpp`](../include/data-structures/range_add_sum.hpp) · [Guide](reference/data-structures/range_add_sum.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`range_add_range_sum`](#range-add-range-sum) |
 | [`data-structures/rollback_disjoint_set.hpp`](../include/data-structures/rollback_disjoint_set.hpp) · [Guide](reference/data-structures/rollback_disjoint_set.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_rollback`) | [`persistent_unionfind`](#persistent-unionfind) |
@@ -22,6 +24,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
 | [`graphs/bellman_ford.hpp`](../include/graphs/bellman_ford.hpp) · [Guide](reference/graphs/bellman_ford.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bellman_ford`, `test_bellman_ford_at_scale`) | [`shortest_path_negative_edges`](#shortest-path-negative-edges) |
 | [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) · [Guide](reference/graphs/biconnectivity.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
+| [`graphs/dominator_tree.hpp`](../include/graphs/dominator_tree.hpp) · [Guide](reference/graphs/dominator_tree.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_dominator_tree`, `test_dominator_tree_at_scale`) | [`dominatortree`](#dominatortree) |
 | [`graphs/flow_network.hpp`](../include/graphs/flow_network.hpp) · [Guide](reference/graphs/flow_network.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_flow`, `test_deep_flow`) | [`download_speed`](#download-speed), [`police_chase`](#police-chase) |
 | [`graphs/hopcroft_karp.hpp`](../include/graphs/hopcroft_karp.hpp) · [Guide](reference/graphs/hopcroft_karp.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_hopcroft_karp`, `test_hopcroft_karp_at_scale`) | [`bipartitematching`](#bipartitematching) |
 | [`graphs/min_cost_flow.hpp`](../include/graphs/min_cost_flow.hpp) · [Guide](reference/graphs/min_cost_flow.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_min_cost_flow`, `test_large_capacities`) | [`min_cost_b_flow`](#min-cost-b-flow) |
@@ -69,6 +72,10 @@ Upstream Library Checker and local fixtures. [Convolution mod 1,000,000,007](htt
 ### course-schedule
 
 Local fixtures. [CSES Course Schedule](https://cses.fi/problemset/task/1679/) · [Adapter source](../examples/judges/course_schedule.cpp)
+
+### dominatortree
+
+Upstream Library Checker and local fixtures. [Dominator Tree](https://judge.yosupo.jp/problem/dominatortree) · [Adapter source](../examples/library-checker/dominatortree.cpp)
 
 ### download-speed
 
@@ -126,6 +133,10 @@ Upstream Library Checker and local fixtures. [Persistent Unionfind](https://judg
 
 Upstream Library Checker and local fixtures. [Point Add Range Sum](https://judge.yosupo.jp/problem/point_add_range_sum) · [Adapter source](../examples/library-checker/point_add_range_sum.cpp)
 
+### point-add-rectangle-sum
+
+Upstream Library Checker and local fixtures. [Point Add Rectangle Sum](https://judge.yosupo.jp/problem/point_add_rectangle_sum) · [Adapter source](../examples/library-checker/point_add_rectangle_sum.cpp)
+
 ### point-set-range-composite
 
 Upstream Library Checker and local fixtures. [Point Set Range Composite](https://judge.yosupo.jp/problem/point_set_range_composite) · [Adapter source](../examples/library-checker/point_set_range_composite.cpp)
@@ -141,6 +152,10 @@ Local fixtures. [AOJ Range Add Query](https://judge.u-aizu.ac.jp/onlinejudge/des
 ### range-affine-range-sum
 
 Upstream Library Checker and local fixtures. [Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) · [Adapter source](../examples/library-checker/range_affine_range_sum.cpp)
+
+### range-reverse-range-sum
+
+Upstream Library Checker and local fixtures. [Range Reverse Range Sum](https://judge.yosupo.jp/problem/range_reverse_range_sum) · [Adapter source](../examples/library-checker/range_reverse_range_sum.cpp)
 
 ### road-reparation
 

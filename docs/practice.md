@@ -33,6 +33,9 @@ Use zero-based indices in library calls. Convert one-based judge input at the bo
 | Fold immutable ranges with an associative operation | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) combines two disjoint pieces in their original order. | [Library Checker Static Range Sum](verification.md#static-range-sum) |
 | Maintain a changing ordered set with ranks | [Splay tree](reference/data-structures/splay_tree.md) tracks subtree sizes to support rank and selection. | [Library Checker Ordered Set](verification.md#ordered-set) |
 | Fold a forest path as edges change | [Link-cut tree](reference/trees/link_cut_tree.md) exposes paths and supports linking and cutting. | [Library Checker Dynamic Tree Vertex Add Path Sum](verification.md#dynamic-tree-vertex-add-path-sum) |
+| Add weights to sparse points and query rectangles | [2D Fenwick tree](reference/data-structures/fenwick_tree_2d.md) compresses each bucket using the update sites. | [Library Checker Point Add Rectangle Sum](verification.md#point-add-rectangle-sum) |
+| Edit and reverse parts of a sequence | [Implicit treap](reference/data-structures/implicit_treap.md) uses subtree sizes to isolate ranges. | [Library Checker Range Reverse Range Sum](verification.md#range-reverse-range-sum) |
+| Find the vertices every route from a source must pass through | [Dominator tree](reference/graphs/dominator_tree.md) computes each reachable vertex’s immediate dominator. | [Library Checker Dominator Tree](verification.md#dominatortree) |
 
 ## Affine updates and range sums
 

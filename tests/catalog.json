@@ -33,6 +33,28 @@
         "point_add_range_sum"
       ]
     },
+    "data-structures/fenwick_tree_2d.hpp": {
+      "tests": {
+        "fenwick_treap_dominators.cpp": [
+          "test_fenwick_tree_2d",
+          "test_fenwick_tree_2d_at_scale"
+        ]
+      },
+      "submissions": [
+        "point_add_rectangle_sum"
+      ]
+    },
+    "data-structures/implicit_treap.hpp": {
+      "tests": {
+        "fenwick_treap_dominators.cpp": [
+          "test_implicit_treap",
+          "test_implicit_treap_at_scale"
+        ]
+      },
+      "submissions": [
+        "range_reverse_range_sum"
+      ]
+    },
     "data-structures/lazy_segment_tree.hpp": {
       "tests": {
         "lazy_and_convolution.cpp": [
@@ -149,6 +171,17 @@
       "submissions": [
         "biconnected_components",
         "two_edge_connected_components"
+      ]
+    },
+    "graphs/dominator_tree.hpp": {
+      "tests": {
+        "fenwick_treap_dominators.cpp": [
+          "test_dominator_tree",
+          "test_dominator_tree_at_scale"
+        ]
+      },
+      "submissions": [
+        "dominatortree"
       ]
     },
     "graphs/flow_network.hpp": {
@@ -383,6 +416,10 @@
       "title": "CSES Course Schedule",
       "url": "https://cses.fi/problemset/task/1679/"
     },
+    "dominatortree": {
+      "title": "Dominator Tree",
+      "upstream": "graph/dominatortree"
+    },
     "download_speed": {
       "title": "CSES Download Speed",
       "url": "https://cses.fi/problemset/task/1694/"
@@ -439,6 +476,10 @@
       "title": "Point Add Range Sum",
       "upstream": "data_structure/point_add_range_sum"
     },
+    "point_add_rectangle_sum": {
+      "title": "Point Add Rectangle Sum",
+      "upstream": "data_structure/point_add_rectangle_sum"
+    },
     "point_set_range_composite": {
       "title": "Point Set Range Composite",
       "upstream": "data_structure/point_set_range_composite"
@@ -454,6 +495,10 @@
     "range_affine_range_sum": {
       "title": "Range Affine Range Sum",
       "upstream": "data_structure/range_affine_range_sum"
+    },
+    "range_reverse_range_sum": {
+      "title": "Range Reverse Range Sum",
+      "upstream": "data_structure/range_reverse_range_sum"
     },
     "road_reparation": {
       "title": "CSES Road Reparation",
