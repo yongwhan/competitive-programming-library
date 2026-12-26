@@ -1,4 +1,7 @@
+convolution/convolution_mod
+convolution/convolution_mod_1000000007
 data_structure/point_add_range_sum
+data_structure/range_affine_range_sum
 data_structure/staticrmq
 data_structure/unionfind
 graph/biconnected_components

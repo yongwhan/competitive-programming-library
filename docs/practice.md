@@ -6,6 +6,8 @@ Use zero-based indices in library calls. Convert one-based judge input at the bo
 | --- | --- | --- |
 | Connect vertices as edges arrive | [DisjointSet](../include/data-structures/disjoint_set.hpp) and the [Unionfind adapter](../examples/library-checker/unionfind.cpp) | [Library Checker Unionfind](https://judge.yosupo.jp/problem/unionfind) |
 | Temporarily merge components and undo merges | [RollbackDisjointSet](../include/data-structures/rollback_disjoint_set.hpp). Save a snapshot before adding temporary edges and roll back to it when leaving that branch. | [Library Checker Persistent Unionfind](https://judge.yosupo.jp/problem/persistent_unionfind) can be solved offline by traversing the version tree |
+| Apply affine updates and query range aggregates | [LazySegmentTree](../include/data-structures/lazy_segment_tree.hpp), the [worked example](#affine-updates-and-range-sums), and [affine-sum adapter](../examples/library-checker/range_affine_range_sum.cpp) | [Library Checker Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) |
+| Multiply polynomials modulo an integer | [convolve_mod](../include/numerical-algorithms/modular_convolution.hpp), the [dice example](#exact-modular-convolution), and adapters for [998244353](../examples/library-checker/convolution_mod.cpp) and [1000000007](../examples/library-checker/convolution_mod_1000000007.cpp) | [Library Checker Convolution](https://judge.yosupo.jp/problem/convolution_mod), [Convolution mod 1,000,000,007](https://judge.yosupo.jp/problem/convolution_mod_1000000007) |
 | Query an immutable range minimum | [SparseTable](../include/data-structures/sparse_table.hpp) with minimum as the combiner, as in the [Static RMQ adapter](../examples/library-checker/staticrmq.cpp) | [Library Checker Static RMQ](https://judge.yosupo.jp/problem/staticrmq) |
 | Add to an interval and query its sum | [RangeAddSum](../include/data-structures/range_add_sum.hpp). Use the same half-open interval for an update and its corresponding query. | [CSES Range Updates and Sums](https://cses.fi/problemset/task/1735/) adds range assignment as a follow-on exercise |
 | Find the best order for prerequisites | [Topological order](../include/graphs/unweighted_graph.hpp) | [CSES Course Schedule](https://cses.fi/problemset/task/1679/) |
@@ -22,6 +24,30 @@ Use zero-based indices in library calls. Convert one-based judge input at the bo
 | Choose a Boolean assignment under pairwise clauses | [TwoSat](../include/graphs/two_sat.hpp), the [scheduling walkthrough](#2-sat-schedule), and the [DIMACS adapter](../examples/library-checker/two_sat.cpp) | [Library Checker 2 Sat](https://judge.yosupo.jp/problem/two_sat) |
 | Route required supply at minimum cost | [MinCostFlow](../include/graphs/min_cost_flow.hpp), the [shipping walkthrough](#minimum-cost-shipping), and the [minimum-cost b-flow adapter](../examples/library-checker/min_cost_b_flow.cpp) | [Library Checker Minimum Cost b-flow](https://judge.yosupo.jp/problem/min_cost_b_flow) |
 | Find a max flow or extract a cut | [FlowNetwork](../include/graphs/flow_network.hpp). With unit capacities, see the [matching example](../examples/bipartite_matching.cpp). | [CSES Download Speed](https://cses.fi/problemset/task/1694/), then [Police Chase](https://cses.fi/problemset/task/1695/) |
+
+## Affine updates and range sums
+
+Start with `[1, 2, 3, 4]`. Apply `2x + 1` on `[0, 3)` to get `[3, 5, 7, 4]`. Assign 8 on `[1, 4)` by applying `0x + 8`. The resulting array is `[3, 8, 8, 8]` and the sum on `[1, 3)` is 16.
+
+Represent an update as `(a, b)`, meaning `a*x + b`. On a segment of length `k`, it turns a sum `S` into `a*S + b*k`. If the older action is `(a, b)` and the newer action is `(c, d)`, their composition is `(c*a, c*b + d)`. That order makes a newer assignment replace the earlier value.
+
+The example then replaces index zero with 5 and prints a total of 29. The judge adapter uses the same three callbacks with arithmetic modulo 998244353.
+
+```sh
+c++ -std=c++17 -Iinclude examples/lazy_segment_tree_affine.cpp -o /tmp/cp-lazy
+/tmp/cp-lazy
+```
+
+## Exact modular convolution
+
+Represent a die with faces 1, 2, and 3 by `[0, 1, 1, 1]`. Multiplying this polynomial by itself counts the ordered outcomes of two rolls. The coefficients at indices 2 through 6 are `1, 2, 3, 2, 1`. Pass the modulus as a third argument to `convolve_mod`; the example uses 1,000,000,007.
+
+For large products, the implementation uses a number-theoretic transform under friendly primes. With other moduli it combines three residue vectors using the Chinese remainder theorem. The length and coefficient limits ensure those residues determine each integer coefficient before reduction to the requested modulus. [Convolution reference](https://cp-algorithms.com/algebra/fft.html#multiplication-with-arbitrary-modulus)
+
+```sh
+c++ -std=c++17 -Iinclude examples/modular_convolution_dice.cpp -o /tmp/cp-dice
+/tmp/cp-dice
+```
 
 ## 2-SAT schedule
 
