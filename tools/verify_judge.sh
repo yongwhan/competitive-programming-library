@@ -23,7 +23,13 @@ while IFS= read -r problem; do
   "$compiler" -O2 -std=c++17 "$build/submission.cpp" -o "$build/submission"
 
   # The upstream runner generates hashed inputs, reference answers, and the checker.
-  if ! (cd "$upstream" && CXX="$compiler" python3 generate.py "$problem/info.toml") > "$build/generate.log" 2>&1; then
+  if ! (
+    # Match the upstream Linux runner's stack allowance for recursive reference solutions.
+    if [[ "$(uname -s)" == Linux ]]; then
+      ulimit -s "$(ulimit -Hs)" || exit 1
+    fi
+    cd "$upstream" && CXX="$compiler" python3 generate.py "$problem/info.toml"
+  ) > "$build/generate.log" 2>&1; then
     cat "$build/generate.log" >&2
     exit 1
   fi
