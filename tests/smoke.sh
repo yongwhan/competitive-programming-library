@@ -13,4 +13,8 @@ printf 'NO\nYES\nNO\n' | diff -u - "$build_dir/actual"
 "$build_dir/kmp" > "$build_dir/actual"
 printf 'Match: 0\nMatch: 3\nMatch: 6\nMatch: 9\n' | diff -u - "$build_dir/actual"
 
-echo 'Disjoint-set and KMP smoke tests passed.'
+"${CXX:-g++}" -std=c++17 -Wall -Wextra -Werror -I"$root/include" \
+  "$root/tests/data_structures.cpp" -o "$build_dir/data-structures"
+"$build_dir/data-structures"
+
+echo 'Reusable data structures, disjoint-set demo, and KMP smoke tests passed.'
