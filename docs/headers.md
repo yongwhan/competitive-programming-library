@@ -17,6 +17,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Generic lazy segment tree](reference/data-structures/lazy_segment_tree.md) | O(n) build and space, O(log(n + 1)) range update, ordered range fold, and point replacement for constant-time operations |
 | Data structures | [Range add and sum](reference/data-structures/range_add_sum.md) | O(n) build and space, O(log n) update and query |
 | Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
+| Data structures | [Discrete Li Chao tree](reference/data-structures/li_chao_tree.md) | O(log(M+1)) line insertion and min query, O(log²(M+1)) segment insertion for M query coordinates |
 | Graphs | [BFS, topological sort, SCC](reference/graphs/unweighted_graph.md) | O(V + E) time for each, O(V + E) additional space for SCC, O(V) for the other two |
 | Graphs | [Dominator tree](reference/graphs/dominator_tree.md) | O((V + E) log(V+1)) time and O(V + E) space for immediate dominators |
 | Graphs | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | O(V + Q + I log(Q+1) log(V+1)) for I edge lifetimes over Q times, plus callback work |
@@ -45,6 +46,9 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Closed segment intersection](reference/geometry/segment_intersection.md) | O(1) with exact integer predicates |
 | Geometry | [Polygon area and point location](reference/geometry/polygon.md) | O(n) time and O(1) extra space |
 | Geometry | [Closest pair](reference/geometry/closest_pair.md) | O(n log(n+1)) time and O(n) extra space |
+| Geometry | [Rectangle union](reference/geometry/rectangle_union.md) | O(n log(n+1)) sweep for area and perimeter |
+| Geometry | [Orthogonal intersections](reference/geometry/orthogonal_intersections.md) | O(n log(n+1)) count over n axis-aligned segments |
+| Geometry | [Static rectangle sums](reference/geometry/static_rectangle_sum.md) | O((P+Q) log(P+Q+1)) for P points and Q queries |
 | Mathematics | [Bounded prime and divisor queries](reference/mathematics/prime_sieve.md) | O(L) time and space through L, O(1) primality and O(log(n+1)) divisor count |
 | Mathematics | [Binomial coefficients modulo a prime](reference/mathematics/prime_binomial.md) | O(L + log p) build through L, one step per base-p query digit |
 | Dynamic programming | [Longest common subsequence length](reference/dynamic-programming/longest_common_subsequence.md) | O(nm) time and O(min(n, m)) extra space |
@@ -52,6 +56,9 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Dynamic programming | [Levenshtein edit distance](reference/dynamic-programming/edit_distance.md) | O(nm + n + m) time and O(min(n,m) + 1) extra space |
 | Dynamic programming | [0/1 knapsack and minimum coins](reference/dynamic-programming/knapsack.md) | O(n(C+1)) time and O(C+1) space for n items or denominations and capacity C |
 | Dynamic programming | [Hamiltonian path counts](reference/dynamic-programming/hamiltonian_paths.md) | O(2^k(k+E) + V) time for k intermediate vertices |
+| Dynamic programming | [Divide-and-conquer partition DP](reference/dynamic-programming/divide_conquer_dp.md) | O(k n log(n+1)) time, O(n) space for k nonempty groups and monotone optimal splits |
+| Dynamic programming | [Knuth interval optimization](reference/dynamic-programming/knuth_optimization.md) | O(n²) time and space for interval costs with Knuth split bounds |
+| Dynamic programming | [Convex min-plus convolution](reference/dynamic-programming/min_plus_convolution.md) | O((n+m) log(n+m+1)) for a discrete convex operand |
 | Numerical algorithms | [Exact modular convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 | Numerical algorithms | [FFT convolution](reference/numerical-algorithms/convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 

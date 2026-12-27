@@ -51,4 +51,21 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Maximize value with single-use items or minimize coins of an exact sum | [Knapsack and minimum coins](reference/dynamic-programming/knapsack.md) | Single-use updates go down the capacities. Reusable coin updates go up the sums. |
 | Count routes visiting every vertex exactly once | [Hamiltonian path counts](reference/dynamic-programming/hamiltonian_paths.md) | Time and memory grow exponentially with the number of intermediate vertices. |
 
+## Sweep lines
+
+| Operations | Choose | Check before coding |
+| --- | --- | --- |
+| Count crossing pairs of horizontal and vertical segments | [Orthogonal intersections](reference/geometry/orthogonal_intersections.md) | Starts precede queries, which precede ends at a shared x. |
+| Measure area or outer and hole boundaries of rectangle unions | [Rectangle union](reference/geometry/rectangle_union.md) | Sort starts before ends at a shared x to cancel internal seams. |
+| Sum fixed point weights over many rectangles | [Static rectangle sums](reference/geometry/static_rectangle_sum.md) | Both dimensions are half-open. For updates, use a [2D Fenwick tree](reference/data-structures/fenwick_tree_2d.md). |
+
+## Advanced DP transitions
+
+| Recurrence | Choose | Verify first |
+| --- | --- | --- |
+| Split a prefix into exactly k contiguous groups | [Divide-and-conquer partition DP](reference/dynamic-programming/divide_conquer_dp.md) | Prove nondecreasing leftmost split positions within each layer. |
+| Repeatedly split intervals, paying one cost per parent | [Knuth optimization](reference/dynamic-programming/knuth_optimization.md) | Prove the two neighboring optimum bounds and budget a quadratic table. |
+| Minimize an affine score over prior states | [Li Chao tree](reference/data-structures/li_chao_tree.md) | Register query coordinates up front and bound products as well as final values. |
+| Combine two cost sequences over every split of an index | [Convex min-plus convolution](reference/dynamic-programming/min_plus_convolution.md) | Put the discrete convex operand first. |
+
 [Full header index](headers.md) · [Practice tracks](practice-tracks.md) · [Submission catalog](verification.md)
