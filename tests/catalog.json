@@ -1110,6 +1110,26 @@
       "submissions": [
         "aoj_convex_polygon_clipping"
       ]
+    },
+    "geometry/polygon_union_area.hpp": {
+      "tests": {
+        "polygon_union_and_half_plane.cpp": [
+          "test_polygon_union_area"
+        ]
+      },
+      "submissions": [
+        "abstract_art"
+      ]
+    },
+    "geometry/half_plane_intersection.hpp": {
+      "tests": {
+        "polygon_union_and_half_plane.cpp": [
+          "test_half_plane_intersection"
+        ]
+      },
+      "submissions": [
+        "aoj_most_distant_point"
+      ]
     }
   },
   "submissions": {
@@ -1656,6 +1676,16 @@
     "aoj_convex_polygon_clipping": {
       "title": "Convex Cut",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_4_C",
+      "contest_data": true
+    },
+    "abstract_art": {
+      "title": "Abstract Art",
+      "url": "https://open.kattis.com/problems/abstractart",
+      "contest_data": true
+    },
+    "aoj_most_distant_point": {
+      "title": "The Most Distant Point from the Sea",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/1283",
       "contest_data": true
     }
   }

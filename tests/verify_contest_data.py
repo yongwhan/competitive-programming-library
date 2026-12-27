@@ -31,6 +31,12 @@ CHEESE = (
     "bfad944ea3cd08af8eab50d2e75b8e615c7f46e2bdd29613b2cf323d55978e0a",
 )
 
+ABSTRACT_ART = (
+    "abstractart.zip",
+    "https://icpc-ecna.ysu.edu/PastResults/2017/abstractart.zip",
+    "80ed588b6b50014ec807ef1b7e920930212470bb5f6659fda488e92da2ef1811",
+)
+
 
 def archive(cache, spec):
     name, url, expected = spec
@@ -59,11 +65,11 @@ def road_files(path):
                     yield name, stream.read()
 
 
-def cheese_files(path):
+def zip_judge_files(path, problem):
     with ZipFile(path) as data:
         for item in data.namelist():
             name = PurePosixPath(item)
-            if name.parts[:2] == ("cheeseifyouplease", "data") and name.suffix in (".in", ".ans"):
+            if name.parts[:2] == (problem, "data") and name.suffix in (".in", ".ans"):
                 yield name, data.read(item)
 
 
@@ -184,7 +190,7 @@ def verify(name, files, expected_count, temporary, tolerance=0, relative=0, labe
     count = len(inputs)
     if name == "omnicircumnavigation":
         count = sum(int(content.split(None, 1)[0]) for content in inputs.values())
-    if name == "aoj_spherical_distance":
+    if name in ("aoj_spherical_distance", "aoj_most_distant_point"):
         count = sum(len(content.split()) for path, content in files.items() if path.suffix == ".ans")
     print(f"{name}: {count} {label} passed", flush=True)
 
@@ -199,11 +205,15 @@ def main():
         (temporary / "printed.hpp").write_text(render_source(read_profile(PROFILE)), encoding="utf-8")
         verify("omnicircumnavigation", omnicircumnavigation_files(args.cache), 2, temporary)
         verify("road_times", dict(road_files(archive(args.cache, ROAD))), 54, temporary, 1e-6, 1e-6)
-        verify("cheese_if_you_please", dict(cheese_files(archive(args.cache, CHEESE))), 32, temporary, 0.001)
+        verify("cheese_if_you_please", dict(zip_judge_files(archive(args.cache, CHEESE), "cheeseifyouplease")), 32, temporary, 0.001)
         verify("polycut_total_volume", polycut_total_volume_files(args.cache), 13, temporary)
         verify("codeforces_polygon_balance", polygon_balance_files(), 60, temporary,
                1e-4, 1e-4, label="published CodeContests cases")
+        verify("abstract_art", dict(zip_judge_files(archive(args.cache, ABSTRACT_ART), "abstractart")),
+               22, temporary, 1e-6, 1e-6)
         for name, problem, count, digest, tolerance in (
+            ("aoj_most_distant_point", "1283", 1,
+             "ccc06a3d4ca63e17e2e4c225a278e3336f0d6e878a78a99a1694a3202f74a184", 1e-5),
             ("aoj_spherical_distance", "0177", 1,
              "6791e4eda89291dad0f0571bb83e6c78029717c5d4abc6a6a79493cc8320748c", 0),
             ("aoj_convex_polygon_queries", "CGL_3_C", 20,
