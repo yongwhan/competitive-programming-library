@@ -37,4 +37,5 @@ int main() {
 
 - Meldable heaps process each edge at most once after insertion. Heap melds and component lookups give `O((n+m) log(n+m+1))` time and `O(n+m)` space.
 - An isolated root is valid on a one-vertex graph. On larger graphs, handle an empty result before accessing the chosen edges.
-- Use signed weights whose reduced costs and accumulated heap offsets fit in signed 64 bits. Preserve original edge indices if parallel edges matter. [Library Checker adapter](../../../examples/library-checker/directedmst.cpp)
+- Use signed weights whose reduced costs and accumulated heap offsets fit in signed 64 bits. Preserve original edge indices if parallel edges matter.
+- The booklet variant stores internal IDs in `int`. Use it when twice the vertex count and the edge count both fit. [Library Checker adapter](../../../examples/library-checker/directedmst.cpp)

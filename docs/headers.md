@@ -72,6 +72,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Dynamic programming | [Convex min-plus convolution](reference/dynamic-programming/min_plus_convolution.md) | O((n+m) log(n+m+1)) for a discrete convex operand |
 | Numerical algorithms | [Exact modular convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 | Numerical algorithms | [Formal power series inverse](reference/numerical-algorithms/formal_power_series.md) | O(n log(n+1)) for n coefficients modulo 998244353 |
+| Numerical algorithms | [Linear recurrences](reference/numerical-algorithms/linear_recurrence.md) | O(N²) inference and O(d log(d+1) log(k+1)) term evaluation modulo 998244353 |
 | Numerical algorithms | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | O(n log(n+1)) time over n masks for AND, OR, or XOR |
 | Numerical algorithms | [FFT convolution](reference/numerical-algorithms/convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 

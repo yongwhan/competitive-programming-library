@@ -885,6 +885,18 @@
         "distinct palindromes",
         "online distinct palindrome count"
       ]
+    },
+    "numerical-algorithms/linear_recurrence.hpp": {
+      "tests": {
+        "linear_recurrence.cpp": [
+          "test_linear_recurrence",
+          "test_linear_recurrence_against_dp"
+        ]
+      },
+      "submissions": [
+        "find_linear_recurrence",
+        "kth_term_of_linearly_recurrent_sequence"
+      ]
     }
   },
   "submissions": {
@@ -1299,6 +1311,14 @@
     "dynamic_tree_vertex_set_path_composite": {
       "title": "Dynamic Tree Vertex Set Path Composite",
       "upstream": "tree/dynamic_tree_vertex_set_path_composite"
+    },
+    "find_linear_recurrence": {
+      "title": "Find Linear Recurrence",
+      "upstream": "other/find_linear_recurrence"
+    },
+    "kth_term_of_linearly_recurrent_sequence": {
+      "title": "Kth Term of Linearly Recurrent Sequence",
+      "upstream": "other/kth_term_of_linearly_recurrent_sequence"
     }
   }
 }

@@ -91,6 +91,13 @@
     "zero_one_bfs",
     "minimum_spanning_forest",
     {
+      "header": "directed_arborescence",
+      "judges": [
+        "directedmst"
+      ],
+      "note": "Rooted directed MST. O((V+E) log(V+E+1)). Edge IDs and 2V fit int; reduced costs fit int64."
+    },
+    {
       "header": "two_sat",
       "judges": [
         "two_sat"
@@ -247,6 +254,15 @@
         "convolution_mod"
       ],
       "note": "Only modulus 998244353. Output length at most 2^23; O(n log n) time."
+    },
+    {
+      "header": "linear_recurrence",
+      "source": "maintained",
+      "judges": [
+        "find_linear_recurrence",
+        "kth_term_of_linearly_recurrent_sequence"
+      ],
+      "note": "Mod 998244353. Infer coefficients in O(N^2); evaluate term k in O(d log(d+1) log(k+1))."
     },
     "formal_power_series",
     {
