@@ -1070,6 +1070,26 @@
       "submissions": [
         "aoj_circumcircle"
       ]
+    },
+    "geometry/triangle_incircle.hpp": {
+      "tests": {
+        "incircle_and_circle_overlap.cpp": [
+          "test_triangle_incircle"
+        ]
+      },
+      "submissions": [
+        "aoj_triangle_incircle"
+      ]
+    },
+    "geometry/circle_overlap_area.hpp": {
+      "tests": {
+        "incircle_and_circle_overlap.cpp": [
+          "test_circle_overlap_area"
+        ]
+      },
+      "submissions": [
+        "aoj_circle_overlap_area"
+      ]
     }
   },
   "submissions": {
@@ -1596,6 +1616,16 @@
     "aoj_circumcircle": {
       "title": "Circumscribed Circle of a Triangle",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_C",
+      "contest_data": true
+    },
+    "aoj_triangle_incircle": {
+      "title": "Incircle of a Triangle",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_B",
+      "contest_data": true
+    },
+    "aoj_circle_overlap_area": {
+      "title": "Area of Intersection between Two Circles",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_I",
       "contest_data": true
     }
   }

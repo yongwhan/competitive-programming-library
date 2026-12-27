@@ -32,6 +32,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`dynamic-programming/longest_increasing_subsequence.hpp`](../include/dynamic-programming/longest_increasing_subsequence.hpp) · [Guide](reference/dynamic-programming/longest_increasing_subsequence.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`longest_increasing_subsequence`](#longest-increasing-subsequence) |
 | [`dynamic-programming/min_plus_convolution.hpp`](../include/dynamic-programming/min_plus_convolution.hpp) · [Guide](reference/dynamic-programming/min_plus_convolution.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_min_plus_convolution`) | [`min_plus_convolution_convex_arbitrary`](#min-plus-convolution-convex-arbitrary) |
 | [`geometry/circle_intersection.hpp`](../include/geometry/circle_intersection.hpp) · [Guide](reference/geometry/circle_intersection.md) | [geometry_intersections.cpp](../tests/geometry_intersections.cpp) (`test_circle_intersections`) | [`aoj_circle_intersection`](#aoj-circle-intersection) |
+| [`geometry/circle_overlap_area.hpp`](../include/geometry/circle_overlap_area.hpp) · [Guide](reference/geometry/circle_overlap_area.md) | [incircle_and_circle_overlap.cpp](../tests/incircle_and_circle_overlap.cpp) (`test_circle_overlap_area`) | [`aoj_circle_overlap_area`](#aoj-circle-overlap-area) |
 | [`geometry/circle_polygon_area.hpp`](../include/geometry/circle_polygon_area.hpp) · [Guide](reference/geometry/circle_polygon_area.md) | [circle_tangents_and_polygon_area.cpp](../tests/circle_tangents_and_polygon_area.cpp) (`test_circle_polygon_area`) | [`aoj_circle_polygon_area`](#aoj-circle-polygon-area) |
 | [`geometry/circle_tangents.hpp`](../include/geometry/circle_tangents.hpp) · [Guide](reference/geometry/circle_tangents.md) | [circle_tangents_and_polygon_area.cpp](../tests/circle_tangents_and_polygon_area.cpp) (`test_circle_tangents`) | [`aoj_common_circle_tangents`](#aoj-common-circle-tangents), [`aoj_point_circle_tangents`](#aoj-point-circle-tangents) |
 | [`geometry/circumcircle.hpp`](../include/geometry/circumcircle.hpp) · [Guide](reference/geometry/circumcircle.md) | [circle_line_and_circumcircle.cpp](../tests/circle_line_and_circumcircle.cpp) (`test_circumcircle`) | [`aoj_circumcircle`](#aoj-circumcircle) |
@@ -51,6 +52,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/segment_intersection.hpp`](../include/geometry/segment_intersection.hpp) · [Guide](reference/geometry/segment_intersection.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_segment_intersection`) | [`cses_segment_intersection`](#cses-segment-intersection) |
 | [`geometry/spherical_distance.hpp`](../include/geometry/spherical_distance.hpp) · [Guide](reference/geometry/spherical_distance.md) | [geometry_3d_measurements.cpp](../tests/geometry_3d_measurements.cpp) (`test_spherical_distance`) | [`aoj_spherical_distance`](#aoj-spherical-distance) |
 | [`geometry/static_rectangle_sum.hpp`](../include/geometry/static_rectangle_sum.hpp) · [Guide](reference/geometry/static_rectangle_sum.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_static_rectangle_sum`) | [`rectangle_sum`](#rectangle-sum) |
+| [`geometry/triangle_incircle.hpp`](../include/geometry/triangle_incircle.hpp) · [Guide](reference/geometry/triangle_incircle.md) | [incircle_and_circle_overlap.cpp](../tests/incircle_and_circle_overlap.cpp) (`test_triangle_incircle`) | [`aoj_triangle_incircle`](#aoj-triangle-incircle) |
 | [`graphs/bellman_ford.hpp`](../include/graphs/bellman_ford.hpp) · [Guide](reference/graphs/bellman_ford.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bellman_ford`, `test_bellman_ford_at_scale`) | [`shortest_path_negative_edges`](#shortest-path-negative-edges) |
 | [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) · [Guide](reference/graphs/biconnectivity.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
 | [`graphs/blossom_matching.hpp`](../include/graphs/blossom_matching.hpp) · [Guide](reference/graphs/blossom_matching.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_blossom_matching`, `test_blossom_matching_at_scale`) | [`general_matching`](#general-matching) |
@@ -106,6 +108,10 @@ Upstream Library Checker and local fixtures. [Aho Corasick](https://judge.yosupo
 
 Published judge data and local fixtures. [Cross Points of Circles](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_E) · [Adapter source](../examples/judges/aoj_circle_intersection.cpp)
 
+### aoj-circle-overlap-area
+
+Published judge data and local fixtures. [Area of Intersection between Two Circles](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_I) · [Adapter source](../examples/judges/aoj_circle_overlap_area.cpp)
+
 ### aoj-circle-polygon-area
 
 Published judge data and local fixtures. [Intersection of a Circle and a Polygon](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_H) · [Adapter source](../examples/judges/aoj_circle_polygon_area.cpp)
@@ -137,6 +143,10 @@ Published judge data and local fixtures. [Tangent to a Circle](https://onlinejud
 ### aoj-spherical-distance
 
 Published judge data and local fixtures. [Surface Distance](https://onlinejudge.u-aizu.ac.jp/problems/0177) · [Adapter source](../examples/judges/aoj_spherical_distance.cpp)
+
+### aoj-triangle-incircle
+
+Published judge data and local fixtures. [Incircle of a Triangle](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_B) · [Adapter source](../examples/judges/aoj_triangle_incircle.cpp)
 
 ### area-of-union-of-rectangles
 

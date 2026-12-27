@@ -14,7 +14,7 @@ from codebook import TOPICS
 
 MAX_PAGES = 25
 MARGIN = 18
-GUTTER = 8
+GUTTER = 4
 LINE_HEIGHT = 8.7
 BLANK_HEIGHT = 0.7
 BLOCK_GAP = 3
@@ -307,7 +307,7 @@ def render(output, paper, entries):
                 needs = ", ".join(titles[path] for path in entry.dependencies)
                 note = f"{note.rstrip('.')}. Requires {needs}."
             notes = wrap(note, column_width, "Helvetica", 7.5)
-            article = Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 4)
+            article = Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 3)
             rows = [code_rows(line, code_width, tight) for line in entry.lines]
             if any(row_height(parts) > capacity - max(article.height, CONTINUATION_HEIGHT) for parts in rows):
                 raise ValueError(f"{entry.path}: a source line cannot fit in one column")
@@ -339,10 +339,13 @@ def render(output, paper, entries):
         if 1 + len(pages) <= MAX_PAGES:
             break
     if 1 + len(pages) > MAX_PAGES:
-        protected = matching | {"geometry/delaunay.hpp", "geometry/convex_hull_3d.hpp"}
-        compact = mixed_pages({count: prepare(entries, count, tight=True) for count in (3, 4)}, capacity, protected)
-        if compact:
-            pages = compact
+        compact_layouts = {count: prepare(entries, count, tight=True) for count in (3, 4)}
+        protected = matching | {"geometry/convex_hull_3d.hpp"}
+        for preferred in (protected | {"geometry/delaunay.hpp"}, protected):
+            compact = mixed_pages(compact_layouts, capacity, preferred)
+            if compact:
+                pages = compact
+                break
     total = 1 + len(pages)
     if total > MAX_PAGES:
         raise ValueError(f"profile needs {total} pages including the index, budget is {MAX_PAGES}")
