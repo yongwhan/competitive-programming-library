@@ -20,3 +20,13 @@ python3 tools/contest.py check static_range_frequency --output /tmp/submit.cpp
 The tool bundles the chosen adapter, builds it with C++17 and release flags, runs its checked-in fixtures, and writes the standalone source once every fixture passes. Use `--source main.cpp` to check your own solution against the same fixtures. Use `--timeout 20` to change the time allowance per fixture from the default of ten seconds.
 
 Fixture comparison is exact. For problems with multiple valid outputs, use the judge’s checker for semantic validation. CI runs pinned Library Checker cases for the submissions marked **Upstream**. [Verification and submission catalog](verification.md)
+
+## Verify with a judge checker
+
+Use the Library Checker checkout and prerequisites from the [practice guide](practice.md) for submissions marked **Upstream**.
+
+```sh
+python3 tools/contest.py judge bipartitematching --upstream /path/to/library-checker-problems --source main.cpp
+```
+
+This bundles your source, generates the upstream cases, and passes your output and the reference answer to the judge checker. The checker can accept any valid output. Custom programs have a ten-second limit per case. Omit `--source` to run the included adapter.
