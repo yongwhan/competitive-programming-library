@@ -6,8 +6,8 @@
 #include "geometry/circle_intersection.hpp"
 
 namespace cp {
-inline CircleIntersection intersect_line_circle(Circle c, CirclePoint a,
-                                               CirclePoint b, long double eps = 1e-12L) {
+inline CircleIntersection intersect_line_circle(
+    Circle c, CirclePoint a, CirclePoint b, long double eps = 1e-12L) {
     const auto dx = b.x-a.x, dy = b.y-a.y;
     const auto len = std::hypot(dx,dy);
     if (!len) return {0,{}};
