@@ -92,16 +92,17 @@ jobs:
           mkdir -p print
           for paper in a4 letter; do
             path="print/icpc-reference-$paper.pdf"
-            /usr/bin/python3 "$RUNNER_TEMP/print-source/tools/icpc_reference.py" "$path" --paper "$paper"
-            pages="$(pdfinfo "$path" | awk '/^Pages:/ {print $2}')"
-            test "$pages" -le 25
-            pdftotext -f 1 -l 1 "$path" "$RUNNER_TEMP/index.txt"
-            grep -F 'Algorithm index' "$RUNNER_TEMP/index.txt"
+            /usr/bin/python3 "$RUNNER_TEMP/print-source/tools/icpc_reference.py" "$path" --paper "$paper" \
+              --source-output "$RUNNER_TEMP/icpc-$paper.hpp"
           done
+          cmp "$RUNNER_TEMP/icpc-a4.hpp" "$RUNNER_TEMP/icpc-letter.hpp"
+          cp "$RUNNER_TEMP/icpc-a4.hpp" print/icpc-source.hpp
+          python3 "$RUNNER_TEMP/print-source/tests/check_printed_source.py" print/icpc-source.hpp \
+            --pdf print/icpc-reference-a4.pdf --pdf print/icpc-reference-letter.pdf
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: icpc-reference
-          path: print/*.pdf
+          path: print/
           if-no-files-found: error
 
   library-checker:

@@ -4,17 +4,19 @@ From an extracted release or checkout of Competitive Programming Library.
 
 ## Compact ICPC booklet
 
-Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). It contains A4 and US Letter landscape editions with 27 complete headers and an index in 25 total pages. PDF links and bookmarks jump to each implementation. The same index gives page numbers on paper.
+Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). It includes A4 and US Letter landscape editions with 35 complete implementations and an index in 25 total pages. PDF links and bookmarks jump to each implementation. The same index gives page numbers on paper.
 
 To build locally, install ReportLab in a Python environment and run:
 
 ```sh
 python3 -m pip install reportlab
-python3 tools/icpc_reference.py /tmp/icpc-a4.pdf
+python3 tools/icpc_reference.py /tmp/icpc-a4.pdf --source-output /tmp/icpc-source.hpp
 python3 tools/icpc_reference.py /tmp/icpc-letter.pdf --paper letter
 ```
 
-The generator includes every source line, compacts blank lines, and marks soft wraps in the gutter. File paths and quoted includes identify dependencies. Copy [the profile](icpc-profile.json) and pass `--profile path/to/profile.json` to change the selection. The build checks dependency coverage and fails if the chosen profile exceeds 25 pages including the index. Check your contest's reference rules before printing.
+The index gives the shared C++ includes and opens `namespace cp`. Type that preamble, add named dependencies before an implementation that uses them, and close the namespace before `main`. The code keeps the same 7.6-point text and 8.7-point line spacing as v1.21.0. The gutter marks display wraps and gives line numbers from the original headers.
+
+The matching `icpc-source.hpp` contains the printed implementations with dependencies in compile order. CI compiles the exported code and runs one submission adapter per printed header through its local fixtures, preferring adapters backed by Library Checker. Copy [the profile](icpc-profile.json) and pass `--profile path/to/profile.json` to change the selection. The generator rejects missing dependencies and profiles over the 25-page limit, including the index.
 
 ## Searchable offline codebook
 
