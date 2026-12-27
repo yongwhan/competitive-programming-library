@@ -20,7 +20,7 @@ BLANK_HEIGHT = 1
 BLOCK_GAP = 5
 CODE_SIZE = 7.6
 CODE_GUTTER = 12
-CONTINUATION_HEIGHT = 12
+CONTINUATION_HEIGHT = 11
 PROFILE = ROOT / "docs/icpc-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
 GUARD = re.compile(r"#ifndef (CP_[A-Z0-9_]+)")
@@ -202,7 +202,7 @@ def packed_columns(articles, frames, capacity, cursor=(0, 0), limit=None):
         start = offset if a == first else 0
         heading = CONTINUATION_HEIGHT if start else article.height
         gap = BLOCK_GAP if columns[-1] else 0
-        intro = sum(row_height(rows) for rows in frames[a][start:start+3])
+        intro = sum(row_height(rows) for rows in frames[a][start:start+2])
         if columns[-1] and remaining < gap + heading + intro:
             if len(columns) == limit:
                 return columns, (a, start)
@@ -337,11 +337,7 @@ def render(output, paper, entries):
         if 1 + len(pages) <= MAX_PAGES:
             break
     if 1 + len(pages) > MAX_PAGES:
-        protected = matching | {
-            "mathematics/real_linear_system.hpp", "mathematics/simplex.hpp",
-            "geometry/convex_polygon_queries.hpp", "geometry/minimum_enclosing_circle.hpp",
-            "geometry/line_hull_intersection.hpp", "geometry/circle_intersection.hpp",
-        }
+        protected = matching | {"geometry/circle_tangents.hpp", "geometry/circle_polygon_area.hpp"}
         compact = mixed_pages({count: prepare(entries, count, tight=True) for count in (3, 4)}, capacity, protected)
         if compact:
             pages = compact

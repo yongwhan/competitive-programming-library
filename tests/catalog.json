@@ -989,6 +989,27 @@
       "submissions": [
         "aoj_circle_intersection"
       ]
+    },
+    "geometry/circle_tangents.hpp": {
+      "tests": {
+        "circle_tangents_and_polygon_area.cpp": [
+          "test_circle_tangents"
+        ]
+      },
+      "submissions": [
+        "aoj_common_circle_tangents",
+        "aoj_point_circle_tangents"
+      ]
+    },
+    "geometry/circle_polygon_area.hpp": {
+      "tests": {
+        "circle_tangents_and_polygon_area.cpp": [
+          "test_circle_polygon_area"
+        ]
+      },
+      "submissions": [
+        "aoj_circle_polygon_area"
+      ]
     }
   },
   "submissions": {
@@ -1471,6 +1492,21 @@
     "aoj_circle_intersection": {
       "title": "Cross Points of Circles",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_E",
+      "contest_data": true
+    },
+    "aoj_point_circle_tangents": {
+      "title": "Tangent to a Circle",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_F",
+      "contest_data": true
+    },
+    "aoj_common_circle_tangents": {
+      "title": "Common Tangent",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_G",
+      "contest_data": true
+    },
+    "aoj_circle_polygon_area": {
+      "title": "Intersection of a Circle and a Polygon",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_H",
       "contest_data": true
     }
   }

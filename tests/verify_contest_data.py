@@ -132,6 +132,12 @@ def main():
              "95d9630fb40a9c54bcedd746bd159b2d6a1aa1752d4c50d31ccb806ed83ac88a", 1e-5),
             ("aoj_circle_intersection", "CGL_7_E", 25,
              "fb6d1af142cd7074f6e1ff5df2deeb0a2f5cb094b0e766c0a32335fa76542c34", 1e-6),
+            ("aoj_point_circle_tangents", "CGL_7_F", 20,
+             "a771cc932e65b33689afab127b60e4698be2d128e6706a4a77211038d22c804d", 1e-5),
+            ("aoj_common_circle_tangents", "CGL_7_G", 40,
+             "c74e948637819e1ff660e253cabe49e78132019584bce563479426d3f5cffc10", 1e-5),
+            ("aoj_circle_polygon_area", "CGL_7_H", 32,
+             "5a9100d4d3217a3b3ad428af1625abd9b8a50855c4664ed63a3d4a3f13b771e9", 1e-5),
         ):
             verify(name, aoj_files(args.cache, problem, count, digest), count, temporary, tolerance)
 
