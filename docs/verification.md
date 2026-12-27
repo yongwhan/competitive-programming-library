@@ -21,9 +21,15 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/sparse_table.hpp`](../include/data-structures/sparse_table.hpp) · [Guide](reference/data-structures/sparse_table.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`staticrmq`](#staticrmq) |
 | [`data-structures/splay_tree.hpp`](../include/data-structures/splay_tree.hpp) · [Guide](reference/data-structures/splay_tree.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_splay_tree`, `test_splay_tree_at_scale`) | [`ordered_set`](#ordered-set) |
 | [`data-structures/wavelet_matrix.hpp`](../include/data-structures/wavelet_matrix.hpp) · [Guide](reference/data-structures/wavelet_matrix.md) | [static_order_and_dynamic_connectivity.cpp](../tests/static_order_and_dynamic_connectivity.cpp) (`test_wavelet_matrix`) | [`range_kth_smallest`](#range-kth-smallest), [`static_range_frequency`](#static-range-frequency) |
+| [`dynamic-programming/edit_distance.hpp`](../include/dynamic-programming/edit_distance.hpp) · [Guide](reference/dynamic-programming/edit_distance.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_edit_distance`) | [`cses_edit_distance`](#cses-edit-distance) |
+| [`dynamic-programming/hamiltonian_paths.hpp`](../include/dynamic-programming/hamiltonian_paths.hpp) · [Guide](reference/dynamic-programming/hamiltonian_paths.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_hamiltonian_paths`) | [`cses_hamiltonian_flights`](#cses-hamiltonian-flights) |
+| [`dynamic-programming/knapsack.hpp`](../include/dynamic-programming/knapsack.hpp) · [Guide](reference/dynamic-programming/knapsack.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_knapsack`) | [`cses_book_shop`](#cses-book-shop), [`cses_minimizing_coins`](#cses-minimizing-coins) |
 | [`dynamic-programming/longest_common_subsequence.hpp`](../include/dynamic-programming/longest_common_subsequence.hpp) · [Guide](reference/dynamic-programming/longest_common_subsequence.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_lcs`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_lcs_subsets`) | [`longest_common_subsequence`](#longest-common-subsequence) |
 | [`dynamic-programming/longest_increasing_subsequence.hpp`](../include/dynamic-programming/longest_increasing_subsequence.hpp) · [Guide](reference/dynamic-programming/longest_increasing_subsequence.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`longest_increasing_subsequence`](#longest-increasing-subsequence) |
+| [`geometry/closest_pair.hpp`](../include/geometry/closest_pair.hpp) · [Guide](reference/geometry/closest_pair.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_closest_pair`) | [`closest_pair`](#closest-pair) |
 | [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
+| [`geometry/polygon.hpp`](../include/geometry/polygon.hpp) · [Guide](reference/geometry/polygon.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_polygon`) | [`cses_point_in_polygon`](#cses-point-in-polygon), [`cses_polygon_area`](#cses-polygon-area) |
+| [`geometry/segment_intersection.hpp`](../include/geometry/segment_intersection.hpp) · [Guide](reference/geometry/segment_intersection.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_segment_intersection`) | [`cses_segment_intersection`](#cses-segment-intersection) |
 | [`graphs/bellman_ford.hpp`](../include/graphs/bellman_ford.hpp) · [Guide](reference/graphs/bellman_ford.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bellman_ford`, `test_bellman_ford_at_scale`) | [`shortest_path_negative_edges`](#shortest-path-negative-edges) |
 | [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) · [Guide](reference/graphs/biconnectivity.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
 | [`graphs/blossom_matching.hpp`](../include/graphs/blossom_matching.hpp) · [Guide](reference/graphs/blossom_matching.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_blossom_matching`, `test_blossom_matching_at_scale`) | [`general_matching`](#general-matching) |
@@ -41,6 +47,8 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/two_sat.hpp`](../include/graphs/two_sat.hpp) · [Guide](reference/graphs/two_sat.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_two_sat`, `test_deep_implications`) | [`two_sat`](#two-sat) |
 | [`graphs/unweighted_graph.hpp`](../include/graphs/unweighted_graph.hpp) · [Guide](reference/graphs/unweighted_graph.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`) | [`message_route`](#message-route), [`course_schedule`](#course-schedule), [`scc`](#scc) |
 | [`mathematics/binomial.hpp`](../include/mathematics/binomial.hpp) · [Guide](reference/mathematics/binomial.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_binomial`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_binomial_pascal`) | [`combinations`](#combinations) |
+| [`mathematics/prime_binomial.hpp`](../include/mathematics/prime_binomial.hpp) · [Guide](reference/mathematics/prime_binomial.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_binomial`) | [`binomial_coefficient_prime_mod`](#binomial-coefficient-prime-mod) |
+| [`mathematics/prime_sieve.hpp`](../include/mathematics/prime_sieve.hpp) · [Guide](reference/mathematics/prime_sieve.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_sieve`) | [`cses_counting_divisors`](#cses-counting-divisors) |
 | [`numerical-algorithms/convolution.hpp`](../include/numerical-algorithms/convolution.hpp) · [Guide](reference/numerical-algorithms/convolution.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convolution`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_fft_judge_scale`) | [`fft_polynomial_product`](#fft-polynomial-product) |
 | [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007) |
 | [`strings/aho_corasick.hpp`](../include/strings/aho_corasick.hpp) · [Guide](reference/strings/aho_corasick.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_aho_corasick`, `test_aho_corasick_at_scale`) | [`aho_corasick`](#aho-corasick) |
@@ -65,9 +73,17 @@ Upstream Library Checker and local fixtures. [Assignment Problem](https://judge.
 
 Upstream Library Checker and local fixtures. [Biconnected Components](https://judge.yosupo.jp/problem/biconnected_components) · [Adapter source](../examples/library-checker/biconnected_components.cpp)
 
+### binomial-coefficient-prime-mod
+
+Upstream Library Checker and local fixtures. [Binomial Coefficient (Prime Mod)](https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod) · [Adapter source](../examples/library-checker/binomial_coefficient_prime_mod.cpp)
+
 ### bipartitematching
 
 Upstream Library Checker and local fixtures. [Matching on Bipartite Graph](https://judge.yosupo.jp/problem/bipartitematching) · [Adapter source](../examples/library-checker/bipartitematching.cpp)
+
+### closest-pair
+
+Upstream Library Checker and local fixtures. [Closest Pair of Points](https://judge.yosupo.jp/problem/closest_pair) · [Adapter source](../examples/library-checker/closest_pair.cpp)
 
 ### combinations
 
@@ -85,9 +101,41 @@ Upstream Library Checker and local fixtures. [Convolution mod 1,000,000,007](htt
 
 Local fixtures. [CSES Course Schedule](https://cses.fi/problemset/task/1679/) · [Adapter source](../examples/judges/course_schedule.cpp)
 
+### cses-book-shop
+
+Local fixtures. [Book Shop](https://cses.fi/problemset/task/1158/) · [Adapter source](../examples/judges/cses_book_shop.cpp)
+
+### cses-counting-divisors
+
+Local fixtures. [Counting Divisors](https://cses.fi/problemset/task/1713/) · [Adapter source](../examples/judges/cses_counting_divisors.cpp)
+
 ### cses-dynamic-connectivity
 
 Local fixtures. [CSES Dynamic Connectivity](https://cses.fi/problemset/task/2133/) · [Adapter source](../examples/judges/cses_dynamic_connectivity.cpp)
+
+### cses-edit-distance
+
+Local fixtures. [Edit Distance](https://cses.fi/problemset/task/1639/) · [Adapter source](../examples/judges/cses_edit_distance.cpp)
+
+### cses-hamiltonian-flights
+
+Local fixtures. [Hamiltonian Flights](https://cses.fi/problemset/task/1690/) · [Adapter source](../examples/judges/cses_hamiltonian_flights.cpp)
+
+### cses-minimizing-coins
+
+Local fixtures. [Minimizing Coins](https://cses.fi/problemset/task/1634/) · [Adapter source](../examples/judges/cses_minimizing_coins.cpp)
+
+### cses-point-in-polygon
+
+Local fixtures. [Point in Polygon](https://cses.fi/problemset/task/2192/) · [Adapter source](../examples/judges/cses_point_in_polygon.cpp)
+
+### cses-polygon-area
+
+Local fixtures. [Polygon Area](https://cses.fi/problemset/task/2191/) · [Adapter source](../examples/judges/cses_polygon_area.cpp)
+
+### cses-segment-intersection
+
+Local fixtures. [Line Segment Intersection](https://cses.fi/problemset/task/2190/) · [Adapter source](../examples/judges/cses_segment_intersection.cpp)
 
 ### cut-and-paste
 

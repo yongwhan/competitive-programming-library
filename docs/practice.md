@@ -21,6 +21,10 @@ Use zero-based indices in library calls. Convert one-based judge input at the bo
 | Update one position and sum a range | [Fenwick](../include/data-structures/fenwick_tree.hpp) and the [Point Add Range Sum adapter](../examples/library-checker/point_add_range_sum.cpp) | [Point Add Range Sum](https://judge.yosupo.jp/problem/point_add_range_sum) |
 | Select or count values in a fixed subarray | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | [Range Kth Smallest](https://judge.yosupo.jp/problem/range_kth_smallest) |
 | Count components as edges come and go | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | [CSES Dynamic Connectivity](https://cses.fi/problemset/task/2133/) |
+| Find the closest two points | [Closest pair](reference/geometry/closest_pair.md) | [Closest Pair of Points](https://judge.yosupo.jp/problem/closest_pair) |
+| Count divisors for many bounded values | [Prime sieve](reference/mathematics/prime_sieve.md) | [Counting Divisors](https://cses.fi/problemset/task/1713/) |
+| Count combinations modulo a prime | [Prime binomial](reference/mathematics/prime_binomial.md) | [Binomial Coefficient (Prime Mod)](https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod) |
+| Find the best value under a capacity | [0/1 knapsack](reference/dynamic-programming/knapsack.md) | [Book Shop](https://cses.fi/problemset/task/1158/) |
 | Sort all suffixes of a string | [Suffix array](../include/strings/suffix_array.hpp) and the [suffix array adapter](../examples/library-checker/suffixarray.cpp) | [Suffix Array](https://judge.yosupo.jp/problem/suffixarray) |
 | Match one pattern, including overlaps | [KMP](../include/strings/pattern_matching.hpp) and the [String Matching adapter](../examples/judges/string_matching.cpp) | [CSES String Matching](https://cses.fi/problemset/task/1753/) |
 | Compare every suffix to the text's prefix | [Z-function](../include/strings/pattern_matching.hpp) and the [Z Algorithm adapter](../examples/library-checker/zalgorithm.cpp) | [Library Checker Z Algorithm](https://judge.yosupo.jp/problem/zalgorithm) |

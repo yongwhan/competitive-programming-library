@@ -166,6 +166,37 @@
         "static_range_frequency"
       ]
     },
+    "dynamic-programming/edit_distance.hpp": {
+      "tests": {
+        "coverage_gaps.cpp": [
+          "test_edit_distance"
+        ]
+      },
+      "submissions": [
+        "cses_edit_distance"
+      ]
+    },
+    "dynamic-programming/hamiltonian_paths.hpp": {
+      "tests": {
+        "coverage_gaps.cpp": [
+          "test_hamiltonian_paths"
+        ]
+      },
+      "submissions": [
+        "cses_hamiltonian_flights"
+      ]
+    },
+    "dynamic-programming/knapsack.hpp": {
+      "tests": {
+        "coverage_gaps.cpp": [
+          "test_knapsack"
+        ]
+      },
+      "submissions": [
+        "cses_book_shop",
+        "cses_minimizing_coins"
+      ]
+    },
     "dynamic-programming/longest_common_subsequence.hpp": {
       "tests": {
         "algorithms.cpp": [
@@ -189,6 +220,16 @@
         "longest_increasing_subsequence"
       ]
     },
+    "geometry/closest_pair.hpp": {
+      "tests": {
+        "coverage_gaps.cpp": [
+          "test_closest_pair"
+        ]
+      },
+      "submissions": [
+        "closest_pair"
+      ]
+    },
     "geometry/convex_hull.hpp": {
       "tests": {
         "algorithms.cpp": [
@@ -197,6 +238,27 @@
       },
       "submissions": [
         "static_convex_hull"
+      ]
+    },
+    "geometry/polygon.hpp": {
+      "tests": {
+        "coverage_gaps.cpp": [
+          "test_polygon"
+        ]
+      },
+      "submissions": [
+        "cses_point_in_polygon",
+        "cses_polygon_area"
+      ]
+    },
+    "geometry/segment_intersection.hpp": {
+      "tests": {
+        "coverage_gaps.cpp": [
+          "test_segment_intersection"
+        ]
+      },
+      "submissions": [
+        "cses_segment_intersection"
       ]
     },
     "graphs/bellman_ford.hpp": {
@@ -409,6 +471,26 @@
         "combinations"
       ]
     },
+    "mathematics/prime_binomial.hpp": {
+      "tests": {
+        "coverage_gaps.cpp": [
+          "test_prime_binomial"
+        ]
+      },
+      "submissions": [
+        "binomial_coefficient_prime_mod"
+      ]
+    },
+    "mathematics/prime_sieve.hpp": {
+      "tests": {
+        "coverage_gaps.cpp": [
+          "test_prime_sieve"
+        ]
+      },
+      "submissions": [
+        "cses_counting_divisors"
+      ]
+    },
     "numerical-algorithms/convolution.hpp": {
       "tests": {
         "algorithms.cpp": [
@@ -544,9 +626,17 @@
       "title": "Biconnected Components",
       "upstream": "graph/biconnected_components"
     },
+    "binomial_coefficient_prime_mod": {
+      "title": "Binomial Coefficient (Prime Mod)",
+      "upstream": "enumerative_combinatorics/binomial_coefficient_prime_mod"
+    },
     "bipartitematching": {
       "title": "Matching on Bipartite Graph",
       "upstream": "graph/bipartitematching"
+    },
+    "closest_pair": {
+      "title": "Closest Pair of Points",
+      "upstream": "geo/closest_pair"
     },
     "combinations": {
       "title": "UVa 369 Combinations",
@@ -564,9 +654,41 @@
       "title": "CSES Course Schedule",
       "url": "https://cses.fi/problemset/task/1679/"
     },
+    "cses_book_shop": {
+      "title": "Book Shop",
+      "url": "https://cses.fi/problemset/task/1158/"
+    },
+    "cses_counting_divisors": {
+      "title": "Counting Divisors",
+      "url": "https://cses.fi/problemset/task/1713/"
+    },
     "cses_dynamic_connectivity": {
       "title": "CSES Dynamic Connectivity",
       "url": "https://cses.fi/problemset/task/2133/"
+    },
+    "cses_edit_distance": {
+      "title": "Edit Distance",
+      "url": "https://cses.fi/problemset/task/1639/"
+    },
+    "cses_hamiltonian_flights": {
+      "title": "Hamiltonian Flights",
+      "url": "https://cses.fi/problemset/task/1690/"
+    },
+    "cses_minimizing_coins": {
+      "title": "Minimizing Coins",
+      "url": "https://cses.fi/problemset/task/1634/"
+    },
+    "cses_point_in_polygon": {
+      "title": "Point in Polygon",
+      "url": "https://cses.fi/problemset/task/2192/"
+    },
+    "cses_polygon_area": {
+      "title": "Polygon Area",
+      "url": "https://cses.fi/problemset/task/2191/"
+    },
+    "cses_segment_intersection": {
+      "title": "Line Segment Intersection",
+      "url": "https://cses.fi/problemset/task/2190/"
     },
     "cut_and_paste": {
       "title": "CSES Cut and Paste",
