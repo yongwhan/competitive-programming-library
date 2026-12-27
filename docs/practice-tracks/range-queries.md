@@ -25,3 +25,16 @@ The submission initializes the tree in `O(n log n)` with point additions and tak
 **Worked solution.** Store a sum in a [lazy segment tree](../reference/data-structures/lazy_segment_tree.md) and use the segment length to apply each affine action. On `[1, 2, 3]`, apply `2x + 1` to `[0, 2)`, then `3x + 4` to `[1, 3)`. The result is `[3, 19, 13]`, so the whole sum is 35. At the overlapping index the composed action is `6x + 7`. In general `ax+b` followed by `cx+d` sends a segment of length `k` and sum `S` to `caS + (cb+d)k`. Pushing that composition yields the same values as both updates in order.
 
 Build in `O(n)` and take `O(log n)` per operation. Reduce sums and action coefficients modulo 998244353. Test an action with multiplier zero to catch reversed composition.
+
+### Transfer exercise
+
+**Attempt.** Maintain 200,000 array values with up to 200,000 operations that copy an array, replace a point in one copy, or sum a subrange of one copy. Choose a representation, give the cost of each operation, and prove why changing a copy leaves its predecessor's sums intact. [CSES Range Queries and Copies](https://cses.fi/problemset/task/1737/)
+
+<details>
+<summary>Score your solution out of 3</summary>
+
+- **1 point for the choice.** Give each array a root handle in a persistent segment tree. Model point replacement as a length-one assignment, for example the affine action `0x + value`. [Persistent lazy segment tree](../reference/data-structures/persistent_lazy_segment_tree.md)
+- **1 point for the constraints.** Copy the handle in constant time. Each update and query takes logarithmic time. Build plus all edited versions use `O(n + q log(n+1))` space. Use signed 64-bit sums.
+- **1 point for the proof.** An edit allocates the changed path and shares untouched subtrees. A shared node is immutable. Query both roots over the changed point to check isolation.
+
+</details>

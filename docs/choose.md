@@ -14,6 +14,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | First failure of a monotone predicate on a growing range | [Segment tree](reference/data-structures/segment_tree.md) or [lazy segment tree](reference/data-structures/lazy_segment_tree.md) | The predicate must accept the identity and stay false after extending a failing range. |
 | Range add and range sum | [Range add and sum](reference/data-structures/range_add_sum.md) | Choose a numeric type that can hold the full range sum. |
 | Range affine or other composable updates | [Lazy segment tree](reference/data-structures/lazy_segment_tree.md) | Confirm the order of tag composition using two noncommuting updates. |
+| Branching versions with range updates, copies, or folds | [Persistent lazy segment tree](reference/data-structures/persistent_lazy_segment_tree.md) | Keep each root handle and budget memory for all edited versions. |
 | Sequence insertion, deletion, or reversal with aggregates | [Implicit treap](reference/data-structures/implicit_treap.md) | Indices refer to the current sequence order. |
 
 ## Graph and tree queries
@@ -23,6 +24,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Connectivity with edge insertions only | [Disjoint set](reference/data-structures/disjoint_set.md) | Representatives may change after a union. |
 | Connectivity with edge insertions and deletions | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | Collect all edge lifetimes first. For an online dynamic forest, use a link-cut tree. |
 | Connectivity across versions that form a tree | [Rollback disjoint set](reference/data-structures/rollback_disjoint_set.md) | Snapshot on entry to a version and restore on exit. |
+| Minimum-cost directed spanning tree from one root | [Directed arborescence](reference/graphs/directed_arborescence.md) | Root reachability is required. Bound reduced weights as well as final cost. |
 | Shortest path with unit edge costs | [BFS](reference/graphs/unweighted_graph.md) | Handle unreachable vertices before reconstructing paths. |
 | Shortest path when moving is free or costs one | [0–1 BFS](reference/graphs/zero_one_bfs.md) | Generate grid moves on demand. |
 | Shortest path with nonnegative weights | [Dijkstra](reference/graphs/shortest_paths.md) | Check the distance type, sentinel, and upper bound on path sums. |
@@ -30,6 +32,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Ancestor, LCA, or unweighted distance in a fixed tree | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | Choose a root consistent with the query. |
 | Path or subtree aggregates in a fixed tree | [Heavy-light decomposition](reference/trees/heavy_light.md) | For noncommutative folds, preserve the direction of each path segment. |
 | Compute a tree DP answer for every root | [Tree rerooting](reference/trees/rerooting.md) | Identify what passes across an edge and how to exclude one neighbor. |
+| Point updates and sums over a distance band on a fixed tree | [Tree distance sums](reference/trees/tree_distance_sums.md) | Use half-open bounds and include distance zero to count the query vertex. |
 | Online links and cuts in a forest | [Link-cut tree](reference/trees/link_cut_tree.md) | A link must preserve the forest invariant. |
 
 ## String queries

@@ -29,9 +29,9 @@ def find(catalog, terms):
         guide = Path(header).with_suffix(".md")
         with (ROOT / "docs/reference" / guide).open(encoding="utf-8") as file:
             title = file.readline().lstrip("# ").strip()
-        descriptions = [header, title, *submissions]
+        descriptions = [header, title, *row.get("keywords", []), *submissions]
         descriptions.extend(catalog["submissions"][name]["title"] for name in submissions)
-        haystack = " ".join(words(" ".join(descriptions)))
+        haystack = set(words(" ".join(descriptions)))
         if all(token in haystack for token in tokens):
             matches.append((header, guide.as_posix(), title, submissions))
     if not matches:

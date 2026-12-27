@@ -105,6 +105,9 @@
       },
       "submissions": [
         "range_affine_range_sum"
+      ],
+      "keywords": [
+        "range update max right min left boundary search"
       ]
     },
     "data-structures/li_chao_tree.hpp": {
@@ -151,6 +154,11 @@
       "submissions": [
         "point_set_range_composite",
         "atcoder_segment_tree"
+      ],
+      "keywords": [
+        "first value at least",
+        "point update range maximum",
+        "max right min left boundary search"
       ]
     },
     "data-structures/sparse_table.hpp": {
@@ -423,6 +431,9 @@
         "distinct_routes",
         "download_speed",
         "police_chase"
+      ],
+      "keywords": [
+        "maximum flow minimum cut capacity network"
       ]
     },
     "graphs/gomory_hu_tree.hpp": {
@@ -711,6 +722,9 @@
         "dynamic_tree_vertex_add_path_sum",
         "heavy_snowfall",
         "tree_path_affine_sum"
+      ],
+      "keywords": [
+        "cut and link edges dynamic forest path queries"
       ]
     },
     "trees/lowest_common_ancestor.hpp": {
@@ -742,6 +756,10 @@
       },
       "submissions": [
         "cses_counting_patterns"
+      ],
+      "keywords": [
+        "fixed text overlapping occurrences",
+        "distinct substrings"
       ]
     },
     "numerical-algorithms/bitwise_convolution.hpp": {
@@ -753,6 +771,54 @@
       "submissions": [
         "bitwise_and_convolution",
         "bitwise_xor_convolution"
+      ],
+      "keywords": [
+        "weighted pairs of bitmasks",
+        "walsh hadamard transform",
+        "subset superset transforms"
+      ]
+    },
+    "data-structures/persistent_lazy_segment_tree.hpp": {
+      "tests": {
+        "versions_contours_arborescences.cpp": [
+          "test_persistent_versions"
+        ]
+      },
+      "submissions": [
+        "persistent_range_affine_range_sum"
+      ],
+      "keywords": [
+        "branching historical versions",
+        "copy array range from another version"
+      ]
+    },
+    "graphs/directed_arborescence.hpp": {
+      "tests": {
+        "versions_contours_arborescences.cpp": [
+          "test_directed_arborescence"
+        ]
+      },
+      "submissions": [
+        "directedmst"
+      ],
+      "keywords": [
+        "edmonds chu liu",
+        "rooted directed spanning tree minimum cost"
+      ]
+    },
+    "trees/tree_distance_sums.hpp": {
+      "tests": {
+        "versions_contours_arborescences.cpp": [
+          "test_distance_sums"
+        ]
+      },
+      "submissions": [
+        "vertex_add_range_contour_sum_on_tree"
+      ],
+      "keywords": [
+        "weights within a distance band",
+        "active vertices at distance",
+        "centroid point update"
       ]
     }
   },
@@ -1108,6 +1174,18 @@
     "bitwise_xor_convolution": {
       "title": "Bitwise XOR Convolution",
       "upstream": "convolution/bitwise_xor_convolution"
+    },
+    "persistent_range_affine_range_sum": {
+      "title": "Persistent Range Affine Range Sum",
+      "upstream": "data_structure/persistent_range_affine_range_sum"
+    },
+    "directedmst": {
+      "title": "Directed Minimum Spanning Arborescence",
+      "upstream": "graph/directedmst"
+    },
+    "vertex_add_range_contour_sum_on_tree": {
+      "title": "Vertex Add Range Contour Sum on Tree",
+      "upstream": "tree/vertex_add_range_contour_sum_on_tree"
     }
   }
 }
