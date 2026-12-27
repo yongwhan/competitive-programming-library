@@ -38,6 +38,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [2-SAT](reference/graphs/two_sat.md) | O(V + C) time and space, where V is the number of variables and C is the number of clauses |
 | Graphs | [Minimum-cost flow](reference/graphs/min_cost_flow.md) | O(V²(V + E) log(VC + 2)) worst-case time and O(V + E) space, where C bounds the absolute arc cost |
 | Graphs | [Hungarian assignment](reference/graphs/hungarian_assignment.md) | O(R²C) minimum-cost assignment of R rows to distinct columns, with incremental insertion and dual potentials |
+| Graphs | [General weighted matching](reference/graphs/general_weighted_matching.md) | O(V³) maximum-weight matching in an undirected graph, with optional unmatched vertices |
 | Graphs | [Blossom matching](reference/graphs/blossom_matching.md) | O(V³ + VE) maximum-cardinality matching in an undirected graph |
 | Graphs | [Hopcroft–Karp](reference/graphs/hopcroft_karp.md) | O((V + E) sqrt(V)) time for maximum bipartite matching |
 | Graphs | [Gomory–Hu tree](reference/graphs/gomory_hu_tree.md) | V−1 max-flow runs, O(log V) pairwise minimum cut queries |

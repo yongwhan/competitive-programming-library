@@ -150,6 +150,14 @@
         "assignment"
       ],
       "note": "Minimum-weight complete bipartite assignment. O(R^2 C); add rows with R <= C. Returns duals and column IDs."
+    },
+    {
+      "header": "general_weighted_matching",
+      "source": "maintained",
+      "judges": [
+        "general_weighted_matching"
+      ],
+      "note": "Maximum-weight general matching (blossom). O(n^3) time, O(n^2) space. 0-based partners; -1 if unmatched."
     }
   ],
   "trees": [

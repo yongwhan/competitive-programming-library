@@ -58,9 +58,9 @@ class Block:
     lines: list
 
 
-def read_header(path, topic, title, complexity, judges=()):
+def read_header(path, topic, title, complexity, judges=(), source="maintained"):
     """Accept the maintained guard/include pattern and otherwise fail closed."""
-    directory = ROOT / "print" if judges else INCLUDE
+    directory = ROOT / "print" if source == "print" else INCLUDE
     raw = (directory / path).read_text(encoding="utf-8").splitlines()
     meaningful = [(i, line.strip()) for i, line in enumerate(raw) if line.strip()]
     if meaningful and meaningful[0][1] == "// SPDX-License-Identifier: MIT":
@@ -113,10 +113,12 @@ def read_profile(path):
             raise ValueError(f"invalid profile topic: {topic}")
         for item in stems:
             if isinstance(item, str):
-                stem, judges, note = item, (), ""
-            elif isinstance(item, dict) and set(item) == {"header", "judges", "note"}:
+                stem, judges, note, source = item, (), "", "maintained"
+            elif isinstance(item, dict) and set(item) - {"source"} == {"header", "judges", "note"}:
                 stem, judges, note = item["header"], item["judges"], item["note"]
-                if (not isinstance(stem, str) or not isinstance(note, str)
+                source = item.get("source", "print")
+                if (source not in ("print", "maintained")
+                        or not isinstance(stem, str) or not isinstance(note, str)
                         or not isinstance(judges, list) or not judges
                         or any(not isinstance(name, str) or not name for name in judges)):
                     raise ValueError(f"{topic}: invalid compact implementation metadata")
@@ -129,7 +131,7 @@ def read_profile(path):
             title, complexity = metadata[key]
             if note:
                 complexity = note
-            entries.append(read_header(key + ".hpp", TOPICS[topic], title, complexity, judges))
+            entries.append(read_header(key + ".hpp", TOPICS[topic], title, complexity, judges, source))
             seen.add(key)
     if not entries:
         raise ValueError("profile is empty")
@@ -243,10 +245,10 @@ def render(output, paper, entries):
         return lines
 
     titles = {entry.path: entry.title for entry in entries}
-    def plan(wide_topics):
+    def plan(wide):
         result = []
-        for wide, section in groupby(entries, key=lambda entry: entry.topic in wide_topics):
-            columns = 2 if wide else 3
+        for is_wide, section in groupby(entries, key=wide):
+            columns = 2 if is_wide else 3
             column_width = (width - 2 * MARGIN - (columns - 1) * GUTTER) / columns
             code_width = int((column_width - CODE_GUTTER) / stringWidth("M", "Courier", CODE_SIZE))
             articles = []
@@ -261,8 +263,17 @@ def render(output, paper, entries):
         return result
 
     # Prefer room for long graph and tree listings before packing those chapters tighter.
-    for wide_topics in ({entry.topic for entry in entries}, {"Graphs", "Trees"}, {"Graphs"}, set()):
-        pages = plan(wide_topics)
+    matching = {"graphs/hungarian_assignment.hpp", "graphs/general_weighted_matching.hpp"}
+    layouts = (
+        lambda entry: True,
+        lambda entry: entry.topic in {"Graphs", "Trees"},
+        lambda entry: entry.topic == "Graphs",
+        lambda entry: entry.path in matching,
+        lambda entry: entry.path == "graphs/general_weighted_matching.hpp",
+        lambda entry: False,
+    )
+    for wide in layouts:
+        pages = plan(wide)
         if 1 + len(pages) <= MAX_PAGES:
             break
     total = 1 + len(pages)
@@ -306,7 +317,7 @@ def render(output, paper, entries):
     label(MARGIN, height - 76, "Start with the shared preamble. Add named dependencies first and close namespace cp before main.", size=9)
     label(MARGIN, height - 89, "Indices start at zero. Ranges are half-open. A > in the gutter marks a continued source line.", size=9)
     if any(entry.judges for entry in entries):
-        label(MARGIN, height - 102, "* marks a compact print variant checked directly by Library Checker.", size=9)
+        label(MARGIN, height - 102, "* marks compact code checked directly by Library Checker.", size=9)
 
     includes = preamble(entries)
     license_rows = []

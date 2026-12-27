@@ -481,6 +481,17 @@
         "assignment"
       ]
     },
+    "graphs/general_weighted_matching.hpp": {
+      "tests": {
+        "general_weighted_matching.cpp": [
+          "test_weighted_blossom",
+          "test_weighted_blossom_against_subsets"
+        ]
+      },
+      "submissions": [
+        "general_weighted_matching"
+      ]
+    },
     "graphs/min_cost_flow.hpp": {
       "tests": {
         "constraint_algorithms.cpp": [
@@ -888,6 +899,10 @@
     "assignment": {
       "title": "Assignment Problem",
       "upstream": "graph/assignment"
+    },
+    "general_weighted_matching": {
+      "title": "General Weighted Matching",
+      "upstream": "graph/general_weighted_matching"
     },
     "atcoder_dp_subtree": {
       "title": "Subtree",
