@@ -4,6 +4,7 @@
 
 #include <cassert>
 #include <cstddef>
+#include <deque>
 #include <optional>
 #include <utility>
 #include <vector>
@@ -141,7 +142,8 @@ private:
     Combine combine_;
     Map map_;
     Compose compose_;
-    std::vector<Node> nodes_;
+    // Append versions without reallocating and copying the entire node pool.
+    std::deque<Node> nodes_;
     Root initial_ = 0;
 };
 

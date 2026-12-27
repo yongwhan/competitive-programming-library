@@ -44,6 +44,6 @@ int main() {
 
 ## Contest edge cases
 
-- With constant-time callbacks, construction takes linear time and space. Each operation takes logarithmic time. A changed version uses at most logarithmically many additional nodes. All allocated versions live until the tree is destroyed.
+- With constant-time callbacks, construction takes linear time and space. Each operation takes logarithmic time. A changed version uses at most logarithmically many additional nodes. All allocated versions live until the tree is destroyed. The node pool grows in blocks to avoid copying existing versions during allocation.
 - An empty update or copy returns the destination handle. Empty folds return the identity, including on an empty tree.
 - Copying a whole interval can share its source root. Check chronological composition with two distinct overlapping affine actions. [Library Checker adapter](../../../examples/library-checker/persistent_range_affine_range_sum.cpp)
