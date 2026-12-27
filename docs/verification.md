@@ -2,7 +2,7 @@
 
 Every row links a public header to named regression tests and a complete judge solution. CI compiles headers independently and exercises those tests with GCC, Clang, and sanitizers.
 
-All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Fixtures** means CI checks the input/output fixtures locally.
+All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Contest data** means CI checks the exact booklet code against published ICPC judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -64,6 +64,8 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`mathematics/modular_matrix.hpp`](../include/mathematics/modular_matrix.hpp) · [Guide](reference/mathematics/modular_matrix.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_modular_matrix`) | [`pow_of_matrix`](#pow-of-matrix), [`cses_graph_paths_i`](#cses-graph-paths-i) |
 | [`mathematics/prime_binomial.hpp`](../include/mathematics/prime_binomial.hpp) · [Guide](reference/mathematics/prime_binomial.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_binomial`) | [`binomial_coefficient_prime_mod`](#binomial-coefficient-prime-mod) |
 | [`mathematics/prime_sieve.hpp`](../include/mathematics/prime_sieve.hpp) · [Guide](reference/mathematics/prime_sieve.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_sieve`) | [`cses_counting_divisors`](#cses-counting-divisors) |
+| [`mathematics/real_linear_system.hpp`](../include/mathematics/real_linear_system.hpp) · [Guide](reference/mathematics/real_linear_system.md) | [real_linear_programs.cpp](../tests/real_linear_programs.cpp) (`test_real_systems`) | [`road_times`](#road-times) |
+| [`mathematics/simplex.hpp`](../include/mathematics/simplex.hpp) · [Guide](reference/mathematics/simplex.md) | [real_linear_programs.cpp](../tests/real_linear_programs.cpp) (`test_simplex_statuses`, `test_simplex_against_vertices`) | [`cheese_if_you_please`](#cheese-if-you-please), [`road_times`](#road-times) |
 | [`numerical-algorithms/bitwise_convolution.hpp`](../include/numerical-algorithms/bitwise_convolution.hpp) · [Guide](reference/numerical-algorithms/bitwise_convolution.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_bitwise_convolution`) | [`bitwise_and_convolution`](#bitwise-and-convolution), [`bitwise_xor_convolution`](#bitwise-xor-convolution) |
 | [`numerical-algorithms/convolution.hpp`](../include/numerical-algorithms/convolution.hpp) · [Guide](reference/numerical-algorithms/convolution.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convolution`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_fft_judge_scale`) | [`fft_polynomial_product`](#fft-polynomial-product) |
 | [`numerical-algorithms/formal_power_series.hpp`](../include/numerical-algorithms/formal_power_series.hpp) · [Guide](reference/numerical-algorithms/formal_power_series.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_series_inverse`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series) |
@@ -127,6 +129,10 @@ Upstream Library Checker and local fixtures. [Bitwise AND Convolution](https://j
 ### bitwise-xor-convolution
 
 Upstream Library Checker and local fixtures. [Bitwise XOR Convolution](https://judge.yosupo.jp/problem/bitwise_xor_convolution) · [Adapter source](../examples/library-checker/bitwise_xor_convolution.cpp)
+
+### cheese-if-you-please
+
+Published ICPC contest data and local fixtures. [Cheese, If You Please](https://qoj.ac/problem/2457) · [Adapter source](../examples/judges/cheese_if_you_please.cpp)
 
 ### closest-pair
 
@@ -443,6 +449,10 @@ Upstream Library Checker and local fixtures. [Rectangle Sum](https://judge.yosup
 ### road-reparation
 
 Local fixtures. [CSES Road Reparation](https://cses.fi/problemset/task/1675/) · [Adapter source](../examples/judges/road_reparation.cpp)
+
+### road-times
+
+Published ICPC contest data and local fixtures. [Road Times](https://icpcarchive.github.io/ICPC-World-Finals/2016-ICPC-World-Finals/problems/I.html) · [Adapter source](../examples/judges/road_times.cpp)
 
 ### robotic-sort
 

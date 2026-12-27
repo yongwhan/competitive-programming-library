@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Check the exact booklet source against published ICPC judge data."""
+
+import argparse
+import hashlib
+import math
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import subprocess
+import tarfile
+import tempfile
+from urllib.request import urlopen
+from zipfile import ZipFile
+
+from check_printed_source import adapter_lines
+from icpc_reference import PROFILE, ROOT, read_profile, render_source
+
+
+ROAD = (
+    "wf2016testdata.tar.bz2",
+    "https://icpc.global/worldfinals/problems/2016-ICPC-World-Finals/wf2016testdata.tar.bz2",
+    "812b918cb8df0318882ab48af16279b514300c83aab6baec95e63da38383dcd6",
+)
+CHEESE = (
+    "cheeseifyouplease.zip",
+    "https://icpc-ecna.ysu.edu/PastResults/2019/cheeseifyouplease.zip",
+    "bfad944ea3cd08af8eab50d2e75b8e615c7f46e2bdd29613b2cf323d55978e0a",
+)
+
+
+def archive(cache, spec):
+    name, url, expected = spec
+    path = cache / name
+    if not path.exists():
+        tmp = path.with_suffix(".partial")
+        with urlopen(url, timeout=120) as source, tmp.open("wb") as dest:
+            shutil.copyfileobj(source, dest)
+        tmp.replace(path)
+    digest = hashlib.sha256()
+    with path.open("rb") as data:
+        for chunk in iter(lambda: data.read(1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != expected:
+        raise ValueError(f"{path}: unexpected archive SHA-256")
+    return path
+
+
+def road_files(path):
+    with tarfile.open(path, "r|bz2") as data:
+        for member in data:
+            name = PurePosixPath(member.name)
+            if (name.parts[:2] == ("wf2016testdata", "roadtimes")
+                    and name.suffix in (".in", ".ans") and member.isfile()):
+                with data.extractfile(member) as stream:
+                    yield name, stream.read()
+
+
+def cheese_files(path):
+    with ZipFile(path) as data:
+        for item in data.namelist():
+            name = PurePosixPath(item)
+            if name.parts[:2] == ("cheeseifyouplease", "data") and name.suffix in (".in", ".ans"):
+                yield name, data.read(item)
+
+
+def verify(name, files, expected_count, temporary):
+    inputs = {path: content for path, content in files.items() if path.suffix == ".in"}
+    if len(inputs) != expected_count:
+        raise ValueError(f"{name}: expected {expected_count} inputs, found {len(inputs)}")
+    driver = temporary / f"{name}.cpp"
+    driver.write_text(adapter_lines(ROOT / "examples/judges" / f"{name}.cpp"), encoding="utf-8")
+    binary = temporary / name
+    subprocess.run([
+        os.environ.get("CXX", "c++"), "-std=c++17", "-O2", "-DNDEBUG",
+        "-include", str(temporary / "printed.hpp"), str(driver), "-o", str(binary),
+    ], check=True)
+    for path, data in sorted(inputs.items()):
+        actual = subprocess.run([str(binary)], input=data, capture_output=True,
+                                check=True, timeout=10).stdout.split()
+        expected = files[path.with_suffix(".ans")].split()
+        tolerance = 1e-6 if name == "road_times" else 0.001
+        relative = 1e-6 if name == "road_times" else 0
+        if len(actual) != len(expected):
+            raise ValueError(f"{name}/{path.name}: incorrect output length")
+        for index, (x, y) in enumerate(zip(actual, expected)):
+            if name == "road_times" and index % 4 < 2:
+                matches = x == y
+            else:
+                matches = math.isclose(float(x), float(y), rel_tol=relative, abs_tol=tolerance)
+            if not matches:
+                raise ValueError(f"{name}/{path.name}: token {index + 1}: {x!r} != {y!r}")
+    print(f"{name}: {len(inputs)} published contest cases passed", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cache", type=Path, help="directory for checksum-pinned judge archives")
+    args = parser.parse_args()
+    args.cache.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="cp-contest-judge-") as build:
+        temporary = Path(build)
+        (temporary / "printed.hpp").write_text(render_source(read_profile(PROFILE)), encoding="utf-8")
+        verify("road_times", dict(road_files(archive(args.cache, ROAD))), 54, temporary)
+        verify("cheese_if_you_please", dict(cheese_files(archive(args.cache, CHEESE))), 32, temporary)
+
+
+if __name__ == "__main__":
+    main()

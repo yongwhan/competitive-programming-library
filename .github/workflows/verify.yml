@@ -159,6 +159,16 @@ jobs:
             bash tools/verify_judge.sh upstream "$problem" "$build/${problem##*/}.cpp"
           done < "$RUNNER_TEMP/print-problems"
 
+  contest-judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify exact booklet code on published ICPC contest data
+        run: python3 tests/verify_contest_data.py "$RUNNER_TEMP/contest-data"
+
   benchmarks:
     runs-on: ubuntu-latest
     steps:
