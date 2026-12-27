@@ -38,4 +38,17 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Occurrence counts for many lowercase patterns | [Aho–Corasick](reference/strings/aho_corasick.md) | Check the character alphabet. |
 | Sorted suffixes or number of distinct substrings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | For distinct substrings, subtract the sum of adjacent LCPs from `n(n+1)/2` using a wide integer. |
 
+## Geometry, arithmetic, and dynamic programming
+
+| Operations | Choose | Check before coding |
+| --- | --- | --- |
+| Point on segment or two closed segments intersect | [Segment predicates](reference/geometry/segment_intersection.md) | Include endpoint touches, point segments, and collinear overlap. |
+| Signed area or inside/boundary/outside | [Polygon](reference/geometry/polygon.md) | Use a simple polygon. Vertices may be clockwise or counterclockwise. |
+| Find the closest two original points | [Closest pair](reference/geometry/closest_pair.md) | Compare squared distances and preserve duplicate input indices. |
+| Many bounded primality and divisor queries | [Prime sieve](reference/mathematics/prime_sieve.md) | Table space is proportional to the largest queried value. |
+| Many combinations modulo the same prime | [Prime binomial](reference/mathematics/prime_binomial.md) | A large prime does not require a large table when all n are small. |
+| Minimum insertions, deletions, and substitutions | [Edit distance](reference/dynamic-programming/edit_distance.md) | Time scales with the product of the string lengths. |
+| Maximize value with single-use items or minimize coins of an exact sum | [Knapsack and minimum coins](reference/dynamic-programming/knapsack.md) | Single-use updates go down the capacities. Reusable coin updates go up the sums. |
+| Count routes visiting every vertex exactly once | [Hamiltonian path counts](reference/dynamic-programming/hamiltonian_paths.md) | Time and memory grow exponentially with the number of intermediate vertices. |
+
 [Full header index](headers.md) · [Practice tracks](practice-tracks.md) · [Submission catalog](verification.md)

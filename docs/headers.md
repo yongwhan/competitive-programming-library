@@ -42,8 +42,16 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
 | Mathematics | [Binomial coefficient](reference/mathematics/binomial.md) | O(min(k, n − k) log n) worst-case time |
 | Geometry | [Convex hull](reference/geometry/convex_hull.md) | O(n log n) time and O(n) extra space |
+| Geometry | [Closed segment intersection](reference/geometry/segment_intersection.md) | O(1) with exact integer predicates |
+| Geometry | [Polygon area and point location](reference/geometry/polygon.md) | O(n) time and O(1) extra space |
+| Geometry | [Closest pair](reference/geometry/closest_pair.md) | O(n log(n+1)) time and O(n) extra space |
+| Mathematics | [Bounded prime and divisor queries](reference/mathematics/prime_sieve.md) | O(L) time and space through L, O(1) primality and O(log(n+1)) divisor count |
+| Mathematics | [Binomial coefficients modulo a prime](reference/mathematics/prime_binomial.md) | O(L + log p) build through L, one step per base-p query digit |
 | Dynamic programming | [Longest common subsequence length](reference/dynamic-programming/longest_common_subsequence.md) | O(nm) time and O(min(n, m)) extra space |
 | Dynamic programming | [Longest increasing subsequence](reference/dynamic-programming/longest_increasing_subsequence.md) | O(n log(n + 1)) time and O(n) extra space |
+| Dynamic programming | [Levenshtein edit distance](reference/dynamic-programming/edit_distance.md) | O(nm + n + m) time and O(min(n,m) + 1) extra space |
+| Dynamic programming | [0/1 knapsack and minimum coins](reference/dynamic-programming/knapsack.md) | O(n(C+1)) time and O(C+1) space for n items or denominations and capacity C |
+| Dynamic programming | [Hamiltonian path counts](reference/dynamic-programming/hamiltonian_paths.md) | O(2^k(k+E) + V) time for k intermediate vertices |
 | Numerical algorithms | [Exact modular convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 | Numerical algorithms | [FFT convolution](reference/numerical-algorithms/convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 

@@ -12,6 +12,9 @@ Pick a topic and solve its three problems in order. Read the judge statement and
 | [String search and indexing](practice-tracks/strings.md) | Pattern matches | Prefix match lengths | Count distinct substrings |
 | [Network flow](practice-tracks/flow.md) | Maximum throughput | Costed flow with balances | Recover a minimum street cut |
 | [Counting and convolution](practice-tracks/counting.md) | Binomial counts | Counts by summed price | Exact modular polynomial products |
+| [Integer geometry](practice-tracks/geometry.md) | Segment intersection | Point location | Closest pair |
+| [Divisors and modular binomial coefficients](practice-tracks/number-theory.md) | Count divisors | Exact combinations | Modular combinations |
+| [Dynamic programming state and transition order](practice-tracks/dp-state.md) | Unlimited coins | 0/1 knapsack | Subset path counts |
 
 ## Run a submission
 
