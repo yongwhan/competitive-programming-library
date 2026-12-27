@@ -4,6 +4,7 @@
 
 import argparse
 from dataclasses import dataclass
+from itertools import combinations
 import json
 from pathlib import Path
 import re
@@ -35,6 +36,7 @@ class Entry:
     lines: list
     dependencies: list
     system_headers: list
+    judges: tuple = ()
 
     @property
     def stem(self):
@@ -56,9 +58,10 @@ class Block:
     lines: list
 
 
-def read_header(path, topic, title, complexity):
+def read_header(path, topic, title, complexity, judges=()):
     """Accept the maintained guard/include pattern and otherwise fail closed."""
-    raw = (INCLUDE / path).read_text(encoding="utf-8").splitlines()
+    directory = ROOT / "print" if judges else INCLUDE
+    raw = (directory / path).read_text(encoding="utf-8").splitlines()
     meaningful = [(i, line.strip()) for i, line in enumerate(raw) if line.strip()]
     if meaningful and meaningful[0][1] == "// SPDX-License-Identifier: MIT":
         meaningful.pop(0)
@@ -92,7 +95,7 @@ def read_header(path, topic, title, complexity):
     # Keep indentation intact for any multiline literal or escaped physical line.
     if not any('R"' in line or line.endswith("\\") for line in body):
         body = [re.sub(r"^ +", lambda spaces: " " * (len(spaces[0]) // 2), line) for line in body]
-    return Entry(topic, path, title, complexity, start + 1, body, dependencies, system)
+    return Entry(topic, path, title, complexity, start + 1, body, dependencies, system, judges)
 
 
 def read_profile(path):
@@ -108,11 +111,25 @@ def read_profile(path):
     for topic, stems in profile.items():
         if topic not in TOPICS or not isinstance(stems, list) or not stems:
             raise ValueError(f"invalid profile topic: {topic}")
-        for stem in stems:
+        for item in stems:
+            if isinstance(item, str):
+                stem, judges, note = item, (), ""
+            elif isinstance(item, dict) and set(item) == {"header", "judges", "note"}:
+                stem, judges, note = item["header"], item["judges"], item["note"]
+                if (not isinstance(stem, str) or not isinstance(note, str)
+                        or not isinstance(judges, list) or not judges
+                        or any(not isinstance(name, str) or not name for name in judges)):
+                    raise ValueError(f"{topic}: invalid compact implementation metadata")
+                judges = tuple(judges)
+            else:
+                raise ValueError(f"{topic}: expected a header stem or compact implementation")
             key = f"{topic}/{stem}"
             if key not in metadata or key in seen:
                 raise ValueError(f"unknown or duplicate reference: {key}")
-            entries.append(read_header(key + ".hpp", TOPICS[topic], *metadata[key]))
+            title, complexity = metadata[key]
+            if note:
+                complexity = note
+            entries.append(read_header(key + ".hpp", TOPICS[topic], title, complexity, judges))
             seen.add(key)
     if not entries:
         raise ValueError("profile is empty")
@@ -276,6 +293,8 @@ def render(output, paper, entries):
     label(MARGIN, height - 59, "Algorithm index", "Helvetica-Bold", 20, blue)
     label(MARGIN, height - 76, "Start with the shared preamble. Add named dependencies first and close namespace cp before main.", size=9)
     label(MARGIN, height - 89, "Indices start at zero. Ranges are half-open. A > in the gutter marks a continued source line.", size=9)
+    if any(entry.judges for entry in entries):
+        label(MARGIN, height - 102, "* marks a compact print variant checked directly by Library Checker.", size=9)
 
     includes = preamble(entries)
     license_rows = []
@@ -284,29 +303,43 @@ def render(output, paper, entries):
         if paragraph != "MIT License":
             license_rows.extend(wrap(paragraph, column_width, "Helvetica", 6.6) + [""])
     bottom_top = MARGIN + 15 + max((len(includes) + 1) // 2 * 8, len(license_rows) * 8)
-    index_top = height - 108
+    index_top = height - (121 if any(entry.judges for entry in entries) else 108)
 
     def index_height(group):
         return 11 * len(group) + 14 * len({entry.topic for entry in group})
 
     limit = index_top - bottom_top - 16
-    cuts = [i for i in range(1, len(entries) + 1)
-            if index_height(entries[:i]) <= limit and index_height(entries[i:]) <= limit]
-    if not cuts:
+    index_groups = []
+    for columns in (2, 3):
+        layouts = []
+        for cuts in combinations(range(1, len(entries) + 1), columns - 1):
+            bounds = (0, *cuts, len(entries))
+            groups = [entries[a:b] for a, b in zip(bounds, bounds[1:])]
+            heights = [index_height(group) for group in groups]
+            if max(heights) <= limit:
+                mid_topic = sum(entries[i - 1].topic == entries[i].topic
+                                for i in cuts if i < len(entries))
+                layouts.append((mid_topic, max(heights) - min(heights), cuts, groups))
+        if layouts:
+            index_groups = min(layouts, key=lambda layout: layout[:3])[3]
+            break
+    if not index_groups:
         raise ValueError("profile index exceeds one page")
-    breaks = [i for i in cuts if i < len(entries) and entries[i - 1].topic != entries[i].topic]
-    middle = min(breaks or cuts, key=lambda i: abs(index_height(entries[:i]) - index_height(entries[i:])))
-    for column, group in enumerate((entries[:middle], entries[middle:])):
-        x = MARGIN + column * (column_width + GUTTER)
+    index_width = (width - 2 * MARGIN - (len(index_groups) - 1) * GUTTER) / len(index_groups)
+    for column, group in enumerate(index_groups):
+        x = MARGIN + column * (index_width + GUTTER)
         y = index_top
         last_topic = None
         for entry in group:
             if last_topic != entry.topic:
                 label(x, y, entry.topic, "Helvetica-Bold", 9.5, blue)
                 y -= 14
-            label(x + 4, y, entry.title, size=8.5)
-            pdf.drawRightString(x + column_width - 4, y, str(targets[entry.path]))
-            pdf.linkRect("", entry.path, (x, y - 3, x + column_width, y + 8), relative=0, thickness=0)
+            title = entry.title + (" *" if entry.judges else "")
+            if stringWidth(title, "Helvetica", 8.5) > index_width - 24:
+                raise ValueError(f"{entry.path}: title is too wide for the index")
+            label(x + 4, y, title, size=8.5)
+            pdf.drawRightString(x + index_width - 4, y, str(targets[entry.path]))
+            pdf.linkRect("", entry.path, (x, y - 3, x + index_width, y + 8), relative=0, thickness=0)
             y -= 11
             last_topic = entry.topic
 

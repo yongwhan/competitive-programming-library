@@ -3,6 +3,7 @@
 """Compile the exact booklet code and exercise a fixture for each printed header."""
 
 import argparse
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -40,10 +41,30 @@ def check_pdf(path, article_count):
     print(f"{path.name}: {len(pages)} pages and text within print margins.")
 
 
+def adapter_lines(adapter):
+    return "\n".join(line for line in adapter.read_text(encoding="utf-8").splitlines()
+                     if not LOCAL_INCLUDE.fullmatch(line)) + "\n"
+
+
+def compact_problems(entries, manifest, eligible):
+    problems = {}
+    for entry in entries:
+        row = manifest["headers"][entry.path]
+        for name in entry.judges:
+            if (name not in eligible or name not in row["submissions"]
+                    or "upstream" not in manifest["submissions"][name]):
+                raise ValueError(f"{entry.path}: {name} is not an eligible upstream adapter")
+            problems[name] = manifest["submissions"][name]["upstream"]
+    return problems
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("printed_header", type=Path)
+    parser.add_argument("printed_header", type=Path, nargs="?")
     parser.add_argument("--pdf", action="append", type=Path, default=[])
+    parser.add_argument("--judge-categories", action="store_true")
+    parser.add_argument("--export-judges", type=Path)
+    parser.add_argument("--category")
     args = parser.parse_args()
 
     entries = read_profile(PROFILE)
@@ -56,13 +77,32 @@ def main():
         if local_includes(adapter) <= headers:
             eligible[name] = adapter
 
+    problems = compact_problems(entries, manifest, eligible)
+    if args.judge_categories:
+        print(json.dumps(sorted({path.split("/", 1)[0] for path in problems.values()})))
+        return
+    if args.export_judges:
+        args.export_judges.mkdir(parents=True, exist_ok=True)
+        # The standalone translation units do not need the exported header guard.
+        body = render_source(entries).split("\n", 1)[1]
+        for name, problem in sorted(problems.items()):
+            if args.category and problem.split("/", 1)[0] != args.category:
+                continue
+            (args.export_judges / (name + ".cpp")).write_text(
+                body + "\n" + adapter_lines(eligible[name]), encoding="utf-8")
+            print(problem)
+        return
+    if args.printed_header is None:
+        parser.error("specify the generated header or an upstream export command")
+
     selected = {}
     upstream_count = 0
     for entry in entries:
         names = [name for name in manifest["headers"][entry.path]["submissions"] if name in eligible]
         if not names:
             parser.exit(1, f"{entry.path}: no submission can be checked with the printed preamble and code\n")
-        name = min(names, key=lambda item: ("upstream" not in submissions[item], item))
+        name = entry.judges[0] if entry.judges else min(
+            names, key=lambda item: ("upstream" not in submissions[item], item))
         selected[name] = eligible[name]
         upstream_count += "upstream" in submissions[name]
 
@@ -77,9 +117,7 @@ def main():
         binary = Path(temp) / "submission"
         compiler = os.environ.get("CXX", "c++")
         for name, adapter in sorted(selected.items()):
-            lines = adapter.read_text(encoding="utf-8").splitlines()
-            driver.write_text("\n".join(line for line in lines if not LOCAL_INCLUDE.fullmatch(line)) + "\n",
-                              encoding="utf-8")
+            driver.write_text(adapter_lines(adapter), encoding="utf-8")
             print(f"Checking printed code with {name}", flush=True)
             subprocess.run([compiler, "-std=c++17", "-O2", "-DNDEBUG", "-include", str(header),
                             str(driver), "-o", str(binary)], check=True)
