@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Check the exact booklet source against published ICPC judge data."""
+"""Check the exact booklet source against published ICPC and AOJ judge data."""
 
 import argparse
 import hashlib
+import json
 import math
 import os
 from pathlib import Path, PurePosixPath
@@ -65,6 +66,29 @@ def cheese_files(path):
                 yield name, data.read(item)
 
 
+def aoj_files(cache):
+    root = "https://judgedat.u-aizu.ac.jp/testcases/CGL_3_C"
+    expected = "454149b898ab9f6ea57231078cf88f3b83aac0c33255d64ba1bfe4c451dde832"
+    digest = hashlib.sha256()
+    files = {}
+    for serial in range(1, 21):
+        path = cache / f"CGL_3_C-{serial:02}.json"
+        if not path.exists():
+            with urlopen(f"{root}/{serial}", timeout=30) as source:
+                path.write_bytes(source.read())
+        record = json.loads(path.read_bytes())
+        if record["problemId"] != "CGL_3_C" or record["serial"] != serial:
+            raise ValueError(f"{path}: unexpected AOJ judge case")
+        for key, extension in (("in", "in"), ("out", "ans")):
+            content = record[key].encode("utf-8")
+            digest.update(len(content).to_bytes(8, "big"))
+            digest.update(content)
+            files[PurePosixPath(f"{serial:02}.{extension}")] = content
+    if digest.hexdigest() != expected:
+        raise ValueError("CGL_3_C: unexpected judge data SHA-256")
+    return files
+
+
 def verify(name, files, expected_count, temporary):
     inputs = {path: content for path, content in files.items() if path.suffix == ".in"}
     if len(inputs) != expected_count:
@@ -85,7 +109,7 @@ def verify(name, files, expected_count, temporary):
         if len(actual) != len(expected):
             raise ValueError(f"{name}/{path.name}: incorrect output length")
         for index, (x, y) in enumerate(zip(actual, expected)):
-            if name == "road_times" and index % 4 < 2:
+            if name == "aoj_convex_polygon_queries" or (name == "road_times" and index % 4 < 2):
                 matches = x == y
             else:
                 matches = math.isclose(float(x), float(y), rel_tol=relative, abs_tol=tolerance)
@@ -104,6 +128,7 @@ def main():
         (temporary / "printed.hpp").write_text(render_source(read_profile(PROFILE)), encoding="utf-8")
         verify("road_times", dict(road_files(archive(args.cache, ROAD))), 54, temporary)
         verify("cheese_if_you_please", dict(cheese_files(archive(args.cache, CHEESE))), 32, temporary)
+        verify("aoj_convex_polygon_queries", aoj_files(args.cache), 20, temporary)
 
 
 if __name__ == "__main__":

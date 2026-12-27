@@ -335,7 +335,10 @@ def render(output, paper, entries):
         if 1 + len(pages) <= MAX_PAGES:
             break
     if 1 + len(pages) > MAX_PAGES:
-        protected = matching | {"mathematics/real_linear_system.hpp", "mathematics/simplex.hpp"}
+        protected = matching | {
+            "mathematics/real_linear_system.hpp", "mathematics/simplex.hpp",
+            "geometry/convex_polygon_queries.hpp", "geometry/minimum_enclosing_circle.hpp",
+        }
         compact = mixed_pages({count: prepare(entries, count) for count in (3, 4)}, capacity, protected)
         if compact:
             pages = compact

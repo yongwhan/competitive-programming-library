@@ -2,7 +2,7 @@
 
 Every row links a public header to named regression tests and a complete judge solution. CI compiles headers independently and exercises those tests with GCC, Clang, and sanitizers.
 
-All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Contest data** means CI checks the exact booklet code against published ICPC judge data. **Fixtures** means CI checks the input/output fixtures locally.
+All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Contest data** means CI checks the exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -33,7 +33,9 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`dynamic-programming/min_plus_convolution.hpp`](../include/dynamic-programming/min_plus_convolution.hpp) · [Guide](reference/dynamic-programming/min_plus_convolution.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_min_plus_convolution`) | [`min_plus_convolution_convex_arbitrary`](#min-plus-convolution-convex-arbitrary) |
 | [`geometry/closest_pair.hpp`](../include/geometry/closest_pair.hpp) · [Guide](reference/geometry/closest_pair.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_closest_pair`) | [`closest_pair`](#closest-pair) |
 | [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
+| [`geometry/convex_polygon_queries.hpp`](../include/geometry/convex_polygon_queries.hpp) · [Guide](reference/geometry/convex_polygon_queries.md) | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_convex_queries`) | [`aoj_convex_polygon_queries`](#aoj-convex-polygon-queries) |
 | [`geometry/furthest_pair.hpp`](../include/geometry/furthest_pair.hpp) · [Guide](reference/geometry/furthest_pair.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_furthest_pair`) | [`furthest_pair`](#furthest-pair) |
+| [`geometry/minimum_enclosing_circle.hpp`](../include/geometry/minimum_enclosing_circle.hpp) · [Guide](reference/geometry/minimum_enclosing_circle.md) | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_enclosing_circle`, `test_circle_against_oracle`) | [`minimum_enclosing_circle`](#minimum-enclosing-circle) |
 | [`geometry/orthogonal_intersections.hpp`](../include/geometry/orthogonal_intersections.hpp) · [Guide](reference/geometry/orthogonal_intersections.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_orthogonal_intersections`) | [`cses_orthogonal_intersections`](#cses-orthogonal-intersections) |
 | [`geometry/polygon.hpp`](../include/geometry/polygon.hpp) · [Guide](reference/geometry/polygon.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_polygon`) | [`cses_point_in_polygon`](#cses-point-in-polygon), [`cses_polygon_area`](#cses-polygon-area) |
 | [`geometry/rectangle_union.hpp`](../include/geometry/rectangle_union.hpp) · [Guide](reference/geometry/rectangle_union.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_rectangle_union`) | [`area_of_union_of_rectangles`](#area-of-union-of-rectangles), [`cses_area_of_rectangles`](#cses-area-of-rectangles) |
@@ -90,6 +92,10 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 
 Upstream Library Checker and local fixtures. [Aho Corasick](https://judge.yosupo.jp/problem/aho_corasick) · [Adapter source](../examples/library-checker/aho_corasick.cpp)
 
+### aoj-convex-polygon-queries
+
+Published judge data and local fixtures. [Polygon-Point Containment (CGL_3_C)](https://onlinejudge.u-aizu.ac.jp/problems/CGL_3_C) · [Adapter source](../examples/judges/aoj_convex_polygon_queries.cpp)
+
 ### area-of-union-of-rectangles
 
 Upstream Library Checker and local fixtures. [Area of Union of Rectangles](https://judge.yosupo.jp/problem/area_of_union_of_rectangles) · [Adapter source](../examples/library-checker/area_of_union_of_rectangles.cpp)
@@ -132,7 +138,7 @@ Upstream Library Checker and local fixtures. [Bitwise XOR Convolution](https://j
 
 ### cheese-if-you-please
 
-Published ICPC contest data and local fixtures. [Cheese, If You Please](https://qoj.ac/problem/2457) · [Adapter source](../examples/judges/cheese_if_you_please.cpp)
+Published judge data and local fixtures. [Cheese, If You Please](https://qoj.ac/problem/2457) · [Adapter source](../examples/judges/cheese_if_you_please.cpp)
 
 ### closest-pair
 
@@ -374,6 +380,10 @@ Upstream Library Checker and local fixtures. [Minimum Cost b-flow](https://judge
 
 Upstream Library Checker and local fixtures. [Min Plus Convolution (Convex and Arbitrary)](https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary) · [Adapter source](../examples/library-checker/min_plus_convolution_convex_arbitrary.cpp)
 
+### minimum-enclosing-circle
+
+Upstream Library Checker and local fixtures. [Minimum Enclosing Circle](https://judge.yosupo.jp/problem/minimum_enclosing_circle) · [Adapter source](../examples/library-checker/minimum_enclosing_circle.cpp)
+
 ### minimum-spanning-tree
 
 Upstream Library Checker and local fixtures. [Minimum Spanning Tree](https://judge.yosupo.jp/problem/minimum_spanning_tree) · [Adapter source](../examples/library-checker/minimum_spanning_tree.cpp)
@@ -452,7 +462,7 @@ Local fixtures. [CSES Road Reparation](https://cses.fi/problemset/task/1675/) ·
 
 ### road-times
 
-Published ICPC contest data and local fixtures. [Road Times](https://icpcarchive.github.io/ICPC-World-Finals/2016-ICPC-World-Finals/problems/I.html) · [Adapter source](../examples/judges/road_times.cpp)
+Published judge data and local fixtures. [Road Times](https://icpcarchive.github.io/ICPC-World-Finals/2016-ICPC-World-Finals/problems/I.html) · [Adapter source](../examples/judges/road_times.cpp)
 
 ### robotic-sort
 
