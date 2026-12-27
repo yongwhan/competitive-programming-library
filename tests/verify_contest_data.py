@@ -142,7 +142,22 @@ def polycut_total_volume_files(cache):
     return files
 
 
-def verify(name, files, expected_count, temporary, tolerance=0, relative=0):
+
+def polygon_balance_files():
+    path = ROOT / "tests/fixtures/codeforces_polygon_balance.codecontests.json"
+    groups = json.loads(path.read_text(encoding="utf-8"))["cases"]
+    files = {}
+    for group, count in (("sample", 2), ("archived", 3), ("generated", 55)):
+        records = groups[group]
+        if len(records) != count:
+            raise ValueError(f"{path}: unexpected {group} case count")
+        for i, record in enumerate(records, 1):
+            files[PurePosixPath(f"{group}-{i:02}.in")] = record["in"].encode("ascii")
+            files[PurePosixPath(f"{group}-{i:02}.ans")] = record["out"].encode("ascii")
+    return files
+
+
+def verify(name, files, expected_count, temporary, tolerance=0, relative=0, label="published contest cases"):
     inputs = {path: content for path, content in files.items() if path.suffix == ".in"}
     if len(inputs) != expected_count:
         raise ValueError(f"{name}: expected {expected_count} inputs, found {len(inputs)}")
@@ -171,7 +186,7 @@ def verify(name, files, expected_count, temporary, tolerance=0, relative=0):
         count = sum(int(content.split(None, 1)[0]) for content in inputs.values())
     if name == "aoj_spherical_distance":
         count = sum(len(content.split()) for path, content in files.items() if path.suffix == ".ans")
-    print(f"{name}: {count} published contest cases passed", flush=True)
+    print(f"{name}: {count} {label} passed", flush=True)
 
 
 def main():
@@ -186,6 +201,8 @@ def main():
         verify("road_times", dict(road_files(archive(args.cache, ROAD))), 54, temporary, 1e-6, 1e-6)
         verify("cheese_if_you_please", dict(cheese_files(archive(args.cache, CHEESE))), 32, temporary, 0.001)
         verify("polycut_total_volume", polycut_total_volume_files(args.cache), 13, temporary)
+        verify("codeforces_polygon_balance", polygon_balance_files(), 60, temporary,
+               1e-4, 1e-4, label="published CodeContests cases")
         for name, problem, count, digest, tolerance in (
             ("aoj_spherical_distance", "0177", 1,
              "6791e4eda89291dad0f0571bb83e6c78029717c5d4abc6a6a79493cc8320748c", 0),
@@ -193,6 +210,8 @@ def main():
              "454149b898ab9f6ea57231078cf88f3b83aac0c33255d64ba1bfe4c451dde832", 0),
             ("aoj_line_hull_intersection", "CGL_4_C", 16,
              "95d9630fb40a9c54bcedd746bd159b2d6a1aa1752d4c50d31ccb806ed83ac88a", 1e-5),
+            ("aoj_convex_polygon_clipping", "CGL_4_C", 16,
+             "95d9630fb40a9c54bcedd746bd159b2d6a1aa1752d4c50d31ccb806ed83ac88a", 1e-6),
             ("aoj_triangle_incircle", "CGL_7_B", 32,
              "2a833249c67cc06880273419ff52890212298efe4b271da3e3dbfda7fc1a406f", 1e-6),
             ("aoj_circle_overlap_area", "CGL_7_I", 40,

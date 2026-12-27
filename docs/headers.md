@@ -59,6 +59,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Convex hull](reference/geometry/convex_hull.md) | O(n log n) time and O(n) extra space |
 | Geometry | [Closed segment intersection](reference/geometry/segment_intersection.md) | O(1) with exact integer predicates |
 | Geometry | [Polygon area and point location](reference/geometry/polygon.md) | O(n) time and O(1) extra space |
+| Geometry | [Polygon centroid](reference/geometry/polygon_centroid.md) | O(n) area centroid of a simple polygon. Empty at zero area. |
+| Geometry | [Convex polygon clipping](reference/geometry/convex_polygon_clipping.md) | O(n) directed half-plane cut. Repeat for a convex window. |
 | Geometry | [Convex polygon point queries](reference/geometry/convex_polygon_queries.md) | O(log n) exact outside, boundary, or inside queries |
 | Geometry | [Minimum enclosing circle](reference/geometry/minimum_enclosing_circle.md) | Expected O(n), exact integer boundary tests |
 | Geometry | [Line–hull intersection](reference/geometry/line_hull_intersection.md) | O(log n) exact intersection type and edge indices after O(n) preprocessing |

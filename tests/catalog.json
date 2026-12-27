@@ -1090,6 +1090,26 @@
       "submissions": [
         "aoj_circle_overlap_area"
       ]
+    },
+    "geometry/polygon_centroid.hpp": {
+      "tests": {
+        "polygon_centroid_and_clipping.cpp": [
+          "test_polygon_centroid"
+        ]
+      },
+      "submissions": [
+        "codeforces_polygon_balance"
+      ]
+    },
+    "geometry/convex_polygon_clipping.hpp": {
+      "tests": {
+        "polygon_centroid_and_clipping.cpp": [
+          "test_convex_polygon_clipping"
+        ]
+      },
+      "submissions": [
+        "aoj_convex_polygon_clipping"
+      ]
     }
   },
   "submissions": {
@@ -1626,6 +1646,16 @@
     "aoj_circle_overlap_area": {
       "title": "Area of Intersection between Two Circles",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_I",
+      "contest_data": true
+    },
+    "codeforces_polygon_balance": {
+      "title": "Hag's Khashba",
+      "url": "https://codeforces.com/problemset/problem/975/E",
+      "contest_data": true
+    },
+    "aoj_convex_polygon_clipping": {
+      "title": "Convex Cut",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_4_C",
       "contest_data": true
     }
   }

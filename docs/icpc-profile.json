@@ -222,6 +222,8 @@
     "convex_hull",
     "segment_intersection",
     "polygon",
+    "polygon_centroid",
+    "convex_polygon_clipping",
     "convex_polygon_queries",
     "line_hull_intersection",
     "furthest_pair",
