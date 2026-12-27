@@ -99,6 +99,13 @@
     },
     "flow_network",
     {
+      "header": "min_cost_flow",
+      "judges": [
+        "min_cost_b_flow"
+      ],
+      "note": "Cost scaling with lower and upper bounds, supplies, and dual prices. Scaled costs and balances fit int64."
+    },
+    {
       "header": "hopcroft_karp",
       "judges": [
         "bipartitematching"
@@ -136,6 +143,13 @@
         "two_edge_connected_components"
       ],
       "note": "O(V+E) iterative vertex blocks, bridges, articulation points and bridge-free components. IDs fit int."
+    },
+    {
+      "header": "hungarian_assignment",
+      "judges": [
+        "assignment"
+      ],
+      "note": "Minimum-weight complete bipartite assignment. O(R^2 C); add rows with R <= C. Returns duals and column IDs."
     }
   ],
   "trees": [
@@ -155,7 +169,15 @@
       ],
       "note": "O(n) layout, O(log n) ordered path intervals and O(1) subtree intervals."
     },
-    "rerooting"
+    "rerooting",
+    {
+      "header": "link_cut_tree",
+      "judges": [
+        "dynamic_tree_vertex_set_path_composite",
+        "dynamic_tree_vertex_add_path_sum"
+      ],
+      "note": "Amortized O(log n) link, cut, point set and ordered path fold. Vertex IDs fit int. Operations may reroot."
+    }
   ],
   "strings": [
     "pattern_matching",
