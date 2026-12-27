@@ -1,33 +1,27 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_SPARSE_TABLE_HPP
 #define CP_PRINT_SPARSE_TABLE_HPP
-#include <cstddef>
-#include <utility>
+#include <algorithm>
 #include <vector>
 
 namespace cp {
-// The operation is associative and idempotent; query nonempty ranges.
-template<class T, class Op>
-class SparseTable {
-    std::vector<std::size_t> log;
+template<class T>
+struct SparseTable {
     std::vector<std::vector<T>> row;
-    Op op;
 
-public:
-    SparseTable(const std::vector<T>& a, Op op) : log(a.size()+1), row{a}, op(op) {
-        for (std::size_t i = 2; i <= a.size(); ++i) log[i] = log[i/2]+1;
-        for (std::size_t step = 1; step <= a.size()/2; step *= 2) {
-            const auto& previous = row.back();
-            std::vector<T> next;
-            for (std::size_t i = 0; i+step < previous.size(); ++i) {
-                next.push_back(op(previous[i], previous[i+step]));
-            }
-            row.push_back(std::move(next));
+    explicit SparseTable(const std::vector<T>& a) : row{a} {
+        int n = int(a.size());
+        for (int k = 1, span = 1; span <= n / 2; ++k, span *= 2) {
+            row.emplace_back(n - 2 * span + 1);
+            auto& prev = row[k - 1];
+            for (int i = 0; i < int(row[k].size()); ++i)
+                row[k][i] = std::min(prev[i], prev[i + span]);
         }
     }
-    T fold(std::size_t l, std::size_t r) const {
-        auto k = log[r-l];
-        return op(row[k][l], row[k][r-(std::size_t{1} << k)]);
+
+    T fold(int l, int r) const {
+        int k = 31 - __builtin_clz(unsigned(r - l));
+        return std::min(row[k][l], row[k][r - (1 << k)]);
     }
 };
 } // namespace cp

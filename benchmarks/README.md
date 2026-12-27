@@ -66,7 +66,9 @@ Use matching A4 or Letter copies and the exact generated source for each profile
 ```sh
 python3 benchmarks/booklet_workflow.py \
   --before /tmp/old.pdf /tmp/old.hpp --after /tmp/new.pdf /tmp/new.hpp \
-  --kactl /path/to/kactl
+  --before-v140 --kactl /path/to/kactl
 ```
 
-The script searches the general booklet's one-page index and KACTL's body listing headings. It reports median extraction and search time on the machine. It also estimates transcription time from non-whitespace code characters at a fixed rate. Shared preambles, dependencies, time spent choosing an algorithm, and typing errors are outside this estimate. Use the same task list for any separate human trial.
+Use `--before-v140` when the baseline is the published v1.40.0 general booklet. Current printed source records each listing's dependencies in comments. The KACTL option follows local includes from the provided checkout.
+
+The script searches the general booklet's index and KACTL's body listing headings. For the tasks found in every edition, it reports distinct start pages and two character counts. The body count covers the named routines. The working-set count adds the full required listings and counts each shared dependency once. The typing time is a fixed-rate estimate. Both counts exclude standard-library preambles, comments, whitespace, and time spent choosing routines or correcting typos. Use the same tasks for a human timing trial.
