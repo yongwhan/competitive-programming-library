@@ -32,6 +32,6 @@ int main() {
 3.14159
 ```
 
-## Verification
+## Contest edge cases
 
 The [AOJ adapter](../../../examples/judges/aoj_spherical_distance.cpp) converts degrees to radians and rounds the distance for [AOJ 0177](https://onlinejudge.u-aizu.ac.jp/problems/0177). CI checks all 23 routes in the published judge file. Local tests cover equal locations, the poles, the antimeridian, and nearly antipodal points.

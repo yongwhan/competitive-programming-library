@@ -32,6 +32,6 @@ int main() {
 4
 ```
 
-## Verification
+## Contest edge cases
 
 The [Polycut adapter](../../../examples/judges/polycut_total_volume.cpp) constructs the uncut hull and computes its volume. The cuts partition the original solid. CI sums the official output volumes in decimal and recovers the integer six-times-volume for an exact comparison. The [contest archive](https://github.com/wangyenjen/icpc-xuzhou-2019/tree/328b3a05dec588620d6a7258802f720505d543d5/problems/pD/data) publishes 11 judge inputs and 2 samples. Local tests also cover a concave prism, reversed winding, and the coordinate bound.
