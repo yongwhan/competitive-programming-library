@@ -28,7 +28,7 @@ def find(catalog, terms):
         submissions = row["submissions"]
         guide = Path(header).with_suffix(".md")
         with (ROOT / "docs/reference" / guide).open(encoding="utf-8") as file:
-            title = file.readline().removeprefix("# ").strip()
+            title = file.readline().lstrip("# ").strip()
         descriptions = [header, title, *submissions]
         descriptions.extend(catalog["submissions"][name]["title"] for name in submissions)
         haystack = " ".join(words(" ".join(descriptions)))
