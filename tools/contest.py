@@ -11,7 +11,7 @@ import re
 import subprocess
 import tempfile
 
-from bundle import bundle
+from bundle import ROOT, bundle
 from catalog import FIXTURES, judge_link, load, source
 
 
@@ -26,16 +26,18 @@ def find(catalog, terms):
     matches = []
     for header, row in sorted(catalog["headers"].items()):
         submissions = row["submissions"]
-        descriptions = [header, *submissions]
+        guide = Path(header).with_suffix(".md")
+        with (ROOT / "docs/reference" / guide).open(encoding="utf-8") as file:
+            title = file.readline().removeprefix("# ").strip()
+        descriptions = [header, title, *submissions]
         descriptions.extend(catalog["submissions"][name]["title"] for name in submissions)
         haystack = " ".join(words(" ".join(descriptions)))
         if all(token in haystack for token in tokens):
-            matches.append((header, submissions))
+            matches.append((header, guide.as_posix(), title, submissions))
     if not matches:
         raise ValueError(f"no matching header for {' '.join(terms)!r}")
-    for header, submissions in matches:
-        guide = Path(header).with_suffix(".md").as_posix()
-        print(header)
+    for header, guide, title, submissions in matches:
+        print(f"{title} ({header})")
         print(f"  Guide: docs/reference/{guide}")
         for name in submissions:
             spec = catalog["submissions"][name]

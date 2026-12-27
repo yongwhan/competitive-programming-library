@@ -16,6 +16,10 @@ def main():
     assert lookup.returncode == 0, lookup.stderr
     assert "data-structures/wavelet_matrix.hpp" in lookup.stdout
     assert "static_range_frequency" in lookup.stdout
+    for query, expected in (("Manacher", "strings/palindrome_radii.hpp"),
+                            ("0-1 BFS", "graphs/zero_one_bfs.hpp")):
+        alias = run("find", query)
+        assert alias.returncode == 0 and expected in alias.stdout, alias.stderr
     assert run("find", "no--such--algorithm").returncode != 0
     with tempfile.TemporaryDirectory(prefix="cp-cli-test-") as temporary:
         scratch = Path(temporary)

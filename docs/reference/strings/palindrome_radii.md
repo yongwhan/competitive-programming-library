@@ -1,4 +1,4 @@
-# Palindrome radii
+# Palindrome radii (Manacher)
 
 [Header source](../../../include/strings/palindrome_radii.hpp) · [All reference guides](../../headers.md)
 

@@ -9,7 +9,7 @@ python3 tools/contest.py find wavelet frequency
 python3 tools/contest.py find palindrome
 ```
 
-The results show matching headers, reference guides, submission IDs, and judge links. Search terms can match a header path, submission ID, or problem title. For operation and complexity comparisons, use the [selection guide](choose.md).
+The results show matching headers, reference guides, submission IDs, and judge links. Search terms can match a reference title, header path, submission ID, or problem title. For operation and complexity comparisons, use the [selection guide](choose.md).
 
 ## Build and check a standalone submission
 
