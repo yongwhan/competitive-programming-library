@@ -16,8 +16,8 @@ MAX_PAGES = 25
 MARGIN = 20
 GUTTER = 8
 LINE_HEIGHT = 8.7
-BLANK_HEIGHT = 1
-BLOCK_GAP = 5
+BLANK_HEIGHT = 0.7
+BLOCK_GAP = 4
 CODE_SIZE = 7.6
 CODE_GUTTER = 12
 CONTINUATION_HEIGHT = 11
@@ -260,8 +260,8 @@ def render(output, paper, entries):
 
     width, height = landscape(A4 if paper == "a4" else letter)
     front_width = (width - 2 * MARGIN - GUTTER) / 2
-    content_top = height - 42
-    capacity = int(content_top - MARGIN - 3)
+    content_top = height - 40
+    capacity = int(content_top - MARGIN - 2)
 
     def wrap(text, available, font, size):
         lines = []
@@ -337,7 +337,7 @@ def render(output, paper, entries):
         if 1 + len(pages) <= MAX_PAGES:
             break
     if 1 + len(pages) > MAX_PAGES:
-        protected = matching | {"geometry/circle_tangents.hpp", "geometry/circle_polygon_area.hpp"}
+        protected = matching | {"geometry/delaunay.hpp", "geometry/convex_hull_3d.hpp"}
         compact = mixed_pages({count: prepare(entries, count, tight=True) for count in (3, 4)}, capacity, protected)
         if compact:
             pages = compact
@@ -364,7 +364,7 @@ def render(output, paper, entries):
         pdf.setFillColor(muted)
         pdf.drawRightString(width - MARGIN, height - 25, description)
         pdf.setStrokeColor(rule)
-        pdf.line(MARGIN, height - 32, width - MARGIN, height - 32)
+        pdf.line(MARGIN, height - 30, width - MARGIN, height - 30)
         pdf.line(MARGIN, MARGIN, width - MARGIN, MARGIN)
         label(MARGIN, 10, "Competitive Programming Library  /  MIT", color=muted)
         pdf.drawRightString(width - MARGIN, 10, f"{number} / {total}")

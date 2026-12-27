@@ -1010,6 +1010,26 @@
       "submissions": [
         "aoj_circle_polygon_area"
       ]
+    },
+    "geometry/delaunay.hpp": {
+      "tests": {
+        "delaunay_and_3d_hull.cpp": [
+          "test_delaunay"
+        ]
+      },
+      "submissions": [
+        "euclidean_mst"
+      ]
+    },
+    "geometry/convex_hull_3d.hpp": {
+      "tests": {
+        "delaunay_and_3d_hull.cpp": [
+          "test_3d_hull"
+        ]
+      },
+      "submissions": [
+        "omnicircumnavigation"
+      ]
     }
   },
   "submissions": {
@@ -1507,6 +1527,15 @@
     "aoj_circle_polygon_area": {
       "title": "Intersection of a Circle and a Polygon",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_H",
+      "contest_data": true
+    },
+    "euclidean_mst": {
+      "title": "Euclidean MST",
+      "upstream": "geo/euclidean_mst"
+    },
+    "omnicircumnavigation": {
+      "title": "Omnicircumnavigation",
+      "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2017/world_finals/omnicircumnavigation",
       "contest_data": true
     }
   }

@@ -36,7 +36,9 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/circle_tangents.hpp`](../include/geometry/circle_tangents.hpp) · [Guide](reference/geometry/circle_tangents.md) | [circle_tangents_and_polygon_area.cpp](../tests/circle_tangents_and_polygon_area.cpp) (`test_circle_tangents`) | [`aoj_common_circle_tangents`](#aoj-common-circle-tangents), [`aoj_point_circle_tangents`](#aoj-point-circle-tangents) |
 | [`geometry/closest_pair.hpp`](../include/geometry/closest_pair.hpp) · [Guide](reference/geometry/closest_pair.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_closest_pair`) | [`closest_pair`](#closest-pair) |
 | [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
+| [`geometry/convex_hull_3d.hpp`](../include/geometry/convex_hull_3d.hpp) · [Guide](reference/geometry/convex_hull_3d.md) | [delaunay_and_3d_hull.cpp](../tests/delaunay_and_3d_hull.cpp) (`test_3d_hull`) | [`omnicircumnavigation`](#omnicircumnavigation) |
 | [`geometry/convex_polygon_queries.hpp`](../include/geometry/convex_polygon_queries.hpp) · [Guide](reference/geometry/convex_polygon_queries.md) | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_convex_queries`) | [`aoj_convex_polygon_queries`](#aoj-convex-polygon-queries) |
+| [`geometry/delaunay.hpp`](../include/geometry/delaunay.hpp) · [Guide](reference/geometry/delaunay.md) | [delaunay_and_3d_hull.cpp](../tests/delaunay_and_3d_hull.cpp) (`test_delaunay`) | [`euclidean_mst`](#euclidean-mst) |
 | [`geometry/furthest_pair.hpp`](../include/geometry/furthest_pair.hpp) · [Guide](reference/geometry/furthest_pair.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_furthest_pair`) | [`furthest_pair`](#furthest-pair) |
 | [`geometry/line_hull_intersection.hpp`](../include/geometry/line_hull_intersection.hpp) · [Guide](reference/geometry/line_hull_intersection.md) | [geometry_intersections.cpp](../tests/geometry_intersections.cpp) (`test_line_hull_intersections`) | [`aoj_line_hull_intersection`](#aoj-line-hull-intersection) |
 | [`geometry/minimum_enclosing_circle.hpp`](../include/geometry/minimum_enclosing_circle.hpp) · [Guide](reference/geometry/minimum_enclosing_circle.md) | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_enclosing_circle`, `test_circle_against_oracle`) | [`minimum_enclosing_circle`](#minimum-enclosing-circle) |
@@ -296,6 +298,10 @@ Upstream Library Checker and local fixtures. [Eertree](https://judge.yosupo.jp/p
 
 Upstream Library Checker and local fixtures. [Enumerate Palindromes](https://judge.yosupo.jp/problem/enumerate_palindromes) · [Adapter source](../examples/library-checker/enumerate_palindromes.cpp)
 
+### euclidean-mst
+
+Upstream Library Checker and local fixtures. [Euclidean MST](https://judge.yosupo.jp/problem/euclidean_mst) · [Adapter source](../examples/library-checker/euclidean_mst.cpp)
+
 ### eulerian-trail-directed
 
 Upstream Library Checker and local fixtures. [Eulerian Trail (Directed)](https://judge.yosupo.jp/problem/eulerian_trail_directed) · [Adapter source](../examples/library-checker/eulerian_trail_directed.cpp)
@@ -415,6 +421,10 @@ Upstream Library Checker and local fixtures. [Minimum Spanning Tree](https://jud
 ### number-of-substrings
 
 Upstream Library Checker and local fixtures. [Number of Substrings](https://judge.yosupo.jp/problem/number_of_substrings) · [Adapter source](../examples/library-checker/number_of_substrings.cpp)
+
+### omnicircumnavigation
+
+Published judge data and local fixtures. [Omnicircumnavigation](https://github.com/google/coding-competitions-archive/tree/main/codejam/2017/world_finals/omnicircumnavigation) · [Adapter source](../examples/judges/omnicircumnavigation.cpp)
 
 ### ordered-set
 

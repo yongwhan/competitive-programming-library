@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Check the exact booklet source against published ICPC and AOJ judge data."""
+"""Check the exact booklet source against published ICPC, AOJ, and Code Jam judge data."""
 
 import argparse
 import hashlib
@@ -88,6 +88,29 @@ def aoj_files(cache, problem, count, expected):
     return files
 
 
+def omnicircumnavigation_files(cache):
+    url = ("https://raw.githubusercontent.com/google/coding-competitions-archive/"
+           "87385db7dbd81b281225412b8ad496334536d016/codejam/2017/world_finals/"
+           "omnicircumnavigation/data/secret")
+    checksums = {
+        "subtask1": (
+            "0f2165f0424abfe4cc56e43d7384ab41f9c1065178220ed72a231f9092a3b59c",
+            "2ed63e06954b1d1a705fde02bf92a632f30b3920474a1b91ed7942b9d57dd229",
+        ),
+        "subtask2": (
+            "188b467af7acce69794dab97bf548c61c89c477701996e29e7972ea955224f80",
+            "4763d34b8adbc482e2f8331165ea592a22c59bfac3d2d09c63e15f24f36e2a48",
+        ),
+    }
+    files = {}
+    for subtask, digests in checksums.items():
+        for extension, digest in zip(("in", "ans"), digests):
+            name = f"omnicircumnavigation-{subtask}.{extension}"
+            spec = (name, f"{url}/{subtask}/1.{extension}", digest)
+            files[PurePosixPath(name)] = archive(cache, spec).read_bytes()
+    return files
+
+
 def verify(name, files, expected_count, temporary, tolerance=0, relative=0):
     inputs = {path: content for path, content in files.items() if path.suffix == ".in"}
     if len(inputs) != expected_count:
@@ -112,7 +135,10 @@ def verify(name, files, expected_count, temporary, tolerance=0, relative=0):
                 matches = math.isclose(float(x), float(y), rel_tol=relative, abs_tol=tolerance)
             if not matches:
                 raise ValueError(f"{name}/{path.name}: token {index + 1}: {x!r} != {y!r}")
-    print(f"{name}: {len(inputs)} published contest cases passed", flush=True)
+    count = len(inputs)
+    if name == "omnicircumnavigation":
+        count = sum(int(content.split(None, 1)[0]) for content in inputs.values())
+    print(f"{name}: {count} published contest cases passed", flush=True)
 
 
 def main():
@@ -123,6 +149,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="cp-contest-judge-") as build:
         temporary = Path(build)
         (temporary / "printed.hpp").write_text(render_source(read_profile(PROFILE)), encoding="utf-8")
+        verify("omnicircumnavigation", omnicircumnavigation_files(args.cache), 2, temporary)
         verify("road_times", dict(road_files(archive(args.cache, ROAD))), 54, temporary, 1e-6, 1e-6)
         verify("cheese_if_you_please", dict(cheese_files(archive(args.cache, CHEESE))), 32, temporary, 0.001)
         for name, problem, count, digest, tolerance in (
