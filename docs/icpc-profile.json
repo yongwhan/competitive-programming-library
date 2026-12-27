@@ -36,8 +36,27 @@
       ],
       "note": "O(log n) range apply and ordered fold. Supply mapping and tag composition."
     },
-    "sparse_table",
-    "disjoint_sparse_table",
+    {
+      "header": "persistent_lazy_segment_tree",
+      "judges": [
+        "persistent_range_affine_range_sum"
+      ],
+      "note": "Versioned range apply, copy at the same indices, and ordered fold in O(log n). Read-only queries."
+    },
+    {
+      "header": "sparse_table",
+      "judges": [
+        "staticrmq"
+      ],
+      "note": "Idempotent associative fold. O(n log n) build and space, O(1) nonempty query."
+    },
+    {
+      "header": "disjoint_sparse_table",
+      "judges": [
+        "static_range_sum"
+      ],
+      "note": "Associative ordered fold. O(n log n) build and space, O(1) nonempty query."
+    },
     {
       "header": "li_chao_tree",
       "judges": [
@@ -62,7 +81,13 @@
       ],
       "note": "Linear BFS, topological order, and iterative strongly connected components."
     },
-    "shortest_paths",
+    {
+      "header": "shortest_paths",
+      "judges": [
+        "shortest_path"
+      ],
+      "note": "Dijkstra for nonnegative weights. Distances fit uint64. Unreachable entries are empty."
+    },
     "zero_one_bfs",
     "minimum_spanning_forest",
     {
@@ -73,7 +98,20 @@
       "note": "Linear 2-SAT via SCC. A literal is true when its variable equals its value."
     },
     "flow_network",
-    "hopcroft_karp",
+    {
+      "header": "hopcroft_karp",
+      "judges": [
+        "bipartitematching"
+      ],
+      "note": "Stack-safe O(E sqrt(V)+V) maximum bipartite matching. Unmatched mate equals opposite partition size."
+    },
+    {
+      "header": "blossom_matching",
+      "judges": [
+        "general_matching"
+      ],
+      "note": "O(V^3+VE) maximum cardinality in an undirected graph. Unmatched mate is n. IDs fit int."
+    },
     {
       "header": "eulerian_trail",
       "judges": [
@@ -84,7 +122,21 @@
     },
     "bellman_ford",
     "offline_dynamic_connectivity",
-    "dominator_tree"
+    {
+      "header": "dominator_tree",
+      "judges": [
+        "dominatortree"
+      ],
+      "note": "Iterative Lengauer-Tarjan. O((V+E) log(V+1)). Unreachable entries are empty."
+    },
+    {
+      "header": "biconnectivity",
+      "judges": [
+        "biconnected_components",
+        "two_edge_connected_components"
+      ],
+      "note": "O(V+E) iterative vertex blocks, bridges, articulation points and bridge-free components. IDs fit int."
+    }
   ],
   "trees": [
     {
@@ -150,7 +202,13 @@
   "mathematics": [
     "prime_binomial",
     "prime_sieve",
-    "modular_matrix"
+    {
+      "header": "modular_matrix",
+      "judges": [
+        "pow_of_matrix"
+      ],
+      "note": "Square matrices with normalized residues, modulus <= 1000000007. O(n^3) multiplication."
+    }
   ],
   "numerical-algorithms": [
     {
@@ -161,7 +219,14 @@
       "note": "Only modulus 998244353. Output length at most 2^23; O(n log n) time."
     },
     "formal_power_series",
-    "bitwise_convolution"
+    {
+      "header": "bitwise_convolution",
+      "judges": [
+        "bitwise_and_convolution",
+        "bitwise_xor_convolution"
+      ],
+      "note": "O(n log n) AND/OR/XOR convolution. Equal power-of-two lengths, modulus >= 2 and odd for XOR."
+    }
   ],
   "dynamic-programming": [
     "longest_increasing_subsequence",

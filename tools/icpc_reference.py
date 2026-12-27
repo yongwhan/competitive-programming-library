@@ -13,14 +13,14 @@ from bundle import INCLUDE, LOCAL_INCLUDE, ROOT
 from codebook import TOPICS
 
 MAX_PAGES = 25
-MARGIN = 28
-GUTTER = 20
+MARGIN = 26
+GUTTER = 16
 LINE_HEIGHT = 8.7
-BLANK_HEIGHT = 2
-BLOCK_GAP = 6
+BLANK_HEIGHT = 1.5
+BLOCK_GAP = 5
 CODE_SIZE = 7.6
-CODE_GUTTER = 15
-CONTINUATION_HEIGHT = 18
+CODE_GUTTER = 14
+CONTINUATION_HEIGHT = 16
 PROFILE = ROOT / "docs/icpc-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
 GUARD = re.compile(r"#ifndef (CP_[A-Z0-9_]+)")
@@ -228,8 +228,8 @@ def render(output, paper, entries):
     width, height = landscape(A4 if paper == "a4" else letter)
     column_width = (width - 2 * MARGIN - GUTTER) / 2
     code_width = int((column_width - CODE_GUTTER) / stringWidth("M", "Courier", CODE_SIZE))
-    content_top = height - 49
-    capacity = int(content_top - MARGIN - 10)
+    content_top = height - 45
+    capacity = int(content_top - MARGIN - 8)
 
     def wrap(text, available, font, size):
         lines = []
