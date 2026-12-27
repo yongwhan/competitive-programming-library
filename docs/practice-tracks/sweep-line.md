@@ -1,0 +1,23 @@
+# Sweep-line geometry
+
+[All tracks](../practice-tracks.md) · [Choose an algorithm](../choose.md)
+
+Sort events by x. Decide what the sweep state represents at an event coordinate before choosing how to break ties.
+
+## 1. Apply — Orthogonal intersections
+
+**Submission** [`cses_orthogonal_intersections`](../verification.md#cses-orthogonal-intersections)
+
+**Worked solution.** Add each horizontal segment’s y when the sweep reaches its left endpoint. Remove it after processing queries at its right endpoint. A vertical segment asks how many active y coordinates lie between its two endpoints. The [orthogonal intersection counter](../reference/geometry/orthogonal_intersections.md) includes both endpoints and uses counts to preserve multiplicity.
+
+## 2. Choose — Static rectangle sums
+
+**Submission** [`rectangle_sum`](../verification.md#rectangle-sum)
+
+**Worked solution.** Split every half-open query into an east x-prefix and a west x-prefix. The sweep adds a point only when its x is strictly smaller than the event coordinate. Query y with a half-open Fenwick interval. Subtract the west result from the east result to obtain the [weighted rectangle sum](../reference/geometry/static_rectangle_sum.md).
+
+## 3. Combine — Union area
+
+**Submission** [`area_of_union_of_rectangles`](../verification.md#area-of-union-of-rectangles)
+
+**Worked solution.** The sweep advances in slabs of constant coverage. The [rectangle union helper](../reference/geometry/rectangle_union.md) stores cover counts on intervals between compressed y coordinates. Multiply the total covered y-length by slab width. Add and remove coverage by count so overlaps and duplicates contribute only once. The same state tracks the union perimeter by counting covered runs and processing starts before ends at a shared x.

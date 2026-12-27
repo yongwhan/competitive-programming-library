@@ -15,6 +15,8 @@ Pick a topic and solve its three problems in order. Read the judge statement and
 | [Integer geometry](practice-tracks/geometry.md) | Segment intersection | Point location | Closest pair |
 | [Divisors and modular binomial coefficients](practice-tracks/number-theory.md) | Count divisors | Exact combinations | Modular combinations |
 | [Dynamic programming state and transition order](practice-tracks/dp-state.md) | Unlimited coins | 0/1 knapsack | Subset path counts |
+| [Sweep-line geometry](practice-tracks/sweep-line.md) | Orthogonal intersections | Static rectangle sums | Rectangle union |
+| [Advanced DP optimizations](practice-tracks/optimized-dp.md) | Monotone partition splits | Knuth interval splits | Affine DP transitions |
 
 ## Run a submission
 

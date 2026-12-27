@@ -104,6 +104,18 @@
         "range_affine_range_sum"
       ]
     },
+    "data-structures/li_chao_tree.hpp": {
+      "tests": {
+        "sweep_line_and_optimized_dp.cpp": [
+          "test_li_chao_tree"
+        ]
+      },
+      "submissions": [
+        "line_add_get_min",
+        "segment_add_get_min",
+        "cses_monster_game_ii"
+      ]
+    },
     "data-structures/range_add_sum.hpp": {
       "tests": {
         "contest_algorithms.cpp": [
@@ -166,6 +178,16 @@
         "static_range_frequency"
       ]
     },
+    "dynamic-programming/divide_conquer_dp.hpp": {
+      "tests": {
+        "sweep_line_and_optimized_dp.cpp": [
+          "test_divide_conquer_dp"
+        ]
+      },
+      "submissions": [
+        "cses_subarray_squares"
+      ]
+    },
     "dynamic-programming/edit_distance.hpp": {
       "tests": {
         "coverage_gaps.cpp": [
@@ -197,6 +219,16 @@
         "cses_minimizing_coins"
       ]
     },
+    "dynamic-programming/knuth_optimization.hpp": {
+      "tests": {
+        "sweep_line_and_optimized_dp.cpp": [
+          "test_knuth_optimization"
+        ]
+      },
+      "submissions": [
+        "cses_knuth_division"
+      ]
+    },
     "dynamic-programming/longest_common_subsequence.hpp": {
       "tests": {
         "algorithms.cpp": [
@@ -220,6 +252,16 @@
         "longest_increasing_subsequence"
       ]
     },
+    "dynamic-programming/min_plus_convolution.hpp": {
+      "tests": {
+        "sweep_line_and_optimized_dp.cpp": [
+          "test_min_plus_convolution"
+        ]
+      },
+      "submissions": [
+        "min_plus_convolution_convex_arbitrary"
+      ]
+    },
     "geometry/closest_pair.hpp": {
       "tests": {
         "coverage_gaps.cpp": [
@@ -240,6 +282,16 @@
         "static_convex_hull"
       ]
     },
+    "geometry/orthogonal_intersections.hpp": {
+      "tests": {
+        "sweep_line_and_optimized_dp.cpp": [
+          "test_orthogonal_intersections"
+        ]
+      },
+      "submissions": [
+        "cses_orthogonal_intersections"
+      ]
+    },
     "geometry/polygon.hpp": {
       "tests": {
         "coverage_gaps.cpp": [
@@ -251,6 +303,17 @@
         "cses_polygon_area"
       ]
     },
+    "geometry/rectangle_union.hpp": {
+      "tests": {
+        "sweep_line_and_optimized_dp.cpp": [
+          "test_rectangle_union"
+        ]
+      },
+      "submissions": [
+        "area_of_union_of_rectangles",
+        "cses_area_of_rectangles"
+      ]
+    },
     "geometry/segment_intersection.hpp": {
       "tests": {
         "coverage_gaps.cpp": [
@@ -259,6 +322,16 @@
       },
       "submissions": [
         "cses_segment_intersection"
+      ]
+    },
+    "geometry/static_rectangle_sum.hpp": {
+      "tests": {
+        "sweep_line_and_optimized_dp.cpp": [
+          "test_static_rectangle_sum"
+        ]
+      },
+      "submissions": [
+        "rectangle_sum"
       ]
     },
     "graphs/bellman_ford.hpp": {
@@ -618,6 +691,10 @@
       "title": "Aho Corasick",
       "upstream": "string/aho_corasick"
     },
+    "area_of_union_of_rectangles": {
+      "title": "Area of Union of Rectangles",
+      "upstream": "data_structure/area_of_union_of_rectangles"
+    },
     "assignment": {
       "title": "Assignment Problem",
       "upstream": "graph/assignment"
@@ -654,6 +731,10 @@
       "title": "CSES Course Schedule",
       "url": "https://cses.fi/problemset/task/1679/"
     },
+    "cses_area_of_rectangles": {
+      "title": "Area of Rectangles",
+      "url": "https://cses.fi/problemset/task/1741/"
+    },
     "cses_book_shop": {
       "title": "Book Shop",
       "url": "https://cses.fi/problemset/task/1158/"
@@ -674,9 +755,21 @@
       "title": "Hamiltonian Flights",
       "url": "https://cses.fi/problemset/task/1690/"
     },
+    "cses_knuth_division": {
+      "title": "Knuth Division",
+      "url": "https://cses.fi/problemset/task/2088/"
+    },
     "cses_minimizing_coins": {
       "title": "Minimizing Coins",
       "url": "https://cses.fi/problemset/task/1634/"
+    },
+    "cses_monster_game_ii": {
+      "title": "Monster Game II",
+      "url": "https://cses.fi/problemset/task/2085/"
+    },
+    "cses_orthogonal_intersections": {
+      "title": "Intersection Points",
+      "url": "https://cses.fi/problemset/task/1740/"
     },
     "cses_point_in_polygon": {
       "title": "Point in Polygon",
@@ -689,6 +782,10 @@
     "cses_segment_intersection": {
       "title": "Line Segment Intersection",
       "url": "https://cses.fi/problemset/task/2190/"
+    },
+    "cses_subarray_squares": {
+      "title": "Subarray Squares",
+      "url": "https://cses.fi/problemset/task/2086/"
     },
     "cut_and_paste": {
       "title": "CSES Cut and Paste",
@@ -750,6 +847,10 @@
       "title": "Lowest Common Ancestor",
       "upstream": "tree/lca"
     },
+    "line_add_get_min": {
+      "title": "Line Add Get Min",
+      "upstream": "data_structure/line_add_get_min"
+    },
     "longest_common_subsequence": {
       "title": "AOJ Longest Common Subsequence",
       "url": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_10_C"
@@ -765,6 +866,10 @@
     "min_cost_b_flow": {
       "title": "Minimum Cost b-flow",
       "upstream": "graph/min_cost_b_flow"
+    },
+    "min_plus_convolution_convex_arbitrary": {
+      "title": "Min Plus Convolution (Convex and Arbitrary)",
+      "upstream": "convolution/min_plus_convolution_convex_arbitrary"
     },
     "number_of_substrings": {
       "title": "Number of Substrings",
@@ -814,6 +919,10 @@
       "title": "Range Reverse Range Sum",
       "upstream": "data_structure/range_reverse_range_sum"
     },
+    "rectangle_sum": {
+      "title": "Rectangle Sum",
+      "upstream": "data_structure/rectangle_sum"
+    },
     "road_reparation": {
       "title": "CSES Road Reparation",
       "url": "https://cses.fi/problemset/task/1675/"
@@ -825,6 +934,10 @@
     "scc": {
       "title": "Strongly Connected Components",
       "upstream": "graph/scc"
+    },
+    "segment_add_get_min": {
+      "title": "Segment Add Get Min",
+      "upstream": "data_structure/segment_add_get_min"
     },
     "shortest_path": {
       "title": "Shortest Path",
