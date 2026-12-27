@@ -4,7 +4,7 @@ From an extracted release or checkout of Competitive Programming Library.
 
 ## Compact ICPC booklet
 
-Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). Both landscape editions fit 56 implementations and an index in 25 total pages. This includes weighted bipartite assignment, min-cost b-flow, and link-cut path queries. The index marks compact variants with an asterisk and gives each implementation's page number.
+Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). Both landscape editions fit 57 implementations and an index in 25 total pages. The weighted matching entries cover complete bipartite assignment and general graphs with odd cycles. The index gives each implementation’s page number and marks directly judge-checked listings with an asterisk.
 
 To build locally, install ReportLab in a Python environment and run:
 
@@ -14,13 +14,13 @@ python3 tools/icpc_reference.py /tmp/icpc-a4.pdf --source-output /tmp/icpc-sourc
 python3 tools/icpc_reference.py /tmp/icpc-letter.pdf --paper letter
 ```
 
-The index gives the shared C++ includes and opens `namespace cp`. Type that preamble, add named dependencies before an implementation that uses them, and close the namespace before `main`. Code uses 7.6-point text on 8.7-point lines. The formatter uses wider columns for long graph and tree sections when they fit the page budget. The gutter marks display wraps and gives line numbers from the source of that particular implementation.
+The index gives the shared C++ includes and opens `namespace cp`. Type that preamble, add named dependencies before an implementation that uses them, and close the namespace before `main`. Code uses 7.6-point text on 8.7-point lines. The formatter prefers wider columns for long graph and tree sections, and can give the weighted matching listings wider columns within the page budget. The gutter marks display wraps and gives line numbers from the source of that particular implementation.
 
 The matching `icpc-source.hpp` contains the printed implementations with dependencies in compile order. Use it as a standalone header. The compact variants share names with the full APIs and may support fewer operations. Each compact section states its operations and input limits.
 
-CI compiles the exact exported code, runs a local fixture adapter per printed entry, and submits the compact variants' registered adapters to the pinned Library Checker generators and checkers. The compact implementations live in `print/`. The maintained library in `include/` keeps its full APIs.
+CI compiles the exact exported code, runs a local fixture adapter per printed entry, and submits the registered print adapters to the pinned Library Checker generators and checkers. The print-specific variants live in `print/`. A compact maintained implementation can be checked and printed directly from `include/`.
 
-Copy [the profile](icpc-profile.json) and pass `--profile path/to/profile.json` to change the selection. A string selects the maintained header. An object selects the corresponding compact header and gives its upstream judge IDs and printed note. The generator rejects missing dependencies and profiles over 25 pages, including the index.
+Copy [the profile](icpc-profile.json) and pass `--profile path/to/profile.json` to change the selection. A string selects the maintained header. An object specifies upstream judge IDs and a printed note. It selects the compact header in `print/` by default. Set `"source": "maintained"` to judge-check and print the maintained header. The generator rejects missing dependencies and profiles over 25 pages, including the index.
 
 ## Searchable offline codebook
 
