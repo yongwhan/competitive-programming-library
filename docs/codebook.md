@@ -4,7 +4,7 @@ From an extracted release or checkout of Competitive Programming Library.
 
 ## Compact ICPC booklet
 
-Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). Both the A4 and US Letter landscape editions fit 50 implementations and an index in 25 total pages. The index marks compact variants with an asterisk and gives each implementation's page number.
+Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). Both landscape editions fit 53 implementations and an index in 25 total pages. This includes general matching, iterative biconnectivity, and persistent affine range updates, copies, and queries. The index marks compact variants with an asterisk and gives each implementation's page number.
 
 To build locally, install ReportLab in a Python environment and run:
 
@@ -14,7 +14,7 @@ python3 tools/icpc_reference.py /tmp/icpc-a4.pdf --source-output /tmp/icpc-sourc
 python3 tools/icpc_reference.py /tmp/icpc-letter.pdf --paper letter
 ```
 
-The index gives the shared C++ includes and opens `namespace cp`. Type that preamble, add named dependencies before an implementation that uses them, and close the namespace before `main`. The code keeps the same 7.6-point text and 8.7-point line spacing as v1.22.0. The gutter marks display wraps and gives line numbers from the source of that particular implementation.
+The index gives the shared C++ includes and opens `namespace cp`. Type that preamble, add named dependencies before an implementation that uses them, and close the namespace before `main`. Code uses 7.6-point text on 8.7-point lines. The gutter marks display wraps and gives line numbers from the source of that particular implementation.
 
 The matching `icpc-source.hpp` contains the printed implementations with dependencies in compile order. Use it as a standalone header. The compact variants share names with the full APIs and may support fewer operations. Each compact section states its operations and input limits.
 
