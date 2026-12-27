@@ -114,7 +114,14 @@ jobs:
         run: |
           categories="$(python3 tools/catalog.py categories)"
           printf 'categories=%s\n' "$categories" >> "$GITHUB_OUTPUT"
-          print_categories="$(python3 tests/check_printed_source.py --judge-categories)"
+          general="$(python3 tests/check_printed_source.py --judge-categories)"
+          geometry="$(python3 tests/check_printed_source.py --judge-categories --profile docs/icpc-geometry-profile.json)"
+          print_categories="$(python3 -c '
+          import json
+          import sys
+          first, second = map(json.loads, sys.argv[1:])
+          print(json.dumps(sorted(set(first) | set(second))))
+          ' "$general" "$geometry")"
           printf 'print_categories=%s\n' "$print_categories" >> "$GITHUB_OUTPUT"
 
   print-reference:
@@ -201,14 +208,14 @@ jobs:
           CATEGORY: ${{ matrix.category }}
         run: |
           build="$RUNNER_TEMP/print-judges"
+          geometry="$RUNNER_TEMP/geometry-judges"
           python3 tests/check_printed_source.py --export-judges "$build" --category "$CATEGORY" > "$RUNNER_TEMP/print-problems"
-          test -s "$RUNNER_TEMP/print-problems"
+          python3 tests/check_printed_source.py --profile docs/icpc-geometry-profile.json \
+            --export-judges "$geometry" --category "$CATEGORY" > "$RUNNER_TEMP/geometry-problems"
+          test -s "$RUNNER_TEMP/print-problems" || test -s "$RUNNER_TEMP/geometry-problems"
           while IFS= read -r problem; do
             bash tools/verify_judge.sh upstream "$problem" "$build/${problem##*/}.cpp"
           done < "$RUNNER_TEMP/print-problems"
-          geometry="$RUNNER_TEMP/geometry-judges"
-          python3 tests/check_printed_source.py --profile docs/icpc-geometry-profile.json \
-            --export-judges "$geometry" --category "$CATEGORY" > "$RUNNER_TEMP/geometry-problems"
           while IFS= read -r problem; do
             if ! grep -Fxq "$problem" "$RUNNER_TEMP/print-problems"; then
               bash tools/verify_judge.sh upstream "$problem" "$geometry/${problem##*/}.cpp"
