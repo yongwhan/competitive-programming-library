@@ -4,11 +4,11 @@ set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ $# -lt 1 || $# -gt 2 ]]; then
-  echo "Usage: $0 LIBRARY_CHECKER_CHECKOUT [CATEGORY]" >&2
+  echo "Usage: $0 LIBRARY_CHECKER_CHECKOUT [CATEGORY|CATEGORY/PROBLEM]" >&2
   exit 2
 fi
 upstream="$(cd "$1" && pwd)"
-category="${2:-}"
+selection="${2:-}"
 compiler="${CXX:-g++}"
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
@@ -16,7 +16,7 @@ total=0
 python3 "$root/tools/catalog.py" upstream > "$build/problems"
 
 while IFS= read -r problem; do
-  if [[ -n "$category" && "$problem" != "$category/"* ]]; then
+  if [[ -n "$selection" && "$problem" != "$selection" && "$problem" != "$selection/"* ]]; then
     continue
   fi
   name="${problem##*/}"

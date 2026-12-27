@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstdint>
 #include <limits>
+#include <numeric>
 #include <random>
 #include <string>
 #include <vector>
@@ -134,6 +135,36 @@ void test_suffix_array() {
     assert((cp::suffix_array(high_bytes) == std::vector<std::size_t>{2, 1, 0}));
 }
 
+void test_suffix_array_random_bytes() {
+    std::mt19937 random(2027);
+    for (std::size_t length = 1; length <= 160; ++length) {
+        for (const unsigned alphabet : {2, 7, 256}) {
+            std::string text(length, '\0');
+            for (auto& byte : text) {
+                byte = static_cast<char>(random() % alphabet);
+            }
+            std::vector<std::size_t> expected(length);
+            std::iota(expected.begin(), expected.end(), std::size_t{0});
+            std::sort(expected.begin(), expected.end(), [&](std::size_t a, std::size_t b) {
+                return text.compare(a, length - a, text, b, length - b) < 0;
+            });
+            const auto order = cp::suffix_array(text);
+            assert(order == expected);
+            const auto prefixes = cp::longest_common_prefixes(text, order);
+            assert(prefixes.size() == length - 1);
+            for (std::size_t i = 0; i + 1 < length; ++i) {
+                const auto a = expected[i];
+                const auto b = expected[i + 1];
+                std::size_t match = 0;
+                while (match < length - std::max(a, b) && text[a + match] == text[b + match]) {
+                    ++match;
+                }
+                assert(prefixes[i] == match);
+            }
+        }
+    }
+}
+
 void test_binomial() {
     assert(cp::binomial(3, 5) == 0);
     assert(cp::binomial(60, 0) == 1);
@@ -196,6 +227,7 @@ int main() {
     test_flow();
     test_deep_flow();
     test_suffix_array();
+    test_suffix_array_random_bytes();
     test_binomial();
     test_convex_hull();
     test_lcs();

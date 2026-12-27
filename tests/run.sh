@@ -13,6 +13,7 @@ fi
 include=(-I"$root/include")
 
 python3 "$root/tools/catalog.py" check
+python3 "$root/tests/check_editor_snippets.py" "$root/editor/cp.code-snippets"
 
 # Compile each public header independently so transitive includes cannot hide a dependency.
 while IFS= read -r -d '' header; do

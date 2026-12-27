@@ -6,9 +6,8 @@
 #include <algorithm>
 #include <cassert>
 #include <cstddef>
-#include <numeric>
+#include <limits>
 #include <string_view>
-#include <utility>
 #include <vector>
 
 namespace cp {
@@ -16,26 +15,77 @@ namespace cp {
 // Suffix offsets in lexicographic order, comparing unsigned bytes.
 inline std::vector<std::size_t> suffix_array(std::string_view text) {
     const std::size_t size = text.size();
+    if (size < 2) {
+        return std::vector<std::size_t>(size, 0);
+    }
+    constexpr std::size_t alphabet = std::numeric_limits<unsigned char>::max() + std::size_t{1};
     std::vector<std::size_t> order(size);
     std::vector<std::size_t> rank(size);
-    std::vector<std::size_t> next(size);
-    std::iota(order.begin(), order.end(), std::size_t{0});
+    std::vector<std::size_t> shifted(size);
+    std::vector<std::size_t> counts(std::max(size, alphabet) + 1);
+    std::size_t classes = alphabet;
     for (std::size_t i = 0; i < size; ++i) {
-        rank[i] = static_cast<unsigned char>(text[i]) + 1;
+        // Rank zero is reserved for the absent second half.
+        rank[i] = static_cast<unsigned char>(text[i]) + std::size_t{1};
+        shifted[i] = i;
+        ++counts[rank[i]];
     }
-    for (std::size_t width = 1; width < size;) {
-        const auto key = [&](std::size_t i) {
-            return std::pair{rank[i], width < size - i ? rank[i + width] : std::size_t{0}};
-        };
-        std::sort(order.begin(), order.end(), [&](std::size_t a, std::size_t b) {
-            return key(a) < key(b);
-        });
-        next[order.front()] = 1;
-        for (std::size_t i = 1; i < size; ++i) {
-            next[order[i]] = next[order[i - 1]] + (key(order[i - 1]) != key(order[i]));
+    if (counts[rank.front()] == size) {
+        // Equal bytes sort by increasing suffix length.
+        for (std::size_t i = 0; i < size; ++i) {
+            order[i] = size - i - 1;
         }
+        return order;
+    }
+    const auto sort_by_first_rank = [&] {
+        std::size_t start = 0;
+        for (std::size_t r = 1; r <= classes; ++r) {
+            const auto frequency = counts[r];
+            counts[r] = start;
+            start += frequency;
+        }
+        for (const auto index : shifted) {
+            order[counts[rank[index]]++] = index;
+        }
+    };
+    sort_by_first_rank();
+    // Restore byte frequencies for the first doubling round.
+    for (std::size_t r = classes; r > 0; --r) {
+        counts[r] -= counts[r - 1];
+    }
+
+    std::vector<std::size_t> next(size);
+    for (std::size_t width = 1; width < size;) {
+        // The previous order sorts second halves after shifting their starts left.
+        // Offsets whose second half is absent come first.
+        std::size_t written = 0;
+        for (std::size_t i = size - width; i < size; ++i) {
+            shifted[written++] = i;
+        }
+        for (const auto index : order) {
+            if (index >= width) {
+                shifted[written++] = index - width;
+            }
+        }
+        sort_by_first_rank();
+        const auto second_rank = [&](std::size_t i) {
+            return i < size - width ? rank[i + width] : std::size_t{0};
+        };
+        classes = 1;
+        next[order.front()] = classes;
+        std::size_t group_start = 0;
+        for (std::size_t i = 1; i < size; ++i) {
+            const auto previous = order[i - 1];
+            const auto current = order[i];
+            if (rank[previous] != rank[current] || second_rank(previous) != second_rank(current)) {
+                counts[classes++] = i - group_start;
+                group_start = i;
+            }
+            next[current] = classes;
+        }
+        counts[classes] = size - group_start;
         rank.swap(next);
-        if (rank[order.back()] == size || width >= size - width) {
+        if (classes == size || width >= size - width) {
             break;
         }
         width *= 2;

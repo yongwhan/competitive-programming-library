@@ -1,6 +1,6 @@
 # C++17 reference guides
 
-Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indices and string offsets start at zero. Ranges use the half-open convention `[begin, end)`. Invalid indices violate the API contract. Each guide has an API summary, a correctness sketch, a complete example, and contest edge cases. See the [practice guide](practice.md) for worked examples and the [verification matrix](verification.md) for each header's tests and judge submissions.
+Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indices and string offsets start at zero. Ranges use the half-open convention `[begin, end)`. Invalid indices violate the API contract. Each guide has an API summary, a correctness sketch, a complete example, and contest edge cases. Use the [selection guide](choose.md) when several headers fit. See the [practice guide](practice.md) for worked examples and the [verification matrix](verification.md) for each header's tests and judge submissions.
 
 | Area | Reference guide | Complexity |
 | --- | --- | --- |
@@ -16,8 +16,10 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) | O(n log n) build and space, O(1) associative range fold for constant-time operations |
 | Data structures | [Generic lazy segment tree](reference/data-structures/lazy_segment_tree.md) | O(n) build and space, O(log(n + 1)) range update, ordered range fold, and point replacement for constant-time operations |
 | Data structures | [Range add and sum](reference/data-structures/range_add_sum.md) | O(n) build and space, O(log n) update and query |
+| Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
 | Graphs | [BFS, topological sort, SCC](reference/graphs/unweighted_graph.md) | O(V + E) time for each, O(V + E) additional space for SCC, O(V) for the other two |
 | Graphs | [Dominator tree](reference/graphs/dominator_tree.md) | O((V + E) log(V+1)) time and O(V + E) space for immediate dominators |
+| Graphs | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | O(V + Q + I log(Q+1) log(V+1)) for I edge lifetimes over Q times, plus callback work |
 | Graphs | [Minimum spanning forest](reference/graphs/minimum_spanning_forest.md) | O(V + E log(E + 1)) time, O(V + E) extra space |
 | Graphs | [Eulerian traversal](reference/graphs/eulerian_trail.md) | O(V + E) directed or undirected trail construction |
 | Graphs | [Biconnectivity](reference/graphs/biconnectivity.md) | O(V + E) time and space for vertex blocks, articulation points, bridges, and bridge-free components |
@@ -37,7 +39,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Dinic flow network](reference/graphs/flow_network.md) | O(V²E) worst case for general directed graphs |
 | Strings | [KMP, prefix function and Z-function](reference/strings/pattern_matching.md) | Linear in the length of the input strings |
 | Strings | [Aho–Corasick](reference/strings/aho_corasick.md) | O(26S) build and space for S states, O(text length + S) occurrence counts |
-| Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log² n) suffix array, O(n) LCPs, O(n) extra space |
+| Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
 | Mathematics | [Binomial coefficient](reference/mathematics/binomial.md) | O(min(k, n − k) log n) worst-case time |
 | Geometry | [Convex hull](reference/geometry/convex_hull.md) | O(n log n) time and O(n) extra space |
 | Dynamic programming | [Longest common subsequence length](reference/dynamic-programming/longest_common_subsequence.md) | O(nm) time and O(min(n, m)) extra space |

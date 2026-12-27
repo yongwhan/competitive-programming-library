@@ -8,11 +8,12 @@ Use to sort all suffixes and compare neighboring suffixes by their common prefix
 
 - `cp::suffix_array(text)` returns text offsets sorted lexicographically by suffix, comparing unsigned bytes.
 - `cp::longest_common_prefixes(text, order)` requires the suffix array of that same text. Output index `i` is the common prefix length of suffixes `order[i]` and `order[i + 1]`.
+- Suffix sorting takes `O(n log(n+1))` time and `O(n)` extra space for a fixed byte alphabet. The LCP pass takes linear time and space.
 - The LCP vector has one fewer entry than the suffix array for nonempty text.
 
 ## Correctness sketch
 
-After ranking length-`k` prefixes, a length-`2k` prefix is ordered lexicographically by the ranks of its two halves. Doubling and reranking eventually orders the entire suffixes. The LCP pass reuses a match when advancing a starting offset by one: up to its first byte disappears, so the next candidate common prefix is at least the previous length minus one. It extends that lower bound by comparing bytes.
+After ranking length-`k` prefixes, a length-`2k` prefix is ordered lexicographically by the ranks of its two halves. Shifting the previous suffix order by `k` gives the order by second-half rank. A stable counting sort by first-half rank completes the ordering in linear time per round. Doubling and reranking eventually order the entire suffixes. The LCP pass reuses a match when advancing a starting offset by one: up to its first byte disappears, so the next candidate common prefix is at least the previous length minus one. It extends that lower bound by comparing bytes.
 
 ## Runnable example
 

@@ -1,0 +1,41 @@
+# Choose an algorithm
+
+Use the operations and constraints in the statement to choose a header. Follow the reference for index conventions, overflow requirements, examples, and judge coverage.
+
+## Array and sequence queries
+
+| Operations | Choose | Check before coding |
+| --- | --- | --- |
+| Static minimum, maximum, or GCD | [Sparse table](reference/data-structures/sparse_table.md) | Overlapping blocks need an idempotent operation. |
+| Static associative fold, including a noncommutative operation | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) | Budget `O(n log n)` memory. For sums alone, a prefix sum takes linear space. |
+| Static kth smallest, frequency, or count below a value | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | Selection counts duplicates and uses a zero-based rank. |
+| Point add and range sum | [Fenwick tree](reference/data-structures/fenwick_tree.md) | Convert inclusive input ranges to half-open ranges. |
+| Point replacement and ordered associative range fold | [Segment tree](reference/data-structures/segment_tree.md) | Supply the identity and preserve operand order. |
+| Range add and range sum | [Range add and sum](reference/data-structures/range_add_sum.md) | Choose a numeric type that can hold the full range sum. |
+| Range affine or other composable updates | [Lazy segment tree](reference/data-structures/lazy_segment_tree.md) | Confirm the order of tag composition using two noncommuting updates. |
+| Sequence insertion, deletion, or reversal with aggregates | [Implicit treap](reference/data-structures/implicit_treap.md) | Indices refer to the current sequence order. |
+
+## Graph and tree queries
+
+| Operations | Choose | Check before coding |
+| --- | --- | --- |
+| Connectivity with edge insertions only | [Disjoint set](reference/data-structures/disjoint_set.md) | Representatives may change after a union. |
+| Connectivity with edge insertions and deletions | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | Collect all edge lifetimes first. For an online dynamic forest, use a link-cut tree. |
+| Connectivity across versions that form a tree | [Rollback disjoint set](reference/data-structures/rollback_disjoint_set.md) | Snapshot on entry to a version and restore on exit. |
+| Shortest path with unit edge costs | [BFS](reference/graphs/unweighted_graph.md) | Handle unreachable vertices before reconstructing paths. |
+| Shortest path with nonnegative weights | [Dijkstra](reference/graphs/shortest_paths.md) | Check the distance type, sentinel, and upper bound on path sums. |
+| Shortest path with negative edges | [Bellman–Ford](reference/graphs/bellman_ford.md) | Check the reachable negative-cycle result and the `O(VE + V)` bound. |
+| Ancestor, LCA, or unweighted distance in a fixed tree | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | Choose a root consistent with the query. |
+| Path or subtree aggregates in a fixed tree | [Heavy-light decomposition](reference/trees/heavy_light.md) | For noncommutative folds, preserve the direction of each path segment. |
+| Online links and cuts in a forest | [Link-cut tree](reference/trees/link_cut_tree.md) | A link must preserve the forest invariant. |
+
+## String queries
+
+| Operations | Choose | Check before coding |
+| --- | --- | --- |
+| All occurrences of a single pattern | [KMP](reference/strings/pattern_matching.md) | Check how the API reports overlapping and empty patterns. |
+| Length of the match between a suffix and the whole string | [Z-function](reference/strings/pattern_matching.md) | Confirm the first entry convention before using it in a formula. |
+| Occurrence counts for many lowercase patterns | [Aho–Corasick](reference/strings/aho_corasick.md) | Check the character alphabet. |
+| Sorted suffixes or number of distinct substrings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | For distinct substrings, subtract the sum of adjacent LCPs from `n(n+1)/2` using a wide integer. |
+
+[Full header index](headers.md) · [Practice tracks](practice-tracks.md) · [Submission catalog](verification.md)
