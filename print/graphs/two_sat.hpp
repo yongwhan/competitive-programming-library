@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: MIT
+#ifndef CP_PRINT_TWO_SAT_HPP
+#define CP_PRINT_TWO_SAT_HPP
+#include <cstddef>
+#include <optional>
+#include <vector>
+#include "graphs/unweighted_graph.hpp"
+
+namespace cp {
+class TwoSat {
+    AdjacencyList graph;
+
+public:
+    struct Literal {
+        std::size_t variable;
+        bool value = true;
+        Literal operator!() const { return {variable, !value}; }
+        std::size_t id() const { return 2 * variable + !value; }
+    };
+
+    explicit TwoSat(std::size_t n) : graph(2*n) {}
+    void add_clause(Literal a, Literal b) {
+        graph[(!a).id()].push_back(b.id());
+        graph[(!b).id()].push_back(a.id());
+    }
+
+    void force(Literal a) { add_clause(a, a); }
+
+    std::optional<std::vector<bool>> solve() const {
+        auto ids = strongly_connected_components(graph).component;
+        std::vector<bool> values(graph.size() / 2);
+        for (std::size_t i = 0; i < values.size(); ++i) {
+            if (ids[2*i] == ids[2*i+1]) return std::nullopt;
+            values[i] = ids[2*i] > ids[2*i+1];
+        }
+        return values;
+    }
+};
+} // namespace cp
+#endif

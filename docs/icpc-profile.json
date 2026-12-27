@@ -1,34 +1,135 @@
 {
   "data-structures": [
-    "disjoint_set",
-    "rollback_disjoint_set",
-    "fenwick_tree",
-    "segment_tree",
-    "lazy_segment_tree",
+    {
+      "header": "disjoint_set",
+      "judges": [
+        "unionfind"
+      ],
+      "note": "Union by size, path compression. O(alpha(n)) amortized. Sizes fit int."
+    },
+    {
+      "header": "rollback_disjoint_set",
+      "judges": [
+        "persistent_unionfind"
+      ],
+      "note": "O(log n) find and union, O(1) undo. Valid ancestor snapshots. Sizes fit int."
+    },
+    {
+      "header": "fenwick_tree",
+      "judges": [
+        "point_add_range_sum"
+      ],
+      "note": "Point addition and range sums in O(log n). Sums fit int64."
+    },
+    {
+      "header": "segment_tree",
+      "judges": [
+        "point_set_range_composite"
+      ],
+      "note": "O(log n) point set and ordered fold with an associative operation and identity."
+    },
+    {
+      "header": "lazy_segment_tree",
+      "judges": [
+        "range_affine_range_sum",
+        "range_add_range_min"
+      ],
+      "note": "O(log n) range apply and ordered fold. Supply mapping and tag composition."
+    },
     "sparse_table",
     "disjoint_sparse_table",
-    "li_chao_tree"
+    {
+      "header": "li_chao_tree",
+      "judges": [
+        "line_add_get_min"
+      ],
+      "note": "O(log n) line insert and min on registered x coordinates. Products and sums fit int64."
+    },
+    {
+      "header": "wavelet_matrix",
+      "judges": [
+        "range_kth_smallest"
+      ],
+      "note": "Static kth in O(log sigma). O(n log sigma) stored counts; sizes fit int."
+    },
+    "fenwick_tree_2d"
   ],
   "graphs": [
-    "unweighted_graph",
+    {
+      "header": "unweighted_graph",
+      "judges": [
+        "scc"
+      ],
+      "note": "Linear BFS, topological order, and iterative strongly connected components."
+    },
     "shortest_paths",
     "zero_one_bfs",
     "minimum_spanning_forest",
-    "two_sat",
+    {
+      "header": "two_sat",
+      "judges": [
+        "two_sat"
+      ],
+      "note": "Linear 2-SAT via SCC. A literal is true when its variable equals its value."
+    },
     "flow_network",
     "hopcroft_karp",
-    "eulerian_trail"
+    {
+      "header": "eulerian_trail",
+      "judges": [
+        "eulerian_trail_directed",
+        "eulerian_trail_undirected"
+      ],
+      "note": "O(V+E) directed or undirected trail with original edge IDs. Edge count fits int."
+    },
+    "bellman_ford",
+    "offline_dynamic_connectivity",
+    "dominator_tree"
   ],
   "trees": [
-    "lowest_common_ancestor",
-    "heavy_light"
+    {
+      "header": "lowest_common_ancestor",
+      "judges": [
+        "lca",
+        "jump_on_tree"
+      ],
+      "note": "Fixed tree. O(n log n) build; O(log n) LCA, distance, and path jumps."
+    },
+    {
+      "header": "heavy_light",
+      "judges": [
+        "vertex_set_path_composite",
+        "vertex_add_subtree_sum"
+      ],
+      "note": "O(n) layout, O(log n) ordered path intervals and O(1) subtree intervals."
+    },
+    "rerooting"
   ],
   "strings": [
     "pattern_matching",
     "palindrome_radii",
-    "suffix_array",
-    "palindromic_tree",
-    "aho_corasick"
+    {
+      "header": "suffix_array",
+      "judges": [
+        "suffixarray",
+        "number_of_substrings"
+      ],
+      "note": "O(n log n) suffix array on bytes. O(n) adjacent LCP. Length below INT_MAX."
+    },
+    {
+      "header": "palindromic_tree",
+      "judges": [
+        "eertree"
+      ],
+      "note": "Lowercase append, IDs and suffix links in amortized linear total time. Sizes fit int."
+    },
+    {
+      "header": "aho_corasick",
+      "judges": [
+        "aho_corasick"
+      ],
+      "note": "Lowercase trie, failure links and counts. Call build once after all inserts."
+    }
   ],
   "geometry": [
     "convex_hull",
@@ -36,18 +137,39 @@
     "polygon",
     "furthest_pair",
     "closest_pair",
-    "static_rectangle_sum"
+    "static_rectangle_sum",
+    {
+      "header": "rectangle_union",
+      "judges": [
+        "area_of_union_of_rectangles"
+      ],
+      "note": "O(n log n) sweep for area only. Ordered bounds and final area fit int64."
+    },
+    "orthogonal_intersections"
   ],
   "mathematics": [
-    "prime_binomial"
+    "prime_binomial",
+    "prime_sieve",
+    "modular_matrix"
   ],
   "numerical-algorithms": [
-    "modular_convolution",
+    {
+      "header": "modular_convolution",
+      "judges": [
+        "convolution_mod"
+      ],
+      "note": "Only modulus 998244353. Output length at most 2^23; O(n log n) time."
+    },
     "formal_power_series",
     "bitwise_convolution"
   ],
   "dynamic-programming": [
     "longest_increasing_subsequence",
-    "edit_distance"
+    "edit_distance",
+    "knapsack",
+    "longest_common_subsequence",
+    "divide_conquer_dp",
+    "min_plus_convolution",
+    "knuth_optimization"
   ]
 }

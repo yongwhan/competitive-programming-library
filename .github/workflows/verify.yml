@@ -66,6 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       categories: ${{ steps.catalog.outputs.categories }}
+      print_categories: ${{ steps.catalog.outputs.print_categories }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,6 +75,8 @@ jobs:
         run: |
           categories="$(python3 tools/catalog.py categories)"
           printf 'categories=%s\n' "$categories" >> "$GITHUB_OUTPUT"
+          print_categories="$(python3 tests/check_printed_source.py --judge-categories)"
+          printf 'print_categories=%s\n' "$print_categories" >> "$GITHUB_OUTPUT"
 
   print-reference:
     runs-on: ubuntu-latest
@@ -89,20 +92,21 @@ jobs:
         run: |
           python3 tools/package.py "$RUNNER_TEMP/cp-library.zip"
           python3 -m zipfile -e "$RUNNER_TEMP/cp-library.zip" "$RUNNER_TEMP/print-source"
-          mkdir -p print
+          output="$RUNNER_TEMP/icpc-output"
+          mkdir -p "$output"
           for paper in a4 letter; do
-            path="print/icpc-reference-$paper.pdf"
+            path="$output/icpc-reference-$paper.pdf"
             /usr/bin/python3 "$RUNNER_TEMP/print-source/tools/icpc_reference.py" "$path" --paper "$paper" \
               --source-output "$RUNNER_TEMP/icpc-$paper.hpp"
           done
           cmp "$RUNNER_TEMP/icpc-a4.hpp" "$RUNNER_TEMP/icpc-letter.hpp"
-          cp "$RUNNER_TEMP/icpc-a4.hpp" print/icpc-source.hpp
-          python3 "$RUNNER_TEMP/print-source/tests/check_printed_source.py" print/icpc-source.hpp \
-            --pdf print/icpc-reference-a4.pdf --pdf print/icpc-reference-letter.pdf
+          cp "$RUNNER_TEMP/icpc-a4.hpp" "$output/icpc-source.hpp"
+          python3 "$RUNNER_TEMP/print-source/tests/check_printed_source.py" "$output/icpc-source.hpp" \
+            --pdf "$output/icpc-reference-a4.pdf" --pdf "$output/icpc-reference-letter.pdf"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: icpc-reference
-          path: print/
+          path: ${{ runner.temp }}/icpc-output/
           if-no-files-found: error
 
   library-checker:
@@ -125,6 +129,35 @@ jobs:
           persist-credentials: false
       - name: Generate upstream cases and check each bundled submission
         run: bash tools/verify_judge.sh upstream "${{ matrix.category }}"
+
+  print-judge:
+    needs: judge-matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        category: ${{ fromJSON(needs.judge-matrix.outputs.print_categories) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yosupo06/library-checker-problems
+          ref: 3fa0e478c1440b8cf2c0c119a49c3bca70b1cfb8
+          path: upstream
+          persist-credentials: false
+      - name: Check the printed implementations with official Library Checker cases
+        env:
+          CATEGORY: ${{ matrix.category }}
+        run: |
+          build="$RUNNER_TEMP/print-judges"
+          python3 tests/check_printed_source.py --export-judges "$build" --category "$CATEGORY" > "$RUNNER_TEMP/print-problems"
+          test -s "$RUNNER_TEMP/print-problems"
+          while IFS= read -r problem; do
+            bash tools/verify_judge.sh upstream "$problem" "$build/${problem##*/}.cpp"
+          done < "$RUNNER_TEMP/print-problems"
 
   benchmarks:
     runs-on: ubuntu-latest

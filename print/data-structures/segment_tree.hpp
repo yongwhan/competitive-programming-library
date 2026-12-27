@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: MIT
+#ifndef CP_PRINT_SEGMENT_TREE_HPP
+#define CP_PRINT_SEGMENT_TREE_HPP
+#include <algorithm>
+#include <cstddef>
+#include <vector>
+
+namespace cp {
+template<class T, class Op>
+class SegmentTree {
+    std::size_t base = 1, count;
+    T identity;
+    Op op;
+    std::vector<T> tree;
+
+public:
+    SegmentTree(const std::vector<T>& values, T identity, Op op)
+        : count(values.size()), identity(identity), op(op) {
+        while (base < count) base *= 2;
+        tree.assign(2 * base, identity);
+        std::copy(values.begin(), values.end(), tree.begin() + base);
+        for (auto i = base - 1; i; --i) tree[i] = op(tree[2*i], tree[2*i+1]);
+    }
+
+    std::size_t size() const { return count; }
+    T all_fold() const { return tree[1]; }
+
+    void set(std::size_t i, const T& value) {
+        tree[i += base] = value;
+        while (i /= 2) tree[i] = op(tree[2*i], tree[2*i+1]);
+    }
+
+    T fold(std::size_t l, std::size_t r) const {
+        T front = identity, back = identity;
+        for (l += base, r += base; l < r; l /= 2, r /= 2) {
+            if (l % 2) front = op(front, tree[l++]);
+            if (r % 2) back = op(tree[--r], back);
+        }
+        return op(front, back);
+    }
+};
+} // namespace cp
+#endif

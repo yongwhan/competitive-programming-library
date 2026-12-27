@@ -4,7 +4,7 @@ From an extracted release or checkout of Competitive Programming Library.
 
 ## Compact ICPC booklet
 
-Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). It includes A4 and US Letter landscape editions with 35 complete implementations and an index in 25 total pages. PDF links and bookmarks jump to each implementation. The same index gives page numbers on paper.
+Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). Both the A4 and US Letter landscape editions fit 50 implementations and an index in 25 total pages. The index marks compact variants with an asterisk and gives each implementation's page number.
 
 To build locally, install ReportLab in a Python environment and run:
 
@@ -14,9 +14,13 @@ python3 tools/icpc_reference.py /tmp/icpc-a4.pdf --source-output /tmp/icpc-sourc
 python3 tools/icpc_reference.py /tmp/icpc-letter.pdf --paper letter
 ```
 
-The index gives the shared C++ includes and opens `namespace cp`. Type that preamble, add named dependencies before an implementation that uses them, and close the namespace before `main`. The code keeps the same 7.6-point text and 8.7-point line spacing as v1.21.0. The gutter marks display wraps and gives line numbers from the original headers.
+The index gives the shared C++ includes and opens `namespace cp`. Type that preamble, add named dependencies before an implementation that uses them, and close the namespace before `main`. The code keeps the same 7.6-point text and 8.7-point line spacing as v1.22.0. The gutter marks display wraps and gives line numbers from the source of that particular implementation.
 
-The matching `icpc-source.hpp` contains the printed implementations with dependencies in compile order. CI compiles the exported code and runs one submission adapter per printed header through its local fixtures, preferring adapters backed by Library Checker. Copy [the profile](icpc-profile.json) and pass `--profile path/to/profile.json` to change the selection. The generator rejects missing dependencies and profiles over the 25-page limit, including the index.
+The matching `icpc-source.hpp` contains the printed implementations with dependencies in compile order. Use it as a standalone header. The compact variants share names with the full APIs and may support fewer operations. Each compact section states its operations and input limits.
+
+CI compiles the exact exported code, runs a local fixture adapter per printed entry, and submits the compact variants' registered adapters to the pinned Library Checker generators and checkers. The compact implementations live in `print/`. The maintained library in `include/` keeps its full APIs.
+
+Copy [the profile](icpc-profile.json) and pass `--profile path/to/profile.json` to change the selection. A string selects the maintained header. An object selects the corresponding compact header and gives its upstream judge IDs and printed note. The generator rejects missing dependencies and profiles over 25 pages, including the index.
 
 ## Searchable offline codebook
 
