@@ -13,6 +13,8 @@ The [verification and submission catalog](docs/verification.md) maps every publi
 
 Use the [contest CLI](docs/contest.md) to find matching headers and check a standalone submission against its fixture. Open the [offline contest reference](docs/codebook.md) to search APIs, copy complete C++ headers, and print selected entries.
 
+Use the [compact ICPC booklet](docs/codebook.md#compact-icpc-booklet) for a 25-page print reference with complete selected headers, an index, and A4 or US Letter sizing.
+
 ```sh
 python3 tools/contest.py find palindrome
 python3 tools/contest.py check enumerate_palindromes --output /tmp/submit.cpp

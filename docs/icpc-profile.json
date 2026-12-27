@@ -1,0 +1,45 @@
+{
+  "data-structures": [
+    "disjoint_set",
+    "rollback_disjoint_set",
+    "fenwick_tree",
+    "segment_tree",
+    "lazy_segment_tree",
+    "sparse_table"
+  ],
+  "graphs": [
+    "unweighted_graph",
+    "shortest_paths",
+    "zero_one_bfs",
+    "minimum_spanning_forest",
+    "two_sat",
+    "flow_network",
+    "hopcroft_karp"
+  ],
+  "trees": [
+    "lowest_common_ancestor",
+    "heavy_light"
+  ],
+  "strings": [
+    "pattern_matching",
+    "palindrome_radii",
+    "suffix_array",
+    "palindromic_tree"
+  ],
+  "geometry": [
+    "convex_hull",
+    "segment_intersection",
+    "furthest_pair"
+  ],
+  "mathematics": [
+    "prime_binomial"
+  ],
+  "numerical-algorithms": [
+    "modular_convolution",
+    "formal_power_series"
+  ],
+  "dynamic-programming": [
+    "longest_increasing_subsequence",
+    "edit_distance"
+  ]
+}

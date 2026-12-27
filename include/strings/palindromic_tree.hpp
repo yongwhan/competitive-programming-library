@@ -3,6 +3,7 @@
 #define CP_PALINDROMIC_TREE_HPP
 
 #include <array>
+#include <cassert>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
@@ -19,6 +20,11 @@ public:
         std::size_t first_begin;
         std::size_t length;
         std::size_t occurrences;
+    };
+
+    struct Links {
+        std::int64_t parent;
+        std::size_t suffix;
     };
 
     PalindromicTree() : nodes_(2) {
@@ -42,6 +48,7 @@ public:
             Node node;
             node.length = nodes_[inner].length + 2;
             node.first_begin = static_cast<std::size_t>(position + 1 - node.length);
+            node.parent = inner;
             node.suffix = 1;
             if (node.length > 1) {
                 const auto suffix_inner = extendable(nodes_[inner].suffix, position, letter);
@@ -62,6 +69,18 @@ public:
 
     std::size_t distinct_count() const {
         return nodes_.size() - 2;
+    }
+
+    // Nonempty IDs start at one in discovery order. Zero denotes the empty suffix.
+    std::size_t longest_suffix_id() const {
+        return last_ - 1;
+    }
+
+    // The parent removes the two outer letters. The length -1 root has ID -1.
+    Links links(std::size_t id) const {
+        assert(id > 0 && id <= distinct_count());
+        const auto& node = nodes_[id + 1];
+        return {static_cast<std::int64_t>(node.parent) - 1, node.suffix - 1};
     }
 
     // Counts include overlaps. The returned snapshot is in first-discovery order.
@@ -86,6 +105,7 @@ private:
         std::ptrdiff_t length = 0;
         std::size_t first_begin = 0;
         std::size_t longest_suffix_count = 0;
+        NodeIndex parent = 0;
         NodeIndex suffix = 0;
         std::array<NodeIndex, 26> next{};
     };

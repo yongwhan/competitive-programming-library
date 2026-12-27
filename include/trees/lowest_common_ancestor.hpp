@@ -80,6 +80,20 @@ public:
         return (depth_[first] - depth_[ancestor]) + (depth_[second] - depth_[ancestor]);
     }
 
+    std::optional<std::size_t> kth_on_path(std::size_t first, std::size_t second,
+                                          std::size_t steps) const {
+        const auto ancestor = lca(first, second);
+        const auto up = depth_[first] - depth_[ancestor];
+        if (steps <= up) {
+            return kth_ancestor(first, steps);
+        }
+        const auto down = depth_[second] - depth_[ancestor];
+        if (steps - up > down) {
+            return std::nullopt;
+        }
+        return kth_ancestor(second, down - (steps - up));
+    }
+
 private:
     std::vector<std::size_t> depth_;
     std::vector<std::vector<std::size_t>> up_;

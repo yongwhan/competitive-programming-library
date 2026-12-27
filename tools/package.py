@@ -31,9 +31,10 @@ def main():
         *(ROOT / path for path in (
             "CMakeLists.txt", "LICENSES/MIT.txt", "docs/cmake.md", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
             "docs/verification.md", "docs/choose.md", "docs/editor.md", "docs/contest.md",
-            "docs/learning-path.md", "docs/codebook.md",
+            "docs/learning-path.md", "docs/codebook.md", "docs/icpc-profile.json",
             "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
             "tools/verify_judge.sh", "tools/editor_snippets.py", "tools/contest.py", "tools/codebook.py",
+            "tools/icpc_reference.py",
             "tests/run.sh", "tests/cmake_consumer.sh", "tests/cmake/CMakeLists.txt",
             "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
         )),

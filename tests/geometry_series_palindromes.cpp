@@ -110,16 +110,27 @@ void test_palindromic_tree() {
         cp::PalindromicTree tree;
         std::string text;
         std::map<std::string, std::size_t> expected;
+        std::map<std::string, std::size_t> ids;
         for (unsigned i = 0; i < 10; ++i) {
             text.push_back((mask >> i) & 1 ? 'b' : 'a');
             const auto count = tree.append(text.back());
+            std::vector<std::string> suffixes;
             for (std::size_t start = 0; start < text.size(); ++start) {
                 const auto suffix = text.substr(start);
                 if (std::equal(suffix.begin(), suffix.end(), suffix.rbegin())) {
                     ++expected[suffix];
+                    suffixes.push_back(suffix);
                 }
             }
             assert(count == expected.size());
+            const auto& longest = suffixes.front();
+            const auto found = ids.emplace(longest, ids.size() + 1);
+            assert(tree.longest_suffix_id() == found.first->second);
+            const auto links = tree.links(found.first->second);
+            const auto parent = longest.size() < 3 ? static_cast<std::int64_t>(longest.size()) - 2
+                : static_cast<std::int64_t>(ids.at(longest.substr(1, longest.size() - 2)));
+            assert(links.parent == parent);
+            assert(links.suffix == (suffixes.size() == 1 ? 0 : ids.at(suffixes[1])));
             std::map<std::string, std::size_t> observed;
             for (const auto& entry : tree.palindromes()) {
                 const auto palindrome = text.substr(entry.first_begin, entry.length);

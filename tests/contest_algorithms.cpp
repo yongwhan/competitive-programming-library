@@ -172,6 +172,20 @@ void test_graphs(std::mt19937& rng) {
                 }
                 assert(ancestors.lca(a, b) == x);
                 assert(ancestors.distance(a, b) == depth[a] + depth[b] - 2 * depth[x]);
+                std::vector<std::size_t> path;
+                for (auto vertex = a; vertex != x; vertex = parent[vertex]) {
+                    path.push_back(vertex);
+                }
+                path.push_back(x);
+                std::vector<std::size_t> down;
+                for (auto vertex = b; vertex != x; vertex = parent[vertex]) {
+                    down.push_back(vertex);
+                }
+                path.insert(path.end(), down.rbegin(), down.rend());
+                for (std::size_t k = 0; k < path.size(); ++k) {
+                    assert(ancestors.kth_on_path(a, b, k) == path[k]);
+                }
+                assert(!ancestors.kth_on_path(a, b, path.size()));
             }
         }
     }

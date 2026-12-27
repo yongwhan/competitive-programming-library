@@ -104,7 +104,9 @@
         ]
       },
       "submissions": [
-        "range_affine_range_sum"
+        "range_affine_range_sum",
+        "range_add_range_min",
+        "range_affine_point_get"
       ],
       "keywords": [
         "range update max right min left boundary search"
@@ -153,7 +155,8 @@
       },
       "submissions": [
         "point_set_range_composite",
-        "atcoder_segment_tree"
+        "atcoder_segment_tree",
+        "vertex_set_path_composite"
       ],
       "keywords": [
         "first value at least",
@@ -402,7 +405,8 @@
         ]
       },
       "submissions": [
-        "eulerian_trail_directed"
+        "eulerian_trail_directed",
+        "eulerian_trail_undirected"
       ]
     },
     "graphs/flow_decomposition.hpp": {
@@ -498,7 +502,8 @@
         ]
       },
       "submissions": [
-        "road_reparation"
+        "road_reparation",
+        "minimum_spanning_tree"
       ]
     },
     "graphs/offline_dynamic_connectivity.hpp": {
@@ -695,7 +700,8 @@
       },
       "submissions": [
         "vertex_add_path_sum",
-        "vertex_add_subtree_sum"
+        "vertex_add_subtree_sum",
+        "vertex_set_path_composite"
       ]
     },
     "trees/link_cut_tree.hpp": {
@@ -721,7 +727,8 @@
         "dynamic_lca",
         "dynamic_tree_vertex_add_path_sum",
         "heavy_snowfall",
-        "tree_path_affine_sum"
+        "tree_path_affine_sum",
+        "dynamic_tree_vertex_set_path_composite"
       ],
       "keywords": [
         "cut and link edges dynamic forest path queries"
@@ -734,7 +741,8 @@
         ]
       },
       "submissions": [
-        "lca"
+        "lca",
+        "jump_on_tree"
       ]
     },
     "trees/rerooting.hpp": {
@@ -858,7 +866,8 @@
         ]
       },
       "submissions": [
-        "timus_palindromes"
+        "timus_palindromes",
+        "eertree"
       ],
       "keywords": [
         "eertree",
@@ -1243,6 +1252,38 @@
     "timus_palindromes": {
       "title": "Timus 1960 Palindromes and Super Abilities",
       "url": "https://acm.timus.ru/problem.aspx?num=1960&space=1"
+    },
+    "minimum_spanning_tree": {
+      "title": "Minimum Spanning Tree",
+      "upstream": "graph/minimum_spanning_tree"
+    },
+    "eulerian_trail_undirected": {
+      "title": "Undirected Eulerian Trail",
+      "upstream": "graph/eulerian_trail_undirected"
+    },
+    "jump_on_tree": {
+      "title": "Jump on Tree",
+      "upstream": "tree/jump_on_tree"
+    },
+    "eertree": {
+      "title": "Eertree",
+      "upstream": "string/eertree"
+    },
+    "range_add_range_min": {
+      "title": "Range Add Range Min",
+      "upstream": "data_structure/range_add_range_min"
+    },
+    "range_affine_point_get": {
+      "title": "Range Affine Point Get",
+      "upstream": "data_structure/range_affine_point_get"
+    },
+    "vertex_set_path_composite": {
+      "title": "Vertex Set Path Composite",
+      "upstream": "tree/vertex_set_path_composite"
+    },
+    "dynamic_tree_vertex_set_path_composite": {
+      "title": "Dynamic Tree Vertex Set Path Composite",
+      "upstream": "tree/dynamic_tree_vertex_set_path_composite"
     }
   }
 }
