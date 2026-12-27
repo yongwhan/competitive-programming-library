@@ -7,6 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from bundle import ROOT, bundle
 from catalog import exported_sources, load
+from editor_snippets import render as render_snippets
 
 
 def main():
@@ -24,15 +25,17 @@ def main():
         *sorted((ROOT / "examples/judges").glob("*.cpp")),
         *sorted((ROOT / "tests/fixtures").glob("*.*")),
         *sorted((ROOT / "tests").glob("*.cpp")),
+        *sorted((ROOT / "tests").glob("*.py")),
         *(ROOT / path for path in (
             "LICENSES/MIT.txt", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
-            "docs/verification.md",
+            "docs/verification.md", "docs/choose.md", "docs/editor.md",
             "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
-            "tools/verify_judge.sh",
+            "tools/verify_judge.sh", "tools/editor_snippets.py",
             "tests/run.sh", "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
         )),
     ]
     members = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in paths}
+    members["editor/cp.code-snippets"] = render_snippets().encode("utf-8")
     members["cp.hpp"] = bundle(
         [path.relative_to(ROOT / "include").as_posix() for path in headers], None
     ).encode("utf-8")
@@ -41,6 +44,8 @@ def main():
     members["README.md"] = (
         "# Competitive Programming Library\n\n"
         "Compile with C++17. Use `cp.hpp` or add `-Iinclude` and select topic headers.\n\n"
+        "- [Choose an algorithm](docs/choose.md)\n"
+        "- [VS Code snippets](docs/editor.md) in `editor/cp.code-snippets`\n"
         "- [Header reference](docs/headers.md)\n"
         "- [Structured practice tracks](docs/practice-tracks.md)\n"
         "- [Practice and submission workflow](docs/practice.md)\n"

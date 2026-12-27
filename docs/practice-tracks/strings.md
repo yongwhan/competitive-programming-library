@@ -24,4 +24,4 @@ The algorithm takes `O(n)` time and space. Check the convention at index zero. T
 
 **Worked solution.** A substring is a prefix of some suffix. Build the [suffix array and adjacent LCPs](../reference/strings/suffix_array.md). For `banana`, the suffixes in order are `a, ana, anana, banana, na, nana`. They have 21 prefixes in total and adjacent LCP lengths `1, 3, 0, 0, 2`, leaving 15 distinct substrings. Prefixes of a fixed string form a contiguous block in suffix order, so every prefix already seen in an earlier suffix is shared with the immediate predecessor.
 
-The doubling-based suffix sort takes `O(n log² n)` and the LCP scan takes `O(n)`. Use a 64-bit count. An all-equal string contributes just one distinct substring of each length.
+The doubling-based suffix sort takes `O(n log(n+1))` and the LCP scan takes `O(n)`. Use a 64-bit count. An all-equal string contributes just one distinct substring of each length.

@@ -20,6 +20,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/segment_tree.hpp`](../include/data-structures/segment_tree.hpp) · [Guide](reference/data-structures/segment_tree.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_segment_tree`) | [`point_set_range_composite`](#point-set-range-composite) |
 | [`data-structures/sparse_table.hpp`](../include/data-structures/sparse_table.hpp) · [Guide](reference/data-structures/sparse_table.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`staticrmq`](#staticrmq) |
 | [`data-structures/splay_tree.hpp`](../include/data-structures/splay_tree.hpp) · [Guide](reference/data-structures/splay_tree.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_splay_tree`, `test_splay_tree_at_scale`) | [`ordered_set`](#ordered-set) |
+| [`data-structures/wavelet_matrix.hpp`](../include/data-structures/wavelet_matrix.hpp) · [Guide](reference/data-structures/wavelet_matrix.md) | [static_order_and_dynamic_connectivity.cpp](../tests/static_order_and_dynamic_connectivity.cpp) (`test_wavelet_matrix`) | [`range_kth_smallest`](#range-kth-smallest), [`static_range_frequency`](#static-range-frequency) |
 | [`dynamic-programming/longest_common_subsequence.hpp`](../include/dynamic-programming/longest_common_subsequence.hpp) · [Guide](reference/dynamic-programming/longest_common_subsequence.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_lcs`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_lcs_subsets`) | [`longest_common_subsequence`](#longest-common-subsequence) |
 | [`dynamic-programming/longest_increasing_subsequence.hpp`](../include/dynamic-programming/longest_increasing_subsequence.hpp) · [Guide](reference/dynamic-programming/longest_increasing_subsequence.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`longest_increasing_subsequence`](#longest-increasing-subsequence) |
 | [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
@@ -35,6 +36,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/hungarian_assignment.hpp`](../include/graphs/hungarian_assignment.hpp) · [Guide](reference/graphs/hungarian_assignment.md) | [assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_hungarian_assignment`, `test_hungarian_assignment_at_scale`)<br>[treap_and_incremental_assignment.cpp](../tests/treap_and_incremental_assignment.cpp) (`test_incremental_hungarian`, `test_incremental_hungarian_at_scale`)<br>[treap_navigation_and_assignment_duals.cpp](../tests/treap_navigation_and_assignment_duals.cpp) (`test_hungarian_duals`, `test_hungarian_duals_at_scale`) | [`assignment`](#assignment) |
 | [`graphs/min_cost_flow.hpp`](../include/graphs/min_cost_flow.hpp) · [Guide](reference/graphs/min_cost_flow.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_min_cost_flow`, `test_large_capacities`) | [`min_cost_b_flow`](#min-cost-b-flow) |
 | [`graphs/minimum_spanning_forest.hpp`](../include/graphs/minimum_spanning_forest.hpp) · [Guide](reference/graphs/minimum_spanning_forest.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_forest_prim`) | [`road_reparation`](#road-reparation) |
+| [`graphs/offline_dynamic_connectivity.hpp`](../include/graphs/offline_dynamic_connectivity.hpp) · [Guide](reference/graphs/offline_dynamic_connectivity.md) | [static_order_and_dynamic_connectivity.cpp](../tests/static_order_and_dynamic_connectivity.cpp) (`test_offline_dynamic_connectivity`, `test_offline_dynamic_connectivity_at_scale`) | [`cses_dynamic_connectivity`](#cses-dynamic-connectivity) |
 | [`graphs/shortest_paths.hpp`](../include/graphs/shortest_paths.hpp) · [Guide](reference/graphs/shortest_paths.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_shortest_paths`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_dijkstra_floyd_warshall`) | [`investigation`](#investigation), [`shortest_path`](#shortest-path) |
 | [`graphs/two_sat.hpp`](../include/graphs/two_sat.hpp) · [Guide](reference/graphs/two_sat.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_two_sat`, `test_deep_implications`) | [`two_sat`](#two-sat) |
 | [`graphs/unweighted_graph.hpp`](../include/graphs/unweighted_graph.hpp) · [Guide](reference/graphs/unweighted_graph.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`) | [`message_route`](#message-route), [`course_schedule`](#course-schedule), [`scc`](#scc) |
@@ -43,7 +45,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007) |
 | [`strings/aho_corasick.hpp`](../include/strings/aho_corasick.hpp) · [Guide](reference/strings/aho_corasick.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_aho_corasick`, `test_aho_corasick_at_scale`) | [`aho_corasick`](#aho-corasick) |
 | [`strings/pattern_matching.hpp`](../include/strings/pattern_matching.hpp) · [Guide](reference/strings/pattern_matching.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`string_matching`](#string-matching), [`zalgorithm`](#zalgorithm) |
-| [`strings/suffix_array.hpp`](../include/strings/suffix_array.hpp) · [Guide](reference/strings/suffix_array.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_suffix_array`)<br>[contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`number_of_substrings`](#number-of-substrings), [`suffixarray`](#suffixarray) |
+| [`strings/suffix_array.hpp`](../include/strings/suffix_array.hpp) · [Guide](reference/strings/suffix_array.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_suffix_array`, `test_suffix_array_random_bytes`)<br>[contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`number_of_substrings`](#number-of-substrings), [`suffixarray`](#suffixarray) |
 | [`trees/centroid_decomposition.hpp`](../include/trees/centroid_decomposition.hpp) · [Guide](reference/trees/centroid_decomposition.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_centroid_decomposition`, `test_centroid_decomposition_at_scale`) | [`fixed_length_paths`](#fixed-length-paths) |
 | [`trees/heavy_light.hpp`](../include/trees/heavy_light.hpp) · [Guide](reference/trees/heavy_light.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_heavy_light`, `test_long_chain`) | [`vertex_add_path_sum`](#vertex-add-path-sum), [`vertex_add_subtree_sum`](#vertex-add-subtree-sum) |
 | [`trees/link_cut_tree.hpp`](../include/trees/link_cut_tree.hpp) · [Guide](reference/trees/link_cut_tree.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_link_cut_tree`, `test_link_cut_tree_at_scale`)<br>[eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_rooted_link_cut_tree`, `test_rooted_link_cut_tree_at_scale`)<br>[lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_link_cut`, `test_lazy_link_cut_at_scale`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_link_cut`, `test_position_dependent_link_cut_at_scale`) | [`dynamic_lca`](#dynamic-lca), [`dynamic_tree_vertex_add_path_sum`](#dynamic-tree-vertex-add-path-sum), [`heavy_snowfall`](#heavy-snowfall), [`tree_path_affine_sum`](#tree-path-affine-sum) |
@@ -82,6 +84,10 @@ Upstream Library Checker and local fixtures. [Convolution mod 1,000,000,007](htt
 ### course-schedule
 
 Local fixtures. [CSES Course Schedule](https://cses.fi/problemset/task/1679/) · [Adapter source](../examples/judges/course_schedule.cpp)
+
+### cses-dynamic-connectivity
+
+Local fixtures. [CSES Dynamic Connectivity](https://cses.fi/problemset/task/2133/) · [Adapter source](../examples/judges/cses_dynamic_connectivity.cpp)
 
 ### cut-and-paste
 
@@ -199,6 +205,10 @@ Local fixtures. [AOJ Range Add Query](https://judge.u-aizu.ac.jp/onlinejudge/des
 
 Upstream Library Checker and local fixtures. [Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) · [Adapter source](../examples/library-checker/range_affine_range_sum.cpp)
 
+### range-kth-smallest
+
+Upstream Library Checker and local fixtures. [Range Kth Smallest](https://judge.yosupo.jp/problem/range_kth_smallest) · [Adapter source](../examples/library-checker/range_kth_smallest.cpp)
+
 ### range-reverse-range-sum
 
 Upstream Library Checker and local fixtures. [Range Reverse Range Sum](https://judge.yosupo.jp/problem/range_reverse_range_sum) · [Adapter source](../examples/library-checker/range_reverse_range_sum.cpp)
@@ -226,6 +236,10 @@ Local fixtures. [AOJ Single Source Shortest Path (Negative Edges)](https://judge
 ### static-convex-hull
 
 Upstream Library Checker and local fixtures. [Static Convex Hull](https://judge.yosupo.jp/problem/static_convex_hull) · [Adapter source](../examples/library-checker/static_convex_hull.cpp)
+
+### static-range-frequency
+
+Upstream Library Checker and local fixtures. [Static Range Frequency](https://judge.yosupo.jp/problem/static_range_frequency) · [Adapter source](../examples/library-checker/static_range_frequency.cpp)
 
 ### static-range-sum
 

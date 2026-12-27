@@ -5,6 +5,7 @@ Pick a topic and solve its three problems in order. Read the judge statement and
 | Track | Apply | Choose | Combine |
 | --- | --- | --- | --- |
 | [Range queries](practice-tracks/range-queries.md) | Static minimum | Point updates and range sums | Affine updates and range sums |
+| [Static range order and frequency](practice-tracks/static-order.md) | Range minimum | Count occurrences | Kth smallest |
 | [Connectivity](practice-tracks/connectivity.md) | Component queries | Minimum spanning tree | Rollback across versions |
 | [Shortest paths](practice-tracks/routes.md) | Unweighted route | Weighted route | Count and compare shortest routes |
 | [Tree queries](practice-tracks/tree-queries.md) | Lowest common ancestor | Subtree sums | Path sums |

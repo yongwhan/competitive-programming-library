@@ -6,7 +6,7 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 [Download the latest release](https://github.com/yongwhan/competitive-programming-library/releases/latest). Choose the `cp-library` ZIP in Assets for the maintained MIT-licensed library.
 
-Use the [header guide](docs/headers.md) to pick a data structure or algorithm and check its complexity and input contract. Follow the [structured practice tracks](docs/practice-tracks.md) for worked problems in increasing difficulty or use the [practice guide](docs/practice.md) to look up individual algorithms.
+Use the [selection guide](docs/choose.md) to pick an algorithm from its operations. Check complexity and input contracts in the [header guide](docs/headers.md). Follow the [structured practice tracks](docs/practice-tracks.md) for worked problems in increasing difficulty or use the [practice guide](docs/practice.md) to look up individual algorithms.
 
 The [verification and submission catalog](docs/verification.md) maps every public header to named regression tests and complete judge solutions. Export all standalone submissions with `python3 tools/catalog.py export /tmp/cp-submissions`.
 
@@ -23,6 +23,8 @@ The output is `true` then `false`. To create a single-file submission from this 
 python3 tools/bundle.py --source examples/library-checker/lca.cpp -o /tmp/submit.cpp
 c++ -std=c++17 -O2 /tmp/submit.cpp -o /tmp/submit
 ```
+
+Install the [VS Code snippets](docs/editor.md) to insert a header and its dependencies with a prefix such as `cp-wavelet-matrix`.
 
 Use `python3 tools/bundle.py --all -o /tmp/cp.hpp` for one header containing the whole library, or `python3 tools/package.py /tmp/cp-library.zip` for the maintained source distribution. CI also [builds the ZIP](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) on each run.
 

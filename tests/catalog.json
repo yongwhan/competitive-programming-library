@@ -155,6 +155,17 @@
         "ordered_set"
       ]
     },
+    "data-structures/wavelet_matrix.hpp": {
+      "tests": {
+        "static_order_and_dynamic_connectivity.cpp": [
+          "test_wavelet_matrix"
+        ]
+      },
+      "submissions": [
+        "range_kth_smallest",
+        "static_range_frequency"
+      ]
+    },
     "dynamic-programming/longest_common_subsequence.hpp": {
       "tests": {
         "algorithms.cpp": [
@@ -337,6 +348,17 @@
         "road_reparation"
       ]
     },
+    "graphs/offline_dynamic_connectivity.hpp": {
+      "tests": {
+        "static_order_and_dynamic_connectivity.cpp": [
+          "test_offline_dynamic_connectivity",
+          "test_offline_dynamic_connectivity_at_scale"
+        ]
+      },
+      "submissions": [
+        "cses_dynamic_connectivity"
+      ]
+    },
     "graphs/shortest_paths.hpp": {
       "tests": {
         "algorithms.cpp": [
@@ -437,7 +459,8 @@
     "strings/suffix_array.hpp": {
       "tests": {
         "algorithms.cpp": [
-          "test_suffix_array"
+          "test_suffix_array",
+          "test_suffix_array_random_bytes"
         ],
         "contest_algorithms.cpp": [
           "test_strings_and_lis"
@@ -540,6 +563,10 @@
     "course_schedule": {
       "title": "CSES Course Schedule",
       "url": "https://cses.fi/problemset/task/1679/"
+    },
+    "cses_dynamic_connectivity": {
+      "title": "CSES Dynamic Connectivity",
+      "url": "https://cses.fi/problemset/task/2133/"
     },
     "cut_and_paste": {
       "title": "CSES Cut and Paste",
@@ -657,6 +684,10 @@
       "title": "Range Affine Range Sum",
       "upstream": "data_structure/range_affine_range_sum"
     },
+    "range_kth_smallest": {
+      "title": "Range Kth Smallest",
+      "upstream": "data_structure/range_kth_smallest"
+    },
     "range_reverse_range_sum": {
       "title": "Range Reverse Range Sum",
       "upstream": "data_structure/range_reverse_range_sum"
@@ -684,6 +715,10 @@
     "static_convex_hull": {
       "title": "Static Convex Hull",
       "upstream": "geo/static_convex_hull"
+    },
+    "static_range_frequency": {
+      "title": "Static Range Frequency",
+      "upstream": "data_structure/static_range_frequency"
     },
     "static_range_sum": {
       "title": "Static Range Sum",
