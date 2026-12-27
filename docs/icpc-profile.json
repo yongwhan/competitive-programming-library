@@ -236,6 +236,8 @@
       "note": "Expected O(n); exact integer inside/on/outside, approximate center and radius."
     },
     "circle_intersection",
+    "circle_tangents",
+    "circle_polygon_area",
     "closest_pair",
     "static_rectangle_sum",
     {

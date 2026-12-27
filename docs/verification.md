@@ -32,6 +32,8 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`dynamic-programming/longest_increasing_subsequence.hpp`](../include/dynamic-programming/longest_increasing_subsequence.hpp) · [Guide](reference/dynamic-programming/longest_increasing_subsequence.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`longest_increasing_subsequence`](#longest-increasing-subsequence) |
 | [`dynamic-programming/min_plus_convolution.hpp`](../include/dynamic-programming/min_plus_convolution.hpp) · [Guide](reference/dynamic-programming/min_plus_convolution.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_min_plus_convolution`) | [`min_plus_convolution_convex_arbitrary`](#min-plus-convolution-convex-arbitrary) |
 | [`geometry/circle_intersection.hpp`](../include/geometry/circle_intersection.hpp) · [Guide](reference/geometry/circle_intersection.md) | [geometry_intersections.cpp](../tests/geometry_intersections.cpp) (`test_circle_intersections`) | [`aoj_circle_intersection`](#aoj-circle-intersection) |
+| [`geometry/circle_polygon_area.hpp`](../include/geometry/circle_polygon_area.hpp) · [Guide](reference/geometry/circle_polygon_area.md) | [circle_tangents_and_polygon_area.cpp](../tests/circle_tangents_and_polygon_area.cpp) (`test_circle_polygon_area`) | [`aoj_circle_polygon_area`](#aoj-circle-polygon-area) |
+| [`geometry/circle_tangents.hpp`](../include/geometry/circle_tangents.hpp) · [Guide](reference/geometry/circle_tangents.md) | [circle_tangents_and_polygon_area.cpp](../tests/circle_tangents_and_polygon_area.cpp) (`test_circle_tangents`) | [`aoj_common_circle_tangents`](#aoj-common-circle-tangents), [`aoj_point_circle_tangents`](#aoj-point-circle-tangents) |
 | [`geometry/closest_pair.hpp`](../include/geometry/closest_pair.hpp) · [Guide](reference/geometry/closest_pair.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_closest_pair`) | [`closest_pair`](#closest-pair) |
 | [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
 | [`geometry/convex_polygon_queries.hpp`](../include/geometry/convex_polygon_queries.hpp) · [Guide](reference/geometry/convex_polygon_queries.md) | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_convex_queries`) | [`aoj_convex_polygon_queries`](#aoj-convex-polygon-queries) |
@@ -98,6 +100,14 @@ Upstream Library Checker and local fixtures. [Aho Corasick](https://judge.yosupo
 
 Published judge data and local fixtures. [Cross Points of Circles](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_E) · [Adapter source](../examples/judges/aoj_circle_intersection.cpp)
 
+### aoj-circle-polygon-area
+
+Published judge data and local fixtures. [Intersection of a Circle and a Polygon](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_H) · [Adapter source](../examples/judges/aoj_circle_polygon_area.cpp)
+
+### aoj-common-circle-tangents
+
+Published judge data and local fixtures. [Common Tangent](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_G) · [Adapter source](../examples/judges/aoj_common_circle_tangents.cpp)
+
 ### aoj-convex-polygon-queries
 
 Published judge data and local fixtures. [Polygon-Point Containment (CGL_3_C)](https://onlinejudge.u-aizu.ac.jp/problems/CGL_3_C) · [Adapter source](../examples/judges/aoj_convex_polygon_queries.cpp)
@@ -105,6 +115,10 @@ Published judge data and local fixtures. [Polygon-Point Containment (CGL_3_C)](h
 ### aoj-line-hull-intersection
 
 Published judge data and local fixtures. [Convex Polygon Cut](https://onlinejudge.u-aizu.ac.jp/problems/CGL_4_C) · [Adapter source](../examples/judges/aoj_line_hull_intersection.cpp)
+
+### aoj-point-circle-tangents
+
+Published judge data and local fixtures. [Tangent to a Circle](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_F) · [Adapter source](../examples/judges/aoj_point_circle_tangents.cpp)
 
 ### area-of-union-of-rectangles
 
