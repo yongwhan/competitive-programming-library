@@ -191,32 +191,63 @@ def row_height(rows):
     return len(rows) * LINE_HEIGHT if any(rows) else BLANK_HEIGHT
 
 
-def paginate(articles, width, capacity, columns_per_page):
+def packed_columns(articles, frames, capacity, cursor=(0, 0), limit=None):
     columns = [[]]
     remaining = capacity
-    for article in articles:
-        entry = article.entry
-        frames = [code_rows(line, width) for line in entry.lines]
-        if any(row_height(rows) > capacity - max(article.height, CONTINUATION_HEIGHT) for rows in frames):
-            raise ValueError(f"{entry.path}: a source line cannot fit in one column")
+    first, offset = cursor
+    for a in range(first, len(articles)):
+        article = articles[a]
+        start = offset if a == first else 0
+        heading = CONTINUATION_HEIGHT if start else article.height
         gap = BLOCK_GAP if columns[-1] else 0
-        if remaining < gap + article.height + sum(row_height(rows) for rows in frames[:3]) and columns[-1]:
+        intro = sum(row_height(rows) for rows in frames[a][start:start+3])
+        if columns[-1] and remaining < gap + heading + intro:
+            if len(columns) == limit:
+                return columns, (a, start)
             columns.append([])
             remaining = capacity
             gap = 0
-        block = Block(article, 0, [])
+        block = Block(article, start, [])
         columns[-1].append(block)
-        remaining -= gap + article.height
-        for index, rows in enumerate(frames):
+        remaining -= gap + heading
+        for index in range(start, len(frames[a])):
+            rows = frames[a][index]
             height = row_height(rows)
             if height > remaining:
+                if len(columns) == limit:
+                    return columns, (a, index)
                 columns.append([])
                 block = Block(article, index, [])
                 columns[-1].append(block)
                 remaining = capacity - CONTINUATION_HEIGHT
             block.lines.append(rows)
             remaining -= height
-    return [columns[i:i + columns_per_page] for i in range(0, len(columns), columns_per_page)]
+    return columns, (len(articles), 0)
+
+
+def mixed_pages(layouts, capacity, protected):
+    """Find a fitting sequence with the fewest four-column pages."""
+    states = {(0, 0): (0, [])}
+    best = None
+    for _ in range(MAX_PAGES - 1):
+        following = {}
+        for cursor, (dense, pages) in states.items():
+            for count, (width, articles, frames) in layouts.items():
+                cost = dense + (count == 4)
+                if best and cost >= best[0]:
+                    continue
+                page, end = packed_columns(articles, frames, capacity, cursor, count)
+                if count == 4 and any(block.article.entry.path in protected
+                                      for column in page for block in column):
+                    continue
+                if end == (len(articles), 0):
+                    best = (cost, [*pages, (width, page)])
+                elif end not in following or cost < following[end][0]:
+                    following[end] = (cost, [*pages, (width, page)])
+        states = following
+        if not states:
+            break
+    return best[1] if best else None
 
 
 def render(output, paper, entries):
@@ -244,22 +275,49 @@ def render(output, paper, entries):
             lines.append(current)
         return lines
 
+    def continuation_title(title, available):
+        text = f"{title} (continued)"
+        if stringWidth(text, "Helvetica-Bold", 9.5) <= available:
+            return text
+        text = f"{title} (cont.)"
+        if stringWidth(text, "Helvetica-Bold", 9.5) <= available:
+            return text
+        words = title.split()[:-1]
+        while words:
+            text = " ".join(words) + "… (cont.)"
+            if stringWidth(text, "Helvetica-Bold", 9.5) <= available:
+                return text
+            words.pop()
+        return "(continued)"
+
     titles = {entry.path: entry.title for entry in entries}
+
+    def prepare(section, columns):
+        column_width = (width - 2 * MARGIN - (columns - 1) * GUTTER) / columns
+        code_width = int((column_width - CODE_GUTTER) / stringWidth("M", "Courier", CODE_SIZE))
+        articles = []
+        frames = []
+        for entry in section:
+            title = wrap(entry.title, column_width, "Helvetica-Bold", 11)
+            notes = wrap(entry.complexity, column_width, "Helvetica", 7.5)
+            if entry.dependencies:
+                needs = ", ".join(titles[path] for path in entry.dependencies)
+                notes.extend(wrap(f"Requires {needs}", column_width, "Helvetica", 7.5))
+            article = Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 4)
+            rows = [code_rows(line, code_width) for line in entry.lines]
+            if any(row_height(parts) > capacity - max(article.height, CONTINUATION_HEIGHT) for parts in rows):
+                raise ValueError(f"{entry.path}: a source line cannot fit in one column")
+            articles.append(article)
+            frames.append(rows)
+        return column_width, articles, frames
+
     def plan(wide):
         result = []
         for is_wide, section in groupby(entries, key=wide):
-            columns = 2 if is_wide else 3
-            column_width = (width - 2 * MARGIN - (columns - 1) * GUTTER) / columns
-            code_width = int((column_width - CODE_GUTTER) / stringWidth("M", "Courier", CODE_SIZE))
-            articles = []
-            for entry in section:
-                title = wrap(entry.title, column_width, "Helvetica-Bold", 11)
-                notes = wrap(entry.complexity, column_width, "Helvetica", 7.5)
-                if entry.dependencies:
-                    needs = ", ".join(titles[path] for path in entry.dependencies)
-                    notes.extend(wrap(f"Requires {needs}", column_width, "Helvetica", 7.5))
-                articles.append(Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 4))
-            result.extend((column_width, page) for page in paginate(articles, code_width, capacity, columns))
+            count = 2 if is_wide else 3
+            column_width, articles, frames = prepare(section, count)
+            columns, _ = packed_columns(articles, frames, capacity)
+            result.extend((column_width, columns[i:i+count]) for i in range(0, len(columns), count))
         return result
 
     # Prefer room for long graph and tree listings before packing those chapters tighter.
@@ -276,6 +334,11 @@ def render(output, paper, entries):
         pages = plan(wide)
         if 1 + len(pages) <= MAX_PAGES:
             break
+    if 1 + len(pages) > MAX_PAGES:
+        protected = matching | {"mathematics/real_linear_system.hpp", "mathematics/simplex.hpp"}
+        compact = mixed_pages({count: prepare(entries, count) for count in (3, 4)}, capacity, protected)
+        if compact:
+            pages = compact
     total = 1 + len(pages)
     if total > MAX_PAGES:
         raise ValueError(f"profile needs {total} pages including the index, budget is {MAX_PAGES}")
@@ -392,7 +455,7 @@ def render(output, paper, entries):
                 article = block.article
                 entry = article.entry
                 if block.start:
-                    label(x, y, f"{entry.title} (continued)", "Helvetica-Bold", 9.5, blue)
+                    label(x, y, continuation_title(entry.title, column_width), "Helvetica-Bold", 9.5, blue)
                     y -= CONTINUATION_HEIGHT
                 else:
                     pdf.bookmarkHorizontalAbsolute(entry.path, y + 7)

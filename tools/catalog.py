@@ -47,7 +47,8 @@ def render(catalog):
         "",
         "All submissions are bundled, compiled without the library include path, and run against "
         "local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and "
-        "checkers. **Fixtures** means CI checks the input/output fixtures locally.",
+        "checkers. **Contest data** means CI checks the exact booklet code against published ICPC judge data. "
+        "**Fixtures** means CI checks the input/output fixtures locally.",
         "",
         "The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a "
         "checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the "
@@ -71,7 +72,12 @@ def render(catalog):
     for name, submission in sorted(catalog["submissions"].items()):
         relative = source(name, submission).relative_to(ROOT).as_posix()
         judge = judge_link(name, submission)
-        coverage = "Upstream Library Checker and local fixtures" if "upstream" in submission else "Local fixtures"
+        if "upstream" in submission:
+            coverage = "Upstream Library Checker and local fixtures"
+        elif submission.get("contest_data"):
+            coverage = "Published ICPC contest data and local fixtures"
+        else:
+            coverage = "Local fixtures"
         lines.extend([
             f"### {name.replace('_', '-')}",
             "",
