@@ -38,6 +38,16 @@ def judge_link(name, submission):
     return submission["url"]
 
 
+def verification_label(submission):
+    if "upstream" in submission:
+        return "Upstream Library Checker and local fixtures"
+    if submission.get("oracle"):
+        return "Semantic oracle and local fixtures"
+    if submission.get("contest_data"):
+        return "Published judge data and local fixtures"
+    return "Local fixtures"
+
+
 def render(catalog):
     lines = [
         "# Verification and submission catalog",
@@ -74,14 +84,7 @@ def render(catalog):
     for name, submission in sorted(catalog["submissions"].items()):
         relative = source(name, submission).relative_to(ROOT).as_posix()
         judge = judge_link(name, submission)
-        if "upstream" in submission:
-            coverage = "Upstream Library Checker and local fixtures"
-        elif submission.get("oracle"):
-            coverage = "Semantic oracle and local fixtures"
-        elif submission.get("contest_data"):
-            coverage = "Published judge data and local fixtures"
-        else:
-            coverage = "Local fixtures"
+        coverage = verification_label(submission)
         lines.extend([
             f"### {name.replace('_', '-')}",
             "",

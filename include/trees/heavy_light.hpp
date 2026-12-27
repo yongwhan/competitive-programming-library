@@ -87,6 +87,11 @@ public:
         return {begin, begin + size_[vertex]};
     }
 
+    std::size_t depth(std::size_t vertex) const {
+        assert(vertex < depth_.size());
+        return depth_[vertex];
+    }
+
     std::size_t lca(std::size_t first, std::size_t second) const {
         assert(first < head_.size() && second < head_.size());
         while (head_[first] != head_[second]) {

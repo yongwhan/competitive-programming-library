@@ -22,6 +22,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/range_add_sum.hpp`](../include/data-structures/range_add_sum.hpp) · [Guide](reference/data-structures/range_add_sum.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`range_add_range_sum`](#range-add-range-sum) |
 | [`data-structures/rollback_disjoint_set.hpp`](../include/data-structures/rollback_disjoint_set.hpp) · [Guide](reference/data-structures/rollback_disjoint_set.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_rollback`) | [`persistent_unionfind`](#persistent-unionfind) |
 | [`data-structures/segment_tree.hpp`](../include/data-structures/segment_tree.hpp) · [Guide](reference/data-structures/segment_tree.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_segment_tree`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`point_set_range_composite`](#point-set-range-composite), [`atcoder_segment_tree`](#atcoder-segment-tree), [`vertex_set_path_composite`](#vertex-set-path-composite) |
+| [`data-structures/segment_tree_beats.hpp`](../include/data-structures/segment_tree_beats.hpp) · [Guide](reference/data-structures/segment_tree_beats.md) | [range_clamps_and_subset_convolution.cpp](../tests/range_clamps_and_subset_convolution.cpp) (`test_segment_tree_beats`, `test_segment_tree_beats_at_scale`) | [`range_chmin_chmax_add_range_sum`](#range-chmin-chmax-add-range-sum) |
 | [`data-structures/sparse_table.hpp`](../include/data-structures/sparse_table.hpp) · [Guide](reference/data-structures/sparse_table.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`cses_static_range_minimum`](#cses-static-range-minimum) |
 | [`data-structures/splay_tree.hpp`](../include/data-structures/splay_tree.hpp) · [Guide](reference/data-structures/splay_tree.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_splay_tree`, `test_splay_tree_at_scale`) | [`ordered_set`](#ordered-set) |
 | [`data-structures/static_range_minimum.hpp`](../include/data-structures/static_range_minimum.hpp) · [Guide](reference/data-structures/static_range_minimum.md) | [compact_sequence_algorithms.cpp](../tests/compact_sequence_algorithms.cpp) (`test_static_range_minimum`) | [`staticrmq`](#staticrmq) |
@@ -92,6 +93,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`numerical-algorithms/formal_power_series.hpp`](../include/numerical-algorithms/formal_power_series.hpp) · [Guide](reference/numerical-algorithms/formal_power_series.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_series_inverse`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series) |
 | [`numerical-algorithms/linear_recurrence.hpp`](../include/numerical-algorithms/linear_recurrence.hpp) · [Guide](reference/numerical-algorithms/linear_recurrence.md) | [linear_recurrence.cpp](../tests/linear_recurrence.cpp) (`test_linear_recurrence`, `test_linear_recurrence_against_dp`) | [`find_linear_recurrence`](#find-linear-recurrence), [`kth_term_of_linearly_recurrent_sequence`](#kth-term-of-linearly-recurrent-sequence) |
 | [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007) |
+| [`numerical-algorithms/subset_convolution.hpp`](../include/numerical-algorithms/subset_convolution.hpp) · [Guide](reference/numerical-algorithms/subset_convolution.md) | [range_clamps_and_subset_convolution.cpp](../tests/range_clamps_and_subset_convolution.cpp) (`test_subset_convolution`) | [`subset_convolution`](#subset-convolution) |
 | [`strings/aho_corasick.hpp`](../include/strings/aho_corasick.hpp) · [Guide](reference/strings/aho_corasick.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_aho_corasick`, `test_aho_corasick_at_scale`) | [`aho_corasick`](#aho-corasick) |
 | [`strings/minimum_rotation.hpp`](../include/strings/minimum_rotation.hpp) · [Guide](reference/strings/minimum_rotation.md) | [compact_sequence_algorithms.cpp](../tests/compact_sequence_algorithms.cpp) (`test_minimum_rotation`) | [`cses_minimal_rotation`](#cses-minimal-rotation) |
 | [`strings/palindrome_radii.hpp`](../include/strings/palindrome_radii.hpp) · [Guide](reference/strings/palindrome_radii.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_palindrome_radii`) | [`enumerate_palindromes`](#enumerate-palindromes) |
@@ -106,6 +108,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`trees/lowest_common_ancestor.hpp`](../include/trees/lowest_common_ancestor.hpp) · [Guide](reference/trees/lowest_common_ancestor.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`) | [`lca`](#lca), [`jump_on_tree`](#jump-on-tree) |
 | [`trees/rerooting.hpp`](../include/trees/rerooting.hpp) · [Guide](reference/trees/rerooting.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_rerooting`) | [`atcoder_dp_subtree`](#atcoder-dp-subtree), [`cses_tree_distances_ii`](#cses-tree-distances-ii) |
 | [`trees/tree_distance_sums.hpp`](../include/trees/tree_distance_sums.hpp) · [Guide](reference/trees/tree_distance_sums.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_distance_sums`) | [`vertex_add_range_contour_sum_on_tree`](#vertex-add-range-contour-sum-on-tree) |
+| [`trees/virtual_tree.hpp`](../include/trees/virtual_tree.hpp) · [Guide](reference/trees/virtual_tree.md) | [virtual_tree.cpp](../tests/virtual_tree.cpp) (`test_virtual_tree`, `test_virtual_tree_at_scale`) | [`atcoder_minimum_steiner_tree`](#atcoder-minimum-steiner-tree) |
 
 ## Submissions
 
@@ -180,6 +183,10 @@ Upstream Library Checker and local fixtures. [Assignment Problem](https://judge.
 ### atcoder-dp-subtree
 
 Local fixtures. [Subtree](https://atcoder.jp/contests/dp/tasks/dp_v?lang=en) · [Adapter source](../examples/judges/atcoder_dp_subtree.cpp)
+
+### atcoder-minimum-steiner-tree
+
+Semantic oracle and local fixtures. [Minimum Steiner Tree](https://atcoder.jp/contests/abc368/tasks/abc368_d?lang=en) · [Adapter source](../examples/judges/atcoder_minimum_steiner_tree.cpp)
 
 ### atcoder-segment-tree
 
@@ -557,6 +564,10 @@ Upstream Library Checker and local fixtures. [Range Affine Point Get](https://ju
 
 Upstream Library Checker and local fixtures. [Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) · [Adapter source](../examples/library-checker/range_affine_range_sum.cpp)
 
+### range-chmin-chmax-add-range-sum
+
+Upstream Library Checker and local fixtures. [Range Chmin Chmax Add Range Sum](https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum) · [Adapter source](../examples/library-checker/range_chmin_chmax_add_range_sum.cpp)
+
 ### range-kth-smallest
 
 Upstream Library Checker and local fixtures. [Range Kth Smallest](https://judge.yosupo.jp/problem/range_kth_smallest) · [Adapter source](../examples/library-checker/range_kth_smallest.cpp)
@@ -616,6 +627,10 @@ Upstream Library Checker and local fixtures. [Static RMQ](https://judge.yosupo.j
 ### string-matching
 
 Local fixtures. [CSES String Matching](https://cses.fi/problemset/task/1753/) · [Adapter source](../examples/judges/string_matching.cpp)
+
+### subset-convolution
+
+Upstream Library Checker and local fixtures. [Subset Convolution](https://judge.yosupo.jp/problem/subset_convolution) · [Adapter source](../examples/library-checker/subset_convolution.cpp)
 
 ### suffixarray
 

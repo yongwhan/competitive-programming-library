@@ -3,6 +3,7 @@
 """Check selected standalone submissions against small independent models."""
 
 import argparse
+from collections import deque
 from functools import lru_cache
 from itertools import combinations
 import random
@@ -109,6 +110,35 @@ def partition(values, groups):
                for cuts in combinations(range(1, len(values)), groups - 1))
 
 
+def steiner_case(rng):
+    count = rng.randrange(1, 32)
+    tree = [[] for _ in range(count)]
+    edges = [(rng.randrange(v), v) for v in range(1, count)]
+    for a, b in edges:
+        tree[a].append(b)
+        tree[b].append(a)
+    terminals = sorted(rng.sample(range(count), rng.randrange(1, count + 1)))
+    selected = set(terminals)
+    degrees = list(map(len, tree))
+    leaves = deque(v for v in range(count) if degrees[v] == 1 and v not in selected)
+    remaining = count
+    while leaves:
+        leaf = leaves.popleft()
+        remaining -= 1
+        degrees[leaf] = 0
+        for other in tree[leaf]:
+            if degrees[other] > 0:
+                degrees[other] -= 1
+                if degrees[other] == 1 and other not in selected:
+                    leaves.append(other)
+
+    rng.shuffle(edges)
+    data = f"{count} {len(terminals)}\n"
+    data += "".join(f"{a + 1} {b + 1}\n" for a, b in edges)
+    data += " ".join(str(v + 1) for v in terminals) + "\n"
+    return data, remaining
+
+
 def run(name, binary, repeats):
     rng = random.Random(80881)
     graph_checks = {"distinct_routes": routes, "police_chase": chase, "message_route": message}
@@ -121,6 +151,8 @@ def run(name, binary, repeats):
             elif case == 1:
                 count, edges = 2, []
             data = f"{count} {len(edges)}\n" + "".join(f"{a} {b}\n" for a, b in edges)
+        elif name == "atcoder_minimum_steiner_tree":
+            data, expected = steiner_case(rng)
         else:
             count = rng.randrange(1, 10)
             values = [rng.randrange(1, 16) for _ in range(count)]
@@ -147,7 +179,8 @@ def run(name, binary, repeats):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name", choices=("distinct_routes", "police_chase", "message_route",
-                                         "cses_knuth_division", "cses_subarray_squares"))
+                                         "cses_knuth_division", "cses_subarray_squares",
+                                         "atcoder_minimum_steiner_tree"))
     parser.add_argument("binary")
     args = parser.parse_args()
     run(args.name, args.binary, 48)

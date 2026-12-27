@@ -18,6 +18,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Sparse table](reference/data-structures/sparse_table.md) | O(n log n) build and space, O(1) query with a constant-time operation |
 | Data structures | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) | O(n log n) build and space, O(1) associative range fold for constant-time operations |
 | Data structures | [Generic lazy segment tree](reference/data-structures/lazy_segment_tree.md) | O(n) build and space, O(log(n + 1)) range update, ordered range fold, boundary search, and point replacement for constant-time operations |
+| Data structures | [Segment tree beats](reference/data-structures/segment_tree_beats.md) | O((n+q) log²(n+1)) for q mixed add, clamp, and sum operations |
 | Data structures | [Persistent lazy segment tree](reference/data-structures/persistent_lazy_segment_tree.md) | O(log(n+1)) versioned update, interval copy, and query for constant-time callbacks |
 | Data structures | [Range add and sum](reference/data-structures/range_add_sum.md) | O(n) build and space, O(log n) update and query |
 | Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
@@ -31,6 +32,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Biconnectivity](reference/graphs/biconnectivity.md) | O(V + E) time and space for vertex blocks, articulation points, bridges, and bridge-free components |
 | Trees | [Cartesian tree](reference/trees/cartesian_tree.md) | O(n) heap-ordered tree with inorder indices |
 | Trees | [Heavy-light decomposition](reference/trees/heavy_light.md) | O(n) build and space, O(log(n + 1)) time and segments for paths, O(1) subtree interval |
+| Trees | [Virtual tree](reference/trees/virtual_tree.md) | O(k log(k+1) + k log(n+1)) time and O(k) query space for k terminals after linear preprocessing |
 | Trees | [Link-cut tree](reference/trees/link_cut_tree.md) | Amortized O(log n) link, cut, rooted LCA, ordered path folds, and lazy path updates for constant-time value operations |
 | Trees | [Centroid decomposition](reference/trees/centroid_decomposition.md) | O(n log n) decomposition and fixed-distance path counting |
 | Trees | [Tree distance sums](reference/trees/tree_distance_sums.md) | O(n log(n+1)) build and O(log²(n+1)) point additions and distance-interval sums |
@@ -101,6 +103,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Numerical algorithms | [Formal power series inverse](reference/numerical-algorithms/formal_power_series.md) | O(n log(n+1)) for n coefficients modulo 998244353 |
 | Numerical algorithms | [Linear recurrences](reference/numerical-algorithms/linear_recurrence.md) | O(N²) inference and O(d log(d+1) log(k+1)) term evaluation modulo 998244353 |
 | Numerical algorithms | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | O(n log(n+1)) time over n masks for AND, OR, or XOR |
+| Numerical algorithms | [Subset convolution](reference/numerical-algorithms/subset_convolution.md) | O(2^d (d+1)²) time and O(2^d (d+1)) space for d-bit masks |
 | Numerical algorithms | [FFT convolution](reference/numerical-algorithms/convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 
 ## Run a reference example

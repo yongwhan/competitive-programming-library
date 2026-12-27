@@ -9,7 +9,7 @@ python3 tools/contest.py find wavelet frequency
 python3 tools/contest.py find palindrome
 ```
 
-The results show matching headers, reference guides, submission IDs, and judge links. Search terms can match a reference title, header path, submission ID, problem title, or operation phrases from the catalog. Try `find first value at least` or `find weights within a distance band`. For operation and complexity comparisons, use the [selection guide](choose.md).
+The results show matching headers, reference guides, submission IDs, judge links, and verification levels. Use `find --upstream` to show only adapters that can run through the pinned Library Checker workflow. Search terms can match a reference title, header path, submission ID, problem title, or operation phrases from the catalog. Try `find first value at least` or `find weights within a distance band`. For operation and complexity comparisons, use the [selection guide](choose.md).
 
 ## Build and check a standalone submission
 
@@ -33,6 +33,31 @@ python3 tools/contest.py check --source main.cpp \
 
 The tool compiles the bundled program once and checks each pair in order. Maintained headers included from conditional branches in your source keep those branches. With a submission ID, custom cases run after that problem's catalog fixtures. Output uses exact byte comparison and is written only after every case passes.
 
+## Stress-test against a slow solution
+
+Write a small Python generator that prints one valid input to standard output. The CLI passes a decimal seed as its only argument. Seed the generator explicitly so the same seed reproduces the input.
+
+```python
+import random
+import sys
+
+rng = random.Random(int(sys.argv[1]))
+values = [rng.randint(-10, 10) for _ in range(rng.randint(1, 12))]
+print(len(values))
+print(*values)
+```
+
+Write a slow C++ reference that reads this same format, then compare it with your candidate.
+
+```sh
+python3 tools/contest.py stress --source main.cpp --reference brute.cpp \
+  --generator gen.py --seed 1000 --cases 200 --failure-dir /tmp/sum-failure
+```
+
+The tool bundles and compiles both C++ programs once. Each seed generates a fresh input and runs the reference before the candidate. By default the tool compares bytes. Add `--tokens` if whitespace differences are acceptable. Use this workflow for problems with a unique expected output, and use the judge checker below to validate alternative correct answers.
+
+The first mismatch, timeout, or nonzero exit saves the input and available outputs, stderr, the seed, and the failure reason in a new directory. Replay that seed with `--seed SEED --cases 1` and a new failure directory. The per-process timeout defaults to ten seconds.
+
 ## Verify with a judge checker
 
 Use the Library Checker checkout and prerequisites from the [practice guide](practice.md) for submissions marked **Upstream**.
@@ -43,4 +68,4 @@ python3 tools/contest.py judge bipartitematching --upstream /path/to/library-che
 
 This bundles your source, generates the upstream cases, and passes your output and the reference answer to the judge checker. The checker can accept any valid output. Custom programs have a ten-second limit per case. Omit `--source` to run the included adapter.
 
-Keep the [printable C++17 reference](codebook.md) handy for repeated lookups. Run `python3 benchmarks/contest_workflow.py` to measure the lookup and checked build for five statement-style prompts on your machine.
+Keep the [printable C++17 reference](codebook.md) handy for repeated lookups. Run `python3 benchmarks/contest_workflow.py` to measure the lookup and checked build for eight statement-style prompts on your machine.

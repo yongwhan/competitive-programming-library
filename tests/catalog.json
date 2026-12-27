@@ -1200,6 +1200,47 @@
       "keywords": [
         "cartesian stack min heap inorder"
       ]
+    },
+    "data-structures/segment_tree_beats.hpp": {
+      "tests": {
+        "range_clamps_and_subset_convolution.cpp": [
+          "test_segment_tree_beats",
+          "test_segment_tree_beats_at_scale"
+        ]
+      },
+      "submissions": [
+        "range_chmin_chmax_add_range_sum"
+      ],
+      "keywords": [
+        "segment tree beats range clamp cap ceiling floor set at most at least addition sum"
+      ]
+    },
+    "numerical-algorithms/subset_convolution.hpp": {
+      "tests": {
+        "range_clamps_and_subset_convolution.cpp": [
+          "test_subset_convolution"
+        ]
+      },
+      "submissions": [
+        "subset_convolution"
+      ],
+      "keywords": [
+        "subset convolution disjoint union partition bitmask mask zeta mobius set power series"
+      ]
+    },
+    "trees/virtual_tree.hpp": {
+      "tests": {
+        "virtual_tree.cpp": [
+          "test_virtual_tree",
+          "test_virtual_tree_at_scale"
+        ]
+      },
+      "submissions": [
+        "atcoder_minimum_steiner_tree"
+      ],
+      "keywords": [
+        "virtual auxiliary tree compress terminals marked vertices steiner lca per color dp"
+      ]
     }
   },
   "submissions": {
@@ -1786,6 +1827,19 @@
     "cartesian_tree": {
       "title": "Cartesian Tree",
       "upstream": "tree/cartesian_tree"
+    },
+    "range_chmin_chmax_add_range_sum": {
+      "title": "Range Chmin Chmax Add Range Sum",
+      "upstream": "data_structure/range_chmin_chmax_add_range_sum"
+    },
+    "subset_convolution": {
+      "title": "Subset Convolution",
+      "upstream": "set_power_series/subset_convolution"
+    },
+    "atcoder_minimum_steiner_tree": {
+      "title": "Minimum Steiner Tree",
+      "url": "https://atcoder.jp/contests/abc368/tasks/abc368_d?lang=en",
+      "oracle": true
     }
   }
 }

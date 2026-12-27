@@ -16,6 +16,12 @@ def main():
     assert lookup.returncode == 0, lookup.stderr
     assert "data-structures/wavelet_matrix.hpp" in lookup.stdout
     assert "static_range_frequency" in lookup.stdout
+    assert "Upstream Library Checker and local fixtures" in lookup.stdout
+    virtual = run("find", "steiner")
+    assert virtual.returncode == 0 and "Semantic oracle and local fixtures" in virtual.stdout
+    assert run("find", "--upstream", "steiner").returncode != 0
+    subset = run("find", "--upstream", "partition bitmask")
+    assert subset.returncode == 0 and "subset_convolution" in subset.stdout
     for query, expected in (("Manacher", "strings/palindrome_radii.hpp"),
                             ("0-1 BFS", "graphs/zero_one_bfs.hpp"),
                             ("first value at least", "data-structures/segment_tree.hpp"),
@@ -85,7 +91,43 @@ def main():
         assert check.returncode != 0 and "no upstream Library Checker problem" in check.stderr
         check = run("judge", "bipartitematching", "--upstream", str(scratch))
         assert check.returncode != 0 and "missing Library Checker generators" in check.stderr
-    print("Contest CLI search, export and mismatch reporting passed.")
+        reference = scratch / "brute.cpp"
+        reference.write_text(
+            '#include <iostream>\nint main() { int n; std::cin >> n; std::cout << 2 * n << " \\n"; }\n'
+        )
+        generator = scratch / "case generator.py"
+        generator.write_text('import sys\nprint(int(sys.argv[1]))\n')
+        evidence = scratch / "stress evidence"
+        stress = ("stress", "--source", str(original), "--reference", str(reference),
+                  "--generator", str(generator), "--seed", "-5", "--cases", "3",
+                  "--failure-dir", str(evidence))
+        check = run(*stress, "--tokens")
+        assert check.returncode == 0 and "PASS 3 seeds (-5 to -3)" in check.stdout, check.stderr
+        assert not evidence.exists()
+
+        check = run(*stress)
+        assert check.returncode != 0 and "seed -5: output mismatch" in check.stderr
+        assert (evidence / "input.in").read_bytes() == b"-5\n"
+        assert (evidence / "expected.out").read_bytes() == b"-10 \n"
+        assert (evidence / "actual.out").read_bytes() == b"-10\n"
+        assert (evidence / "failure.txt").read_text() == "seed -5\noutput mismatch\n"
+        check = run(*stress)
+        assert check.returncode != 0 and "already exists" in check.stderr
+
+        crash = scratch / "crash"
+        original.write_text("int main() { return 7; }\n")
+        check = run(*stress, "--failure-dir", str(crash))
+        assert check.returncode != 0 and "candidate exited with status 7" in check.stderr
+        assert (crash / "expected.out").is_file()
+
+        timeout = scratch / "timeout"
+        generator.write_text("import time\ntime.sleep(10)\n")
+        check = run(*stress, "--timeout", "0.2", "--failure-dir", str(timeout))
+        assert check.returncode != 0 and "generator timed out" in check.stderr
+        assert (timeout / "generator.err").is_file() and not (timeout / "expected.out").exists()
+        check = run(*stress, "--cases", "0")
+        assert check.returncode != 0 and "--cases must be positive" in check.stderr
+    print("Contest CLI search, export, stress and failure reporting passed.")
 
 
 if __name__ == "__main__":
