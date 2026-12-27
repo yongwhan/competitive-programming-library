@@ -21,7 +21,8 @@ std::uint32_t ntt_power(std::uint64_t base, std::uint32_t exponent) {
     return static_cast<std::uint32_t>(result);
 }
 
-inline void print_ntt(std::vector<std::uint32_t>& a) {
+inline void print_ntt(std::vector<std::uint32_t>& a,
+                      const std::vector<std::uint32_t>& roots) {
     constexpr auto mod = ntt_prime_a;
     auto n = a.size();
     for (std::size_t i = 1, j = 0; i < n; ++i) {
@@ -31,13 +32,12 @@ inline void print_ntt(std::vector<std::uint32_t>& a) {
         if (i < j) std::swap(a[i], a[j]);
     }
     for (std::size_t half = 1; half < n; half *= 2) {
-        auto root = ntt_power<mod>(3, (mod-1)/(2*half));
         for (std::size_t l = 0; l < n; l += 2*half) {
-            std::uint64_t w = 1;
-            for (std::size_t j = l; j < l+half; ++j, w = w*root % mod) {
-                auto u = a[j], v = static_cast<std::uint32_t>(w*a[j+half] % mod);
-                a[j] = u+v < mod ? u+v : u+v-mod;
-                a[j+half] = u >= v ? u-v : u+mod-v;
+            for (std::size_t j = 0; j < half; ++j) {
+                auto u = a[l+j];
+                auto v = std::uint64_t{roots[half+j]} * a[l+j+half] % mod;
+                a[l+j] = u+v < mod ? u+v : u+v-mod;
+                a[l+j+half] = u >= v ? u-v : u+mod-v;
             }
         }
     }
@@ -58,12 +58,19 @@ inline std::vector<std::uint32_t> convolve_mod(std::vector<std::uint32_t> a,
     for (auto& x : b) x %= mod;
     a.resize(n);
     b.resize(n);
-    detail::print_ntt(a);
-    detail::print_ntt(b);
+    std::vector<std::uint32_t> roots(n);
+    for (std::size_t half = 1; half < n; half *= 2) {
+        auto step = detail::ntt_power<mod>(3, (mod-1)/(2*half));
+        roots[half] = 1;
+        for (std::size_t j = 1; j < half; ++j)
+            roots[half+j] = std::uint64_t{roots[half+j-1]} * step % mod;
+    }
+    detail::print_ntt(a, roots);
+    detail::print_ntt(b, roots);
     for (std::size_t i = 0; i < n; ++i) a[i] = std::uint64_t{a[i]} * b[i] % mod;
     // A forward transform with reversed frequency indices gives the inverse.
     std::reverse(a.begin() + 1, a.end());
-    detail::print_ntt(a);
+    detail::print_ntt(a, roots);
     auto scale = detail::ntt_power<mod>(n, mod-2);
     a.resize(count);
     for (auto& x : a) x = std::uint64_t{x} * scale % mod;
