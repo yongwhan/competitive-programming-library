@@ -6,10 +6,10 @@ Try the prompt before opening the corresponding track. Use the check to diagnose
 | --- | --- | --- |
 | Arrays and order statistics | Prefix sums and binary search | [Range queries](practice-tracks/range-queries.md), then [static range order and frequency](practice-tracks/static-order.md) |
 | Graph modeling | Graph traversal and basic sorting | [Connectivity](practice-tracks/connectivity.md), [shortest paths](practice-tracks/routes.md), then [tree queries](practice-tracks/tree-queries.md) or [network flow](practice-tracks/flow.md) |
-| String processing | Index ranges and linear scans | [String search and indexing](practice-tracks/strings.md), then [palindromes](reference/strings/palindrome_radii.md) |
-| Geometric queries | Sorting and integer arithmetic | [Integer geometry](practice-tracks/geometry.md), then [sweep lines](practice-tracks/sweep-line.md) |
+| String processing | Index ranges and linear scans | [String search and indexing](practice-tracks/strings.md), [palindrome radii](reference/strings/palindrome_radii.md), then [distinct palindromes](reference/strings/palindromic_tree.md) |
+| Geometric queries | Sorting and integer arithmetic | [Integer geometry](practice-tracks/geometry.md), then [sweep lines](practice-tracks/sweep-line.md) or [rotating calipers](reference/geometry/furthest_pair.md) |
 | Dynamic programming | State and transition design | [Basic DP transitions](practice-tracks/dp-state.md), [advanced DP](practice-tracks/optimized-dp.md), then [matrix powers](reference/mathematics/modular_matrix.md) or [rerooting](reference/trees/rerooting.md) |
-| Counting | Modular arithmetic and polynomial coefficients | [Divisor queries](practice-tracks/number-theory.md), then [counting and convolution](practice-tracks/counting.md) |
+| Counting | Modular arithmetic and polynomial coefficients | [Divisor queries](practice-tracks/number-theory.md), [counting and convolution](practice-tracks/counting.md), then [series inverses](reference/numerical-algorithms/formal_power_series.md) |
 
 ## Diagnostic exercises
 
@@ -65,6 +65,39 @@ For a path with four vertices, find the sum of distances from every vertex. What
 <summary>Check your reasoning</summary>
 
 The sums are `[6,4,4,6]`. Store the subtree’s vertex count and its distance sum. Moving the reference point across an edge increments the sum by that count. Prefix and suffix merges allow you to exclude exactly the neighbor you are sending to. [Rerooting guide](reference/trees/rerooting.md)
+
+</details>
+
+### Count distinct palindromes online
+
+Append the last `a` to `abab`. Which palindromic suffixes end at that character? Which is new, and why can at most one be new?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The new suffixes are `a`, `aba`, and `ababa`. Only `ababa` is new. Each shorter palindromic suffix is also a prefix of the longest one and therefore occurred before the final character arrived. [Palindromic tree](reference/strings/palindromic_tree.md) · [Timed practice problem](verification.md#timus-palindromes)
+
+</details>
+
+### Choose the diameter endpoints
+
+Take the four corners of an axis-aligned rectangle, then add its center and any number of duplicates. Where can a maximum-distance pair occur? What happens to the opposite support line when it covers an entire edge?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The two diagonals tie for the diameter. Interior points and duplicates leave the hull unchanged. When the opposite support reaches a parallel edge, either endpoint is a candidate, so compare both. [Rotating calipers](reference/geometry/furthest_pair.md) · [Judge adapter](verification.md#furthest-pair)
+
+</details>
+
+### Turn a counting recurrence into a reciprocal
+
+Start with `a[0] = 1` and `a[n] = a[n-1] + a[n-2]` for `n > 0`, taking terms at negative indices as zero. Which polynomial multiplied by the generating series cancels every positive-degree coefficient?
+
+<details>
+<summary>Check your reasoning</summary>
+
+Use `1 - x - x²`. Its degree-`n` coefficient in the product is `a[n] - a[n-1] - a[n-2]` and the degree-zero term stays one. A reciprocal produces `1, 1, 2, 3, 5, …` modulo the chosen field prime. For this recurrence alone, a linear loop suffices. An inverse also handles recurrences with many nonzero coefficients. [Formal power series inverse](reference/numerical-algorithms/formal_power_series.md) · [Judge adapter](verification.md#inv-of-formal-power-series)
 
 </details>
 

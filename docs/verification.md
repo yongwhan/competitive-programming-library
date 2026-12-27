@@ -33,6 +33,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`dynamic-programming/min_plus_convolution.hpp`](../include/dynamic-programming/min_plus_convolution.hpp) · [Guide](reference/dynamic-programming/min_plus_convolution.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_min_plus_convolution`) | [`min_plus_convolution_convex_arbitrary`](#min-plus-convolution-convex-arbitrary) |
 | [`geometry/closest_pair.hpp`](../include/geometry/closest_pair.hpp) · [Guide](reference/geometry/closest_pair.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_closest_pair`) | [`closest_pair`](#closest-pair) |
 | [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
+| [`geometry/furthest_pair.hpp`](../include/geometry/furthest_pair.hpp) · [Guide](reference/geometry/furthest_pair.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_furthest_pair`) | [`furthest_pair`](#furthest-pair) |
 | [`geometry/orthogonal_intersections.hpp`](../include/geometry/orthogonal_intersections.hpp) · [Guide](reference/geometry/orthogonal_intersections.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_orthogonal_intersections`) | [`cses_orthogonal_intersections`](#cses-orthogonal-intersections) |
 | [`geometry/polygon.hpp`](../include/geometry/polygon.hpp) · [Guide](reference/geometry/polygon.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_polygon`) | [`cses_point_in_polygon`](#cses-point-in-polygon), [`cses_polygon_area`](#cses-polygon-area) |
 | [`geometry/rectangle_union.hpp`](../include/geometry/rectangle_union.hpp) · [Guide](reference/geometry/rectangle_union.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_rectangle_union`) | [`area_of_union_of_rectangles`](#area-of-union-of-rectangles), [`cses_area_of_rectangles`](#cses-area-of-rectangles) |
@@ -62,9 +63,11 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`mathematics/prime_sieve.hpp`](../include/mathematics/prime_sieve.hpp) · [Guide](reference/mathematics/prime_sieve.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_sieve`) | [`cses_counting_divisors`](#cses-counting-divisors) |
 | [`numerical-algorithms/bitwise_convolution.hpp`](../include/numerical-algorithms/bitwise_convolution.hpp) · [Guide](reference/numerical-algorithms/bitwise_convolution.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_bitwise_convolution`) | [`bitwise_and_convolution`](#bitwise-and-convolution), [`bitwise_xor_convolution`](#bitwise-xor-convolution) |
 | [`numerical-algorithms/convolution.hpp`](../include/numerical-algorithms/convolution.hpp) · [Guide](reference/numerical-algorithms/convolution.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convolution`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_fft_judge_scale`) | [`fft_polynomial_product`](#fft-polynomial-product) |
+| [`numerical-algorithms/formal_power_series.hpp`](../include/numerical-algorithms/formal_power_series.hpp) · [Guide](reference/numerical-algorithms/formal_power_series.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_series_inverse`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series) |
 | [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007) |
 | [`strings/aho_corasick.hpp`](../include/strings/aho_corasick.hpp) · [Guide](reference/strings/aho_corasick.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_aho_corasick`, `test_aho_corasick_at_scale`) | [`aho_corasick`](#aho-corasick) |
 | [`strings/palindrome_radii.hpp`](../include/strings/palindrome_radii.hpp) · [Guide](reference/strings/palindrome_radii.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_palindrome_radii`) | [`enumerate_palindromes`](#enumerate-palindromes) |
+| [`strings/palindromic_tree.hpp`](../include/strings/palindromic_tree.hpp) · [Guide](reference/strings/palindromic_tree.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_palindromic_tree`) | [`timus_palindromes`](#timus-palindromes) |
 | [`strings/pattern_matching.hpp`](../include/strings/pattern_matching.hpp) · [Guide](reference/strings/pattern_matching.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`string_matching`](#string-matching), [`zalgorithm`](#zalgorithm) |
 | [`strings/suffix_array.hpp`](../include/strings/suffix_array.hpp) · [Guide](reference/strings/suffix_array.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_suffix_array`, `test_suffix_array_random_bytes`)<br>[contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`number_of_substrings`](#number-of-substrings), [`suffixarray`](#suffixarray) |
 | [`strings/suffix_automaton.hpp`](../include/strings/suffix_automaton.hpp) · [Guide](reference/strings/suffix_automaton.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_suffix_automaton`) | [`cses_counting_patterns`](#cses-counting-patterns) |
@@ -257,6 +260,10 @@ Local fixtures. [AtCoder ATC001 C](https://atcoder.jp/contests/atc001/tasks/fft_
 
 Local fixtures. [CSES Fixed-Length Paths I](https://cses.fi/problemset/task/2080/) · [Adapter source](../examples/judges/fixed_length_paths.cpp)
 
+### furthest-pair
+
+Upstream Library Checker and local fixtures. [Furthest Pair](https://judge.yosupo.jp/problem/furthest_pair) · [Adapter source](../examples/library-checker/furthest_pair.cpp)
+
 ### general-matching
 
 Upstream Library Checker and local fixtures. [Matching on General Graph](https://judge.yosupo.jp/problem/general_matching) · [Adapter source](../examples/library-checker/general_matching.cpp)
@@ -268,6 +275,10 @@ Local fixtures. [Luogu P4897 Gomory-Hu Tree](https://www.luogu.com.cn/problem/P4
 ### heavy-snowfall
 
 Local fixtures. [IPSC 2016 Heavy Snowfall](https://ipsc.ksp.sk/2016/real/problems/h.html) · [Adapter source](../examples/judges/heavy_snowfall.cpp)
+
+### inv-of-formal-power-series
+
+Upstream Library Checker and local fixtures. [Inverse of Formal Power Series](https://judge.yosupo.jp/problem/inv_of_formal_power_series) · [Adapter source](../examples/library-checker/inv_of_formal_power_series.cpp)
 
 ### investigation
 
@@ -408,6 +419,10 @@ Local fixtures. [CSES String Matching](https://cses.fi/problemset/task/1753/) ·
 ### suffixarray
 
 Upstream Library Checker and local fixtures. [Suffix Array](https://judge.yosupo.jp/problem/suffixarray) · [Adapter source](../examples/library-checker/suffixarray.cpp)
+
+### timus-palindromes
+
+Local fixtures. [Timus 1960 Palindromes and Super Abilities](https://acm.timus.ru/problem.aspx?num=1960&space=1) · [Adapter source](../examples/judges/timus_palindromes.cpp)
 
 ### tree-path-affine-sum
 

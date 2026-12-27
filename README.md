@@ -4,13 +4,14 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 ## Quickstart
 
-[Download the latest release](https://github.com/yongwhan/competitive-programming-library/releases/latest). Choose the `cp-library` ZIP in Assets for the maintained MIT-licensed library.
+[Download the latest tagged release](https://github.com/yongwhan/competitive-programming-library/releases/latest).
+For the current branch, [download the ZIP from a successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) while signed in to GitHub, or build a ZIP from your checkout.
 
 Use the [selection guide](docs/choose.md) to pick an algorithm from its operations. Check complexity and input contracts in the [header guide](docs/headers.md). Follow the [structured practice tracks](docs/practice-tracks.md) for worked problems in increasing difficulty or use the [practice guide](docs/practice.md) to look up individual algorithms.
 
 The [verification and submission catalog](docs/verification.md) maps every public header to named regression tests and complete judge solutions. Export all standalone submissions with `python3 tools/catalog.py export /tmp/cp-submissions`.
 
-Use the [contest CLI](docs/contest.md) to find matching headers and check a standalone submission against its fixture. Keep the [printable C++17 reference](docs/codebook.md) nearby during practice.
+Use the [contest CLI](docs/contest.md) to find matching headers and check a standalone submission against its fixture. Open the [offline contest reference](docs/codebook.md) to search APIs, copy complete C++ headers, and print selected entries.
 
 ```sh
 python3 tools/contest.py find palindrome
