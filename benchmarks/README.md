@@ -5,6 +5,7 @@ Run `BENCH_REPETITIONS=3 CXX=c++ bash benchmarks/run.sh`. The runner compiles wi
 | Workload | What the timer covers | Result check |
 | --- | --- | --- |
 | Disjoint set | Balanced unions and connectivity queries for 1,000,000 vertices | Every vertex is connected to vertex zero |
+| Fenwick tree | Build 200,000 frequencies by linear construction and point updates, then run 200,000 seeded rank queries by tree descent and binary search over prefix sums | Both methods return the same positions and frequency total |
 | Biconnectivity | 100,000 triangles linked by bridges | Expected articulation, bridge, block, and edge-component counts |
 | Heavy-light decomposition | Build a 262,143-vertex complete binary tree's decomposition, then enumerate 250,000 seeded paths | Path lengths agree with a parent-walk reference |
 | Lazy range-add/range-sum | 250,000 seeded update/query pairs over 200,000 elements | Final total and query checksum agree with a difference-array sweep |

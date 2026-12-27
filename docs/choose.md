@@ -10,6 +10,8 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Static associative fold, including a noncommutative operation | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) | Budget `O(n log n)` memory. For sums alone, a prefix sum takes linear space. |
 | Static kth smallest, frequency, or count below a value | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | Selection counts duplicates and uses a zero-based rank. |
 | Point add and range sum | [Fenwick tree](reference/data-structures/fenwick_tree.md) | Convert inclusive input ranges to half-open ranges. |
+| Dynamic rank selection from frequencies on fixed keys | [Fenwick tree](reference/data-structures/fenwick_tree.md) | Keep every point frequency nonnegative. |
+| Whole-window minimum, GCD, or function composition with FIFO updates | [Aggregate queue](reference/data-structures/aggregate_queue.md) | Supply an associative combine in front-to-back order. |
 | Point replacement and ordered associative range fold | [Segment tree](reference/data-structures/segment_tree.md) | Supply the identity and preserve operand order. |
 | First failure of a monotone predicate on a growing range | [Segment tree](reference/data-structures/segment_tree.md) or [lazy segment tree](reference/data-structures/lazy_segment_tree.md) | The predicate must accept the identity and stay false after extending a failing range. |
 | Range add and range sum | [Range add and sum](reference/data-structures/range_add_sum.md) | Choose a numeric type that can hold the full range sum. |

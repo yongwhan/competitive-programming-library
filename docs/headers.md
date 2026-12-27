@@ -5,7 +5,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Area | Reference guide | Complexity |
 | --- | --- | --- |
 | Data structures | [Disjoint set](reference/data-structures/disjoint_set.md) | Amortized near-constant union and find |
-| Data structures | [Fenwick tree](reference/data-structures/fenwick_tree.md) | O(log n) update and range sum |
+| Data structures | [Queue with ordered aggregation](reference/data-structures/aggregate_queue.md) | Amortized O(1) push and pop, O(1) ordered fold for constant-time operations |
+| Data structures | [Fenwick tree](reference/data-structures/fenwick_tree.md) | O(n) build and O(log(n+1)) update, range sum, and frequency selection |
 | Data structures | [2D Fenwick tree](reference/data-structures/fenwick_tree_2d.md) | O(log²(P+1)) point additions and rectangle sums over P declared sites |
 | Data structures | [Segment tree](reference/data-structures/segment_tree.md) | O(n) build, O(log n) update, ordered fold, and boundary search, assuming constant-time combination |
 | Data structures | [Rollback disjoint set](reference/data-structures/rollback_disjoint_set.md) | O(log n) find and union, O(1) snapshot, O(k) undo of k successful unions |

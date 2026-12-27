@@ -4,10 +4,15 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
+#include <deque>
+#include <limits>
 #include <numeric>
 #include <random>
+#include <string>
 #include <utility>
+#include <vector>
 
+#include "data-structures/aggregate_queue.hpp"
 #include "data-structures/disjoint_set.hpp"
 #include "data-structures/fenwick_tree.hpp"
 
@@ -79,7 +84,72 @@ void test_against_reference_models() {
     }
 }
 
+void test_fenwick_build_and_order() {
+    const cp::FenwickTree signed_values(std::vector<std::int64_t>{7, -2, 0, -11, 4});
+    assert(signed_values.range_sum(1, 5) == -9);
+    assert(!cp::FenwickTree(0).find_by_order(0));
+
+    const auto maximum = std::numeric_limits<std::int64_t>::max();
+    const cp::FenwickTree large(std::vector<std::int64_t>{0, maximum, 0});
+    assert(large.find_by_order(maximum - 1) == 1);
+    assert(!large.find_by_order(maximum));
+
+    std::mt19937 random(1967);
+    for (const std::size_t count : {1, 3, 16, 25}) {
+        std::vector<std::int64_t> values(count);
+        for (auto& value : values) {
+            value = random() % 5;
+        }
+        cp::FenwickTree counts(values);
+        for (int round = 0; round < 100; ++round) {
+            std::int64_t rank = 0;
+            assert(!counts.find_by_order(-1));
+            for (std::size_t i = 0; i < count; ++i) {
+                for (int copy = 0; copy < values[i]; ++copy) {
+                    assert(counts.find_by_order(rank++) == i);
+                }
+                assert(counts.prefix_sum(i + 1) == rank);
+            }
+            assert(!counts.find_by_order(rank));
+            const auto index = random() % count;
+            const auto replacement = static_cast<std::int64_t>(random() % 5);
+            counts.add(index, replacement - values[index]);
+            values[index] = replacement;
+        }
+    }
+}
+
+void test_aggregate_queue() {
+    const auto concatenate = [](const std::string& first, const std::string& second) {
+        return first + second;
+    };
+    cp::AggregateQueue queue(std::string{}, concatenate);
+    std::deque<std::string> reference;
+    std::mt19937 random(238);
+    for (int step = 0; step < 4000; ++step) {
+        if (reference.empty() || (reference.size() < 40 && random() % 2 == 0)) {
+            std::string value(1, static_cast<char>('a' + random() % 26));
+            reference.push_back(value);
+            queue.push(std::move(value));
+        } else {
+            reference.pop_front();
+            queue.pop();
+        }
+        assert(queue.empty() == reference.empty());
+        assert(queue.size() == reference.size());
+        assert(queue.fold() == std::accumulate(reference.begin(), reference.end(), std::string{}));
+    }
+    while (!queue.empty()) {
+        queue.pop();
+    }
+    assert(queue.fold().empty());
+    queue.push("again");
+    assert(queue.fold() == "again");
+}
+
 int main() {
     test_known_cases();
     test_against_reference_models();
+    test_fenwick_build_and_order();
+    test_aggregate_queue();
 }

@@ -44,15 +44,27 @@ def find(catalog, terms):
             print(f"  {name}: {spec['title']} ({judge_link(name, spec)})")
 
 
-def check(catalog, name, solution, output, timeout):
-    if name not in catalog["submissions"]:
-        raise ValueError(f"unknown submission ID: {name}")
-    given = solution or source(name, catalog["submissions"][name])
-    if output is not None and output.resolve() == given.resolve():
-        raise ValueError("--output must differ from the source path")
-    text = bundle([], given)
+def check(catalog, name, solution, output, timeout, cases):
+    fixtures = []
+    if name is not None:
+        if name not in catalog["submissions"]:
+            raise ValueError(f"unknown submission ID: {name}")
+        solution = solution or source(name, catalog["submissions"][name])
+        inputs = [FIXTURES / (name + ".in"), *sorted(FIXTURES.glob(name + ".*.in"))]
+        fixtures.extend((path, path.with_suffix(".out")) for path in inputs)
+    elif solution is None or not cases:
+        raise ValueError("provide a submission ID or use --source with at least one --case")
+    fixtures.extend(cases)
+
+    if output is not None:
+        protected = [solution, *(path for case in fixtures for path in case)]
+        destination = output.resolve()
+        if any(path.resolve() == destination or (output.exists() and path.exists() and output.samefile(path))
+               for path in protected):
+            raise ValueError("--output must differ from the source and fixture paths")
+
+    text = bundle([], solution)
     compiler = os.environ.get("CXX", "c++")
-    fixtures = [FIXTURES / (name + ".in"), *sorted(FIXTURES.glob(name + ".*.in"))]
     with tempfile.TemporaryDirectory(prefix="cp-contest-") as temp:
         compiled_source = Path(temp) / "submission.cpp"
         binary = Path(temp) / "submission"
@@ -61,8 +73,7 @@ def check(catalog, name, solution, output, timeout):
             [compiler, "-std=c++17", "-O2", "-DNDEBUG", str(compiled_source), "-o", str(binary)],
             check=True,
         )
-        for case in fixtures:
-            expected_file = case.with_suffix(".out")
+        for case, expected_file in fixtures:
             expected = expected_file.read_bytes()
             with case.open("rb") as data:
                 try:
@@ -106,8 +117,10 @@ def main():
     lookup = commands.add_parser("find", help="search header and submission names")
     lookup.add_argument("terms", nargs="+")
     test = commands.add_parser("check", help="bundle, compile, and run a submission's local fixtures")
-    test.add_argument("name", help="submission ID shown by find or the verification catalog")
+    test.add_argument("name", nargs="?", help="submission ID shown by find or the verification catalog")
     test.add_argument("--source", type=Path, help="check your C++ source instead of the included adapter")
+    test.add_argument("--case", action="append", nargs=2, type=Path, default=[], metavar=("INPUT", "EXPECTED"),
+                      help="check a custom input and expected output pair (repeatable)")
     test.add_argument("--output", type=Path, help="save the standalone C++ source after every fixture passes")
     test.add_argument("--timeout", type=float, default=10.0, help="seconds per fixture (default: 10)")
     upstream = commands.add_parser("judge", help="verify with the Library Checker generators and checker")
@@ -125,7 +138,7 @@ def main():
         else:
             if not 0 < args.timeout < float("inf"):
                 raise ValueError("--timeout must be positive and finite")
-            check(catalog, args.name, args.source, args.output, args.timeout)
+            check(catalog, args.name, args.source, args.output, args.timeout, args.case)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"contest: {error}\n")
 

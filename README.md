@@ -18,6 +18,7 @@ Use the [compact ICPC booklet](docs/codebook.md#compact-icpc-booklet) for a 25-p
 ```sh
 python3 tools/contest.py find palindrome
 python3 tools/contest.py check enumerate_palindromes --output /tmp/submit.cpp
+python3 tools/contest.py check --source main.cpp --case sample.in sample.out --output /tmp/submit.cpp
 ```
 
 Follow the [learning paths and self-checks](docs/learning-path.md) to see which track to try next.

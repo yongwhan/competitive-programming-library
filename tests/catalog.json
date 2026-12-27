@@ -1,5 +1,18 @@
 {
   "headers": {
+    "data-structures/aggregate_queue.hpp": {
+      "tests": {
+        "data_structures.cpp": [
+          "test_aggregate_queue"
+        ]
+      },
+      "submissions": [
+        "queue_operate_all_composite"
+      ],
+      "keywords": [
+        "SWAG sliding window FIFO ordered aggregate queue minimum gcd function composition"
+      ]
+    },
     "data-structures/disjoint_set.hpp": {
       "tests": {
         "data_structures.cpp": [
@@ -26,11 +39,16 @@
       "tests": {
         "data_structures.cpp": [
           "test_known_cases",
-          "test_against_reference_models"
+          "test_against_reference_models",
+          "test_fenwick_build_and_order"
         ]
       },
       "submissions": [
-        "point_add_range_sum"
+        "point_add_range_sum",
+        "cses_list_removals"
+      ],
+      "keywords": [
+        "dynamic rank selection order statistic multiplicity frequency frequencies"
       ]
     },
     "data-structures/fenwick_tree_2d.hpp": {
@@ -1687,6 +1705,14 @@
       "title": "The Most Distant Point from the Sea",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/1283",
       "contest_data": true
+    },
+    "queue_operate_all_composite": {
+      "title": "Queue Operate All Composite",
+      "upstream": "data_structure/queue_operate_all_composite"
+    },
+    "cses_list_removals": {
+      "title": "List Removals",
+      "url": "https://cses.fi/problemset/task/1749/"
     }
   }
 }

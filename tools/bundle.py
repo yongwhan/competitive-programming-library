@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 INCLUDE = ROOT / "include"
 LOCAL_INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"\s*(?://.*)?$')
 
+SOURCE_CONDITIONAL = re.compile(r"^\s*#\s*(if|ifdef|ifndef|endif)\b")
+
 
 def bundle(headers, source):
     available = {
@@ -22,35 +24,39 @@ def bundle(headers, source):
     license_text = (ROOT / "LICENSES/MIT.txt").read_text().strip()
     output = ["/*\n" + license_text + "\n*/\n"]
 
-    def append_header(name):
+    def append_header(name, seen):
         if name in active:
             raise ValueError(f"cyclic header dependency at {name}")
-        if name in emitted:
+        if name in emitted or name in seen:
             return
         if name not in available:
             raise ValueError(f"unknown maintained header: {name}")
         active.add(name)
         output.append(f"\n// {name}\n")
-        append_lines(available[name].read_text(), name)
+        append_lines(available[name].read_text(), name, seen)
         active.remove(name)
-        emitted.add(name)
+        seen.add(name)
 
-    def append_lines(content, origin):
+    def append_lines(content, origin, seen, source_file=False):
+        depth = 0
         for line in content.splitlines():
+            if source_file and (directive := SOURCE_CONDITIONAL.match(line)):
+                depth += -1 if directive[1] == "endif" else 1
             match = LOCAL_INCLUDE.fullmatch(line)
             if match:
                 dependency = match.group(1)
                 if dependency not in available:
                     raise ValueError(f"{origin}: unsupported local include {dependency!r}")
-                append_header(dependency)
+                # A source include in an inactive branch must not suppress a later include.
+                append_header(dependency, set() if depth else seen)
             else:
                 output.append(line + "\n")
 
     for name in headers:
-        append_header(name)
+        append_header(name, emitted)
     if source is not None:
         output.append(f"\n// {source.name}\n")
-        append_lines(source.read_text(), source.name)
+        append_lines(source.read_text(), source.name, emitted, source_file=True)
     return "".join(output)
 
 

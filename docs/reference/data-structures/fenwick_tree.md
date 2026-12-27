@@ -2,17 +2,22 @@
 
 [Header source](../../../include/data-structures/fenwick_tree.hpp) · [All reference guides](../../headers.md)
 
-Use for additive point updates and prefix or range sums.
+Use for additive point updates, prefix or range sums, and selecting by rank in a table of nonnegative frequencies.
 
 ## API
 
 - `cp::FenwickTree(count)` starts with `count` zeros.
+- `cp::FenwickTree(values)` builds from a vector of signed 64-bit values in O(n).
 - `add(i, delta)` adds a signed 64-bit increment at index `i`.
 - `prefix_sum(end)` sums `[0, end)`. `range_sum(begin, end)` sums `[begin, end)`.
 
+- `find_by_order(rank)` treats each value as a nonnegative multiplicity. It returns the index at the given zero-based rank, or an empty optional if the rank is negative or at least the total multiplicity.
+
+Updates, queries, and rank selection take O(log(n+1)) time. The tree uses O(n) space.
+
 ## Correctness sketch
 
-The internal one-based cell at index `i` holds the final `lowbit(i)` entries of that prefix. A point update walks exactly the containing blocks. A prefix query removes one final block at a time, so it sums disjoint pieces of the requested prefix. A range is the difference of two prefixes.
+The internal one-based cell at index `i` holds the final `lowbit(i)` entries of that prefix. A point update walks exactly the containing blocks. A prefix query removes one final block at a time, so it sums disjoint pieces of the requested prefix. A range is the difference of two prefixes. During linear construction, each completed block contributes once to its parent block. Rank selection descends through powers of two, skipping whole blocks while their total fits within the remaining rank. The first unskipped index contains the requested occurrence.
 
 ## Runnable example
 
@@ -42,4 +47,5 @@ int main() {
 
 - `prefix_sum(0)` and an empty range return zero. `prefix_sum(count)` includes the last element.
 - Assignment needs a delta computed from the current value, which you can track separately.
-- Internal block sums, query partial sums, and returned differences must fit in `int64_t`.
+- Construction partial sums, block sums, query partial sums, and returned differences must fit in `int64_t`.
+- Keep every point multiplicity nonnegative when using rank selection. For example, values `[0, 2, 0, 1]` map ranks 0 and 1 to index 1 and rank 2 to index 3.
