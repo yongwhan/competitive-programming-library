@@ -4,7 +4,7 @@
 
 import argparse
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, groupby
 import json
 from pathlib import Path
 import re
@@ -176,8 +176,9 @@ def code_rows(line, width):
     line = line.expandtabs(4)
     rows = []
     while len(line) > width:
-        end = line.rfind(" ", width // 2, width)
-        split = end + 1 if end >= 0 else width
+        breaks = [i + 1 for i in range(width // 3, width)
+                  if line[i].isspace() or line[i] in ",;"]
+        split = breaks[-1] if breaks else width
         rows.append(line[:split])
         line = line[split:]
     rows.append(line)
@@ -188,7 +189,7 @@ def row_height(rows):
     return len(rows) * LINE_HEIGHT if any(rows) else BLANK_HEIGHT
 
 
-def paginate(articles, width, capacity):
+def paginate(articles, width, capacity, columns_per_page):
     columns = [[]]
     remaining = capacity
     for article in articles:
@@ -213,10 +214,7 @@ def paginate(articles, width, capacity):
                 remaining = capacity - CONTINUATION_HEIGHT
             block.lines.append(rows)
             remaining -= height
-    pages = [columns[i:i + 2] for i in range(0, len(columns), 2)]
-    if 1 + len(pages) > MAX_PAGES:
-        raise ValueError(f"profile needs {1 + len(pages)} pages including the index, budget is {MAX_PAGES}")
-    return pages
+    return [columns[i:i + columns_per_page] for i in range(0, len(columns), columns_per_page)]
 
 
 def render(output, paper, entries):
@@ -226,8 +224,7 @@ def render(output, paper, entries):
     from reportlab.pdfgen.canvas import Canvas
 
     width, height = landscape(A4 if paper == "a4" else letter)
-    column_width = (width - 2 * MARGIN - GUTTER) / 2
-    code_width = int((column_width - CODE_GUTTER) / stringWidth("M", "Courier", CODE_SIZE))
+    front_width = (width - 2 * MARGIN - GUTTER) / 2
     content_top = height - 45
     capacity = int(content_top - MARGIN - 8)
 
@@ -246,16 +243,31 @@ def render(output, paper, entries):
         return lines
 
     titles = {entry.path: entry.title for entry in entries}
-    articles = []
-    for entry in entries:
-        title = wrap(entry.title, column_width, "Helvetica-Bold", 11)
-        notes = wrap(entry.complexity, column_width, "Helvetica", 7.5)
-        if entry.dependencies:
-            needs = ", ".join(titles[path] for path in entry.dependencies)
-            notes.extend(wrap(f"Requires {needs}", column_width, "Helvetica", 7.5))
-        articles.append(Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 4))
-    pages = paginate(articles, code_width, capacity)
+    def plan(wide_topics):
+        result = []
+        for wide, section in groupby(entries, key=lambda entry: entry.topic in wide_topics):
+            columns = 2 if wide else 3
+            column_width = (width - 2 * MARGIN - (columns - 1) * GUTTER) / columns
+            code_width = int((column_width - CODE_GUTTER) / stringWidth("M", "Courier", CODE_SIZE))
+            articles = []
+            for entry in section:
+                title = wrap(entry.title, column_width, "Helvetica-Bold", 11)
+                notes = wrap(entry.complexity, column_width, "Helvetica", 7.5)
+                if entry.dependencies:
+                    needs = ", ".join(titles[path] for path in entry.dependencies)
+                    notes.extend(wrap(f"Requires {needs}", column_width, "Helvetica", 7.5))
+                articles.append(Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 4))
+            result.extend((column_width, page) for page in paginate(articles, code_width, capacity, columns))
+        return result
+
+    # Prefer room for long graph and tree listings before packing those chapters tighter.
+    for wide_topics in ({entry.topic for entry in entries}, {"Graphs", "Trees"}, {"Graphs"}, set()):
+        pages = plan(wide_topics)
+        if 1 + len(pages) <= MAX_PAGES:
+            break
     total = 1 + len(pages)
+    if total > MAX_PAGES:
+        raise ValueError(f"profile needs {total} pages including the index, budget is {MAX_PAGES}")
 
     ink = HexColor("#15242d")
     muted = HexColor("#425861")
@@ -282,7 +294,7 @@ def render(output, paper, entries):
         pdf.drawRightString(width - MARGIN, MARGIN - 14, f"{number} / {total}")
 
     targets = {}
-    for number, page in enumerate(pages, start=2):
+    for number, (_, page) in enumerate(pages, start=2):
         for column in page:
             for block in column:
                 targets.setdefault(block.article.entry.path, number)
@@ -301,7 +313,7 @@ def render(output, paper, entries):
     license_text = (ROOT / "LICENSES/MIT.txt").read_text(encoding="utf-8").strip()
     for paragraph in license_text.split("\n\n"):
         if paragraph != "MIT License":
-            license_rows.extend(wrap(paragraph, column_width, "Helvetica", 6.6) + [""])
+            license_rows.extend(wrap(paragraph, front_width, "Helvetica", 6.6) + [""])
     bottom_top = MARGIN + 15 + max((len(includes) + 1) // 2 * 8, len(license_rows) * 8)
     index_top = height - (121 if any(entry.judges for entry in entries) else 108)
 
@@ -347,18 +359,19 @@ def render(output, paper, entries):
     split = (len(includes) + 1) // 2
     for column, group in enumerate((includes[:split], includes[split:])):
         for i, line in enumerate(group, start=1):
-            label(MARGIN + column * column_width / 2, bottom_top - 8 * i, line, "Courier", CODE_SIZE)
-    license_x = MARGIN + column_width + GUTTER
+            label(MARGIN + column * front_width / 2, bottom_top - 8 * i, line, "Courier", CODE_SIZE)
+    license_x = MARGIN + front_width + GUTTER
     label(license_x, bottom_top, "MIT license", "Helvetica-Bold", 10, blue)
     for i, line in enumerate(license_rows, start=1):
         label(license_x, bottom_top - 8 * i, line, size=6.6, color=muted)
     pdf.showPage()
 
-    for number, page in enumerate(pages, start=2):
+    for number, (column_width, page) in enumerate(pages, start=2):
         page_frame(number, "  /  ".join(dict.fromkeys(b.article.entry.topic for col in page for b in col)))
         pdf.setStrokeColor(rule)
-        if len(page) == 2:
-            pdf.line(width / 2, MARGIN + 6, width / 2, content_top + 2)
+        for i in range(1, len(page)):
+            rule_x = MARGIN + i * (column_width + GUTTER) - GUTTER / 2
+            pdf.line(rule_x, MARGIN + 6, rule_x, content_top + 2)
         for column_index, column in enumerate(page):
             x = MARGIN + column_index * (column_width + GUTTER)
             y = content_top
