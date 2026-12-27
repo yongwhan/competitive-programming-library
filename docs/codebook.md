@@ -2,6 +2,17 @@
 
 From an extracted release or checkout of Competitive Programming Library.
 
+The library ZIP built from a checkout includes `codebook.html`. Open it in a browser to search by
+algorithm name, operation, or judge problem. Each entry includes the API, tested example, and a
+standalone C++ header with its dependencies. Search and copy work offline. To print a subset, filter
+the entries, open the source blocks you want to include, and use your browser’s print dialog.
+
+Generate a fresh copy from a checkout with Python 3.
+
+```sh
+python3 tools/codebook.py /tmp/codebook.html
+```
+
 ## Choose a structure
 
 | Problem shape | Header and entry point | Time per operation |

@@ -46,6 +46,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Strings | [KMP, prefix function and Z-function](reference/strings/pattern_matching.md) | Linear in the length of the input strings |
 | Strings | [Aho–Corasick](reference/strings/aho_corasick.md) | O(26S) build and space for S states, O(text length + S) occurrence counts |
 | Strings | [Palindrome radii](reference/strings/palindrome_radii.md) | O(n) time and space for every center |
+| Strings | [Palindromic tree](reference/strings/palindromic_tree.md) | Amortized O(n) total appends, O(d) snapshot for d distinct palindromes |
 | Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
 | Strings | [Suffix automaton](reference/strings/suffix_automaton.md) | O(n) build for lowercase text, O(pattern length) occurrence count |
 | Mathematics | [Modular square matrices](reference/mathematics/modular_matrix.md) | O(n³) multiplication, O(n³ log(k+1) + n²) power |
@@ -54,6 +55,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Closed segment intersection](reference/geometry/segment_intersection.md) | O(1) with exact integer predicates |
 | Geometry | [Polygon area and point location](reference/geometry/polygon.md) | O(n) time and O(1) extra space |
 | Geometry | [Closest pair](reference/geometry/closest_pair.md) | O(n log(n+1)) time and O(n) extra space |
+| Geometry | [Furthest pair](reference/geometry/furthest_pair.md) | O(n log(n+1)) for hull construction and calipers, O(n) space |
 | Geometry | [Rectangle union](reference/geometry/rectangle_union.md) | O(n log(n+1)) sweep for area and perimeter |
 | Geometry | [Orthogonal intersections](reference/geometry/orthogonal_intersections.md) | O(n log(n+1)) count over n axis-aligned segments |
 | Geometry | [Static rectangle sums](reference/geometry/static_rectangle_sum.md) | O((P+Q) log(P+Q+1)) for P points and Q queries |
@@ -68,6 +70,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Dynamic programming | [Knuth interval optimization](reference/dynamic-programming/knuth_optimization.md) | O(n²) time and space for interval costs with Knuth split bounds |
 | Dynamic programming | [Convex min-plus convolution](reference/dynamic-programming/min_plus_convolution.md) | O((n+m) log(n+m+1)) for a discrete convex operand |
 | Numerical algorithms | [Exact modular convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
+| Numerical algorithms | [Formal power series inverse](reference/numerical-algorithms/formal_power_series.md) | O(n log(n+1)) for n coefficients modulo 998244353 |
 | Numerical algorithms | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | O(n log(n+1)) time over n masks for AND, OR, or XOR |
 | Numerical algorithms | [FFT convolution](reference/numerical-algorithms/convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 

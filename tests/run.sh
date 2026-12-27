@@ -13,6 +13,7 @@ fi
 include=(-I"$root/include")
 
 python3 "$root/tools/catalog.py" check
+python3 "$root/tests/check_codebook.py"
 python3 "$root/tests/check_editor_snippets.py" "$root/editor/cp.code-snippets"
 python3 "$root/tests/check_contest_cli.py"
 if [[ -d "$root/submissions" ]]; then

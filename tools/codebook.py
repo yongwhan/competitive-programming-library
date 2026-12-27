@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Build a standalone, searchable HTML contest reference from maintained sources."""
+
+import argparse
+from html import escape
+from pathlib import Path
+import re
+
+from bundle import bundle
+from catalog import judge_link, load
+from reference_examples import example, reference_pages
+
+TOPICS = {
+    "data-structures": "Data structures",
+    "dynamic-programming": "Dynamic programming",
+    "geometry": "Geometry",
+    "graphs": "Graphs",
+    "mathematics": "Mathematics",
+    "numerical-algorithms": "Numerical algorithms",
+    "strings": "Strings",
+    "trees": "Trees",
+}
+
+PAGE_START = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++17 contest reference</title>
+<style>
+  :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif; color: #172529; background: #f3f7f5; }
+  body { max-width: 68rem; margin: auto; padding: 2rem max(1rem, min(4vw, 3rem)); }
+  header { border-top: .35rem solid #17745e; padding-top: 1rem; }
+  h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.045em; margin: 0; }
+  h2 { font-size: 1.3rem; margin: 2rem 0 .5rem; }
+  h3 { font-size: 1rem; margin: 0; }
+  a { color: #095a48; }
+  input { box-sizing: border-box; display: block; width: 100%; padding: .55rem; margin-top: .3rem;
+          font: inherit; border: 1px solid #627871; border-radius: .3rem; background: #fff; }
+  :focus-visible { outline: 3px solid #156a55; outline-offset: 3px; }
+  #count { margin-top: .35rem; color: #3c554e; }
+  nav ul { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; padding: 0; list-style: none; }
+  article { background: #fff; padding: .8rem 1rem; margin-bottom: .6rem;
+            border: 1px solid #cddbd5; border-radius: .4rem; }
+  article:target { outline: 2px solid #17745e; }
+  article > p { margin: .25rem 0 .6rem; overflow-wrap: anywhere; }
+  details { margin: .35rem 0; }
+  summary { cursor: pointer; font-weight: 600; width: fit-content; }
+  pre { padding: .7rem .9rem; background: #f3f7f5; overflow: auto; tab-size: 4; }
+  .api { white-space: pre-wrap; font: inherit; }
+  button { font: inherit; margin: .5rem 0 0; padding: .15rem .6rem; }
+  @media print {
+    :root, article, pre { background: white; color: black; }
+    body { max-width: none; padding: 0; }
+    header { border: 0; }
+    h1 { font-size: 22pt; }
+    h2, h3, summary { break-after: avoid; }
+    #search-area, button { display: none; }
+    article { border: 0; border-bottom: 1px solid #bbb; padding: .25rem 0; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  }
+</style>
+</head>
+<body>
+<header>
+<h1>C++17 contest reference</h1>
+<p>Find an algorithm, check its API, and copy its C++ header with dependencies.</p>
+<div id="search-area" hidden>
+<label for="query">Search algorithms or problem names</label>
+<input type="search" id="query" placeholder="e.g. rotating calipers" autocomplete="off">
+<p id="count" role="status"></p>
+</div>
+</header>
+"""
+
+PAGE_END = """<script>
+const searchArea = document.getElementById("search-area");
+const query = document.getElementById("query");
+const count = document.getElementById("count");
+const cards = Array.from(document.querySelectorAll("article"));
+const sections = Array.from(document.querySelectorAll("main > section"));
+const words = text => text.toLowerCase().match(/[\\p{L}\\p{N}]+/gu) || [];
+const indexes = cards.map(card => new Set(words(card.dataset.search)));
+
+function filter() {
+  const terms = words(query.value);
+  let shown = 0;
+  cards.forEach((card, index) => {
+    card.hidden = !terms.every(term => indexes[index].has(term));
+    if (!card.hidden) shown++;
+  });
+  sections.forEach(section => {
+    section.hidden = !section.querySelector("article:not([hidden])");
+    document.getElementById("nav-" + section.id).hidden = section.hidden;
+  });
+  count.textContent = shown === 0 ? "No matching headers" : `${shown} of ${cards.length} headers`;
+}
+
+searchArea.hidden = false;
+query.addEventListener("input", filter);
+filter();
+
+for (const button of document.querySelectorAll("button[data-copy]")) {
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    const code = button.nextElementSibling;
+    const status = button.parentElement.querySelector("[role=status]");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = "Copied.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "Code selected. Use your copy shortcut.";
+    }
+  });
+}
+</script>
+</body>
+</html>
+"""
+
+
+def code_block(title, code, copy=False):
+    button = '<button type="button" data-copy hidden>Copy C++</button>' if copy else ""
+    status = '<span role="status"></span>' if copy else ""
+    return f"<details><summary>{title}</summary>{button}<pre>{escape(code)}</pre>{status}</details>\n"
+
+
+def prose_block(text):
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text.strip())
+    text = text.replace("`", "").replace("**", "")
+    return f'<pre class="api">{escape(text)}</pre>\n'
+
+
+def render(catalog):
+    pages = reference_pages()
+    chunks = [PAGE_START, '<nav aria-label="Topics"><ul>\n']
+    topics = sorted({header.split("/", 1)[0] for header in pages})
+    for topic in topics:
+        chunks.append(f'<li id="nav-{topic}"><a href="#{topic}">{escape(TOPICS[topic])}</a></li>\n')
+    chunks.append("</ul></nav>\n<main>\n")
+    for topic in topics:
+        chunks.append(f'<section id="{topic}"><h2>{escape(TOPICS[topic])}</h2>\n')
+        for header in sorted(path for path in pages if path.startswith(topic + "/")):
+            page = pages[header]
+            content = page.read_text(encoding="utf-8")
+            program, expected = example(header, page)
+            intro, api, correctness, _, edge_cases = re.split(r"^## .+\n", content, flags=re.MULTILINE)
+            title = intro.splitlines()[0][2:]
+            row = catalog["headers"][header]
+            search = [title, header, *row.get("keywords", []), *row["submissions"]]
+            links = []
+            for name in row["submissions"]:
+                spec = catalog["submissions"][name]
+                label = "upstream checks" if "upstream" in spec else "local fixtures"
+                search.append(spec["title"])
+                links.append(f'<a href="{escape(judge_link(name, spec))}">{escape(spec["title"])}</a> ({label})')
+            card_id = header[:-4].replace("/", "-")
+            chunks.append(
+                f'<article id="{card_id}" data-search="{escape(" ".join(search))}">\n'
+                f"<h3>{escape(title)}</h3><p><code>{escape(header)}</code></p>\n"
+                f"{prose_block(api)}"
+                f"<p>{' · '.join(links)}</p>\n"
+            )
+            chunks.append("<details><summary>Correctness and edge cases</summary>\n")
+            chunks.extend([prose_block(correctness), prose_block(edge_cases), "</details>\n"])
+            chunks.append(code_block("Runnable example", program, copy=True))
+            chunks.append(code_block("Expected output", expected))
+            chunks.append(code_block("Standalone header", bundle([header], None), copy=True))
+            chunks.append("</article>\n")
+        chunks.append("</section>\n")
+    chunks.extend(["</main>\n", PAGE_END])
+    return "".join(chunks)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    try:
+        args.output.write_text(render(load()), encoding="utf-8")
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"codebook: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

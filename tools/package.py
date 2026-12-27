@@ -7,6 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from bundle import ROOT, bundle
 from catalog import exported_sources, load
+from codebook import render as render_codebook
 from editor_snippets import render as render_snippets
 
 
@@ -32,17 +33,19 @@ def main():
             "docs/verification.md", "docs/choose.md", "docs/editor.md", "docs/contest.md",
             "docs/learning-path.md", "docs/codebook.md",
             "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
-            "tools/verify_judge.sh", "tools/editor_snippets.py", "tools/contest.py",
+            "tools/verify_judge.sh", "tools/editor_snippets.py", "tools/contest.py", "tools/codebook.py",
             "tests/run.sh", "tests/cmake_consumer.sh", "tests/cmake/CMakeLists.txt",
             "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
         )),
     ]
     members = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in paths}
+    catalog = load()
+    members["codebook.html"] = render_codebook(catalog).encode("utf-8")
     members["editor/cp.code-snippets"] = render_snippets().encode("utf-8")
     members["cp.hpp"] = bundle(
         [path.relative_to(ROOT / "include").as_posix() for path in headers], None
     ).encode("utf-8")
-    for name, content in exported_sources(load()).items():
+    for name, content in exported_sources(catalog).items():
         members["submissions/" + name] = content.encode("utf-8")
     members["README.md"] = (
         "# Competitive Programming Library\n\n"
@@ -52,6 +55,7 @@ def main():
         "- [CMake integration](docs/cmake.md) with the `cp::library` target\n"
         "- [Header reference](docs/headers.md)\n"
         "- [Printable C++17 reference](docs/codebook.md)\n"
+        "- [Offline searchable contest reference](codebook.html)\n"
         "- [Contest CLI](docs/contest.md)\n"
         "- [Learning paths and self-checks](docs/learning-path.md)\n"
         "- [Structured practice tracks](docs/practice-tracks.md)\n"

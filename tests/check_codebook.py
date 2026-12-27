@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+"""Check that the offline codebook matches the maintained catalog and bundles."""
+
+from html import escape
+from html.parser import HTMLParser
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+from bundle import ROOT, bundle
+from catalog import load
+from codebook import render
+
+
+class Index(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.cards = set()
+        self.anchors = set()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            element_id = attrs["id"]
+            assert element_id not in self.ids, element_id
+            self.ids.add(element_id)
+            if tag == "article":
+                self.cards.add(element_id)
+                assert attrs["data-search"]
+        if tag == "a" and attrs["href"].startswith("#"):
+            self.anchors.add(attrs["href"][1:])
+        assert not (tag in {"script", "iframe", "img", "link"} and
+                    ("src" in attrs or "href" in attrs)), attrs
+
+
+def main():
+    catalog = load()
+    html = render(catalog)
+    index = Index()
+    index.feed(html)
+    assert index.anchors and index.anchors <= index.ids
+    assert index.cards == {name[:-4].replace("/", "-") for name in catalog["headers"]}
+    for header in catalog["headers"]:
+        assert escape(bundle([header], None)) in html, header
+    if (ROOT / "submissions").is_dir():
+        assert (ROOT / "codebook.html").read_bytes() == html.encode("utf-8")
+    print(f"Offline codebook matches {len(index.cards)} standalone headers.")
+
+
+if __name__ == "__main__":
+    main()
