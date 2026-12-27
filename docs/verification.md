@@ -44,8 +44,10 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/minimum_enclosing_circle.hpp`](../include/geometry/minimum_enclosing_circle.hpp) · [Guide](reference/geometry/minimum_enclosing_circle.md) | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_enclosing_circle`, `test_circle_against_oracle`) | [`minimum_enclosing_circle`](#minimum-enclosing-circle) |
 | [`geometry/orthogonal_intersections.hpp`](../include/geometry/orthogonal_intersections.hpp) · [Guide](reference/geometry/orthogonal_intersections.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_orthogonal_intersections`) | [`cses_orthogonal_intersections`](#cses-orthogonal-intersections) |
 | [`geometry/polygon.hpp`](../include/geometry/polygon.hpp) · [Guide](reference/geometry/polygon.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_polygon`) | [`cses_point_in_polygon`](#cses-point-in-polygon), [`cses_polygon_area`](#cses-polygon-area) |
+| [`geometry/polyhedron_volume.hpp`](../include/geometry/polyhedron_volume.hpp) · [Guide](reference/geometry/polyhedron_volume.md) | [geometry_3d_measurements.cpp](../tests/geometry_3d_measurements.cpp) (`test_polyhedron_volume`) | [`polycut_total_volume`](#polycut-total-volume) |
 | [`geometry/rectangle_union.hpp`](../include/geometry/rectangle_union.hpp) · [Guide](reference/geometry/rectangle_union.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_rectangle_union`) | [`area_of_union_of_rectangles`](#area-of-union-of-rectangles), [`cses_area_of_rectangles`](#cses-area-of-rectangles) |
 | [`geometry/segment_intersection.hpp`](../include/geometry/segment_intersection.hpp) · [Guide](reference/geometry/segment_intersection.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_segment_intersection`) | [`cses_segment_intersection`](#cses-segment-intersection) |
+| [`geometry/spherical_distance.hpp`](../include/geometry/spherical_distance.hpp) · [Guide](reference/geometry/spherical_distance.md) | [geometry_3d_measurements.cpp](../tests/geometry_3d_measurements.cpp) (`test_spherical_distance`) | [`aoj_spherical_distance`](#aoj-spherical-distance) |
 | [`geometry/static_rectangle_sum.hpp`](../include/geometry/static_rectangle_sum.hpp) · [Guide](reference/geometry/static_rectangle_sum.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_static_rectangle_sum`) | [`rectangle_sum`](#rectangle-sum) |
 | [`graphs/bellman_ford.hpp`](../include/graphs/bellman_ford.hpp) · [Guide](reference/graphs/bellman_ford.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bellman_ford`, `test_bellman_ford_at_scale`) | [`shortest_path_negative_edges`](#shortest-path-negative-edges) |
 | [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) · [Guide](reference/graphs/biconnectivity.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
@@ -121,6 +123,10 @@ Published judge data and local fixtures. [Convex Polygon Cut](https://onlinejudg
 ### aoj-point-circle-tangents
 
 Published judge data and local fixtures. [Tangent to a Circle](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_F) · [Adapter source](../examples/judges/aoj_point_circle_tangents.cpp)
+
+### aoj-spherical-distance
+
+Published judge data and local fixtures. [Surface Distance](https://onlinejudge.u-aizu.ac.jp/problems/0177) · [Adapter source](../examples/judges/aoj_spherical_distance.cpp)
 
 ### area-of-union-of-rectangles
 
@@ -453,6 +459,10 @@ Upstream Library Checker and local fixtures. [Point Set Range Composite](https:/
 ### police-chase
 
 Local fixtures. [CSES Police Chase](https://cses.fi/problemset/task/1695/) · [Adapter source](../examples/judges/police_chase.cpp)
+
+### polycut-total-volume
+
+Published judge data and local fixtures. [Polycut (total volume across pieces)](https://qoj.ac/problem/9704) · [Adapter source](../examples/judges/polycut_total_volume.cpp)
 
 ### polynomial-queries
 

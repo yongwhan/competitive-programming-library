@@ -254,7 +254,9 @@
       ],
       "note": "O(n log n) exact Delaunay triangles and edges. Keeps first duplicate index."
     },
-    "convex_hull_3d"
+    "convex_hull_3d",
+    "polyhedron_volume",
+    "spherical_distance"
   ],
   "mathematics": [
     "prime_binomial",

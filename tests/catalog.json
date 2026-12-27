@@ -1030,6 +1030,26 @@
       "submissions": [
         "omnicircumnavigation"
       ]
+    },
+    "geometry/polyhedron_volume.hpp": {
+      "tests": {
+        "geometry_3d_measurements.cpp": [
+          "test_polyhedron_volume"
+        ]
+      },
+      "submissions": [
+        "polycut_total_volume"
+      ]
+    },
+    "geometry/spherical_distance.hpp": {
+      "tests": {
+        "geometry_3d_measurements.cpp": [
+          "test_spherical_distance"
+        ]
+      },
+      "submissions": [
+        "aoj_spherical_distance"
+      ]
     }
   },
   "submissions": {
@@ -1536,6 +1556,16 @@
     "omnicircumnavigation": {
       "title": "Omnicircumnavigation",
       "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2017/world_finals/omnicircumnavigation",
+      "contest_data": true
+    },
+    "polycut_total_volume": {
+      "title": "Polycut (total volume across pieces)",
+      "url": "https://qoj.ac/problem/9704",
+      "contest_data": true
+    },
+    "aoj_spherical_distance": {
+      "title": "Surface Distance",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/0177",
       "contest_data": true
     }
   }
