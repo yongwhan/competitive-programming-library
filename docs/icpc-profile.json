@@ -245,6 +245,17 @@
         "pow_of_matrix"
       ],
       "note": "Square matrices with normalized residues, modulus <= 1000000007. O(n^3) multiplication."
+    },
+    {
+      "header": "modular_elimination",
+      "source": "maintained",
+      "judges": [
+        "system_of_linear_equations",
+        "matrix_rank",
+        "matrix_det",
+        "matrix_det_arbitrary_mod"
+      ],
+      "note": "Prime-field solve, kernel and rank. Determinant for any positive uint32 modulus. Normalized residues."
     }
   ],
   "numerical-algorithms": [

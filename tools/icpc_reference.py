@@ -13,8 +13,8 @@ from bundle import INCLUDE, LOCAL_INCLUDE, ROOT
 from codebook import TOPICS
 
 MAX_PAGES = 25
-MARGIN = 26
-GUTTER = 16
+MARGIN = 24
+GUTTER = 12
 LINE_HEIGHT = 8.7
 BLANK_HEIGHT = 1.5
 BLOCK_GAP = 5
@@ -227,8 +227,8 @@ def render(output, paper, entries):
 
     width, height = landscape(A4 if paper == "a4" else letter)
     front_width = (width - 2 * MARGIN - GUTTER) / 2
-    content_top = height - 45
-    capacity = int(content_top - MARGIN - 8)
+    content_top = height - 43
+    capacity = int(content_top - MARGIN - 3)
 
     def wrap(text, available, font, size):
         lines = []
@@ -299,7 +299,7 @@ def render(output, paper, entries):
         pdf.setFillColor(muted)
         pdf.drawRightString(width - MARGIN, height - 25, description)
         pdf.setStrokeColor(rule)
-        pdf.line(MARGIN, height - 34, width - MARGIN, height - 34)
+        pdf.line(MARGIN, height - 32, width - MARGIN, height - 32)
         pdf.line(MARGIN, MARGIN, width - MARGIN, MARGIN)
         label(MARGIN, MARGIN - 14, "Competitive Programming Library  /  MIT", color=muted)
         pdf.drawRightString(width - MARGIN, MARGIN - 14, f"{number} / {total}")
