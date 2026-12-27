@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sys
 
-from bundle import INCLUDE, LOCAL_INCLUDE, ROOT, bundle
+from bundle import INCLUDE, LOCAL_INCLUDE, ROOT, WIDE_INTEGER_HEADERS, bundle
 
 MANIFEST = ROOT / "tests/catalog.json"
 MATRIX = ROOT / "docs/verification.md"
@@ -47,7 +47,8 @@ def render(catalog):
         "",
         "All submissions are bundled, compiled without the library include path, and run against "
         "local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and "
-        "checkers. **Contest data** means CI checks the exact booklet code against published judge data. "
+        "checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. "
+        "**Contest data** means CI checks the exact booklet code against published judge data. "
         "**Fixtures** means CI checks the input/output fixtures locally.",
         "",
         "The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a "
@@ -64,7 +65,8 @@ def render(catalog):
             evidence.append(f"[{filename}](../tests/{filename}) ({named})")
         submissions = [f"[`{name}`](#{name.replace('_', '-')})" for name in row["submissions"]]
         guide = Path(header).with_suffix(".md").as_posix()
-        lines.append(f"| [`{header}`](../include/{header}) · [Guide](reference/{guide}) "
+        compiler = " · **128-bit integers**" if header in WIDE_INTEGER_HEADERS else ""
+        lines.append(f"| [`{header}`](../include/{header}) · [Guide](reference/{guide}){compiler} "
                      f"| {'<br>'.join(evidence)} "
                      f"| {', '.join(submissions)} |")
 
@@ -74,6 +76,8 @@ def render(catalog):
         judge = judge_link(name, submission)
         if "upstream" in submission:
             coverage = "Upstream Library Checker and local fixtures"
+        elif submission.get("oracle"):
+            coverage = "Semantic oracle and local fixtures"
         elif submission.get("contest_data"):
             coverage = "Published judge data and local fixtures"
         else:
@@ -124,6 +128,11 @@ def check_practice_tracks(submissions):
     for page in pages:
         body = page.read_text(encoding="utf-8")
         sections = re.split(r"^## ([^\n]+)\n", body, flags=re.MULTILINE)
+        require(re.search(r"^\*\*Prerequisite check\.\*\* \S", sections[0], re.MULTILINE),
+                f"{page.name}: add a prerequisite check")
+        require(re.search(r"^### Transfer exercise\s+\*\*Attempt\.\*\* \S", body, re.MULTILINE)
+                and re.search(r"<details>\s*<summary>[^<]+</summary>\s+\S", body),
+                f"{page.name}: add a transfer exercise and collapsed solution")
         headings = [heading.split(" — ")[0] for heading in sections[1::2]]
         require(headings == ["1. Apply", "2. Choose", "3. Combine"],
                 f"{page.name}: expected Apply, Choose, and Combine steps in order")
@@ -151,6 +160,9 @@ def check(catalog):
     listed_sources = set()
     for name, submission in submissions.items():
         require(NAME.fullmatch(name), f"invalid submission ID: {name}")
+        if "oracle" in submission:
+            require(submission["oracle"] is True and "upstream" not in submission
+                    and not submission.get("contest_data"), f"{name}: invalid oracle evidence")
         upstream = submission.get("upstream")
         url = submission.get("url", "")
         require(bool(upstream) != bool(url), f"{name}: specify one judge location")
@@ -213,6 +225,10 @@ def main():
     commands.add_parser("render", help="print the verification matrix")
     commands.add_parser("upstream", help="print pinned Library Checker problem paths")
     commands.add_parser("categories", help="print a JSON array of upstream categories")
+    commands.add_parser("oracle-ids", help="print IDs with a semantic oracle")
+    focus = commands.add_parser("focus", help="list one header's regression files or submission IDs")
+    focus.add_argument("header")
+    focus.add_argument("kind", choices=("tests", "submissions"))
     export = commands.add_parser("export", help="write ready-to-submit standalone C++ files")
     export.add_argument("directory", type=Path)
     export.add_argument("name", nargs="?", help="export a single submission ID")
@@ -224,6 +240,13 @@ def main():
             check(catalog)
         elif args.command == "render":
             sys.stdout.write(render(catalog))
+        elif args.command == "focus":
+            require(args.header in catalog["headers"], f"unknown header: {args.header}")
+            print("\n".join(catalog["headers"][args.header][args.kind]))
+        elif args.command == "oracle-ids":
+            for name, spec in sorted(catalog["submissions"].items()):
+                if spec.get("oracle"):
+                    print(name)
         elif args.command in {"upstream", "categories"}:
             problems = sorted(spec["upstream"] for spec in catalog["submissions"].values() if "upstream" in spec)
             if args.command == "upstream":

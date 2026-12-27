@@ -2,6 +2,8 @@
 
 Distinguish throughput, throughput with costs and balances, and a cut that certifies maximum throughput.
 
+**Prerequisite check.** Draw the reverse residual edge after sending two units on an arc of capacity three.
+
 ## 1. Apply — Download Speed
 
 **Submission** [`download_speed`](../verification.md#download-speed)
@@ -25,3 +27,14 @@ The solver uses `O(n + m)` space and `O(n²(n + m) log(nC + 2))` worst-case time
 **Worked solution.** Model each undirected street with one unit arc in each direction. After max flow, find the side still reachable from the source in the residual graph. With streets `1–2, 1–3, 2–4, 3–4, 2–3`, two units can reach 4. After both source streets are saturated, the reachable side is `{1}`, and blocking `1–2` and `1–3` disconnects 4. Each crossing street contributes one forward unit to the cut. Max-flow min-cut proves that printing those streets attains the minimum.
 
 Cut recovery adds `O(n + m)` time to Dinic. Keep the original street list and print each crossing street once. An already disconnected graph needs no closures.
+
+### Transfer exercise
+
+**Attempt.** In a directed road network with unit capacities, report the maximum number of edge-disjoint routes and list the routes. The input may contain directed cycles.
+
+<details>
+<summary>Model solution</summary>
+
+Find maximum unit-capacity flow, then decompose positive-flow arcs into source-to-sink paths and cycles. Output only the path components. Flow conservation bounds the path count by the flow value, and unit capacities prevent any repeated arc.
+
+</details>

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
-#include <algorithm>
+#include <utility>
 #include <iostream>
 #include <vector>
 
-#include "data-structures/sparse_table.hpp"
+#include "data-structures/static_range_minimum.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);
@@ -17,10 +17,10 @@ int main() {
     for (auto& value : values) {
         std::cin >> value;
     }
-    const cp::SparseTable table(values, [](int a, int b) { return std::min(a, b); });
+    const cp::StaticRangeMinimum table(std::move(values));
     for (std::size_t i = 0; i < queries; ++i) {
         std::size_t begin, end;
         std::cin >> begin >> end;
-        std::cout << table.fold(begin, end) << '\n';
+        std::cout << table.minimum(begin, end) << '\n';
     }
 }

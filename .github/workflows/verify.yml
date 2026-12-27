@@ -29,6 +29,43 @@ jobs:
           bash tests/smoke.sh
           python3 tools/check_legacy_inventory.py
 
+  macos:
+    runs-on: macos-latest
+    env:
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          tests/run.sh --header data-structures/static_range_minimum.hpp
+          bash tests/cmake_consumer.sh
+          python3 tools/bundle.py --portable -o "$RUNNER_TEMP/cp-portable.hpp"
+          clang++ -x c++ -std=c++17 -pedantic-errors -I"$RUNNER_TEMP" tests/portability.cpp.in -o "$RUNNER_TEMP/portable"
+          "$RUNNER_TEMP/portable"
+
+  msvc-portable:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile and run the portable bundle
+        shell: pwsh
+        run: |
+          python tools/bundle.py --portable -o "$env:RUNNER_TEMP/cp-portable.hpp"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item tests/portability.cpp.in "$env:RUNNER_TEMP/smoke.cpp"
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'MSVC build tools were not found' }
+          $command = @"
+          call "$vs\Common7\Tools\VsDevCmd.bat" -arch=x64 && cd /d "$env:RUNNER_TEMP" && cl /nologo /std:c++17 /permissive- /EHsc /bigobj smoke.cpp /Fe:portable.exe && portable.exe
+          "@
+          [IO.File]::WriteAllText((Join-Path $env:RUNNER_TEMP 'portable-check.cmd'), $command)
+          cmd /d /c "$env:RUNNER_TEMP\portable-check.cmd"
+          exit $LASTEXITCODE
+
   sanitizers:
     runs-on: ubuntu-latest
     env:
@@ -52,6 +89,8 @@ jobs:
           python3 tools/package.py cp-library-rebuilt.zip
           cmp cp-library.zip cp-library-rebuilt.zip
           python3 -m zipfile -e cp-library.zip packaged
+          g++ -x c++ -std=c++17 -pedantic-errors -Ipackaged packaged/tests/portability.cpp.in -o "$RUNNER_TEMP/portable"
+          "$RUNNER_TEMP/portable"
           bash packaged/tests/run.sh
           bash packaged/benchmarks/run.sh
           bash packaged/tests/cmake_consumer.sh
@@ -101,6 +140,15 @@ jobs:
           done
           cmp "$RUNNER_TEMP/icpc-a4.hpp" "$RUNNER_TEMP/icpc-letter.hpp"
           cp "$RUNNER_TEMP/icpc-a4.hpp" "$output/icpc-source.hpp"
+          geometry="$RUNNER_TEMP/print-source/docs/icpc-geometry-profile.json"
+          for paper in a4 letter; do
+            /usr/bin/python3 "$RUNNER_TEMP/print-source/tools/icpc_reference.py" "$output/icpc-geometry-$paper.pdf" \
+              --paper "$paper" --profile "$geometry" --source-output "$RUNNER_TEMP/geometry-$paper.hpp"
+          done
+          cmp "$RUNNER_TEMP/geometry-a4.hpp" "$RUNNER_TEMP/geometry-letter.hpp"
+          cp "$RUNNER_TEMP/geometry-a4.hpp" "$output/icpc-geometry-source.hpp"
+          /usr/bin/python3 "$RUNNER_TEMP/print-source/tests/check_printed_source.py" "$output/icpc-geometry-source.hpp" \
+            --profile "$geometry" --pdf "$output/icpc-geometry-a4.pdf" --pdf "$output/icpc-geometry-letter.pdf"
           python3 "$RUNNER_TEMP/print-source/tests/check_printed_source.py" "$output/icpc-source.hpp" \
             --pdf "$output/icpc-reference-a4.pdf" --pdf "$output/icpc-reference-letter.pdf"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -158,6 +206,14 @@ jobs:
           while IFS= read -r problem; do
             bash tools/verify_judge.sh upstream "$problem" "$build/${problem##*/}.cpp"
           done < "$RUNNER_TEMP/print-problems"
+          geometry="$RUNNER_TEMP/geometry-judges"
+          python3 tests/check_printed_source.py --profile docs/icpc-geometry-profile.json \
+            --export-judges "$geometry" --category "$CATEGORY" > "$RUNNER_TEMP/geometry-problems"
+          while IFS= read -r problem; do
+            if ! grep -Fxq "$problem" "$RUNNER_TEMP/print-problems"; then
+              bash tools/verify_judge.sh upstream "$problem" "$geometry/${problem##*/}.cpp"
+            fi
+          done < "$RUNNER_TEMP/geometry-problems"
 
   contest-judge:
     runs-on: ubuntu-latest

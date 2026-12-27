@@ -61,13 +61,14 @@ def compact_problems(entries, manifest, eligible):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("printed_header", type=Path, nargs="?")
+    parser.add_argument("--profile", type=Path, default=PROFILE)
     parser.add_argument("--pdf", action="append", type=Path, default=[])
     parser.add_argument("--judge-categories", action="store_true")
     parser.add_argument("--export-judges", type=Path)
     parser.add_argument("--category")
     args = parser.parse_args()
 
-    entries = read_profile(PROFILE)
+    entries = read_profile(args.profile)
     manifest = load()
     headers = {entry.path for entry in entries}
     submissions = manifest["submissions"]

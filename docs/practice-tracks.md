@@ -19,6 +19,8 @@ Use the [learning paths and self-checks](learning-path.md) to choose a starting 
 | [Advanced DP optimizations](practice-tracks/optimized-dp.md) | Monotone partition splits | Knuth interval splits | Affine DP transitions |
 | [Exploiting symmetry and repeated states](practice-tracks/state-and-symmetry.md) | Palindrome radii | Exact-length walks | All-root distance sums |
 
+Each track starts with a prerequisite check and ends with a blind transfer exercise and a worked answer.
+
 ## Run a submission
 
 From the checkout, replace `staticrmq` with the submission ID from any step.

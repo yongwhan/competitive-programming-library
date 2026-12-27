@@ -189,7 +189,7 @@
         ]
       },
       "submissions": [
-        "staticrmq"
+        "cses_static_range_minimum"
       ]
     },
     "data-structures/splay_tree.hpp": {
@@ -1148,6 +1148,58 @@
       "submissions": [
         "aoj_most_distant_point"
       ]
+    },
+    "data-structures/aggregate_deque.hpp": {
+      "tests": {
+        "compact_sequence_algorithms.cpp": [
+          "test_aggregate_deque"
+        ]
+      },
+      "submissions": [
+        "deque_operate_all_composite"
+      ],
+      "keywords": [
+        "aggregate deque sliding window both ends monoid"
+      ]
+    },
+    "data-structures/static_range_minimum.hpp": {
+      "tests": {
+        "compact_sequence_algorithms.cpp": [
+          "test_static_range_minimum"
+        ]
+      },
+      "submissions": [
+        "staticrmq"
+      ],
+      "keywords": [
+        "static range minimum compact rmq argmin"
+      ]
+    },
+    "strings/minimum_rotation.hpp": {
+      "tests": {
+        "compact_sequence_algorithms.cpp": [
+          "test_minimum_rotation"
+        ]
+      },
+      "submissions": [
+        "cses_minimal_rotation"
+      ],
+      "keywords": [
+        "minimum cyclic rotation linear string periodic"
+      ]
+    },
+    "trees/cartesian_tree.hpp": {
+      "tests": {
+        "compact_sequence_algorithms.cpp": [
+          "test_cartesian_tree"
+        ]
+      },
+      "submissions": [
+        "cartesian_tree"
+      ],
+      "keywords": [
+        "cartesian stack min heap inorder"
+      ]
     }
   },
   "submissions": {
@@ -1237,7 +1289,8 @@
     },
     "cses_knuth_division": {
       "title": "Knuth Division",
-      "url": "https://cses.fi/problemset/task/2088/"
+      "url": "https://cses.fi/problemset/task/2088/",
+      "oracle": true
     },
     "cses_minimizing_coins": {
       "title": "Minimizing Coins",
@@ -1265,7 +1318,8 @@
     },
     "cses_subarray_squares": {
       "title": "Subarray Squares",
-      "url": "https://cses.fi/problemset/task/2086/"
+      "url": "https://cses.fi/problemset/task/2086/",
+      "oracle": true
     },
     "cses_tree_distances_ii": {
       "title": "Tree Distances II",
@@ -1277,7 +1331,8 @@
     },
     "distinct_routes": {
       "title": "CSES Distinct Routes",
-      "url": "https://cses.fi/problemset/task/1711/"
+      "url": "https://cses.fi/problemset/task/1711/",
+      "oracle": true
     },
     "dominatortree": {
       "title": "Dominator Tree",
@@ -1349,7 +1404,8 @@
     },
     "message_route": {
       "title": "CSES Message Route",
-      "url": "https://cses.fi/problemset/task/1667/"
+      "url": "https://cses.fi/problemset/task/1667/",
+      "oracle": true
     },
     "min_cost_b_flow": {
       "title": "Minimum Cost b-flow",
@@ -1385,7 +1441,8 @@
     },
     "police_chase": {
       "title": "CSES Police Chase",
-      "url": "https://cses.fi/problemset/task/1695/"
+      "url": "https://cses.fi/problemset/task/1695/",
+      "oracle": true
     },
     "polynomial_queries": {
       "title": "CSES Polynomial Queries",
@@ -1713,6 +1770,22 @@
     "cses_list_removals": {
       "title": "List Removals",
       "url": "https://cses.fi/problemset/task/1749/"
+    },
+    "cses_static_range_minimum": {
+      "title": "Static Range Minimum Queries",
+      "url": "https://cses.fi/problemset/task/1647/"
+    },
+    "cses_minimal_rotation": {
+      "title": "Minimal Rotation",
+      "url": "https://cses.fi/problemset/task/1110/"
+    },
+    "deque_operate_all_composite": {
+      "title": "Deque Operate All Composite",
+      "upstream": "data_structure/deque_operate_all_composite"
+    },
+    "cartesian_tree": {
+      "title": "Cartesian Tree",
+      "upstream": "tree/cartesian_tree"
     }
   }
 }

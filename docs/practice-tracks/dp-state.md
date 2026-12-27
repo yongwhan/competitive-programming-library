@@ -4,6 +4,8 @@
 
 Decide what each state means and what updates may read before choosing an iteration order.
 
+**Prerequisite check.** State what a knapsack entry means before processing any items and distinguish unreachable states from zero profit.
+
 ## 1. Apply — Minimizing coins
 
 **Submission** [`cses_minimizing_coins`](../verification.md#cses-minimizing-coins)
@@ -21,3 +23,14 @@ Decide what each state means and what updates may read before choosing an iterat
 **Submission** [`cses_hamiltonian_flights`](../verification.md#cses-hamiltonian-flights)
 
 **Worked solution.** A budget alone cannot distinguish which cities have been visited. Record their subset and the last city. Removing the last city’s bit gives a strictly smaller mask, so all predecessor states have already been computed. The [Hamiltonian path counter](../reference/dynamic-programming/hamiltonian_paths.md) fixes the endpoints outside the mask and counts transitions to the destination after every intermediate city is visited.
+
+### Transfer exercise
+
+**Attempt.** You have n activities, each usable once, with positive duration and reward. For each exact duration through H, output the best achievable reward or mark it unreachable.
+
+<details>
+<summary>Model solution</summary>
+
+Give duration zero reward zero and keep other states unreachable initially. Iterate capacities downward for each activity, extending only reachable predecessors. An at-most-capacity table initialized with zeros would incorrectly make many exact durations reachable.
+
+</details>

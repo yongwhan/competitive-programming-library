@@ -4,7 +4,13 @@ The optional CMake target `cp::library` supplies the include directory and C++17
 
 ## Compiler support
 
-CI verifies GCC and Clang on Linux. Some exact geometry headers use the compiler's 128-bit integer extension. This includes `convex_hull_3d.hpp`, `delaunay.hpp`, `minimum_enclosing_circle.hpp`, and `polyhedron_volume.hpp`. The all-in-one `cp.hpp` includes these headers and requires a target that supports the extension. With a compiler that lacks 128-bit integers, include individual headers and check their requirements.
+| Target | Checked entry points |
+| --- | --- |
+| Linux GCC and Clang | Full header, example, and submission suite. The package also checks the portable header. |
+| macOS Apple Clang | Focused verification, CMake installation, and the portable header. |
+| Windows MSVC x64 | Portable single-header smoke test in strict C++17 mode. |
+
+The full `cp.hpp` requires the 128-bit integer extension used by `convex_hull_3d.hpp`, `delaunay.hpp`, `minimum_enclosing_circle.hpp`, and `polyhedron_volume.hpp`. The [catalog](verification.md) marks them. Use `cp-portable.hpp` from the release ZIP or generate it with `python3 tools/bundle.py --portable -o cp-portable.hpp`. You can also include individual topic headers.
 
 ## Source checkout or extracted ZIP
 
@@ -25,6 +31,6 @@ cmake -S . -B build
 cmake --install build --prefix /path/to/cp-library
 ```
 
-Use `find_package(competitive_programming_library CONFIG REQUIRED)` in place of `add_subdirectory` in the consumer. Configure the consumer with `-DCMAKE_PREFIX_PATH=/path/to/cp-library` to locate the installation.
+Use `find_package(competitive_programming_library 1.40 CONFIG REQUIRED)` in place of `add_subdirectory` in the consumer. Configure the consumer with `-DCMAKE_PREFIX_PATH=/path/to/cp-library` to locate the installation. An exact version request such as `1.40.0 EXACT` pins the installed release. Compatible version requests accept newer versions within the same major series.
 
 In both cases, include headers using their existing topic paths, such as `#include "data-structures/disjoint_set.hpp"`. Run `bash tests/cmake_consumer.sh` to check source and relocated installation usage.

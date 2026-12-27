@@ -2,6 +2,8 @@
 
 Use the same rooted tree for all three steps. Let 0 have children 1 and 2, and let 1 have child 3.
 
+**Prerequisite check.** Root a three-vertex chain and distinguish the subtree of its middle vertex from the path between the ends.
+
 ## 1. Apply — Lowest Common Ancestor
 
 **Submission** [`lca`](../verification.md#lca)

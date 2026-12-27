@@ -42,3 +42,31 @@ python3 benchmarks/contest_workflow.py --baseline /path/to/previous/checkout
 ```
 
 The workflow probe starts with five statement-style search phrases, verifies that each locates the intended header and judge adapter, then exports and fixture-checks a single-file submission. It times lookup separately from bundling, compilation, and fixture execution. The optional baseline checks whether the same phrases locate the intended headers in an earlier tree. Use these measurements for tool latency and discoverability. Human solution-writing time depends on the problem and contestant.
+
+## Compare a baseline
+
+```sh
+CXX=clang++ python3 benchmarks/measure.py --repetitions 5 --json /tmp/baseline.json
+CXX=clang++ python3 benchmarks/measure.py --repetitions 5 --baseline /tmp/baseline.json --max-ratio 2
+```
+
+Use an idle host with matching OS, CPU, compiler and flags. The comparison checks both median process elapsed time and peak RSS. Run the baseline command on the reference revision and keep that JSON. The CI workload checks results and records observations. A baseline gate belongs on matching hardware. The measured workloads also include the following inputs.
+
+| Workload | Input | Result check |
+| --- | --- | --- |
+| `wide-bfs` | 400,000 vertices in a broad binary tree plus an isolated vertex | Every recorded BFS layer has its expected depth |
+| `collinear-hull` | 300,000 shuffled collinear points with duplicates | Exactly the two endpoints survive |
+| `periodic-suffixes` | 400,000 alternating bytes | Suffix offsets and all LCPs follow the known periodic formula |
+| `equal-rmq` | 500,000 equal entries, one million queries | Every suffix reports its first index and every prefix reports the common value |
+
+## Booklet lookup and transcription estimate
+
+Use matching A4 or Letter copies and the exact generated source for each profile.
+
+```sh
+python3 benchmarks/booklet_workflow.py \
+  --before /tmp/old.pdf /tmp/old.hpp --after /tmp/new.pdf /tmp/new.hpp \
+  --kactl /path/to/kactl
+```
+
+The script searches the general booklet's one-page index and KACTL's body listing headings. It reports median extraction and search time on the machine. It also estimates transcription time from non-whitespace code characters at a fixed rate. Shared preambles, dependencies, time spent choosing an algorithm, and typing errors are outside this estimate. Use the same task list for any separate human trial.

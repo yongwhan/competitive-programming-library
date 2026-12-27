@@ -4,6 +4,8 @@
 
 Each problem replaces repeated work with a smaller state that can be transferred or reused.
 
+**Prerequisite check.** List the possible final predecessors of a walk of fixed length and state how to count extensions.
+
 ## 1. Apply — Enumerate palindromes
 
 **Submission** [`enumerate_palindromes`](../verification.md#enumerate-palindromes)
@@ -21,3 +23,14 @@ Each problem replaces repeated work with a smaller state that can be transferred
 **Submission** [`cses_tree_distances_ii`](../verification.md#cses-tree-distances-ii)
 
 **Worked solution.** Each directed edge sends a count and a distance sum for the side it represents. Add the current vertex when finalizing a state, then increase the sum by the count when lifting the state across an edge. [Rerooting](../reference/trees/rerooting.md) combines all but a destination neighbor with prefix and suffix merges, so each edge message is computed once.
+
+### Transfer exercise
+
+**Attempt.** A directed graph has unit-length edges. Count closed walks of exactly k steps that start at any vertex. The graph can be dense and k can be 10^18.
+
+<details>
+<summary>Model solution</summary>
+
+Power the adjacency matrix with modular arithmetic and sum the diagonal of the result. Entry (u,v) counts walks from u to v. At k=0 the identity counts one empty walk per start. Bound the cubic matrix dimension.
+
+</details>
