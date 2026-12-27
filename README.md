@@ -4,7 +4,7 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 ## Quickstart
 
-[Download the latest tagged release](https://github.com/yongwhan/competitive-programming-library/releases/latest).
+[Download the latest tagged ZIP and PDFs](https://github.com/yongwhan/competitive-programming-library/releases/latest). See the [release and verification guide](docs/releases.md) for the assets, compatibility, and checks.
 For the current branch, [download the ZIP from a successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) while signed in to GitHub, or build a ZIP from your checkout.
 
 Use the [selection guide](docs/choose.md) to pick an algorithm from its operations. Check complexity and input contracts in the [header guide](docs/headers.md). Follow the [structured practice tracks](docs/practice-tracks.md) for worked problems in increasing difficulty or use the [practice guide](docs/practice.md) to look up individual algorithms.
@@ -43,7 +43,7 @@ Use `python3 tools/bundle.py --all -o /tmp/cp.hpp` for one header containing the
 
 For CMake projects, use the [CMake target and installation guide](docs/cmake.md).
 
-Run all maintained checks with `CXX=c++ tests/run.sh`. See [Contributing](CONTRIBUTING.md) to report a failing case.
+Run all maintained checks with `CXX=c++ tests/run.sh`. For one header, use `CXX=c++ tests/run.sh --header data-structures/static_range_minimum.hpp`. See [Contributing](CONTRIBUTING.md) to report a failing case.
 
 Run the [benchmarks](benchmarks/README.md) for disjoint sets, heavy-light paths, biconnectivity, lazy ranges, and suffix arrays.
 

@@ -17,7 +17,7 @@ from urllib.request import urlopen
 from zipfile import ZipFile
 
 from check_printed_source import adapter_lines
-from icpc_reference import PROFILE, ROOT, read_profile, render_source
+from icpc_reference import GEOMETRY_PROFILE, ROOT, read_profile, render_source
 
 
 ROAD = (
@@ -202,7 +202,7 @@ def main():
     args.cache.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="cp-contest-judge-") as build:
         temporary = Path(build)
-        (temporary / "printed.hpp").write_text(render_source(read_profile(PROFILE)), encoding="utf-8")
+        (temporary / "printed.hpp").write_text(render_source(read_profile(GEOMETRY_PROFILE)), encoding="utf-8")
         verify("omnicircumnavigation", omnicircumnavigation_files(args.cache), 2, temporary)
         verify("road_times", dict(road_files(archive(args.cache, ROAD))), 54, temporary, 1e-6, 1e-6)
         verify("cheese_if_you_please", dict(zip_judge_files(archive(args.cache, CHEESE), "cheeseifyouplease")), 32, temporary, 0.001)

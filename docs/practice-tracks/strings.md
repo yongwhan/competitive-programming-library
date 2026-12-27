@@ -2,6 +2,8 @@
 
 Move from locating one pattern to comparing prefixes and finally indexing the whole string.
 
+**Prerequisite check.** Find the two occurrences of aba in ababa and explain why a nonoverlapping search misses one.
+
 ## 1. Apply — String Matching
 
 **Submission** [`string_matching`](../verification.md#string-matching)

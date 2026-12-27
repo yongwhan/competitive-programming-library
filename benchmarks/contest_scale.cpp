@@ -13,6 +13,10 @@
 #include <vector>
 
 #include "data-structures/segment_tree.hpp"
+#include "data-structures/static_range_minimum.hpp"
+#include "geometry/convex_hull.hpp"
+#include "graphs/unweighted_graph.hpp"
+#include "strings/suffix_array.hpp"
 #include "graphs/flow_network.hpp"
 #include "numerical-algorithms/bitwise_convolution.hpp"
 #include "strings/suffix_automaton.hpp"
@@ -108,6 +112,71 @@ bool dynamic_tree() {
     return true;
 }
 
+bool wide_bfs() {
+    constexpr std::size_t count = 400'000;
+    cp::AdjacencyList graph(count + 1);
+    for (std::size_t i = 1; i < count; ++i) {
+        graph[(i - 1) / 2].push_back(i);
+    }
+    const auto depth = cp::breadth_first_distances(graph, 0);
+    for (std::size_t first = 0, last = 1, level = 0; first < count; ++level) {
+        for (std::size_t vertex = first; vertex < last; ++vertex) {
+            if (depth[vertex] != level) {
+                return false;
+            }
+        }
+        first = last;
+        last = std::min(count, last * 2 + 1);
+    }
+    return !depth.back();
+}
+
+bool collinear_hull() {
+    constexpr std::size_t count = 300'000;
+    std::vector<cp::Point> points(count);
+    for (std::size_t i = 0; i < count; ++i) {
+        const auto x = static_cast<std::int64_t>(i % 150'000) - 75'000;
+        points[i] = {x, 2 * x + 1};
+    }
+    std::mt19937 random(50017);
+    std::shuffle(points.begin(), points.end(), random);
+    const auto hull = cp::convex_hull(std::move(points));
+    return hull == std::vector<cp::Point>{{-75'000, -149'999}, {74'999, 149'999}};
+}
+
+bool periodic_suffixes() {
+    constexpr std::size_t count = 400'000;
+    std::string text(count, 'a');
+    for (std::size_t i = 1; i < count; i += 2) {
+        text[i] = 'b';
+    }
+    const auto order = cp::suffix_array(text);
+    const auto lcp = cp::longest_common_prefixes(text, order);
+    for (std::size_t block = 0; block < 2; ++block) {
+        for (std::size_t i = 0; i < count / 2; ++i) {
+            const auto index = block * (count / 2) + i;
+            if (order[index] != count - 2 - 2 * i + block) {
+                return false;
+            }
+            if (i + 1 < count / 2 && lcp[index] != 2 * (i + 1) - block) {
+                return false;
+            }
+        }
+    }
+    return lcp[count / 2 - 1] == 0;
+}
+
+bool equal_rmq() {
+    constexpr std::size_t count = 500'000;
+    const cp::StaticRangeMinimum table(std::vector<int>(count, 7));
+    for (std::size_t i = 0; i < count; ++i) {
+        if (table.argmin(i, count) != i || table.minimum(0, i + 1) != 7) {
+            return false;
+        }
+    }
+    return true;
+}
+
 struct Workload {
     std::string_view name;
     bool (*check)();
@@ -117,7 +186,9 @@ struct Workload {
 
 int main(int argc, char** argv) {
     const Workload workloads[]{{"boundary", boundary}, {"text-index", text_index},
-                               {"xor", xor_masks}, {"flow", flow}, {"dynamic-tree", dynamic_tree}};
+                               {"xor", xor_masks}, {"flow", flow}, {"dynamic-tree", dynamic_tree},
+                               {"wide-bfs", wide_bfs}, {"collinear-hull", collinear_hull},
+                               {"periodic-suffixes", periodic_suffixes}, {"equal-rmq", equal_rmq}};
     if (argc > 2) {
         return 2;
     }

@@ -2,9 +2,11 @@
 
 Work through an immutable array, point updates, and then updates over whole intervals. Keep ranges half-open throughout.
 
+**Prerequisite check.** Convert an inclusive one-based range [2,5] to a zero-based half-open range and name an idempotent combine.
+
 ## 1. Apply — Static RMQ
 
-**Submission** [`staticrmq`](../verification.md#staticrmq)
+**Submission** [`cses_static_range_minimum`](../verification.md#cses-static-range-minimum)
 
 **Worked solution.** Build a [sparse table](../reference/data-structures/sparse_table.md) of minima over blocks of power-of-two lengths. For an interval of length five, the first and last blocks of length four cover it. For example, querying `[1, 6)` of `[8, 5, 3, 7, 2, 6]` takes the minimum of 2 and 2. An element covered twice has no effect because minimum is idempotent.
 
@@ -16,7 +18,7 @@ Build in `O(n log n)` time and answer in `O(1)`. A length-one interval uses a si
 
 **Worked solution.** Updates invalidate precomputed blocks, and sums can be recovered from the difference of two prefixes. Use a [Fenwick tree](../reference/data-structures/fenwick_tree.md). Adding 4 at index 1 in `[2, 1, 3]` gives `[2, 5, 3]`. Query `[1, 3)` by subtracting the first prefix (2) from the full prefix (10), giving 8. Each prefix query combines disjoint blocks that partition that prefix.
 
-The submission initializes the tree in `O(n log n)` with point additions and takes `O(log n)` per operation. Use a sum type wide enough for the whole array.
+The submission initializes the tree with point additions and takes `O(log n)` per operation. Use a sum type wide enough for the whole array.
 
 ## 3. Combine — Range Affine Range Sum
 

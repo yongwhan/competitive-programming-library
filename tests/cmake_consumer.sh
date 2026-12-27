@@ -13,6 +13,8 @@ cmake --build "$build/source"
 cmake --install "$build/source" --prefix "$build/install"
 mv "$build/install" "$build/relocated"
 
-cmake -S "$root/tests/cmake" -B "$build/consumer" -DCMAKE_PREFIX_PATH="$build/relocated"
+version="$(cat "$root/VERSION")"
+cmake -S "$root/tests/cmake" -B "$build/consumer" \
+  -DCMAKE_PREFIX_PATH="$build/relocated" -DCP_EXPECTED_VERSION="$version"
 cmake --build "$build/consumer"
 (cd "$build/consumer" && ctest --output-on-failure)

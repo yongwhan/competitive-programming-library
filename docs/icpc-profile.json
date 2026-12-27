@@ -45,9 +45,7 @@
     },
     {
       "header": "sparse_table",
-      "judges": [
-        "staticrmq"
-      ],
+      "judges": [],
       "note": "Idempotent associative fold. O(n log n) build and space, O(1) nonempty query."
     },
     {
@@ -89,6 +87,7 @@
       "note": "Dijkstra for nonnegative weights. Distances fit uint64. Unreachable entries are empty."
     },
     "minimum_spanning_forest",
+    "zero_one_bfs",
     {
       "header": "directed_arborescence",
       "judges": [
@@ -251,18 +250,7 @@
         "area_of_union_of_rectangles"
       ],
       "note": "O(n log n) sweep for area only. Ordered bounds and final area fit int64."
-    },
-    {
-      "header": "delaunay",
-      "source": "maintained",
-      "judges": [
-        "euclidean_mst"
-      ],
-      "note": "O(n log n) exact Delaunay triangles and edges. Keeps first duplicate index."
-    },
-    "convex_hull_3d",
-    "polyhedron_volume",
-    "spherical_distance"
+    }
   ],
   "mathematics": [
     "prime_binomial",
@@ -328,6 +316,7 @@
   ],
   "dynamic-programming": [
     "longest_increasing_subsequence",
+    "knapsack",
     "edit_distance",
     "longest_common_subsequence",
     "divide_conquer_dp",

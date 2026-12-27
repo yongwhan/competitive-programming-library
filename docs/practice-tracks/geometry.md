@@ -4,6 +4,8 @@
 
 Use integer coordinates and exact predicates. Check the coordinate bound before choosing a numeric type.
 
+**Prerequisite check.** Compute the orientation sign of (0,0), (3,0), (1,2) and explain how swapping the last two points changes it.
+
 ## 1. Apply — Line segment intersection
 
 **Submission** [`cses_segment_intersection`](../verification.md#cses-segment-intersection)
@@ -21,3 +23,14 @@ Use integer coordinates and exact predicates. Check the coordinate bound before 
 **Submission** [`closest_pair`](../verification.md#closest-pair)
 
 **Worked solution.** Split the x-sorted points into halves, find the best distances recursively, then check possible cross-half pairs in a narrow strip in y order. The [closest-pair implementation](../reference/geometry/closest_pair.md) merges y-sorted halves in linear time per level. Compare squared distances and keep input indices. If two coordinates repeat, their squared distance is zero.
+
+### Transfer exercise
+
+**Attempt.** Given a simple polygon and a point on the extension of a horizontal polygon edge, decide inside, outside, or boundary without floating-point arithmetic.
+
+<details>
+<summary>Model solution</summary>
+
+Check collinearity and coordinate bounds together for boundary. Use a half-open ray-crossing convention so that a shared vertex can be counted once. An orientation of zero alone accepts points strictly beyond an endpoint.
+
+</details>

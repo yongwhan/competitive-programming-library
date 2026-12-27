@@ -4,6 +4,8 @@
 
 Write the slow recurrence first. Choose the tool after identifying whether the transition has monotone splits, nested interval bounds, or affine costs.
 
+**Prerequisite check.** Write the quadratic transition for one partition layer and identify precisely which index would have to be monotone.
+
 ## 1. Apply — Subarray squares
 
 **Submission** [`cses_subarray_squares`](../verification.md#cses-subarray-squares)
@@ -21,3 +23,14 @@ Write the slow recurrence first. Choose the tool after identifying whether the t
 **Submission** [`cses_monster_game_ii`](../verification.md#cses-monster-game-ii)
 
 **Worked solution.** After killing monster `j` at time `dp[j]`, its skill factor `f[j]` contributes the line `f[j] * x + dp[j]` for future strengths `x`. Insert the initial skill at time zero. Query each strength before adding that monster’s new line, so only earlier decisions contribute. The [Li Chao tree](../reference/data-structures/li_chao_tree.md) allows arbitrary strength and skill order.
+
+### Transfer exercise
+
+**Attempt.** Minimize dp[j] + m[j]x + b[j] for a stream of known query coordinates, with arbitrary coefficient order. Each state adds a line only after its own answer is known.
+
+<details>
+<summary>Model solution</summary>
+
+Register the query coordinates and use a discrete Li Chao tree. Query before insertion to exclude the current state. Arbitrary slopes rule out a simple monotone deque. Bound both products and accumulated costs.
+
+</details>

@@ -5,7 +5,7 @@
 import argparse
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from bundle import ROOT, bundle
+from bundle import ROOT, all_headers, bundle
 from catalog import exported_sources, load
 from codebook import render as render_codebook
 from editor_snippets import render as render_snippets
@@ -30,13 +30,13 @@ def main():
         *sorted((ROOT / "tests").glob("*.cpp")),
         *sorted((ROOT / "tests").glob("*.py")),
         *(ROOT / path for path in (
-            "CMakeLists.txt", "LICENSES/MIT.txt", "docs/cmake.md", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
+            "CMakeLists.txt", "VERSION", "LICENSES/MIT.txt", "docs/cmake.md", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
             "docs/verification.md", "docs/choose.md", "docs/editor.md", "docs/contest.md",
-            "docs/learning-path.md", "docs/codebook.md", "docs/icpc-profile.json",
+            "docs/learning-path.md", "docs/codebook.md", "docs/icpc-profile.json", "docs/icpc-geometry-profile.json", "docs/releases.md", "docs/compare.md",
             "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
             "tools/verify_judge.sh", "tools/editor_snippets.py", "tools/contest.py", "tools/codebook.py",
-            "tools/icpc_reference.py",
-            "tests/run.sh", "tests/cmake_consumer.sh", "tests/cmake/CMakeLists.txt",
+            "tools/icpc_reference.py", "tools/release_bundle.py",
+            "tests/run.sh", "tests/cmake_consumer.sh", "tests/portability.cpp.in", "tests/cmake/CMakeLists.txt",
             "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
         )),
     ]
@@ -44,15 +44,17 @@ def main():
     catalog = load()
     members["codebook.html"] = render_codebook(catalog).encode("utf-8")
     members["editor/cp.code-snippets"] = render_snippets().encode("utf-8")
-    members["cp.hpp"] = bundle(
-        [path.relative_to(ROOT / "include").as_posix() for path in headers], None
-    ).encode("utf-8")
+    members["cp.hpp"] = bundle(all_headers(), None).encode("utf-8")
+    members["cp-portable.hpp"] = bundle(all_headers(portable=True), None, portable=True).encode("utf-8")
     for name, content in exported_sources(catalog).items():
         members["submissions/" + name] = content.encode("utf-8")
     members["README.md"] = (
         "# Competitive Programming Library\n\n"
-        "Compile with C++17. Use `cp.hpp` or add `-Iinclude` and select topic headers.\n\n"
+        "Compile with C++17. Use `cp.hpp` on a compiler with 128-bit integers, `cp-portable.hpp` "
+        "for the portable subset, or add `-Iinclude` and select topic headers.\n\n"
         "- [Choose an algorithm](docs/choose.md)\n"
+        "- [Compare overlapping algorithms](docs/compare.md)\n"
+        "- [Release assets and verification](docs/releases.md)\n"
         "- [VS Code snippets](docs/editor.md) in `editor/cp.code-snippets`\n"
         "- [CMake integration](docs/cmake.md) with the `cp::library` target\n"
         "- [Header reference](docs/headers.md)\n"

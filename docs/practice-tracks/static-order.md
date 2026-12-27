@@ -4,9 +4,11 @@
 
 All three problems use a fixed array. A minimum alone needs a different index from the kth value or a frequency in an arbitrary subarray.
 
+**Prerequisite check.** Explain why the third smallest value of [2,2,5,9] is 5 when duplicates count.
+
 ## 1. Apply — Range minimum
 
-**Submission** [`staticrmq`](../verification.md#staticrmq)
+**Submission** [`cses_static_range_minimum`](../verification.md#cses-static-range-minimum)
 
 **Worked solution.** Build a [sparse table](../reference/data-structures/sparse_table.md) whose level `j` stores minima of length `2^j`. For a query `[l, r)`, use two blocks of the largest power-of-two length that fits. The blocks cover the interval and taking the minimum twice over the overlap leaves the answer unchanged.
 
@@ -21,3 +23,14 @@ All three problems use a fixed array. A minimum alone needs a different index fr
 **Submission** [`range_kth_smallest`](../verification.md#range-kth-smallest)
 
 **Worked solution.** Use the wavelet matrix's `kth(l, r, k)` to follow the compressed value bits from high to low. Prefix counts give the number of candidates with a zero bit at each level. If `k` reaches into the one side, subtract the number of zero candidates and continue there. The resulting rank identifies the original value. Duplicates consume separate positions in the order statistic.
+
+### Transfer exercise
+
+**Attempt.** On a static array, report how many entries in a range are below x and, if any qualify, report the largest qualifying value.
+
+<details>
+<summary>Model solution</summary>
+
+Use the wavelet matrix to count values strictly below x. If c is nonzero, request rank c-1 within the same interval. This uses two logarithmic queries and counts duplicates consistently.
+
+</details>

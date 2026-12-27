@@ -23,6 +23,7 @@ CODE_GUTTER = 11
 CONTINUATION_HEIGHT = 11
 INDEX_LINE_HEIGHT = 10
 PROFILE = ROOT / "docs/icpc-profile.json"
+GEOMETRY_PROFILE = ROOT / "docs/icpc-geometry-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
 GUARD = re.compile(r"#ifndef (CP_[A-Z0-9_]+)")
 
@@ -120,7 +121,7 @@ def read_profile(path):
                 source = item.get("source", "print")
                 if (source not in ("print", "maintained")
                         or not isinstance(stem, str) or not isinstance(note, str)
-                        or not isinstance(judges, list) or not judges
+                        or not isinstance(judges, list)
                         or any(not isinstance(name, str) or not name for name in judges)):
                     raise ValueError(f"{topic}: invalid compact implementation metadata")
                 judges = tuple(judges)

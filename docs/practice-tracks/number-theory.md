@@ -4,6 +4,8 @@
 
 Choose preprocessing from the query count and the largest input.
 
+**Prerequisite check.** Factor 72 and derive its number of divisors by choosing one exponent independently per prime.
+
 ## 1. Apply — Counting divisors
 
 **Submission** [`cses_counting_divisors`](../verification.md#cses-counting-divisors)
@@ -21,3 +23,14 @@ Choose preprocessing from the query count and the largest input.
 **Submission** [`binomial_coefficient_prime_mod`](../verification.md#binomial-coefficient-prime-mod)
 
 **Worked solution.** All queries in the judge input share one prime and have `n` below it. Precompute factorials and inverse factorials through the largest `n`. Each query then uses one product of three table entries modulo the prime. [Prime binomial coefficients](../reference/mathematics/prime_binomial.md) also covers larger `n` via Lucas’s theorem when the table covers every base-prime digit.
+
+### Transfer exercise
+
+**Attempt.** You have many queries x ≤ 10^6. For each, return the number of divisors of x that are divisible by p^k, including the case p does not divide x.
+
+<details>
+<summary>Model solution</summary>
+
+Factor x with a smallest-prime table. If exponent e of p is below k, the count is zero. Otherwise choose e-k+1 permissible exponents of p and multiply by each other factor's exponent count. For k=0, every divisor is counted.
+
+</details>
