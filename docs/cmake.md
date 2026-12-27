@@ -2,6 +2,10 @@
 
 The optional CMake target `cp::library` supplies the include directory and C++17 requirement. The headers also work with a direct `-Iinclude` build or the single-file bundler.
 
+## Compiler support
+
+CI verifies GCC and Clang on Linux. Some exact geometry headers use the compiler's 128-bit integer extension. This includes `convex_hull_3d.hpp`, `delaunay.hpp`, `minimum_enclosing_circle.hpp`, and `polyhedron_volume.hpp`. The all-in-one `cp.hpp` includes these headers and requires a target that supports the extension. With a compiler that lacks 128-bit integers, include individual headers and check their requirements.
+
 ## Source checkout or extracted ZIP
 
 Place the library under `external/cp` in your project and add the following to your `CMakeLists.txt` after declaring your project.

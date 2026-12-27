@@ -21,6 +21,18 @@ The tool bundles the chosen adapter, builds it with C++17 and release flags, run
 
 Fixture comparison is exact. For problems with multiple valid outputs, use the judge’s checker for semantic validation. CI runs pinned Library Checker cases for the submissions marked **Upstream**. [Verification and submission catalog](verification.md)
 
+## Check samples from a new problem
+
+Use a source file and one or more input and expected output pairs. This works offline with problems outside the catalog.
+
+```sh
+python3 tools/contest.py check --source main.cpp \
+  --case sample1.in sample1.out --case sample2.in sample2.out \
+  --output /tmp/submit.cpp
+```
+
+The tool compiles the bundled program once and checks each pair in order. Maintained headers included from conditional branches in your source keep those branches. With a submission ID, custom cases run after that problem's catalog fixtures. Output uses exact byte comparison and is written only after every case passes.
+
 ## Verify with a judge checker
 
 Use the Library Checker checkout and prerequisites from the [practice guide](practice.md) for submissions marked **Upstream**.
