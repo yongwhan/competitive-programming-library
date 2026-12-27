@@ -236,6 +236,8 @@
     "circle_intersection",
     "line_circle_intersection",
     "circumcircle",
+    "triangle_incircle",
+    "circle_overlap_area",
     "circle_tangents",
     "circle_polygon_area",
     "closest_pair",

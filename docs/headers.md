@@ -65,6 +65,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Circle–circle intersection](reference/geometry/circle_intersection.md) | O(1) intersection points and coincidence classification |
 | Geometry | [Line–circle intersection](reference/geometry/line_circle_intersection.md) | O(1) infinite line. 0, 1 or 2 points in line order. |
 | Geometry | [Circumcircle](reference/geometry/circumcircle.md) | O(1) circle through three points. Empty when the determinant is zero. |
+| Geometry | [Triangle incircle](reference/geometry/triangle_incircle.md) | O(1) incenter and inradius. Empty at zero area. |
+| Geometry | [Circle–circle overlap area](reference/geometry/circle_overlap_area.md) | O(1) disk intersection area. Nonnegative radii. |
 | Geometry | [Circle tangents](reference/geometry/circle_tangents.md) | O(1) common tangents or tangents through a point |
 | Geometry | [Circle–polygon intersection area](reference/geometry/circle_polygon_area.md) | O(n) common area for a disk and a simple polygon |
 | Geometry | [Delaunay triangulation](reference/geometry/delaunay.md) | O(n log n) exact triangulation and edge set |
