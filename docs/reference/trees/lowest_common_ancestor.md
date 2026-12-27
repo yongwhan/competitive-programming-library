@@ -9,10 +9,13 @@ Use for common ancestors, ancestor jumps, and edge distances in a fixed rooted t
 - Construct `cp::LowestCommonAncestor(tree, root)` from a nonempty connected undirected tree using `cp::AdjacencyList`.
 - `lca(a, b)` returns the lowest common ancestor. `distance(a, b)` returns the number of edges on their path.
 - `kth_ancestor(v, steps)` returns an optional vertex. A zero-step jump returns `v`; a jump beyond the root returns an empty result.
+- `kth_on_path(a, b, steps)` returns the vertex that many edges along the path from `a` to `b`, or an empty result if the path is shorter. It takes `O(log(n+1))` time.
 
 ## Correctness sketch
 
 The table entry at level `j` jumps up `2^j` edges, obtained by applying the previous level twice. Binary digits combine these jumps for an arbitrary distance. To find an LCA, align depths, then take the largest jumps that keep the vertices distinct. The parent they reach next is their first common ancestor.
+
+A path jump up to the LCA starts at the source. A jump past the LCA is an ancestor query from the destination, counting backward from the full path length. [Jump on Tree](../../verification.md#jump-on-tree)
 
 ## Runnable example
 
