@@ -27,8 +27,10 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Trees | [Heavy-light decomposition](reference/trees/heavy_light.md) | O(n) build and space, O(log(n + 1)) time and segments for paths, O(1) subtree interval |
 | Trees | [Link-cut tree](reference/trees/link_cut_tree.md) | Amortized O(log n) link, cut, rooted LCA, ordered path folds, and lazy path updates for constant-time value operations |
 | Trees | [Centroid decomposition](reference/trees/centroid_decomposition.md) | O(n log n) decomposition and fixed-distance path counting |
+| Trees | [Tree rerooting](reference/trees/rerooting.md) | O(n) time and space with constant-time callbacks and fixed-size state |
 | Trees | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | O(n log(n + 1)) build and space, O(log(n + 1)) ancestor, LCA and distance queries |
 | Graphs | [Bellman–Ford](reference/graphs/bellman_ford.md) | O(VE + V) time, signed distances and reachable negative cycles |
+| Graphs | [0–1 BFS](reference/graphs/zero_one_bfs.md) | O(V + E) time for zero-one edge weights, O(V) auxiliary space |
 | Graphs | [Dijkstra shortest paths](reference/graphs/shortest_paths.md) | O(V + E log(E + 1)) with a binary heap |
 | Graphs | [2-SAT](reference/graphs/two_sat.md) | O(V + C) time and space, where V is the number of variables and C is the number of clauses |
 | Graphs | [Minimum-cost flow](reference/graphs/min_cost_flow.md) | O(V²(V + E) log(VC + 2)) worst-case time and O(V + E) space, where C bounds the absolute arc cost |
@@ -40,7 +42,9 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Dinic flow network](reference/graphs/flow_network.md) | O(V²E) worst case for general directed graphs |
 | Strings | [KMP, prefix function and Z-function](reference/strings/pattern_matching.md) | Linear in the length of the input strings |
 | Strings | [Aho–Corasick](reference/strings/aho_corasick.md) | O(26S) build and space for S states, O(text length + S) occurrence counts |
+| Strings | [Palindrome radii](reference/strings/palindrome_radii.md) | O(n) time and space for every center |
 | Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
+| Mathematics | [Modular square matrices](reference/mathematics/modular_matrix.md) | O(n³) multiplication, O(n³ log(k+1) + n²) power |
 | Mathematics | [Binomial coefficient](reference/mathematics/binomial.md) | O(min(k, n − k) log n) worst-case time |
 | Geometry | [Convex hull](reference/geometry/convex_hull.md) | O(n log n) time and O(n) extra space |
 | Geometry | [Closed segment intersection](reference/geometry/segment_intersection.md) | O(1) with exact integer predicates |

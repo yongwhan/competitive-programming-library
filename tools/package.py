@@ -28,9 +28,10 @@ def main():
         *sorted((ROOT / "tests").glob("*.py")),
         *(ROOT / path for path in (
             "LICENSES/MIT.txt", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
-            "docs/verification.md", "docs/choose.md", "docs/editor.md",
+            "docs/verification.md", "docs/choose.md", "docs/editor.md", "docs/contest.md",
+            "docs/learning-path.md",
             "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
-            "tools/verify_judge.sh", "tools/editor_snippets.py",
+            "tools/verify_judge.sh", "tools/editor_snippets.py", "tools/contest.py",
             "tests/run.sh", "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
         )),
     ]
@@ -47,6 +48,8 @@ def main():
         "- [Choose an algorithm](docs/choose.md)\n"
         "- [VS Code snippets](docs/editor.md) in `editor/cp.code-snippets`\n"
         "- [Header reference](docs/headers.md)\n"
+        "- [Contest CLI](docs/contest.md)\n"
+        "- [Learning paths and self-checks](docs/learning-path.md)\n"
         "- [Structured practice tracks](docs/practice-tracks.md)\n"
         "- [Practice and submission workflow](docs/practice.md)\n"
         "- [Verification and submission catalog](docs/verification.md) with standalone files in `submissions/`\n"

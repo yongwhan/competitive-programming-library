@@ -23,10 +23,12 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Connectivity with edge insertions and deletions | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | Collect all edge lifetimes first. For an online dynamic forest, use a link-cut tree. |
 | Connectivity across versions that form a tree | [Rollback disjoint set](reference/data-structures/rollback_disjoint_set.md) | Snapshot on entry to a version and restore on exit. |
 | Shortest path with unit edge costs | [BFS](reference/graphs/unweighted_graph.md) | Handle unreachable vertices before reconstructing paths. |
+| Shortest path when moving is free or costs one | [0–1 BFS](reference/graphs/zero_one_bfs.md) | Generate grid moves on demand. |
 | Shortest path with nonnegative weights | [Dijkstra](reference/graphs/shortest_paths.md) | Check the distance type, sentinel, and upper bound on path sums. |
 | Shortest path with negative edges | [Bellman–Ford](reference/graphs/bellman_ford.md) | Check the reachable negative-cycle result and the `O(VE + V)` bound. |
 | Ancestor, LCA, or unweighted distance in a fixed tree | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | Choose a root consistent with the query. |
 | Path or subtree aggregates in a fixed tree | [Heavy-light decomposition](reference/trees/heavy_light.md) | For noncommutative folds, preserve the direction of each path segment. |
+| Compute a tree DP answer for every root | [Tree rerooting](reference/trees/rerooting.md) | Identify what passes across an edge and how to exclude one neighbor. |
 | Online links and cuts in a forest | [Link-cut tree](reference/trees/link_cut_tree.md) | A link must preserve the forest invariant. |
 
 ## String queries
@@ -36,6 +38,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | All occurrences of a single pattern | [KMP](reference/strings/pattern_matching.md) | Check how the API reports overlapping and empty patterns. |
 | Length of the match between a suffix and the whole string | [Z-function](reference/strings/pattern_matching.md) | Confirm the first entry convention before using it in a formula. |
 | Occurrence counts for many lowercase patterns | [Aho–Corasick](reference/strings/aho_corasick.md) | Check the character alphabet. |
+| Longest palindrome around each center | [Palindrome radii](reference/strings/palindrome_radii.md) | Odd centers sit on bytes. Even centers sit immediately before bytes. |
 | Sorted suffixes or number of distinct substrings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | For distinct substrings, subtract the sum of adjacent LCPs from `n(n+1)/2` using a wide integer. |
 
 ## Geometry, arithmetic, and dynamic programming
@@ -46,6 +49,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Signed area or inside/boundary/outside | [Polygon](reference/geometry/polygon.md) | Use a simple polygon. Vertices may be clockwise or counterclockwise. |
 | Find the closest two original points | [Closest pair](reference/geometry/closest_pair.md) | Compare squared distances and preserve duplicate input indices. |
 | Many bounded primality and divisor queries | [Prime sieve](reference/mathematics/prime_sieve.md) | Table space is proportional to the largest queried value. |
+| Repeated fixed transitions and exact-length walk counts | [Modular matrix power](reference/mathematics/modular_matrix.md) | Ensure the cubic dimension cost fits. |
 | Many combinations modulo the same prime | [Prime binomial](reference/mathematics/prime_binomial.md) | A large prime does not require a large table when all n are small. |
 | Minimum insertions, deletions, and substitutions | [Edit distance](reference/dynamic-programming/edit_distance.md) | Time scales with the product of the string lengths. |
 | Maximize value with single-use items or minimize coins of an exact sum | [Knapsack and minimum coins](reference/dynamic-programming/knapsack.md) | Single-use updates go down the capacities. Reusable coin updates go up the sums. |
