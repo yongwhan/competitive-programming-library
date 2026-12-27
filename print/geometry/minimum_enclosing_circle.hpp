@@ -35,10 +35,13 @@ inline std::pair<CircleCoord, long double> minimum_enclosing_circle(
                 if (cross != 0) {
                     center = a + Z(0, 1) * (u * norm(v) - v * norm(u)) / (2 * cross);
                 } else {
-                    auto ab = norm(a - b), ac = norm(a - c), bc = norm(b - c);
-                    center = (ab >= ac && ab >= bc ? a + b : ac >= bc ? a + c : b + c) / 2.L;
+                    auto ab = norm(a - b), ac = norm(a - c),
+                         bc = norm(b - c);
+                    center = (ab >= ac && ab >= bc ? a + b
+                              : ac >= bc ? a + c : b + c) / 2.L;
                 }
-                radius2 = std::max({norm(a - center), norm(b - center), norm(c - center)});
+                radius2 = std::max({norm(a - center),
+                                    norm(b - center), norm(c - center)});
             }
         }
     }

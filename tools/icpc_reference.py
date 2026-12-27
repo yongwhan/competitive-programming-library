@@ -321,7 +321,8 @@ def render(output, paper, entries):
                 note = f"{note.rstrip('.')}. Requires {needs}."
             notes = wrap(note, column_width, "Helvetica", 7.5)
             article = Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 2)
-            rows = [code_rows(line, code_width, tight) for line in entry.lines]
+            # Preserve readable token boundaries on the page meant for transcription.
+            rows = [code_rows(line, code_width, tight and not entry.typing_first) for line in entry.lines]
             if any(row_height(parts) > capacity - max(article.height, CONTINUATION_HEIGHT) for parts in rows):
                 raise ValueError(f"{entry.path}: a source line cannot fit in one column")
             articles.append(article)
