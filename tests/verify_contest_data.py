@@ -3,6 +3,7 @@
 """Check the exact booklet source against published ICPC, AOJ, and Code Jam judge data."""
 
 import argparse
+from decimal import Decimal
 import hashlib
 import json
 import math
@@ -111,6 +112,36 @@ def omnicircumnavigation_files(cache):
     return files
 
 
+def polycut_total_volume_files(cache):
+    url = ("https://raw.githubusercontent.com/wangyenjen/icpc-xuzhou-2019/"
+           "328b3a05dec588620d6a7258802f720505d543d5/problems/pD/data")
+    digest = hashlib.sha256()
+    files = {}
+    for case in [*(f"{i:02}" for i in range(1, 12)), "sample1", "sample2"]:
+        inputs = {}
+        for extension in ("in", "out"):
+            name = f"{case}.{extension}"
+            path = cache / f"polycut-{name}"
+            if not path.exists():
+                with urlopen(f"{url}/{name}", timeout=30) as source:
+                    path.write_bytes(source.read())
+            content = path.read_bytes()
+            digest.update(len(content).to_bytes(8, "big"))
+            digest.update(content)
+            inputs[extension] = content
+        # Integer vertices give an integer six-times-volume for the uncut hull.
+        pieces = map(Decimal, inputs["out"].decode("ascii").split())
+        six = 6 * sum(pieces)
+        exact = round(six)
+        if abs(six - exact) > Decimal("0.00001"):
+            raise ValueError(f"Polycut/{case}: sum disagrees with the integer volume lattice")
+        files[PurePosixPath(f"{case}.in")] = inputs["in"]
+        files[PurePosixPath(f"{case}.ans")] = f"{exact}\n".encode("ascii")
+    if digest.hexdigest() != "2027e2302d64d7ab531ed00a3bd2e243370f673554a6ec773521fbeac2a2faa8":
+        raise ValueError("Polycut: unexpected judge data SHA-256")
+    return files
+
+
 def verify(name, files, expected_count, temporary, tolerance=0, relative=0):
     inputs = {path: content for path, content in files.items() if path.suffix == ".in"}
     if len(inputs) != expected_count:
@@ -138,6 +169,8 @@ def verify(name, files, expected_count, temporary, tolerance=0, relative=0):
     count = len(inputs)
     if name == "omnicircumnavigation":
         count = sum(int(content.split(None, 1)[0]) for content in inputs.values())
+    if name == "aoj_spherical_distance":
+        count = sum(len(content.split()) for path, content in files.items() if path.suffix == ".ans")
     print(f"{name}: {count} published contest cases passed", flush=True)
 
 
@@ -152,7 +185,10 @@ def main():
         verify("omnicircumnavigation", omnicircumnavigation_files(args.cache), 2, temporary)
         verify("road_times", dict(road_files(archive(args.cache, ROAD))), 54, temporary, 1e-6, 1e-6)
         verify("cheese_if_you_please", dict(cheese_files(archive(args.cache, CHEESE))), 32, temporary, 0.001)
+        verify("polycut_total_volume", polycut_total_volume_files(args.cache), 13, temporary)
         for name, problem, count, digest, tolerance in (
+            ("aoj_spherical_distance", "0177", 1,
+             "6791e4eda89291dad0f0571bb83e6c78029717c5d4abc6a6a79493cc8320748c", 0),
             ("aoj_convex_polygon_queries", "CGL_3_C", 20,
              "454149b898ab9f6ea57231078cf88f3b83aac0c33255d64ba1bfe4c451dde832", 0),
             ("aoj_line_hull_intersection", "CGL_4_C", 16,

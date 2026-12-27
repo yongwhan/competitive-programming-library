@@ -21,6 +21,7 @@ BLOCK_GAP = 4
 CODE_SIZE = 7.6
 CODE_GUTTER = 12
 CONTINUATION_HEIGHT = 11
+INDEX_LINE_HEIGHT = 10.5
 PROFILE = ROOT / "docs/icpc-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
 GUARD = re.compile(r"#ifndef (CP_[A-Z0-9_]+)")
@@ -260,7 +261,7 @@ def render(output, paper, entries):
 
     width, height = landscape(A4 if paper == "a4" else letter)
     front_width = (width - 2 * MARGIN - GUTTER) / 2
-    content_top = height - 40
+    content_top = height - 38
     capacity = int(content_top - MARGIN - 2)
 
     def wrap(text, available, font, size):
@@ -301,10 +302,11 @@ def render(output, paper, entries):
         frames = []
         for entry in section:
             title = wrap(entry.title, column_width, "Helvetica-Bold", 11)
-            notes = wrap(entry.complexity, column_width, "Helvetica", 7.5)
+            note = entry.complexity
             if entry.dependencies:
                 needs = ", ".join(titles[path] for path in entry.dependencies)
-                notes.extend(wrap(f"Requires {needs}", column_width, "Helvetica", 7.5))
+                note = f"{note.rstrip('.')}. Requires {needs}."
+            notes = wrap(note, column_width, "Helvetica", 7.5)
             article = Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 4)
             rows = [code_rows(line, code_width, tight) for line in entry.lines]
             if any(row_height(parts) > capacity - max(article.height, CONTINUATION_HEIGHT) for parts in rows):
@@ -394,7 +396,7 @@ def render(output, paper, entries):
     index_top = height - (121 if any(entry.judges for entry in entries) else 108)
 
     def index_height(group):
-        return 11 * len(group) + 14 * len({entry.topic for entry in group})
+        return INDEX_LINE_HEIGHT * len(group) + 14 * len({entry.topic for entry in group})
 
     limit = index_top - bottom_top - 16
     index_groups = []
@@ -428,7 +430,7 @@ def render(output, paper, entries):
             label(x + 4, y, title, size=8.5)
             pdf.drawRightString(x + index_width - 4, y, str(targets[entry.path]))
             pdf.linkRect("", entry.path, (x, y - 3, x + index_width, y + 8), relative=0, thickness=0)
-            y -= 11
+            y -= INDEX_LINE_HEIGHT
             last_topic = entry.topic
 
     label(MARGIN, bottom_top, "Shared preamble", "Helvetica-Bold", 10, blue)
