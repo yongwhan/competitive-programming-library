@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 143 submissions includes 78 pinned Library Checker adapters, 44 adapters with an independent oracle, and 22 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 146 submissions includes 81 pinned Library Checker adapters, 44 adapters with an independent oracle, and 22 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -20,6 +20,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/lazy_action.hpp`](../include/data-structures/lazy_action.hpp) · [Guide](reference/data-structures/lazy_action.md) | [lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_treap`, `test_lazy_link_cut`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_treap`, `test_position_dependent_link_cut`) | [`dynamic_sequence_range_affine_range_sum`](#dynamic-sequence-range-affine-range-sum), [`heavy_snowfall`](#heavy-snowfall), [`polynomial_queries`](#polynomial-queries), [`tree_path_affine_sum`](#tree-path-affine-sum) |
 | [`data-structures/lazy_segment_tree.hpp`](../include/data-structures/lazy_segment_tree.hpp) · [Guide](reference/data-structures/lazy_segment_tree.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_lazy_small`, `test_lazy_constraint_scale`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`range_affine_range_sum`](#range-affine-range-sum), [`range_add_range_min`](#range-add-range-min), [`range_affine_point_get`](#range-affine-point-get) |
 | [`data-structures/li_chao_tree.hpp`](../include/data-structures/li_chao_tree.hpp) · [Guide](reference/data-structures/li_chao_tree.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_li_chao_tree`) | [`line_add_get_min`](#line-add-get-min), [`segment_add_get_min`](#segment-add-get-min), [`cses_monster_game_ii`](#cses-monster-game-ii) |
+| [`data-structures/mo_algorithm.hpp`](../include/data-structures/mo_algorithm.hpp) · [Guide](reference/data-structures/mo_algorithm.md) | [mo_algorithm.cpp](../tests/mo_algorithm.cpp) (`test_mo_callbacks`, `test_mo_movement`) | [`static_range_count_distinct`](#static-range-count-distinct), [`static_range_inversions_query`](#static-range-inversions-query) |
 | [`data-structures/persistent_lazy_segment_tree.hpp`](../include/data-structures/persistent_lazy_segment_tree.hpp) · [Guide](reference/data-structures/persistent_lazy_segment_tree.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_persistent_versions`) | [`persistent_range_affine_range_sum`](#persistent-range-affine-range-sum) |
 | [`data-structures/range_add_sum.hpp`](../include/data-structures/range_add_sum.hpp) · [Guide](reference/data-structures/range_add_sum.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`range_add_range_sum`](#range-add-range-sum) |
 | [`data-structures/rollback_disjoint_set.hpp`](../include/data-structures/rollback_disjoint_set.hpp) · [Guide](reference/data-structures/rollback_disjoint_set.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_rollback`) | [`persistent_unionfind`](#persistent-unionfind) |
@@ -95,6 +96,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`numerical-algorithms/formal_power_series.hpp`](../include/numerical-algorithms/formal_power_series.hpp) · [Guide](reference/numerical-algorithms/formal_power_series.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_series_inverse`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series) |
 | [`numerical-algorithms/linear_recurrence.hpp`](../include/numerical-algorithms/linear_recurrence.hpp) · [Guide](reference/numerical-algorithms/linear_recurrence.md) | [linear_recurrence.cpp](../tests/linear_recurrence.cpp) (`test_linear_recurrence`, `test_linear_recurrence_against_dp`) | [`find_linear_recurrence`](#find-linear-recurrence), [`kth_term_of_linearly_recurrent_sequence`](#kth-term-of-linearly-recurrent-sequence) |
 | [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007) |
+| [`numerical-algorithms/multipoint_evaluation.hpp`](../include/numerical-algorithms/multipoint_evaluation.hpp) · [Guide](reference/numerical-algorithms/multipoint_evaluation.md) | [multipoint_evaluation.cpp](../tests/multipoint_evaluation.cpp) (`test_multipoint_against_horner`, `test_multipoint_sparse_at_scale`) | [`multipoint_evaluation`](#multipoint-evaluation) |
 | [`numerical-algorithms/subset_convolution.hpp`](../include/numerical-algorithms/subset_convolution.hpp) · [Guide](reference/numerical-algorithms/subset_convolution.md) | [range_clamps_and_subset_convolution.cpp](../tests/range_clamps_and_subset_convolution.cpp) (`test_subset_convolution`) | [`subset_convolution`](#subset-convolution) |
 | [`strings/aho_corasick.hpp`](../include/strings/aho_corasick.hpp) · [Guide](reference/strings/aho_corasick.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_aho_corasick`, `test_aho_corasick_at_scale`) | [`aho_corasick`](#aho-corasick) |
 | [`strings/minimum_rotation.hpp`](../include/strings/minimum_rotation.hpp) · [Guide](reference/strings/minimum_rotation.md) | [compact_sequence_algorithms.cpp](../tests/compact_sequence_algorithms.cpp) (`test_minimum_rotation`) | [`cses_minimal_rotation`](#cses-minimal-rotation) |
@@ -498,6 +500,10 @@ Upstream Library Checker and local fixtures. [Minimum Enclosing Circle](https://
 
 Upstream Library Checker and local fixtures. [Minimum Spanning Tree](https://judge.yosupo.jp/problem/minimum_spanning_tree) · [Adapter source](../examples/library-checker/minimum_spanning_tree.cpp)
 
+### multipoint-evaluation
+
+Upstream Library Checker and local fixtures. [Multipoint Evaluation](https://judge.yosupo.jp/problem/multipoint_evaluation) · [Adapter source](../examples/library-checker/multipoint_evaluation.cpp)
+
 ### number-of-substrings
 
 Upstream Library Checker and local fixtures. [Number of Substrings](https://judge.yosupo.jp/problem/number_of_substrings) · [Adapter source](../examples/library-checker/number_of_substrings.cpp)
@@ -614,9 +620,17 @@ Published judge data and local fixtures. [AOJ Single Source Shortest Path (Negat
 
 Upstream Library Checker and local fixtures. [Static Convex Hull](https://judge.yosupo.jp/problem/static_convex_hull) · [Adapter source](../examples/library-checker/static_convex_hull.cpp)
 
+### static-range-count-distinct
+
+Upstream Library Checker and local fixtures. [Static Range Count Distinct](https://judge.yosupo.jp/problem/static_range_count_distinct) · [Adapter source](../examples/library-checker/static_range_count_distinct.cpp)
+
 ### static-range-frequency
 
 Upstream Library Checker and local fixtures. [Static Range Frequency](https://judge.yosupo.jp/problem/static_range_frequency) · [Adapter source](../examples/library-checker/static_range_frequency.cpp)
+
+### static-range-inversions-query
+
+Upstream Library Checker and local fixtures. [Static Range Inversions Query](https://judge.yosupo.jp/problem/static_range_inversions_query) · [Adapter source](../examples/library-checker/static_range_inversions_query.cpp)
 
 ### static-range-sum
 

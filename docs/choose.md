@@ -12,6 +12,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Static minimum, maximum, or GCD | [Sparse table](reference/data-structures/sparse_table.md) | Overlapping blocks need an idempotent operation. |
 | Static associative fold, including a noncommutative operation | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) | Budget `O(n log n)` memory. For sums alone, a prefix sum takes linear space. |
 | Static kth smallest, frequency, or count below a value | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | Selection counts duplicates and uses a zero-based rank. |
+| Offline range statistics with cheap single-index updates, such as distinct values or inversions | [Mo’s algorithm](reference/data-structures/mo_algorithm.md) | Keep separate left and right callbacks when order matters. |
 | Point add and range sum | [Fenwick tree](reference/data-structures/fenwick_tree.md) | Convert inclusive input ranges to half-open ranges. |
 | Dynamic rank selection from frequencies on fixed keys | [Fenwick tree](reference/data-structures/fenwick_tree.md) | Keep every point frequency nonnegative. |
 | Whole-window minimum, GCD, or function composition with FIFO updates | [Aggregate queue](reference/data-structures/aggregate_queue.md) | Supply an associative combine in front-to-back order. |
@@ -74,6 +75,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Weighted pairs grouped by bitwise AND, OR, or XOR | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | Use equal power-of-two lengths and an odd modulus for XOR. |
 | Weighted splits of each mask into two disjoint subsets | [Subset convolution](reference/numerical-algorithms/subset_convolution.md) | The rank tables use space proportional to bits times masks. |
 | Invert a generating function modulo 998244353 | [Formal power series inverse](reference/numerical-algorithms/formal_power_series.md) | The constant coefficient must be nonzero modulo the field prime. |
+| Evaluate one polynomial at many points modulo 998244353 | [Polynomial multipoint evaluation](reference/numerical-algorithms/multipoint_evaluation.md) | Coefficients are in ascending degree order. Points may repeat. |
 
 ## Sweep lines
 

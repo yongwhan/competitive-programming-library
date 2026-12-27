@@ -21,6 +21,10 @@ TASKS = (
     ("range clamp floor sum", "data-structures/segment_tree_beats.hpp", "range_chmin_chmax_add_range_sum"),
     ("disjoint union partition bitmask", "numerical-algorithms/subset_convolution.hpp", "subset_convolution"),
     ("compress marked vertices", "trees/virtual_tree.hpp", "atcoder_minimum_steiner_tree"),
+    ("offline static range count distinct", "data-structures/mo_algorithm.hpp",
+     "static_range_count_distinct"),
+    ("evaluate polynomial many points", "numerical-algorithms/multipoint_evaluation.hpp",
+     "multipoint_evaluation"),
 )
 
 

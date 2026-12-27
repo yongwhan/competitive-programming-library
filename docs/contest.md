@@ -68,4 +68,4 @@ python3 tools/contest.py judge bipartitematching --upstream /path/to/library-che
 
 This bundles your source, generates the upstream cases, and passes your output and the reference answer to the judge checker. The checker can accept any valid output. Custom programs have a ten-second limit per case. Omit `--source` to run the included adapter.
 
-Keep the [printable C++17 reference](codebook.md) handy for repeated lookups. Run `python3 benchmarks/contest_workflow.py` to measure the lookup and checked build for eight statement-style prompts on your machine.
+Keep the [printable C++17 reference](codebook.md) handy for repeated lookups. Run `python3 benchmarks/contest_workflow.py` to measure the lookup and checked build for ten statement-style prompts on your machine.
