@@ -2,7 +2,9 @@
 
 Every row links a public header to named regression tests and a complete judge solution. CI compiles headers independently and exercises those tests with GCC, Clang, and sanitizers.
 
-All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
+All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
+
+Coverage across 143 submissions includes 78 pinned Library Checker adapters, 44 adapters with an independent oracle, and 22 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -182,7 +184,7 @@ Upstream Library Checker and local fixtures. [Assignment Problem](https://judge.
 
 ### atcoder-dp-subtree
 
-Local fixtures. [Subtree](https://atcoder.jp/contests/dp/tasks/dp_v?lang=en) · [Adapter source](../examples/judges/atcoder_dp_subtree.cpp)
+Semantic oracle and local fixtures. [Subtree](https://atcoder.jp/contests/dp/tasks/dp_v?lang=en) · [Adapter source](../examples/judges/atcoder_dp_subtree.cpp)
 
 ### atcoder-minimum-steiner-tree
 
@@ -190,11 +192,11 @@ Semantic oracle and local fixtures. [Minimum Steiner Tree](https://atcoder.jp/co
 
 ### atcoder-segment-tree
 
-Local fixtures. [AtCoder Segment Tree](https://atcoder.jp/contests/practice2/tasks/practice2_j) · [Adapter source](../examples/judges/atcoder_segment_tree.cpp)
+Semantic oracle and local fixtures. [AtCoder Segment Tree](https://atcoder.jp/contests/practice2/tasks/practice2_j) · [Adapter source](../examples/judges/atcoder_segment_tree.cpp)
 
 ### atcoder-wizard-in-maze
 
-Local fixtures. [Wizard in Maze](https://atcoder.jp/contests/abc176/tasks/abc176_d?lang=en) · [Adapter source](../examples/judges/atcoder_wizard_in_maze.cpp)
+Semantic oracle and local fixtures. [Wizard in Maze](https://atcoder.jp/contests/abc176/tasks/abc176_d?lang=en) · [Adapter source](../examples/judges/atcoder_wizard_in_maze.cpp)
 
 ### biconnected-components
 
@@ -234,7 +236,7 @@ Published judge data and local fixtures. [Hag's Khashba](https://codeforces.com/
 
 ### combinations
 
-Local fixtures. [UVa 369 Combinations](https://onlinejudge.org/external/3/369.pdf) · [Adapter source](../examples/judges/combinations.cpp)
+Semantic oracle and local fixtures. [UVa 369 Combinations](https://onlinejudge.org/external/3/369.pdf) · [Adapter source](../examples/judges/combinations.cpp)
 
 ### convolution-mod
 
@@ -246,39 +248,39 @@ Upstream Library Checker and local fixtures. [Convolution mod 1,000,000,007](htt
 
 ### course-schedule
 
-Local fixtures. [CSES Course Schedule](https://cses.fi/problemset/task/1679/) · [Adapter source](../examples/judges/course_schedule.cpp)
+Semantic oracle and local fixtures. [CSES Course Schedule](https://cses.fi/problemset/task/1679/) · [Adapter source](../examples/judges/course_schedule.cpp)
 
 ### cses-area-of-rectangles
 
-Local fixtures. [Area of Rectangles](https://cses.fi/problemset/task/1741/) · [Adapter source](../examples/judges/cses_area_of_rectangles.cpp)
+Semantic oracle and local fixtures. [Area of Rectangles](https://cses.fi/problemset/task/1741/) · [Adapter source](../examples/judges/cses_area_of_rectangles.cpp)
 
 ### cses-book-shop
 
-Local fixtures. [Book Shop](https://cses.fi/problemset/task/1158/) · [Adapter source](../examples/judges/cses_book_shop.cpp)
+Semantic oracle and local fixtures. [Book Shop](https://cses.fi/problemset/task/1158/) · [Adapter source](../examples/judges/cses_book_shop.cpp)
 
 ### cses-counting-divisors
 
-Local fixtures. [Counting Divisors](https://cses.fi/problemset/task/1713/) · [Adapter source](../examples/judges/cses_counting_divisors.cpp)
+Semantic oracle and local fixtures. [Counting Divisors](https://cses.fi/problemset/task/1713/) · [Adapter source](../examples/judges/cses_counting_divisors.cpp)
 
 ### cses-counting-patterns
 
-Local fixtures. [CSES Counting Patterns](https://cses.fi/problemset/task/2103/) · [Adapter source](../examples/judges/cses_counting_patterns.cpp)
+Semantic oracle and local fixtures. [CSES Counting Patterns](https://cses.fi/problemset/task/2103/) · [Adapter source](../examples/judges/cses_counting_patterns.cpp)
 
 ### cses-dynamic-connectivity
 
-Local fixtures. [CSES Dynamic Connectivity](https://cses.fi/problemset/task/2133/) · [Adapter source](../examples/judges/cses_dynamic_connectivity.cpp)
+Semantic oracle and local fixtures. [CSES Dynamic Connectivity](https://cses.fi/problemset/task/2133/) · [Adapter source](../examples/judges/cses_dynamic_connectivity.cpp)
 
 ### cses-edit-distance
 
-Local fixtures. [Edit Distance](https://cses.fi/problemset/task/1639/) · [Adapter source](../examples/judges/cses_edit_distance.cpp)
+Semantic oracle and local fixtures. [Edit Distance](https://cses.fi/problemset/task/1639/) · [Adapter source](../examples/judges/cses_edit_distance.cpp)
 
 ### cses-graph-paths-i
 
-Local fixtures. [Graph Paths I](https://cses.fi/problemset/task/1723/) · [Adapter source](../examples/judges/cses_graph_paths_i.cpp)
+Semantic oracle and local fixtures. [Graph Paths I](https://cses.fi/problemset/task/1723/) · [Adapter source](../examples/judges/cses_graph_paths_i.cpp)
 
 ### cses-hamiltonian-flights
 
-Local fixtures. [Hamiltonian Flights](https://cses.fi/problemset/task/1690/) · [Adapter source](../examples/judges/cses_hamiltonian_flights.cpp)
+Semantic oracle and local fixtures. [Hamiltonian Flights](https://cses.fi/problemset/task/1690/) · [Adapter source](../examples/judges/cses_hamiltonian_flights.cpp)
 
 ### cses-knuth-division
 
@@ -286,39 +288,39 @@ Semantic oracle and local fixtures. [Knuth Division](https://cses.fi/problemset/
 
 ### cses-list-removals
 
-Local fixtures. [List Removals](https://cses.fi/problemset/task/1749/) · [Adapter source](../examples/judges/cses_list_removals.cpp)
+Semantic oracle and local fixtures. [List Removals](https://cses.fi/problemset/task/1749/) · [Adapter source](../examples/judges/cses_list_removals.cpp)
 
 ### cses-minimal-rotation
 
-Local fixtures. [Minimal Rotation](https://cses.fi/problemset/task/1110/) · [Adapter source](../examples/judges/cses_minimal_rotation.cpp)
+Semantic oracle and local fixtures. [Minimal Rotation](https://cses.fi/problemset/task/1110/) · [Adapter source](../examples/judges/cses_minimal_rotation.cpp)
 
 ### cses-minimizing-coins
 
-Local fixtures. [Minimizing Coins](https://cses.fi/problemset/task/1634/) · [Adapter source](../examples/judges/cses_minimizing_coins.cpp)
+Semantic oracle and local fixtures. [Minimizing Coins](https://cses.fi/problemset/task/1634/) · [Adapter source](../examples/judges/cses_minimizing_coins.cpp)
 
 ### cses-monster-game-ii
 
-Local fixtures. [Monster Game II](https://cses.fi/problemset/task/2085/) · [Adapter source](../examples/judges/cses_monster_game_ii.cpp)
+Semantic oracle and local fixtures. [Monster Game II](https://cses.fi/problemset/task/2085/) · [Adapter source](../examples/judges/cses_monster_game_ii.cpp)
 
 ### cses-orthogonal-intersections
 
-Local fixtures. [Intersection Points](https://cses.fi/problemset/task/1740/) · [Adapter source](../examples/judges/cses_orthogonal_intersections.cpp)
+Semantic oracle and local fixtures. [Intersection Points](https://cses.fi/problemset/task/1740/) · [Adapter source](../examples/judges/cses_orthogonal_intersections.cpp)
 
 ### cses-point-in-polygon
 
-Local fixtures. [Point in Polygon](https://cses.fi/problemset/task/2192/) · [Adapter source](../examples/judges/cses_point_in_polygon.cpp)
+Semantic oracle and local fixtures. [Point in Polygon](https://cses.fi/problemset/task/2192/) · [Adapter source](../examples/judges/cses_point_in_polygon.cpp)
 
 ### cses-polygon-area
 
-Local fixtures. [Polygon Area](https://cses.fi/problemset/task/2191/) · [Adapter source](../examples/judges/cses_polygon_area.cpp)
+Semantic oracle and local fixtures. [Polygon Area](https://cses.fi/problemset/task/2191/) · [Adapter source](../examples/judges/cses_polygon_area.cpp)
 
 ### cses-segment-intersection
 
-Local fixtures. [Line Segment Intersection](https://cses.fi/problemset/task/2190/) · [Adapter source](../examples/judges/cses_segment_intersection.cpp)
+Semantic oracle and local fixtures. [Line Segment Intersection](https://cses.fi/problemset/task/2190/) · [Adapter source](../examples/judges/cses_segment_intersection.cpp)
 
 ### cses-static-range-minimum
 
-Local fixtures. [Static Range Minimum Queries](https://cses.fi/problemset/task/1647/) · [Adapter source](../examples/judges/cses_static_range_minimum.cpp)
+Semantic oracle and local fixtures. [Static Range Minimum Queries](https://cses.fi/problemset/task/1647/) · [Adapter source](../examples/judges/cses_static_range_minimum.cpp)
 
 ### cses-subarray-squares
 
@@ -326,11 +328,11 @@ Semantic oracle and local fixtures. [Subarray Squares](https://cses.fi/problemse
 
 ### cses-tree-distances-ii
 
-Local fixtures. [Tree Distances II](https://cses.fi/problemset/task/1133/) · [Adapter source](../examples/judges/cses_tree_distances_ii.cpp)
+Semantic oracle and local fixtures. [Tree Distances II](https://cses.fi/problemset/task/1133/) · [Adapter source](../examples/judges/cses_tree_distances_ii.cpp)
 
 ### cut-and-paste
 
-Local fixtures. [CSES Cut and Paste](https://cses.fi/problemset/task/2072/) · [Adapter source](../examples/judges/cut_and_paste.cpp)
+Semantic oracle and local fixtures. [CSES Cut and Paste](https://cses.fi/problemset/task/2072/) · [Adapter source](../examples/judges/cut_and_paste.cpp)
 
 ### deque-operate-all-composite
 
@@ -350,11 +352,11 @@ Upstream Library Checker and local fixtures. [Dominator Tree](https://judge.yosu
 
 ### download-speed
 
-Local fixtures. [CSES Download Speed](https://cses.fi/problemset/task/1694/) · [Adapter source](../examples/judges/download_speed.cpp)
+Semantic oracle and local fixtures. [CSES Download Speed](https://cses.fi/problemset/task/1694/) · [Adapter source](../examples/judges/download_speed.cpp)
 
 ### dynamic-lca
 
-Local fixtures. [SPOJ DYNALCA Dynamic LCA](https://www.spoj.com/problems/DYNALCA/) · [Adapter source](../examples/judges/dynamic_lca.cpp)
+Semantic oracle and local fixtures. [SPOJ DYNALCA Dynamic LCA](https://www.spoj.com/problems/DYNALCA/) · [Adapter source](../examples/judges/dynamic_lca.cpp)
 
 ### dynamic-sequence-range-affine-range-sum
 
@@ -390,7 +392,7 @@ Upstream Library Checker and local fixtures. [Undirected Eulerian Trail](https:/
 
 ### fft-polynomial-product
 
-Local fixtures. [AtCoder ATC001 C](https://atcoder.jp/contests/atc001/tasks/fft_c) · [Adapter source](../examples/judges/fft_polynomial_product.cpp)
+Semantic oracle and local fixtures. [AtCoder ATC001 C](https://atcoder.jp/contests/atc001/tasks/fft_c) · [Adapter source](../examples/judges/fft_polynomial_product.cpp)
 
 ### find-linear-recurrence
 
@@ -398,7 +400,7 @@ Upstream Library Checker and local fixtures. [Find Linear Recurrence](https://ju
 
 ### fixed-length-paths
 
-Local fixtures. [CSES Fixed-Length Paths I](https://cses.fi/problemset/task/2080/) · [Adapter source](../examples/judges/fixed_length_paths.cpp)
+Semantic oracle and local fixtures. [CSES Fixed-Length Paths I](https://cses.fi/problemset/task/2080/) · [Adapter source](../examples/judges/fixed_length_paths.cpp)
 
 ### furthest-pair
 
@@ -414,11 +416,11 @@ Upstream Library Checker and local fixtures. [General Weighted Matching](https:/
 
 ### gomory-hu-min-cut
 
-Local fixtures. [Luogu P4897 Gomory-Hu Tree](https://www.luogu.com.cn/problem/P4897) · [Adapter source](../examples/judges/gomory_hu_min_cut.cpp)
+Semantic oracle and local fixtures. [Luogu P4897 Gomory-Hu Tree](https://www.luogu.com.cn/problem/P4897) · [Adapter source](../examples/judges/gomory_hu_min_cut.cpp)
 
 ### heavy-snowfall
 
-Local fixtures. [IPSC 2016 Heavy Snowfall](https://ipsc.ksp.sk/2016/real/problems/h.html) · [Adapter source](../examples/judges/heavy_snowfall.cpp)
+Semantic oracle and local fixtures. [IPSC 2016 Heavy Snowfall](https://ipsc.ksp.sk/2016/real/problems/h.html) · [Adapter source](../examples/judges/heavy_snowfall.cpp)
 
 ### inv-of-formal-power-series
 
@@ -434,7 +436,7 @@ Upstream Library Checker and local fixtures. [Inverse Matrix (Mod 2)](https://ju
 
 ### investigation
 
-Local fixtures. [CSES Investigation](https://cses.fi/problemset/task/1202/) · [Adapter source](../examples/judges/investigation.cpp)
+Semantic oracle and local fixtures. [CSES Investigation](https://cses.fi/problemset/task/1202/) · [Adapter source](../examples/judges/investigation.cpp)
 
 ### jump-on-tree
 
@@ -454,7 +456,7 @@ Upstream Library Checker and local fixtures. [Line Add Get Min](https://judge.yo
 
 ### longest-common-subsequence
 
-Local fixtures. [AOJ Longest Common Subsequence](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_10_C) · [Adapter source](../examples/judges/longest_common_subsequence.cpp)
+Published judge data and local fixtures. [AOJ Longest Common Subsequence](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_10_C) · [Adapter source](../examples/judges/longest_common_subsequence.cpp)
 
 ### longest-increasing-subsequence
 
@@ -538,7 +540,7 @@ Published judge data and local fixtures. [Polycut (total volume across pieces)](
 
 ### polynomial-queries
 
-Local fixtures. [CSES Polynomial Queries](https://cses.fi/problemset/task/1736/) · [Adapter source](../examples/judges/polynomial_queries.cpp)
+Semantic oracle and local fixtures. [CSES Polynomial Queries](https://cses.fi/problemset/task/1736/) · [Adapter source](../examples/judges/polynomial_queries.cpp)
 
 ### pow-of-matrix
 
@@ -554,7 +556,7 @@ Upstream Library Checker and local fixtures. [Range Add Range Min](https://judge
 
 ### range-add-range-sum
 
-Local fixtures. [AOJ Range Add Query](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_G) · [Adapter source](../examples/judges/range_add_range_sum.cpp)
+Semantic oracle, published judge data, and local fixtures. [AOJ Range Add Query](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_G) · [Adapter source](../examples/judges/range_add_range_sum.cpp)
 
 ### range-affine-point-get
 
@@ -582,7 +584,7 @@ Upstream Library Checker and local fixtures. [Rectangle Sum](https://judge.yosup
 
 ### road-reparation
 
-Local fixtures. [CSES Road Reparation](https://cses.fi/problemset/task/1675/) · [Adapter source](../examples/judges/road_reparation.cpp)
+Semantic oracle and local fixtures. [CSES Road Reparation](https://cses.fi/problemset/task/1675/) · [Adapter source](../examples/judges/road_reparation.cpp)
 
 ### road-times
 
@@ -590,7 +592,7 @@ Published judge data and local fixtures. [Road Times](https://icpcarchive.github
 
 ### robotic-sort
 
-Local fixtures. [SPOJ CERC07S Robotic Sort](https://www.spoj.com/problems/CERC07S/) · [Adapter source](../examples/judges/robotic_sort.cpp)
+Semantic oracle and local fixtures. [SPOJ CERC07S Robotic Sort](https://www.spoj.com/problems/CERC07S/) · [Adapter source](../examples/judges/robotic_sort.cpp)
 
 ### scc
 
@@ -606,7 +608,7 @@ Upstream Library Checker and local fixtures. [Shortest Path](https://judge.yosup
 
 ### shortest-path-negative-edges
 
-Local fixtures. [AOJ Single Source Shortest Path (Negative Edges)](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_1_B) · [Adapter source](../examples/judges/shortest_path_negative_edges.cpp)
+Published judge data and local fixtures. [AOJ Single Source Shortest Path (Negative Edges)](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_1_B) · [Adapter source](../examples/judges/shortest_path_negative_edges.cpp)
 
 ### static-convex-hull
 
@@ -626,7 +628,7 @@ Upstream Library Checker and local fixtures. [Static RMQ](https://judge.yosupo.j
 
 ### string-matching
 
-Local fixtures. [CSES String Matching](https://cses.fi/problemset/task/1753/) · [Adapter source](../examples/judges/string_matching.cpp)
+Semantic oracle and local fixtures. [CSES String Matching](https://cses.fi/problemset/task/1753/) · [Adapter source](../examples/judges/string_matching.cpp)
 
 ### subset-convolution
 
@@ -646,11 +648,11 @@ Upstream Library Checker and local fixtures. [System of Linear Equations (Mod 2)
 
 ### timus-palindromes
 
-Local fixtures. [Timus 1960 Palindromes and Super Abilities](https://acm.timus.ru/problem.aspx?num=1960&space=1) · [Adapter source](../examples/judges/timus_palindromes.cpp)
+Semantic oracle and local fixtures. [Timus 1960 Palindromes and Super Abilities](https://acm.timus.ru/problem.aspx?num=1960&space=1) · [Adapter source](../examples/judges/timus_palindromes.cpp)
 
 ### tree-path-affine-sum
 
-Local fixtures. [Luogu P1501 Tree II](https://www.luogu.com.cn/problem/P1501) · [Adapter source](../examples/judges/tree_path_affine_sum.cpp)
+Semantic oracle and local fixtures. [Luogu P1501 Tree II](https://www.luogu.com.cn/problem/P1501) · [Adapter source](../examples/judges/tree_path_affine_sum.cpp)
 
 ### two-edge-connected-components
 

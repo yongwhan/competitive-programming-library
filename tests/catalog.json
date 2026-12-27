@@ -1262,11 +1262,13 @@
     },
     "atcoder_dp_subtree": {
       "title": "Subtree",
-      "url": "https://atcoder.jp/contests/dp/tasks/dp_v?lang=en"
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_v?lang=en",
+      "oracle": true
     },
     "atcoder_wizard_in_maze": {
       "title": "Wizard in Maze",
-      "url": "https://atcoder.jp/contests/abc176/tasks/abc176_d?lang=en"
+      "url": "https://atcoder.jp/contests/abc176/tasks/abc176_d?lang=en",
+      "oracle": true
     },
     "biconnected_components": {
       "title": "Biconnected Components",
@@ -1286,7 +1288,8 @@
     },
     "combinations": {
       "title": "UVa 369 Combinations",
-      "url": "https://onlinejudge.org/external/3/369.pdf"
+      "url": "https://onlinejudge.org/external/3/369.pdf",
+      "oracle": true
     },
     "convolution_mod": {
       "title": "Convolution mod 998244353",
@@ -1298,35 +1301,43 @@
     },
     "course_schedule": {
       "title": "CSES Course Schedule",
-      "url": "https://cses.fi/problemset/task/1679/"
+      "url": "https://cses.fi/problemset/task/1679/",
+      "oracle": true
     },
     "cses_area_of_rectangles": {
       "title": "Area of Rectangles",
-      "url": "https://cses.fi/problemset/task/1741/"
+      "url": "https://cses.fi/problemset/task/1741/",
+      "oracle": true
     },
     "cses_book_shop": {
       "title": "Book Shop",
-      "url": "https://cses.fi/problemset/task/1158/"
+      "url": "https://cses.fi/problemset/task/1158/",
+      "oracle": true
     },
     "cses_counting_divisors": {
       "title": "Counting Divisors",
-      "url": "https://cses.fi/problemset/task/1713/"
+      "url": "https://cses.fi/problemset/task/1713/",
+      "oracle": true
     },
     "cses_dynamic_connectivity": {
       "title": "CSES Dynamic Connectivity",
-      "url": "https://cses.fi/problemset/task/2133/"
+      "url": "https://cses.fi/problemset/task/2133/",
+      "oracle": true
     },
     "cses_edit_distance": {
       "title": "Edit Distance",
-      "url": "https://cses.fi/problemset/task/1639/"
+      "url": "https://cses.fi/problemset/task/1639/",
+      "oracle": true
     },
     "cses_graph_paths_i": {
       "title": "Graph Paths I",
-      "url": "https://cses.fi/problemset/task/1723/"
+      "url": "https://cses.fi/problemset/task/1723/",
+      "oracle": true
     },
     "cses_hamiltonian_flights": {
       "title": "Hamiltonian Flights",
-      "url": "https://cses.fi/problemset/task/1690/"
+      "url": "https://cses.fi/problemset/task/1690/",
+      "oracle": true
     },
     "cses_knuth_division": {
       "title": "Knuth Division",
@@ -1335,27 +1346,33 @@
     },
     "cses_minimizing_coins": {
       "title": "Minimizing Coins",
-      "url": "https://cses.fi/problemset/task/1634/"
+      "url": "https://cses.fi/problemset/task/1634/",
+      "oracle": true
     },
     "cses_monster_game_ii": {
       "title": "Monster Game II",
-      "url": "https://cses.fi/problemset/task/2085/"
+      "url": "https://cses.fi/problemset/task/2085/",
+      "oracle": true
     },
     "cses_orthogonal_intersections": {
       "title": "Intersection Points",
-      "url": "https://cses.fi/problemset/task/1740/"
+      "url": "https://cses.fi/problemset/task/1740/",
+      "oracle": true
     },
     "cses_point_in_polygon": {
       "title": "Point in Polygon",
-      "url": "https://cses.fi/problemset/task/2192/"
+      "url": "https://cses.fi/problemset/task/2192/",
+      "oracle": true
     },
     "cses_polygon_area": {
       "title": "Polygon Area",
-      "url": "https://cses.fi/problemset/task/2191/"
+      "url": "https://cses.fi/problemset/task/2191/",
+      "oracle": true
     },
     "cses_segment_intersection": {
       "title": "Line Segment Intersection",
-      "url": "https://cses.fi/problemset/task/2190/"
+      "url": "https://cses.fi/problemset/task/2190/",
+      "oracle": true
     },
     "cses_subarray_squares": {
       "title": "Subarray Squares",
@@ -1364,11 +1381,13 @@
     },
     "cses_tree_distances_ii": {
       "title": "Tree Distances II",
-      "url": "https://cses.fi/problemset/task/1133/"
+      "url": "https://cses.fi/problemset/task/1133/",
+      "oracle": true
     },
     "cut_and_paste": {
       "title": "CSES Cut and Paste",
-      "url": "https://cses.fi/problemset/task/2072/"
+      "url": "https://cses.fi/problemset/task/2072/",
+      "oracle": true
     },
     "distinct_routes": {
       "title": "CSES Distinct Routes",
@@ -1381,11 +1400,13 @@
     },
     "download_speed": {
       "title": "CSES Download Speed",
-      "url": "https://cses.fi/problemset/task/1694/"
+      "url": "https://cses.fi/problemset/task/1694/",
+      "oracle": true
     },
     "dynamic_lca": {
       "title": "SPOJ DYNALCA Dynamic LCA",
-      "url": "https://www.spoj.com/problems/DYNALCA/"
+      "url": "https://www.spoj.com/problems/DYNALCA/",
+      "oracle": true
     },
     "dynamic_sequence_range_affine_range_sum": {
       "title": "Dynamic Sequence Range Affine Range Sum",
@@ -1405,11 +1426,13 @@
     },
     "fft_polynomial_product": {
       "title": "AtCoder ATC001 C",
-      "url": "https://atcoder.jp/contests/atc001/tasks/fft_c"
+      "url": "https://atcoder.jp/contests/atc001/tasks/fft_c",
+      "oracle": true
     },
     "fixed_length_paths": {
       "title": "CSES Fixed-Length Paths I",
-      "url": "https://cses.fi/problemset/task/2080/"
+      "url": "https://cses.fi/problemset/task/2080/",
+      "oracle": true
     },
     "general_matching": {
       "title": "Matching on General Graph",
@@ -1417,15 +1440,18 @@
     },
     "gomory_hu_min_cut": {
       "title": "Luogu P4897 Gomory-Hu Tree",
-      "url": "https://www.luogu.com.cn/problem/P4897"
+      "url": "https://www.luogu.com.cn/problem/P4897",
+      "oracle": true
     },
     "heavy_snowfall": {
       "title": "IPSC 2016 Heavy Snowfall",
-      "url": "https://ipsc.ksp.sk/2016/real/problems/h.html"
+      "url": "https://ipsc.ksp.sk/2016/real/problems/h.html",
+      "oracle": true
     },
     "investigation": {
       "title": "CSES Investigation",
-      "url": "https://cses.fi/problemset/task/1202/"
+      "url": "https://cses.fi/problemset/task/1202/",
+      "oracle": true
     },
     "lca": {
       "title": "Lowest Common Ancestor",
@@ -1437,7 +1463,8 @@
     },
     "longest_common_subsequence": {
       "title": "AOJ Longest Common Subsequence",
-      "url": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_10_C"
+      "url": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_10_C",
+      "contest_data": true
     },
     "longest_increasing_subsequence": {
       "title": "Longest Increasing Subsequence",
@@ -1487,7 +1514,8 @@
     },
     "polynomial_queries": {
       "title": "CSES Polynomial Queries",
-      "url": "https://cses.fi/problemset/task/1736/"
+      "url": "https://cses.fi/problemset/task/1736/",
+      "oracle": true
     },
     "pow_of_matrix": {
       "title": "Pow of Matrix",
@@ -1495,7 +1523,9 @@
     },
     "range_add_range_sum": {
       "title": "AOJ Range Add Query",
-      "url": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_G"
+      "url": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_G",
+      "contest_data": true,
+      "oracle": true
     },
     "range_affine_range_sum": {
       "title": "Range Affine Range Sum",
@@ -1515,11 +1545,13 @@
     },
     "road_reparation": {
       "title": "CSES Road Reparation",
-      "url": "https://cses.fi/problemset/task/1675/"
+      "url": "https://cses.fi/problemset/task/1675/",
+      "oracle": true
     },
     "robotic_sort": {
       "title": "SPOJ CERC07S Robotic Sort",
-      "url": "https://www.spoj.com/problems/CERC07S/"
+      "url": "https://www.spoj.com/problems/CERC07S/",
+      "oracle": true
     },
     "scc": {
       "title": "Strongly Connected Components",
@@ -1535,7 +1567,8 @@
     },
     "shortest_path_negative_edges": {
       "title": "AOJ Single Source Shortest Path (Negative Edges)",
-      "url": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_1_B"
+      "url": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_1_B",
+      "contest_data": true
     },
     "static_convex_hull": {
       "title": "Static Convex Hull",
@@ -1555,7 +1588,8 @@
     },
     "string_matching": {
       "title": "CSES String Matching",
-      "url": "https://cses.fi/problemset/task/1753/"
+      "url": "https://cses.fi/problemset/task/1753/",
+      "oracle": true
     },
     "suffixarray": {
       "title": "Suffix Array",
@@ -1563,7 +1597,8 @@
     },
     "tree_path_affine_sum": {
       "title": "Luogu P1501 Tree II",
-      "url": "https://www.luogu.com.cn/problem/P1501"
+      "url": "https://www.luogu.com.cn/problem/P1501",
+      "oracle": true
     },
     "two_edge_connected_components": {
       "title": "Two-Edge-Connected Components",
@@ -1591,11 +1626,13 @@
     },
     "atcoder_segment_tree": {
       "title": "AtCoder Segment Tree",
-      "url": "https://atcoder.jp/contests/practice2/tasks/practice2_j"
+      "url": "https://atcoder.jp/contests/practice2/tasks/practice2_j",
+      "oracle": true
     },
     "cses_counting_patterns": {
       "title": "CSES Counting Patterns",
-      "url": "https://cses.fi/problemset/task/2103/"
+      "url": "https://cses.fi/problemset/task/2103/",
+      "oracle": true
     },
     "bitwise_and_convolution": {
       "title": "Bitwise AND Convolution",
@@ -1627,7 +1664,8 @@
     },
     "timus_palindromes": {
       "title": "Timus 1960 Palindromes and Super Abilities",
-      "url": "https://acm.timus.ru/problem.aspx?num=1960&space=1"
+      "url": "https://acm.timus.ru/problem.aspx?num=1960&space=1",
+      "oracle": true
     },
     "minimum_spanning_tree": {
       "title": "Minimum Spanning Tree",
@@ -1810,15 +1848,18 @@
     },
     "cses_list_removals": {
       "title": "List Removals",
-      "url": "https://cses.fi/problemset/task/1749/"
+      "url": "https://cses.fi/problemset/task/1749/",
+      "oracle": true
     },
     "cses_static_range_minimum": {
       "title": "Static Range Minimum Queries",
-      "url": "https://cses.fi/problemset/task/1647/"
+      "url": "https://cses.fi/problemset/task/1647/",
+      "oracle": true
     },
     "cses_minimal_rotation": {
       "title": "Minimal Rotation",
-      "url": "https://cses.fi/problemset/task/1110/"
+      "url": "https://cses.fi/problemset/task/1110/",
+      "oracle": true
     },
     "deque_operate_all_composite": {
       "title": "Deque Operate All Composite",
