@@ -1130,6 +1130,26 @@
       "submissions": [
         "aoj_most_distant_point"
       ]
+    },
+    "geometry/minkowski_sum.hpp": {
+      "tests": {
+        "minkowski_and_polygon_distance.cpp": [
+          "test_minkowski_sum"
+        ]
+      },
+      "submissions": [
+        "codeforces_mogohu_rea"
+      ]
+    },
+    "geometry/convex_polygon_distance.hpp": {
+      "tests": {
+        "minkowski_and_polygon_distance.cpp": [
+          "test_convex_polygon_distance"
+        ]
+      },
+      "submissions": [
+        "aoj_segment_distance"
+      ]
     }
   },
   "submissions": {
@@ -1686,6 +1706,16 @@
     "aoj_most_distant_point": {
       "title": "The Most Distant Point from the Sea",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/1283",
+      "contest_data": true
+    },
+    "codeforces_mogohu_rea": {
+      "title": "Mogohu-Rea Idol",
+      "url": "https://codeforces.com/problemset/problem/87/E",
+      "contest_data": true
+    },
+    "aoj_segment_distance": {
+      "title": "Distance between Segments",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_2_D",
       "contest_data": true
     }
   }

@@ -63,6 +63,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Convex polygon clipping](reference/geometry/convex_polygon_clipping.md) | O(n) directed half-plane cut. Repeat for a convex window. |
 | Geometry | [Polygon union area](reference/geometry/polygon_union_area.md) | O(E² log E) union of simple CCW integer polygons. |
 | Geometry | [Half-plane intersection](reference/geometry/half_plane_intersection.md) | O(n log n) intersection of left half-planes inside a box. |
+| Geometry | [Minkowski sum](reference/geometry/minkowski_sum.md) | O(n+m) exact sum of strictly convex CCW integer hulls. |
+| Geometry | [Convex polygon distance](reference/geometry/convex_polygon_distance.md) | O(n+m) minimum Euclidean distance. Zero for contact or overlap. |
 | Geometry | [Convex polygon point queries](reference/geometry/convex_polygon_queries.md) | O(log n) exact outside, boundary, or inside queries |
 | Geometry | [Minimum enclosing circle](reference/geometry/minimum_enclosing_circle.md) | Expected O(n), exact integer boundary tests |
 | Geometry | [Line–hull intersection](reference/geometry/line_hull_intersection.md) | O(log n) exact intersection type and edge indices after O(n) preprocessing |
