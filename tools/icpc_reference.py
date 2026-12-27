@@ -17,11 +17,11 @@ MARGIN = 18
 GUTTER = 4
 LINE_HEIGHT = 8.7
 BLANK_HEIGHT = 0.7
-BLOCK_GAP = 3
+BLOCK_GAP = 2
 CODE_SIZE = 7.6
-CODE_GUTTER = 12
+CODE_GUTTER = 11
 CONTINUATION_HEIGHT = 11
-INDEX_LINE_HEIGHT = 10.5
+INDEX_LINE_HEIGHT = 10
 PROFILE = ROOT / "docs/icpc-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
 GUARD = re.compile(r"#ifndef (CP_[A-Z0-9_]+)")
@@ -307,7 +307,7 @@ def render(output, paper, entries):
                 needs = ", ".join(titles[path] for path in entry.dependencies)
                 note = f"{note.rstrip('.')}. Requires {needs}."
             notes = wrap(note, column_width, "Helvetica", 7.5)
-            article = Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 3)
+            article = Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 2)
             rows = [code_rows(line, code_width, tight) for line in entry.lines]
             if any(row_height(parts) > capacity - max(article.height, CONTINUATION_HEIGHT) for parts in rows):
                 raise ValueError(f"{entry.path}: a source line cannot fit in one column")
@@ -341,7 +341,7 @@ def render(output, paper, entries):
     if 1 + len(pages) > MAX_PAGES:
         compact_layouts = {count: prepare(entries, count, tight=True) for count in (3, 4)}
         protected = matching | {"geometry/convex_hull_3d.hpp"}
-        for preferred in (protected | {"geometry/delaunay.hpp"}, protected):
+        for preferred in (protected | {"geometry/delaunay.hpp"}, protected, matching):
             compact = mixed_pages(compact_layouts, capacity, preferred)
             if compact:
                 pages = compact
@@ -396,7 +396,7 @@ def render(output, paper, entries):
         if paragraph != "MIT License":
             license_rows.extend(wrap(paragraph, front_width, "Helvetica", 6.6) + [""])
     bottom_top = MARGIN + 15 + max((len(includes) + 1) // 2 * 8, len(license_rows) * 8)
-    index_top = height - (121 if any(entry.judges for entry in entries) else 108)
+    index_top = height - (118 if any(entry.judges for entry in entries) else 108)
 
     def index_height(group):
         return INDEX_LINE_HEIGHT * len(group) + 14 * len({entry.topic for entry in group})
@@ -479,7 +479,7 @@ def render(output, paper, entries):
                     if i == entry.first_line + block.start or i % 10 == 0:
                         pdf.setFont("Courier", 6)
                         pdf.setFillColor(muted)
-                        pdf.drawRightString(x + 11, y, str(i))
+                        pdf.drawRightString(x + CODE_GUTTER - 0.5, y, str(i))
                     for part, line in enumerate(rows):
                         if part:
                             label(x + 5, y, ">", "Courier", 6, muted)
