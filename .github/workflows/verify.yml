@@ -166,7 +166,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Verify exact booklet code on published ICPC and AOJ judge data
+      - name: Verify exact booklet code on published contest judge data
         run: python3 tests/verify_contest_data.py "$RUNNER_TEMP/contest-data"
 
   benchmarks:

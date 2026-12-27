@@ -88,7 +88,6 @@
       ],
       "note": "Dijkstra for nonnegative weights. Distances fit uint64. Unreachable entries are empty."
     },
-    "zero_one_bfs",
     "minimum_spanning_forest",
     {
       "header": "directed_arborescence",
@@ -134,7 +133,6 @@
       ],
       "note": "O(V+E) directed or undirected trail with original edge IDs. Edge count fits int."
     },
-    "bellman_ford",
     "offline_dynamic_connectivity",
     {
       "header": "dominator_tree",
@@ -247,7 +245,16 @@
       ],
       "note": "O(n log n) sweep for area only. Ordered bounds and final area fit int64."
     },
-    "orthogonal_intersections"
+    "orthogonal_intersections",
+    {
+      "header": "delaunay",
+      "source": "maintained",
+      "judges": [
+        "euclidean_mst"
+      ],
+      "note": "O(n log n) exact Delaunay triangles and edges. Keeps first duplicate index."
+    },
+    "convex_hull_3d"
   ],
   "mathematics": [
     "prime_binomial",
@@ -314,7 +321,6 @@
   "dynamic-programming": [
     "longest_increasing_subsequence",
     "edit_distance",
-    "knapsack",
     "longest_common_subsequence",
     "divide_conquer_dp",
     "min_plus_convolution",
