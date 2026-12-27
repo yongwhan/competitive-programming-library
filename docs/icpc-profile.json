@@ -19,7 +19,8 @@
       "judges": [
         "point_add_range_sum"
       ],
-      "note": "Point addition and range sums in O(log n). Sums fit int64."
+      "note": "Point add and range sum in O(log n). Size fits int; sums fit int64.",
+      "typing_first": true
     },
     {
       "header": "segment_tree",
@@ -45,8 +46,11 @@
     },
     {
       "header": "sparse_table",
-      "judges": [],
-      "note": "Idempotent associative fold. O(n log n) build and space, O(1) nonempty query."
+      "judges": [
+        "staticrmq"
+      ],
+      "note": "Static minimum in O(1), O(n log n) build. Nonempty range; int is 32-bit.",
+      "typing_first": true
     },
     {
       "header": "disjoint_sparse_table",
@@ -168,10 +172,11 @@
     {
       "header": "lowest_common_ancestor",
       "judges": [
-        "lca",
-        "jump_on_tree"
+        "lca"
       ],
-      "note": "Fixed tree. O(n log n) build; O(log n) LCA, distance, and path jumps."
+      "note": "O(1) LCA after O(n log n) build. Iterative DFS. One tree; IDs fit int.",
+      "typing_first": true,
+      "title": "Lowest common ancestor"
     },
     {
       "header": "heavy_light",
@@ -230,11 +235,10 @@
     "furthest_pair",
     {
       "header": "minimum_enclosing_circle",
-      "source": "maintained",
-      "judges": [
-        "minimum_enclosing_circle"
-      ],
-      "note": "Expected O(n); exact integer inside/on/outside, approximate center and radius."
+      "judges": [],
+      "note": "Approximate center/radius in expected O(n). Integer coordinates in [-1e9, 1e9].",
+      "test": "minimum_enclosing_circle",
+      "typing_first": true
     },
     "circle_intersection",
     "line_circle_intersection",

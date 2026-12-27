@@ -39,6 +39,9 @@ class Entry:
     dependencies: list
     system_headers: list
     judges: tuple = ()
+    source: str = "maintained"
+    test: str = ""
+    typing_first: bool = False
 
     @property
     def stem(self):
@@ -60,7 +63,7 @@ class Block:
     lines: list
 
 
-def read_header(path, topic, title, complexity, judges=(), source="maintained"):
+def read_header(path, topic, title, complexity, judges=(), source="maintained", test="", typing_first=False):
     """Accept the maintained guard/include pattern and otherwise fail closed."""
     directory = ROOT / "print" if source == "print" else INCLUDE
     raw = (directory / path).read_text(encoding="utf-8").splitlines()
@@ -97,7 +100,7 @@ def read_header(path, topic, title, complexity, judges=(), source="maintained"):
     # Keep indentation intact for any multiline literal or escaped physical line.
     if not any('R"' in line or line.endswith("\\") for line in body):
         body = [re.sub(r"^ +", lambda spaces: " " * (len(spaces[0]) // 2), line) for line in body]
-    return Entry(topic, path, title, complexity, start + 1, body, dependencies, system, judges)
+    return Entry(topic, path, title, complexity, start + 1, body, dependencies, system, judges, source, test, typing_first)
 
 
 def read_profile(path):
@@ -115,13 +118,18 @@ def read_profile(path):
             raise ValueError(f"invalid profile topic: {topic}")
         for item in stems:
             if isinstance(item, str):
-                stem, judges, note, source = item, (), "", "maintained"
-            elif isinstance(item, dict) and set(item) - {"source"} == {"header", "judges", "note"}:
+                stem, judges, note, source, test, typing_first, label = item, (), "", "maintained", "", False, ""
+            elif isinstance(item, dict) and set(item) - {"source", "test", "typing_first", "title"} == {"header", "judges", "note"}:
                 stem, judges, note = item["header"], item["judges"], item["note"]
                 source = item.get("source", "print")
+                test = item.get("test", "")
+                typing_first = item.get("typing_first", False)
+                label = item.get("title", "")
                 if (source not in ("print", "maintained")
                         or not isinstance(stem, str) or not isinstance(note, str)
                         or not isinstance(judges, list)
+                        or not isinstance(typing_first, bool) or not isinstance(label, str)
+                        or not isinstance(test, str) or (test and not re.fullmatch(r"[a-z][a-z0-9_]*", test))
                         or any(not isinstance(name, str) or not name for name in judges)):
                     raise ValueError(f"{topic}: invalid compact implementation metadata")
                 judges = tuple(judges)
@@ -131,9 +139,11 @@ def read_profile(path):
             if key not in metadata or key in seen:
                 raise ValueError(f"unknown or duplicate reference: {key}")
             title, complexity = metadata[key]
+            if label:
+                title = label
             if note:
                 complexity = note
-            entries.append(read_header(key + ".hpp", TOPICS[topic], title, complexity, judges, source))
+            entries.append(read_header(key + ".hpp", TOPICS[topic], title, complexity, judges, source, test, typing_first))
             seen.add(key)
     if not entries:
         raise ValueError("profile is empty")
@@ -165,7 +175,9 @@ def render_source(entries):
         active.add(entry.path)
         for dependency in entry.dependencies:
             append(by_path[dependency])
-        output.extend(["", f"// {entry.path}", *entry.lines])
+        output.extend(["", f"// {entry.path}"])
+        output.extend(f"// Requires: {name}" for name in entry.dependencies)
+        output.extend(entry.lines)
         active.remove(entry.path)
         emitted.add(entry.path)
 
@@ -316,9 +328,11 @@ def render(output, paper, entries):
             frames.append(rows)
         return column_width, articles, frames
 
+    listing_order = sorted(entries, key=lambda entry: not entry.typing_first)
+
     def plan(wide):
         result = []
-        for is_wide, section in groupby(entries, key=wide):
+        for is_wide, section in groupby(listing_order, key=wide):
             count = 2 if is_wide else 3
             column_width, articles, frames = prepare(section, count)
             columns, _ = packed_columns(articles, frames, capacity)
@@ -340,9 +354,11 @@ def render(output, paper, entries):
         if 1 + len(pages) <= MAX_PAGES:
             break
     if 1 + len(pages) > MAX_PAGES:
-        compact_layouts = {count: prepare(entries, count, tight=True) for count in (3, 4)}
+        compact_layouts = {count: prepare(listing_order, count, tight=True) for count in (3, 4)}
         protected = matching | {"geometry/convex_hull_3d.hpp"}
-        for preferred in (protected | {"geometry/delaunay.hpp"}, protected, matching):
+        typing = {entry.path for entry in entries if entry.typing_first}
+        for preferred in (protected | {"geometry/delaunay.hpp"} | typing,
+                          protected | typing, matching | typing, matching):
             compact = mixed_pages(compact_layouts, capacity, preferred)
             if compact:
                 pages = compact
@@ -376,10 +392,16 @@ def render(output, paper, entries):
         pdf.drawRightString(width - MARGIN, 10, f"{number} / {total}")
 
     targets = {}
+    typing_pages = set()
     for number, (_, page) in enumerate(pages, start=2):
         for column in page:
             for block in column:
-                targets.setdefault(block.article.entry.path, number)
+                entry = block.article.entry
+                targets.setdefault(entry.path, number)
+                if entry.typing_first:
+                    typing_pages.add(number)
+    if typing_pages and typing_pages != {2}:
+        raise ValueError("typing starters must fit entirely on the first code page")
 
     pdf.bookmarkPage("index")
     pdf.addOutlineEntry("Index", "index")
@@ -449,7 +471,11 @@ def render(output, paper, entries):
     pdf.showPage()
 
     for number, (column_width, page) in enumerate(pages, start=2):
-        page_frame(number, "  /  ".join(dict.fromkeys(b.article.entry.topic for col in page for b in col)))
+        page_entries = [block.article.entry for column in page for block in column]
+        topics = "  /  ".join(dict.fromkeys(entry.topic for entry in page_entries))
+        if any(entry.typing_first for entry in page_entries):
+            topics = f"Typing starters  /  {topics}"
+        page_frame(number, topics)
         pdf.setStrokeColor(rule)
         for i in range(1, len(page)):
             rule_x = MARGIN + i * (column_width + GUTTER) - GUTTER / 2

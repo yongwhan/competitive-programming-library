@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Compare printed lookup coverage and transcription size on fixed contest tasks."""
+"""Compare lookup, page footprint and typed code on fixed contest tasks."""
 
 import argparse
 from pathlib import Path
@@ -11,15 +11,25 @@ from time import perf_counter
 
 
 TASKS = (
-    ("0–1 BFS", "graphs/zero_one_bfs.hpp", None, None),
-    ("0/1 knapsack and minimum coins", "dynamic-programming/knapsack.hpp", None, None),
-    ("Sparse table", "data-structures/sparse_table.hpp", "RMQ.h", "data-structures/RMQ.h"),
-    ("Fenwick tree", "data-structures/fenwick_tree.hpp", "FenwickTree.h", "data-structures/FenwickTree.h"),
-    ("Binary-lifting LCA", "trees/lowest_common_ancestor.hpp", "LCA.h", "graph/LCA.h"),
-    ("Minimum enclosing circle", "geometry/minimum_enclosing_circle.hpp", "MinimumEnclosingCircle.h",
+    ("0–1 BFS", ("0–1 BFS",), "graphs/zero_one_bfs.hpp", ""),
+    ("0/1 knapsack and minimum coins", ("0/1 knapsack and minimum coins",), "dynamic-programming/knapsack.hpp", ""),
+    ("Sparse table", ("Sparse table",), "data-structures/sparse_table.hpp", "data-structures/RMQ.h"),
+    ("Fenwick tree", ("Fenwick tree",), "data-structures/fenwick_tree.hpp", "data-structures/FenwickTree.h"),
+    ("Lowest common ancestor", ("Lowest common ancestor", "Binary-lifting LCA"),
+     "trees/lowest_common_ancestor.hpp", "graph/LCA.h"),
+    ("Minimum enclosing circle", ("Minimum enclosing circle",), "geometry/minimum_enclosing_circle.hpp",
      "geometry/MinimumEnclosingCircle.h"),
-    ("Delaunay triangulation", "geometry/delaunay.hpp", "FastDelaunay.h", "geometry/FastDelaunay.h"),
+    ("Delaunay triangulation", ("Delaunay triangulation",), "geometry/delaunay.hpp", "geometry/FastDelaunay.h"),
 )
+# v1.40.0 listings did not yet record their dependencies as source comments.
+V140_DEPENDENCIES = {
+    "trees/lowest_common_ancestor.hpp": ("graphs/unweighted_graph.hpp",),
+    "geometry/minimum_enclosing_circle.hpp": ("geometry/convex_hull.hpp",),
+    "geometry/delaunay.hpp": ("geometry/convex_hull.hpp",),
+}
+LISTING = re.compile(r"^// ([\w-]+/[\w-]+\.hpp)$", re.MULTILINE)
+REQUIRES = re.compile(r"^// Requires: ([\w-]+/[\w-]+\.hpp)$", re.MULTILINE)
+LOCAL_INCLUDE = re.compile(r'^\s*#include "([^"]+)"', re.MULTILINE)
 
 
 def extract(pdf):
@@ -27,18 +37,9 @@ def extract(pdf):
     return raw.rstrip("\f").split("\f")
 
 
-def lookup(pages, label, index_only):
-    if label is None:
-        return False
-    pattern = re.compile(r"(?<![\w/\"-])" + re.escape(label) + r"(?![\w\"])", re.IGNORECASE)
-    search = pages[:1] if index_only else pages[1:]
-    return any(pattern.search(page) for page in search)
-
-
-def listing(source, header):
-    match = re.search(r"^// " + re.escape(header) + r"\n(.*?)(?=^// [\w-]+/[\w-]+\.hpp$|"
-                      r"^}  // namespace cp|\Z)", source, re.MULTILINE | re.DOTALL)
-    return match[1] if match else ""
+def matched(text, labels):
+    return any(re.search(r"(?<![\w/\"-])" + re.escape(label) + r"(?![\w\"])", text, re.IGNORECASE)
+               for label in labels)
 
 
 def chars(text):
@@ -47,43 +48,105 @@ def chars(text):
     return len(re.sub(r"\s+", "", code))
 
 
-def probe(pdf, source, kactl, rate):
+def exported_entries(path):
+    text = path.read_text(encoding="utf-8")
+    entries = LISTING.split(text)[1:]
+    return {name: re.sub(r"}\s*// namespace cp\s*\Z", "", code)
+            for name, code in zip(entries[::2], entries[1::2])}
+
+
+def dependencies(roots, read):
+    parts = {}
+
+    def add(name):
+        if name in parts:
+            return
+        code, children = read(name)
+        parts[name] = chars(code)
+        for child in children:
+            add(child)
+
+    for name in roots:
+        add(name)
+    return parts
+
+
+def probe(pdf, source, kactl, rate, legacy=False):
+    labels = [(Path(task[3]).name,) if task[3] else () for task in TASKS] if kactl else [task[1] for task in TASKS]
     samples = []
     for _ in range(5):
         start = perf_counter()
         pages = extract(pdf)
-        hits = [lookup(pages, row[2] if kactl else row[0], not kactl) for row in TASKS]
+        found = {}
+        for (title, _, header, peer), names in zip(TASKS, labels):
+            if kactl or matched(pages[0], names):
+                for page, body in enumerate(pages[1:], 2):
+                    if matched(body, names):
+                        found[title] = (peer if kactl else header, page)
+                        break
         samples.append((perf_counter() - start) * 1000)
-    print(f"{pdf.name}: {len(pages)} PDF pages, {sum(hits)}/{len(TASKS)} tasks found, "
+
+    if kactl:
+        content = (source / "content").resolve()
+
+        def read(name):
+            path = content / name
+            code = path.read_text(encoding="utf-8")
+            paths = ((path.parent / child).resolve() for child in LOCAL_INCLUDE.findall(code))
+            return code, [child.relative_to(content).as_posix() for child in paths]
+    else:
+        entries = exported_entries(source)
+
+        def read(name):
+            code = entries[name]
+            children = REQUIRES.findall(code)
+            return code, children or (V140_DEPENDENCIES.get(name, ()) if legacy else ())
+
+    print(f"{pdf.name}: {len(pages)} PDF pages, {len(found)}/{len(TASKS)} tasks found, "
           f"median automated lookup {median(samples):.1f} ms")
-    contents = "" if kactl else source.read_text(encoding="utf-8")
-    for (title, header, _, relative), hit in zip(TASKS, hits):
-        if not hit:
-            print(f"  {title}: absent from selected index or listing")
-            continue
-        if kactl:
-            path = source / "content" / relative
-            code = path.read_text(encoding="utf-8") if path.is_file() else ""
+    for title, *_ in TASKS:
+        if title in found:
+            name, page = found[title]
+            body = chars(read(name)[0])
+            total = sum(dependencies([name], read).values())
+            print(f"  {title}: page {page}, {body} code characters, "
+                  f"{total} with dependencies ({total / rate:.1f} s)")
         else:
-            code = listing(contents, header)
-        typed = chars(code)
-        estimate = f"{typed} code characters, {typed / rate:.1f} s at {rate:g} chars/s" if typed else "no size estimate"
-        print(f"  {title}: {estimate}")
+            print(f"  {title}: absent from selected booklet")
+    return pdf.name, found, read
+
+
+def compare(editions, rate):
+    common = set.intersection(*(set(found) for _, found, _ in editions))
+    if not common:
+        return
+    print(f"Common workload: {', '.join(task[0] for task in TASKS if task[0] in common)}")
+    for label, found, read in editions:
+        names = [found[title][0] for title in sorted(common)]
+        starts = {found[title][1] for title in common}
+        body = sum(chars(read(name)[0]) for name in names)
+        total = sum(dependencies(names, read).values())
+        print(f"  {label}: {body} body characters, {total} with shared dependencies counted once, "
+              f"{len(starts)} distinct start pages, {total / rate:.1f} s estimated at {rate:g} chars/s")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--before", nargs=2, type=Path, required=True, metavar=("PDF", "SOURCE"))
     parser.add_argument("--after", nargs=2, type=Path, required=True, metavar=("PDF", "SOURCE"))
+    parser.add_argument("--before-v140", action="store_true", help="use the published v1.40.0 dependency map")
     parser.add_argument("--kactl", type=Path, help="optional local KACTL checkout")
     parser.add_argument("--chars-per-second", type=float, default=5.0)
     args = parser.parse_args()
     if not 0 < args.chars_per_second < float("inf"):
         parser.error("--chars-per-second must be positive and finite")
-    probe(*args.before, False, args.chars_per_second)
-    probe(*args.after, False, args.chars_per_second)
+    editions = [
+        probe(*args.before, False, args.chars_per_second, legacy=args.before_v140),
+        probe(*args.after, False, args.chars_per_second),
+    ]
     if args.kactl:
-        probe(args.kactl / "kactl.pdf", args.kactl, True, args.chars_per_second)
+        editions.append(probe(args.kactl / "kactl.pdf", args.kactl, True, args.chars_per_second))
+    compare(editions, args.chars_per_second)
 
 
 if __name__ == "__main__":

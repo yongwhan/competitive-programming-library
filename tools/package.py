@@ -19,6 +19,8 @@ def main():
     paths = [
         *headers,
         *sorted((ROOT / "print").rglob("*.hpp")),
+        *sorted((ROOT / "print/adapters").glob("*.cpp")),
+        *sorted((ROOT / "tests/print").glob("*.cpp")),
         *sorted((ROOT / "docs/reference").rglob("*.md")),
         *sorted((ROOT / "docs/practice-tracks").glob("*.md")),
         *sorted((ROOT / "benchmarks").glob("*.cpp")),
