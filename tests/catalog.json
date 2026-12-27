@@ -969,6 +969,26 @@
       "submissions": [
         "minimum_enclosing_circle"
       ]
+    },
+    "geometry/line_hull_intersection.hpp": {
+      "tests": {
+        "geometry_intersections.cpp": [
+          "test_line_hull_intersections"
+        ]
+      },
+      "submissions": [
+        "aoj_line_hull_intersection"
+      ]
+    },
+    "geometry/circle_intersection.hpp": {
+      "tests": {
+        "geometry_intersections.cpp": [
+          "test_circle_intersections"
+        ]
+      },
+      "submissions": [
+        "aoj_circle_intersection"
+      ]
     }
   },
   "submissions": {
@@ -1442,6 +1462,16 @@
     "minimum_enclosing_circle": {
       "title": "Minimum Enclosing Circle",
       "upstream": "geo/minimum_enclosing_circle"
+    },
+    "aoj_line_hull_intersection": {
+      "title": "Convex Polygon Cut",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_4_C",
+      "contest_data": true
+    },
+    "aoj_circle_intersection": {
+      "title": "Cross Points of Circles",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_E",
+      "contest_data": true
     }
   }
 }
