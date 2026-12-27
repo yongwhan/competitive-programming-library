@@ -11,6 +11,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Static kth smallest, frequency, or count below a value | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | Selection counts duplicates and uses a zero-based rank. |
 | Point add and range sum | [Fenwick tree](reference/data-structures/fenwick_tree.md) | Convert inclusive input ranges to half-open ranges. |
 | Point replacement and ordered associative range fold | [Segment tree](reference/data-structures/segment_tree.md) | Supply the identity and preserve operand order. |
+| First failure of a monotone predicate on a growing range | [Segment tree](reference/data-structures/segment_tree.md) or [lazy segment tree](reference/data-structures/lazy_segment_tree.md) | The predicate must accept the identity and stay false after extending a failing range. |
 | Range add and range sum | [Range add and sum](reference/data-structures/range_add_sum.md) | Choose a numeric type that can hold the full range sum. |
 | Range affine or other composable updates | [Lazy segment tree](reference/data-structures/lazy_segment_tree.md) | Confirm the order of tag composition using two noncommuting updates. |
 | Sequence insertion, deletion, or reversal with aggregates | [Implicit treap](reference/data-structures/implicit_treap.md) | Indices refer to the current sequence order. |
@@ -38,6 +39,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | All occurrences of a single pattern | [KMP](reference/strings/pattern_matching.md) | Check how the API reports overlapping and empty patterns. |
 | Length of the match between a suffix and the whole string | [Z-function](reference/strings/pattern_matching.md) | Confirm the first entry convention before using it in a formula. |
 | Occurrence counts for many lowercase patterns | [Aho–Corasick](reference/strings/aho_corasick.md) | Check the character alphabet. |
+| Query many patterns against one indexed text | [Suffix automaton](reference/strings/suffix_automaton.md) | Counts overlaps. Check the lowercase alphabet and per-state memory. |
 | Longest palindrome around each center | [Palindrome radii](reference/strings/palindrome_radii.md) | Odd centers sit on bytes. Even centers sit immediately before bytes. |
 | Sorted suffixes or number of distinct substrings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | For distinct substrings, subtract the sum of adjacent LCPs from `n(n+1)/2` using a wide integer. |
 
@@ -54,6 +56,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Minimum insertions, deletions, and substitutions | [Edit distance](reference/dynamic-programming/edit_distance.md) | Time scales with the product of the string lengths. |
 | Maximize value with single-use items or minimize coins of an exact sum | [Knapsack and minimum coins](reference/dynamic-programming/knapsack.md) | Single-use updates go down the capacities. Reusable coin updates go up the sums. |
 | Count routes visiting every vertex exactly once | [Hamiltonian path counts](reference/dynamic-programming/hamiltonian_paths.md) | Time and memory grow exponentially with the number of intermediate vertices. |
+| Weighted pairs grouped by bitwise AND, OR, or XOR | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | Use equal power-of-two lengths and an odd modulus for XOR. |
 
 ## Sweep lines
 

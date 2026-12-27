@@ -98,6 +98,9 @@
         "lazy_and_convolution.cpp": [
           "test_lazy_small",
           "test_lazy_constraint_scale"
+        ],
+        "search_and_transforms.cpp": [
+          "test_segment_boundaries"
         ]
       },
       "submissions": [
@@ -140,10 +143,14 @@
       "tests": {
         "algorithms.cpp": [
           "test_segment_tree"
+        ],
+        "search_and_transforms.cpp": [
+          "test_segment_boundaries"
         ]
       },
       "submissions": [
-        "point_set_range_composite"
+        "point_set_range_composite",
+        "atcoder_segment_tree"
       ]
     },
     "data-structures/sparse_table.hpp": {
@@ -726,6 +733,27 @@
         "atcoder_dp_subtree",
         "cses_tree_distances_ii"
       ]
+    },
+    "strings/suffix_automaton.hpp": {
+      "tests": {
+        "search_and_transforms.cpp": [
+          "test_suffix_automaton"
+        ]
+      },
+      "submissions": [
+        "cses_counting_patterns"
+      ]
+    },
+    "numerical-algorithms/bitwise_convolution.hpp": {
+      "tests": {
+        "search_and_transforms.cpp": [
+          "test_bitwise_convolution"
+        ]
+      },
+      "submissions": [
+        "bitwise_and_convolution",
+        "bitwise_xor_convolution"
+      ]
     }
   },
   "submissions": {
@@ -1064,6 +1092,22 @@
     "zalgorithm": {
       "title": "Z Algorithm",
       "upstream": "string/zalgorithm"
+    },
+    "atcoder_segment_tree": {
+      "title": "AtCoder Segment Tree",
+      "url": "https://atcoder.jp/contests/practice2/tasks/practice2_j"
+    },
+    "cses_counting_patterns": {
+      "title": "CSES Counting Patterns",
+      "url": "https://cses.fi/problemset/task/2103/"
+    },
+    "bitwise_and_convolution": {
+      "title": "Bitwise AND Convolution",
+      "upstream": "convolution/bitwise_and_convolution"
+    },
+    "bitwise_xor_convolution": {
+      "title": "Bitwise XOR Convolution",
+      "upstream": "convolution/bitwise_xor_convolution"
     }
   }
 }

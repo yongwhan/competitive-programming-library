@@ -27,12 +27,13 @@ def main():
         *sorted((ROOT / "tests").glob("*.cpp")),
         *sorted((ROOT / "tests").glob("*.py")),
         *(ROOT / path for path in (
-            "LICENSES/MIT.txt", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
+            "CMakeLists.txt", "LICENSES/MIT.txt", "docs/cmake.md", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
             "docs/verification.md", "docs/choose.md", "docs/editor.md", "docs/contest.md",
             "docs/learning-path.md",
             "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
             "tools/verify_judge.sh", "tools/editor_snippets.py", "tools/contest.py",
-            "tests/run.sh", "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
+            "tests/run.sh", "tests/cmake_consumer.sh", "tests/cmake/CMakeLists.txt",
+            "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
         )),
     ]
     members = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in paths}
@@ -47,6 +48,7 @@ def main():
         "Compile with C++17. Use `cp.hpp` or add `-Iinclude` and select topic headers.\n\n"
         "- [Choose an algorithm](docs/choose.md)\n"
         "- [VS Code snippets](docs/editor.md) in `editor/cp.code-snippets`\n"
+        "- [CMake integration](docs/cmake.md) with the `cp::library` target\n"
         "- [Header reference](docs/headers.md)\n"
         "- [Contest CLI](docs/contest.md)\n"
         "- [Learning paths and self-checks](docs/learning-path.md)\n"
