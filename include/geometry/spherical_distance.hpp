@@ -4,9 +4,9 @@
 #include <cmath>
 
 namespace cp {
-inline long double spherical_distance(long double lat1, long double lon1,
-                                      long double lat2, long double lon2,
-                                      long double radius) {
+inline long double spherical_distance(
+    long double lat1, long double lon1,
+    long double lat2, long double lon2, long double radius) {
     const auto delta = lon2 - lon1;
     const auto half_sin = std::sin(delta / 2);
     const auto s1 = std::sin(lat1), c1 = std::cos(lat1);
