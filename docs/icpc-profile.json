@@ -224,6 +224,8 @@
     "polygon",
     "polygon_centroid",
     "convex_polygon_clipping",
+    "polygon_union_area",
+    "half_plane_intersection",
     "convex_polygon_queries",
     "line_hull_intersection",
     "furthest_pair",
@@ -243,7 +245,6 @@
     "circle_tangents",
     "circle_polygon_area",
     "closest_pair",
-    "static_rectangle_sum",
     {
       "header": "rectangle_union",
       "judges": [
@@ -251,7 +252,6 @@
       ],
       "note": "O(n log n) sweep for area only. Ordered bounds and final area fit int64."
     },
-    "orthogonal_intersections",
     {
       "header": "delaunay",
       "source": "maintained",

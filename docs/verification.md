@@ -43,12 +43,14 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/convex_polygon_queries.hpp`](../include/geometry/convex_polygon_queries.hpp) · [Guide](reference/geometry/convex_polygon_queries.md) | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_convex_queries`) | [`aoj_convex_polygon_queries`](#aoj-convex-polygon-queries) |
 | [`geometry/delaunay.hpp`](../include/geometry/delaunay.hpp) · [Guide](reference/geometry/delaunay.md) | [delaunay_and_3d_hull.cpp](../tests/delaunay_and_3d_hull.cpp) (`test_delaunay`) | [`euclidean_mst`](#euclidean-mst) |
 | [`geometry/furthest_pair.hpp`](../include/geometry/furthest_pair.hpp) · [Guide](reference/geometry/furthest_pair.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_furthest_pair`) | [`furthest_pair`](#furthest-pair) |
+| [`geometry/half_plane_intersection.hpp`](../include/geometry/half_plane_intersection.hpp) · [Guide](reference/geometry/half_plane_intersection.md) | [polygon_union_and_half_plane.cpp](../tests/polygon_union_and_half_plane.cpp) (`test_half_plane_intersection`) | [`aoj_most_distant_point`](#aoj-most-distant-point) |
 | [`geometry/line_circle_intersection.hpp`](../include/geometry/line_circle_intersection.hpp) · [Guide](reference/geometry/line_circle_intersection.md) | [circle_line_and_circumcircle.cpp](../tests/circle_line_and_circumcircle.cpp) (`test_line_circle_intersection`) | [`aoj_line_circle_intersection`](#aoj-line-circle-intersection) |
 | [`geometry/line_hull_intersection.hpp`](../include/geometry/line_hull_intersection.hpp) · [Guide](reference/geometry/line_hull_intersection.md) | [geometry_intersections.cpp](../tests/geometry_intersections.cpp) (`test_line_hull_intersections`) | [`aoj_line_hull_intersection`](#aoj-line-hull-intersection) |
 | [`geometry/minimum_enclosing_circle.hpp`](../include/geometry/minimum_enclosing_circle.hpp) · [Guide](reference/geometry/minimum_enclosing_circle.md) | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_enclosing_circle`, `test_circle_against_oracle`) | [`minimum_enclosing_circle`](#minimum-enclosing-circle) |
 | [`geometry/orthogonal_intersections.hpp`](../include/geometry/orthogonal_intersections.hpp) · [Guide](reference/geometry/orthogonal_intersections.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_orthogonal_intersections`) | [`cses_orthogonal_intersections`](#cses-orthogonal-intersections) |
 | [`geometry/polygon.hpp`](../include/geometry/polygon.hpp) · [Guide](reference/geometry/polygon.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_polygon`) | [`cses_point_in_polygon`](#cses-point-in-polygon), [`cses_polygon_area`](#cses-polygon-area) |
 | [`geometry/polygon_centroid.hpp`](../include/geometry/polygon_centroid.hpp) · [Guide](reference/geometry/polygon_centroid.md) | [polygon_centroid_and_clipping.cpp](../tests/polygon_centroid_and_clipping.cpp) (`test_polygon_centroid`) | [`codeforces_polygon_balance`](#codeforces-polygon-balance) |
+| [`geometry/polygon_union_area.hpp`](../include/geometry/polygon_union_area.hpp) · [Guide](reference/geometry/polygon_union_area.md) | [polygon_union_and_half_plane.cpp](../tests/polygon_union_and_half_plane.cpp) (`test_polygon_union_area`) | [`abstract_art`](#abstract-art) |
 | [`geometry/polyhedron_volume.hpp`](../include/geometry/polyhedron_volume.hpp) · [Guide](reference/geometry/polyhedron_volume.md) | [geometry_3d_measurements.cpp](../tests/geometry_3d_measurements.cpp) (`test_polyhedron_volume`) | [`polycut_total_volume`](#polycut-total-volume) |
 | [`geometry/rectangle_union.hpp`](../include/geometry/rectangle_union.hpp) · [Guide](reference/geometry/rectangle_union.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_rectangle_union`) | [`area_of_union_of_rectangles`](#area-of-union-of-rectangles), [`cses_area_of_rectangles`](#cses-area-of-rectangles) |
 | [`geometry/segment_intersection.hpp`](../include/geometry/segment_intersection.hpp) · [Guide](reference/geometry/segment_intersection.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_segment_intersection`) | [`cses_segment_intersection`](#cses-segment-intersection) |
@@ -102,6 +104,10 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 
 ## Submissions
 
+### abstract-art
+
+Published judge data and local fixtures. [Abstract Art](https://open.kattis.com/problems/abstractart) · [Adapter source](../examples/judges/abstract_art.cpp)
+
 ### aho-corasick
 
 Upstream Library Checker and local fixtures. [Aho Corasick](https://judge.yosupo.jp/problem/aho_corasick) · [Adapter source](../examples/library-checker/aho_corasick.cpp)
@@ -141,6 +147,10 @@ Published judge data and local fixtures. [Cross Points of a Circle and a Line](h
 ### aoj-line-hull-intersection
 
 Published judge data and local fixtures. [Convex Polygon Cut](https://onlinejudge.u-aizu.ac.jp/problems/CGL_4_C) · [Adapter source](../examples/judges/aoj_line_hull_intersection.cpp)
+
+### aoj-most-distant-point
+
+Published judge data and local fixtures. [The Most Distant Point from the Sea](https://onlinejudge.u-aizu.ac.jp/problems/1283) · [Adapter source](../examples/judges/aoj_most_distant_point.cpp)
 
 ### aoj-point-circle-tangents
 
