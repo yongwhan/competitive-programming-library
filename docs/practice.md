@@ -151,3 +151,21 @@ To verify your own source for one problem, use the [contest CLI judge command](c
 
 - Derivations and variants for data structures, graphs, and strings. [CP-Algorithms](https://cp-algorithms.com/)
 - Curated explanations, difficulty levels, and practice progression. [USACO Guide](https://usaco.guide/)
+
+## Replay independent adapters and published AOJ cases
+
+For submissions labeled **Semantic oracle**, compile the standalone adapter and run the corresponding small independent model. The suite uses deterministic seeds and compares exact answer tokens or validates a witness, such as any valid prerequisite order. A failure reports the seed, case number, input, and output.
+
+```sh
+python3 tools/catalog.py export /tmp/cp-submissions cses_dynamic_connectivity
+c++ -std=c++17 -O2 /tmp/cp-submissions/cses_dynamic_connectivity.cpp -o /tmp/cp-dynamic
+python3 tests/check_adapter_oracle.py cses_dynamic_connectivity /tmp/cp-dynamic --seed 80881 --cases 48
+```
+
+The command below downloads the checksum-pinned Aizu Online Judge cases for LCS, range add and sum, and shortest paths with negative edges. It runs the same bundled C++17 adapters shipped in the ZIP. Aizu publishes ten complete range-update cases and twelve truncated previews. The independent model also covers 100,000 operations with 64-bit answers.
+
+```sh
+python3 tests/verify_contest_data.py --bundled-only /tmp/cp-aoj-data
+```
+
+[AOJ Longest Common Subsequence](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_10_C) · [AOJ RSQ and RAQ](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_G) · [AOJ Single Source Shortest Path](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_1_B)

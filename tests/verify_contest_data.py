@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Check the exact booklet source against published ICPC, AOJ, and Code Jam judge data."""
+"""Check booklet and bundled adapters against published judge data."""
 
 import argparse
 from decimal import Decimal
@@ -16,7 +16,10 @@ import tempfile
 from urllib.request import urlopen
 from zipfile import ZipFile
 
+# The existing booklet harness adds the repository tools directory to sys.path.
 from check_printed_source import adapter_lines
+from bundle import bundle
+from catalog import load
 from icpc_reference import GEOMETRY_PROFILE, ROOT, read_profile, render_source
 
 
@@ -36,6 +39,20 @@ ABSTRACT_ART = (
     "https://icpc-ecna.ysu.edu/PastResults/2017/abstractart.zip",
     "80ed588b6b50014ec807ef1b7e920930212470bb5f6659fda488e92da2ef1811",
 )
+
+
+BUNDLED_AOJ = {
+    "longest_common_subsequence": (
+        "ALDS1_10_C", 5, "2d6f7900be7b71b84464d3353f0433032eb0902762fb84b4e956f81dbd058c29",
+    ),
+    # AOJ publishes later DSL_2_G records as truncated previews.
+    "range_add_range_sum": (
+        "DSL_2_G", 10, "36a82520103131136428385cc145e1a26b46f4c3ea416219c2cb7345f71fe9d0",
+    ),
+    "shortest_path_negative_edges": (
+        "GRL_1_B", 40, "b2e1dcd926838d9b7d345ceef27f1e6fcb7e92b3903e6a79a5cab2a7474a87f2",
+    ),
+}
 
 
 def archive(cache, spec):
@@ -163,16 +180,23 @@ def polygon_balance_files():
     return files
 
 
-def verify(name, files, expected_count, temporary, tolerance=0, relative=0, label="published contest cases"):
+def verify(name, files, expected_count, temporary, tolerance=0, relative=0,
+           label="published contest cases", *, bundled=False):
     inputs = {path: content for path, content in files.items() if path.suffix == ".in"}
     if len(inputs) != expected_count:
         raise ValueError(f"{name}: expected {expected_count} inputs, found {len(inputs)}")
     driver = temporary / f"{name}.cpp"
-    driver.write_text(adapter_lines(ROOT / "examples/judges" / f"{name}.cpp"), encoding="utf-8")
+    adapter = ROOT / "examples/judges" / f"{name}.cpp"
+    flags = []
+    if bundled:
+        driver.write_text(bundle([], adapter), encoding="utf-8")
+    else:
+        driver.write_text(adapter_lines(adapter), encoding="utf-8")
+        flags = ["-include", str(temporary / "printed.hpp")]
     binary = temporary / name
     subprocess.run([
         os.environ.get("CXX", "c++"), "-std=c++17", "-O2", "-DNDEBUG",
-        "-include", str(temporary / "printed.hpp"), str(driver), "-o", str(binary),
+        *flags, str(driver), "-o", str(binary),
     ], check=True)
     for path, data in sorted(inputs.items()):
         actual = subprocess.run([str(binary)], input=data, capture_output=True,
@@ -198,10 +222,19 @@ def verify(name, files, expected_count, temporary, tolerance=0, relative=0, labe
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path, help="directory for checksum-pinned judge archives")
+    parser.add_argument("--bundled-only", action="store_true", help="run published cases on bundled AOJ adapters")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="cp-contest-judge-") as build:
         temporary = Path(build)
+        if args.bundled_only:
+            submissions = load()["submissions"]
+            for name, (problem, count, digest) in BUNDLED_AOJ.items():
+                if not submissions[name].get("contest_data"):
+                    raise ValueError(f"{name}: missing contest-data evidence in the catalog")
+                verify(name, aoj_files(args.cache, problem, count, digest), count, temporary,
+                       label="official AOJ cases", bundled=True)
+            return
         (temporary / "printed.hpp").write_text(render_source(read_profile(GEOMETRY_PROFILE)), encoding="utf-8")
         verify("omnicircumnavigation", omnicircumnavigation_files(args.cache), 2, temporary)
         verify("road_times", dict(road_files(archive(args.cache, ROAD))), 54, temporary, 1e-6, 1e-6)

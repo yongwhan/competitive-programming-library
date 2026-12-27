@@ -19,6 +19,9 @@ def main():
     assert "Upstream Library Checker and local fixtures" in lookup.stdout
     virtual = run("find", "steiner")
     assert virtual.returncode == 0 and "Semantic oracle and local fixtures" in virtual.stdout
+    range_sum = run("find", "range_add_range_sum")
+    assert range_sum.returncode == 0, range_sum.stderr
+    assert "Semantic oracle, published judge data, and local fixtures" in range_sum.stdout
     assert run("find", "--upstream", "steiner").returncode != 0
     subset = run("find", "--upstream", "partition bitmask")
     assert subset.returncode == 0 and "subset_convolution" in subset.stdout

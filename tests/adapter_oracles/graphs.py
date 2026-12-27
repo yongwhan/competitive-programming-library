@@ -1,0 +1,214 @@
+# SPDX-License-Identifier: MIT
+"""Explicit graph searches and exhaustive cuts, walks, and spanning trees."""
+
+from collections import deque
+from itertools import combinations, permutations, product
+
+from .common import MOD, adjacency, lines, one_based, parents_from
+
+
+def course_schedule(rng, index):
+    count = rng.randint(2, 7)
+    order = rng.sample(range(count), count)
+    edges = [(a, b) for a, b in combinations(order, 2) if rng.randrange(3) == 0]
+    if index % 3 == 0:
+        edges.extend(((order[0], order[1]), (order[1], order[0])))
+    edges = sorted(set(edges))
+    rng.shuffle(edges)
+
+    def respects(sequence):
+        positions = {v: i for i, v in enumerate(sequence)}
+        return all(positions[a] < positions[b] for a, b in edges)
+
+    feasible = any(respects(ordering) for ordering in permutations(range(count)))
+
+    def check(output):
+        tokens = output.split()
+        if tokens == ["IMPOSSIBLE"]:
+            if feasible:
+                raise ValueError("reported IMPOSSIBLE on a feasible course schedule")
+            return
+        actual = [int(token) - 1 for token in tokens]
+        if sorted(actual) != list(range(count)):
+            raise ValueError("course order is not a permutation")
+        if not respects(actual):
+            raise ValueError("course order violates a prerequisite")
+
+    return lines((count, len(edges)), *one_based(edges)), check
+
+
+def components(count, edges):
+    graph = adjacency(count, edges)
+    unseen = set(range(count))
+    total = 0
+    while unseen:
+        unseen.difference_update(parents_from(graph, min(unseen)))
+        total += 1
+    return total
+
+
+def cses_dynamic_connectivity(rng, _):
+    count = rng.randint(2, 12)
+    possible = list(combinations(range(count), 2))
+    initial = rng.sample(possible, rng.randrange(len(possible) + 1))
+    active = set(initial)
+    operations, result = [], [components(count, active)]
+    for _ in range(32):
+        a, b = rng.choice(possible)
+        if (a, b) in active:
+            active.remove((a, b))
+            operation = 2
+        else:
+            active.add((a, b))
+            operation = 1
+        u, v = (a, b) if rng.randrange(2) else (b, a)
+        operations.append((operation, u + 1, v + 1))
+        result.append(components(count, active))
+    return lines((count, len(initial), len(operations)), *one_based(initial), *operations), result
+
+
+def cses_graph_paths_i(rng, index):
+    count = rng.randint(2, 7)
+    length = rng.randint(1, 29)
+    pairs = [(a, b) for a, b in product(range(count), repeat=2) if a != b]
+    edges = rng.sample(pairs, rng.randint(1, len(pairs)))
+    if index == 0:
+        # The two-cycle reaches vertex two after any odd number of steps.
+        return lines((2, 2, 999_999_999), (1, 2), (2, 1)), [1]
+    ways = [1] + [0] * (count - 1)
+    for _ in range(length):
+        following = [0] * count
+        for a, b in edges:
+            following[b] = (following[b] + ways[a]) % MOD
+        ways = following
+    return lines((count, len(edges), length), *one_based(edges)), [ways[-1]]
+
+
+def cses_hamiltonian_flights(rng, index):
+    count = rng.randint(2, 8)
+    possible = [(a, b) for a, b in product(range(count), repeat=2) if a != b]
+    edges = set(rng.sample(possible, rng.randint(1, len(possible))))
+    if index % 3 == 0:
+        edges.update((a, a + 1) for a in range(count - 1))
+    paths = 0
+    for middle in permutations(range(1, count - 1)):
+        order = (0, *middle, count - 1)
+        paths += all((a, b) in edges for a, b in zip(order, order[1:]))
+    return lines((count, len(edges)), *one_based(sorted(edges))), [paths]
+
+
+def cut_capacity(count, edges, source, target, directed):
+    best = sum(weight for _, _, weight in edges)
+    for side in range(1 << count):
+        if not (side >> source & 1) or side >> target & 1:
+            continue
+        cost = 0
+        for a, b, weight in edges:
+            first, second = (side >> a) & 1, (side >> b) & 1
+            if (first > second if directed else first != second):
+                cost += weight
+        best = min(cost, best)
+    return best
+
+
+def download_speed(rng, index):
+    count = rng.randint(2, 8)
+    pairs = [(a, b) for a, b in product(range(count), repeat=2) if a != b]
+    chosen = rng.sample(pairs, rng.randint(1, len(pairs)))
+    if index % 3 == 0:
+        chosen.extend(((0, count - 1), (count - 1, 0)))
+    edges = [(a, b, rng.choice((1, 10**9, rng.randint(1, 1000)))) for a, b in chosen]
+    return lines((count, len(edges)), *one_based(edges)), [cut_capacity(count, edges, 0, count - 1, True)]
+
+
+def gomory_hu_min_cut(rng, index):
+    count = rng.randint(2, 8)
+    pairs = list(combinations(range(count), 2))
+    chosen = {(rng.randrange(v), v) for v in range(1, count)}
+    chosen.update(rng.sample(pairs, rng.randint(0, len(pairs))))
+    edges = [(a, b, rng.randint(0 if index % 2 else 1, 30)) for a, b in sorted(chosen)]
+    queries = pairs + [(b, a) for a, b in pairs]
+    result = [cut_capacity(count, edges, a, b, False) for a, b in queries]
+    return lines((count - 1, len(edges)), *edges, len(queries), *queries), result
+
+
+def investigation(rng, index):
+    count = rng.randint(2, 7)
+    pairs = [(a, b) for a, b in product(range(count), repeat=2) if a != b]
+    chosen = set(rng.sample(pairs, rng.randint(1, len(pairs))))
+    chosen.update((a, a + 1) for a in range(count - 1))
+    if index % 4 == 0:
+        chosen.add((0, count - 1))
+    edges = [(a, b, b - a if index % 4 == 0 and b > a else rng.randint(1, 9))
+             for a, b in sorted(chosen)]
+    arcs = [dict() for _ in range(count)]
+    for a, b, w in edges:
+        arcs[a][b] = w
+
+    def enumerate_paths(a, used, cost):
+        if a == count - 1:
+            yield cost, len(used) - 1
+            return
+        for b, weight in arcs[a].items():
+            if b not in used:
+                yield from enumerate_paths(b, used | {b}, cost + weight)
+
+    paths = list(enumerate_paths(0, {0}, 0))
+    best = min(cost for cost, _ in paths)
+    lengths = [length for cost, length in paths if cost == best]
+    result = [best, len(lengths) % MOD, min(lengths), max(lengths)]
+    return lines((count, len(edges)), *one_based(edges)), result
+
+
+def road_reparation(rng, index):
+    count = rng.randint(2, 7)
+    pairs = list(combinations(range(count), 2))
+    extra = rng.sample(pairs, rng.randint(1, min(len(pairs), 7)))
+    chosen = set(extra)
+    if index % 3:
+        chosen.update((rng.randrange(v), v) for v in range(1, count))
+    edges = [(a, b, rng.choice((1, 10**9, rng.randint(1, 32)))) for a, b in sorted(chosen)]
+    rng.shuffle(edges)
+    costs = [sum(w for _, _, w in group) for group in combinations(edges, count - 1)
+             if components(count, [(a, b) for a, b, _ in group]) == 1]
+    return lines((count, len(edges)), *one_based(edges)), [min(costs) if costs else "IMPOSSIBLE"]
+
+
+def atcoder_wizard_in_maze(rng, index):
+    height, width = rng.randint(2, 8), rng.randint(2, 8)
+    density = (0.08, 0.4, 0.8)[index % 3]
+    cells = list(product(range(height), range(width)))
+    start, goal = rng.sample(cells, 2)
+    open_cells = {p for p in cells if rng.random() > density} | {start, goal}
+    grid = ["".join("." if (r, c) in open_cells else "#" for c in range(width))
+            for r in range(height)]
+
+    # Collapse every zero-cost connected component before treating jumps as BFS edges.
+    region = {}
+    for cell in sorted(open_cells):
+        if cell in region:
+            continue
+        region[cell] = cell
+        queue = [cell]
+        for r, c in queue:
+            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                p = r + dr, c + dc
+                if p in open_cells and p not in region:
+                    region[p] = cell
+                    queue.append(p)
+    jumps = {label: set() for label in region.values()}
+    for (r, c), origin in region.items():
+        for dr, dc in product(range(-2, 3), repeat=2):
+            target = r + dr, c + dc
+            if target in region:
+                jumps[origin].add(region[target])
+    queue = deque([region[start]])
+    distance = {region[start]: 0}
+    while queue:
+        origin = queue.popleft()
+        for target in jumps[origin]:
+            if target not in distance:
+                distance[target] = distance[origin] + 1
+                queue.append(target)
+    data = lines((height, width), tuple(i + 1 for i in start), tuple(i + 1 for i in goal), *grid)
+    return data, [distance.get(region[goal], -1)]

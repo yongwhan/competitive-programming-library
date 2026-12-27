@@ -9,6 +9,8 @@ from itertools import combinations
 import random
 import subprocess
 
+from adapter_oracles import arrays, geometry, graphs, strings, trees
+
 
 def make_graph(rng, directed):
     count = rng.randrange(2, 9)
@@ -136,14 +138,66 @@ def steiner_case(rng):
     data = f"{count} {len(terminals)}\n"
     data += "".join(f"{a + 1} {b + 1}\n" for a, b in edges)
     data += " ".join(str(v + 1) for v in terminals) + "\n"
-    return data, remaining
+    return data, [remaining]
 
 
-def run(name, binary, repeats):
-    rng = random.Random(80881)
-    graph_checks = {"distinct_routes": routes, "police_chase": chase, "message_route": message}
+GENERATORS = {
+    "atcoder_dp_subtree": trees.atcoder_dp_subtree,
+    "atcoder_minimum_steiner_tree": lambda rng, _: steiner_case(rng),
+    "atcoder_segment_tree": arrays.atcoder_segment_tree,
+    "atcoder_wizard_in_maze": graphs.atcoder_wizard_in_maze,
+    "combinations": arrays.combinations_case,
+    "course_schedule": graphs.course_schedule,
+    "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
+    "cses_book_shop": arrays.cses_book_shop,
+    "cses_counting_divisors": arrays.cses_counting_divisors,
+    "cses_counting_patterns": strings.cses_counting_patterns,
+    "cses_dynamic_connectivity": graphs.cses_dynamic_connectivity,
+    "cses_edit_distance": strings.edit_distance,
+    "cses_graph_paths_i": graphs.cses_graph_paths_i,
+    "cses_hamiltonian_flights": graphs.cses_hamiltonian_flights,
+    "cses_list_removals": arrays.cses_list_removals,
+    "cses_minimal_rotation": strings.cses_minimal_rotation,
+    "cses_minimizing_coins": arrays.cses_minimizing_coins,
+    "cses_monster_game_ii": arrays.cses_monster_game_ii,
+    "cses_orthogonal_intersections": geometry.cses_orthogonal_intersections,
+    "cses_point_in_polygon": geometry.cses_point_in_polygon,
+    "cses_polygon_area": geometry.cses_polygon_area,
+    "cses_segment_intersection": geometry.cses_segment_intersection,
+    "cses_static_range_minimum": arrays.cses_static_range_minimum,
+    "cses_tree_distances_ii": trees.cses_tree_distances_ii,
+    "cut_and_paste": arrays.cut_and_paste,
+    "download_speed": graphs.download_speed,
+    "dynamic_lca": trees.dynamic_lca,
+    "fft_polynomial_product": arrays.fft_polynomial_product,
+    "fixed_length_paths": trees.fixed_length_paths,
+    "gomory_hu_min_cut": graphs.gomory_hu_min_cut,
+    "heavy_snowfall": trees.heavy_snowfall,
+    "investigation": graphs.investigation,
+    "polynomial_queries": arrays.polynomial_queries,
+    "range_add_range_sum": arrays.range_add_range_sum,
+    "road_reparation": graphs.road_reparation,
+    "robotic_sort": arrays.robotic_sort,
+    "string_matching": strings.string_matching,
+    "timus_palindromes": strings.timus_palindromes,
+    "tree_path_affine_sum": trees.tree_path_affine_sum,
+}
+
+GRAPH_CHECKS = {"distinct_routes": routes, "police_chase": chase, "message_route": message}
+PARTITION_CHECKS = {"cses_knuth_division", "cses_subarray_squares"}
+NAMES = sorted(GENERATORS.keys() | GRAPH_CHECKS.keys() | PARTITION_CHECKS)
+
+
+def preview(text, limit=8000):
+    if len(text) <= limit:
+        return text
+    return text[:limit] + f"\n… ({len(text) - limit} more characters)\n"
+
+
+def run(name, binary, repeats, seed):
+    rng = random.Random(seed)
+    graph_check = GRAPH_CHECKS.get(name)
     for case in range(repeats):
-        graph_check = graph_checks.get(name)
         if graph_check:
             count, edges = make_graph(rng, name == "distinct_routes")
             if case == 0:
@@ -151,39 +205,53 @@ def run(name, binary, repeats):
             elif case == 1:
                 count, edges = 2, []
             data = f"{count} {len(edges)}\n" + "".join(f"{a} {b}\n" for a, b in edges)
-        elif name == "atcoder_minimum_steiner_tree":
-            data, expected = steiner_case(rng)
+        elif name in GENERATORS:
+            data, expected = GENERATORS[name](rng, case)
         else:
             count = rng.randrange(1, 10)
             values = [rng.randrange(1, 16) for _ in range(count)]
             if name == "cses_knuth_division":
-                expected = interval_merge(values)
+                expected = [interval_merge(values)]
                 data = f"{count}\n"
             else:
                 groups = rng.randrange(1, count + 1)
-                expected = partition(values, groups)
+                expected = [partition(values, groups)]
                 data = f"{count} {groups}\n"
             data += " ".join(map(str, values)) + "\n"
-        output = subprocess.run([binary], text=True, input=data, stdout=subprocess.PIPE,
-                                check=True, timeout=5).stdout
+        output = ""
         try:
+            output = subprocess.run([binary], text=True, input=data, stdout=subprocess.PIPE,
+                                    check=True, timeout=5).stdout
             if graph_check:
                 graph_check(count, edges, output)
+            elif callable(expected):
+                expected(output)
             else:
-                assert output.split() == [str(expected)], f"expected optimal cost {expected}"
-        except (AssertionError, ValueError) as error:
-            raise ValueError(f"{name} oracle case {case}: {error}\nInput:\n{data}Output:\n{output}") from error
+                tokens = " ".join(map(str, expected)).split()
+                if output.split() != tokens:
+                    raise ValueError(f"expected {preview(' '.join(tokens))}")
+        except (AssertionError, ValueError, subprocess.SubprocessError) as error:
+            raise ValueError(
+                f"{name} oracle seed {seed}, case {case}: {error}\n"
+                f"Input:\n{preview(data)}Output:\n{preview(output)}"
+            ) from error
     print(f"{name}: {repeats} semantic oracle cases passed.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("name", choices=("distinct_routes", "police_chase", "message_route",
-                                         "cses_knuth_division", "cses_subarray_squares",
-                                         "atcoder_minimum_steiner_tree"))
-    parser.add_argument("binary")
+    parser.add_argument("name", nargs="?", choices=NAMES)
+    parser.add_argument("binary", nargs="?")
+    parser.add_argument("--list", action="store_true", help="print IDs implemented by the oracle runner")
+    parser.add_argument("--cases", type=int, default=48)
+    parser.add_argument("--seed", type=int, default=80881)
     args = parser.parse_args()
-    run(args.name, args.binary, 48)
+    if args.list:
+        print("\n".join(NAMES))
+    else:
+        if args.name is None or args.binary is None or args.cases < 1:
+            parser.error("a submission ID, binary, and positive case count are required")
+        run(args.name, args.binary, args.cases, args.seed)
 
 
 if __name__ == "__main__":

@@ -41,6 +41,8 @@ def judge_link(name, submission):
 def verification_label(submission):
     if "upstream" in submission:
         return "Upstream Library Checker and local fixtures"
+    if submission.get("oracle") and submission.get("contest_data"):
+        return "Semantic oracle, published judge data, and local fixtures"
     if submission.get("oracle"):
         return "Semantic oracle and local fixtures"
     if submission.get("contest_data"):
@@ -49,6 +51,12 @@ def verification_label(submission):
 
 
 def render(catalog):
+    submissions = catalog["submissions"].values()
+    upstream_count = sum("upstream" in spec for spec in submissions)
+    oracle_count = sum(bool(spec.get("oracle")) for spec in submissions)
+    published_count = sum(bool(spec.get("contest_data")) for spec in submissions)
+    fixtures_only_count = sum(not any(spec.get(key) for key in ("upstream", "oracle", "contest_data"))
+                              for spec in submissions)
     lines = [
         "# Verification and submission catalog",
         "",
@@ -58,8 +66,14 @@ def render(catalog):
         "All submissions are bundled, compiled without the library include path, and run against "
         "local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and "
         "checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. "
-        "**Contest data** means CI checks the exact booklet code against published judge data. "
+        "**Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. "
         "**Fixtures** means CI checks the input/output fixtures locally.",
+        "",
+        f"Coverage across {len(submissions)} submissions includes {upstream_count} pinned Library Checker adapters, "
+        f"{oracle_count} adapters with an independent oracle, and {published_count} adapters with published judge data. "
+        f"{fixtures_only_count} submissions have local fixtures as their only evidence. "
+        "An adapter can have more than one type of evidence. "
+        "See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).",
         "",
         "The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a "
         "checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the "
@@ -164,8 +178,8 @@ def check(catalog):
     for name, submission in submissions.items():
         require(NAME.fullmatch(name), f"invalid submission ID: {name}")
         if "oracle" in submission:
-            require(submission["oracle"] is True and "upstream" not in submission
-                    and not submission.get("contest_data"), f"{name}: invalid oracle evidence")
+            require(submission["oracle"] is True and "upstream" not in submission,
+                    f"{name}: invalid oracle evidence")
         upstream = submission.get("upstream")
         url = submission.get("url", "")
         require(bool(upstream) != bool(url), f"{name}: specify one judge location")
