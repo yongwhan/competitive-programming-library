@@ -13,13 +13,13 @@ from bundle import INCLUDE, LOCAL_INCLUDE, ROOT
 from codebook import TOPICS
 
 MAX_PAGES = 25
-MARGIN = 24
-GUTTER = 10
+MARGIN = 20
+GUTTER = 8
 LINE_HEIGHT = 8.7
 BLANK_HEIGHT = 1
 BLOCK_GAP = 5
 CODE_SIZE = 7.6
-CODE_GUTTER = 13
+CODE_GUTTER = 12
 CONTINUATION_HEIGHT = 12
 PROFILE = ROOT / "docs/icpc-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
@@ -173,12 +173,14 @@ def render_source(entries):
     return "\n".join(output).rstrip() + "\n"
 
 
-def code_rows(line, width):
+def code_rows(line, width, tight=False):
     """Soft-wrap a displayed row without splitting words unless necessary."""
     line = line.expandtabs(4)
     rows = []
     while len(line) > width:
-        breaks = [i + 1 for i in range(width // 3, width)
+        # The tight layout avoids adding a physical row just to improve a wrap.
+        earliest = (len(line)-1) % width if tight else width // 3
+        breaks = [i + 1 for i in range(earliest, width)
                   if line[i].isspace() or line[i] in ",;()[]{}"]
         split = breaks[-1] if breaks else width
         rows.append(line[:split])
@@ -292,7 +294,7 @@ def render(output, paper, entries):
 
     titles = {entry.path: entry.title for entry in entries}
 
-    def prepare(section, columns):
+    def prepare(section, columns, tight=False):
         column_width = (width - 2 * MARGIN - (columns - 1) * GUTTER) / columns
         code_width = int((column_width - CODE_GUTTER) / stringWidth("M", "Courier", CODE_SIZE))
         articles = []
@@ -304,7 +306,7 @@ def render(output, paper, entries):
                 needs = ", ".join(titles[path] for path in entry.dependencies)
                 notes.extend(wrap(f"Requires {needs}", column_width, "Helvetica", 7.5))
             article = Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 4)
-            rows = [code_rows(line, code_width) for line in entry.lines]
+            rows = [code_rows(line, code_width, tight) for line in entry.lines]
             if any(row_height(parts) > capacity - max(article.height, CONTINUATION_HEIGHT) for parts in rows):
                 raise ValueError(f"{entry.path}: a source line cannot fit in one column")
             articles.append(article)
@@ -338,8 +340,9 @@ def render(output, paper, entries):
         protected = matching | {
             "mathematics/real_linear_system.hpp", "mathematics/simplex.hpp",
             "geometry/convex_polygon_queries.hpp", "geometry/minimum_enclosing_circle.hpp",
+            "geometry/line_hull_intersection.hpp", "geometry/circle_intersection.hpp",
         }
-        compact = mixed_pages({count: prepare(entries, count) for count in (3, 4)}, capacity, protected)
+        compact = mixed_pages({count: prepare(entries, count, tight=True) for count in (3, 4)}, capacity, protected)
         if compact:
             pages = compact
     total = 1 + len(pages)
@@ -367,8 +370,8 @@ def render(output, paper, entries):
         pdf.setStrokeColor(rule)
         pdf.line(MARGIN, height - 32, width - MARGIN, height - 32)
         pdf.line(MARGIN, MARGIN, width - MARGIN, MARGIN)
-        label(MARGIN, MARGIN - 14, "Competitive Programming Library  /  MIT", color=muted)
-        pdf.drawRightString(width - MARGIN, MARGIN - 14, f"{number} / {total}")
+        label(MARGIN, 10, "Competitive Programming Library  /  MIT", color=muted)
+        pdf.drawRightString(width - MARGIN, 10, f"{number} / {total}")
 
     targets = {}
     for number, (_, page) in enumerate(pages, start=2):

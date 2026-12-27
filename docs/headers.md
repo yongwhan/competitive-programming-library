@@ -61,6 +61,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Polygon area and point location](reference/geometry/polygon.md) | O(n) time and O(1) extra space |
 | Geometry | [Convex polygon point queries](reference/geometry/convex_polygon_queries.md) | O(log n) exact outside, boundary, or inside queries |
 | Geometry | [Minimum enclosing circle](reference/geometry/minimum_enclosing_circle.md) | Expected O(n), exact integer boundary tests |
+| Geometry | [Line–hull intersection](reference/geometry/line_hull_intersection.md) | O(log n) exact intersection type and edge indices after O(n) preprocessing |
+| Geometry | [Circle–circle intersection](reference/geometry/circle_intersection.md) | O(1) intersection points and coincidence classification |
 | Geometry | [Closest pair](reference/geometry/closest_pair.md) | O(n log(n+1)) time and O(n) extra space |
 | Geometry | [Furthest pair](reference/geometry/furthest_pair.md) | O(n log(n+1)) for hull construction and calipers, O(n) space |
 | Geometry | [Rectangle union](reference/geometry/rectangle_union.md) | O(n log(n+1)) sweep for area and perimeter |

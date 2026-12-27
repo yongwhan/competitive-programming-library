@@ -66,18 +66,17 @@ def cheese_files(path):
                 yield name, data.read(item)
 
 
-def aoj_files(cache):
-    root = "https://judgedat.u-aizu.ac.jp/testcases/CGL_3_C"
-    expected = "454149b898ab9f6ea57231078cf88f3b83aac0c33255d64ba1bfe4c451dde832"
+def aoj_files(cache, problem, count, expected):
+    root = f"https://judgedat.u-aizu.ac.jp/testcases/{problem}"
     digest = hashlib.sha256()
     files = {}
-    for serial in range(1, 21):
-        path = cache / f"CGL_3_C-{serial:02}.json"
+    for serial in range(1, count + 1):
+        path = cache / f"{problem}-{serial:02}.json"
         if not path.exists():
             with urlopen(f"{root}/{serial}", timeout=30) as source:
                 path.write_bytes(source.read())
         record = json.loads(path.read_bytes())
-        if record["problemId"] != "CGL_3_C" or record["serial"] != serial:
+        if record["problemId"] != problem or record["serial"] != serial:
             raise ValueError(f"{path}: unexpected AOJ judge case")
         for key, extension in (("in", "in"), ("out", "ans")):
             content = record[key].encode("utf-8")
@@ -85,11 +84,11 @@ def aoj_files(cache):
             digest.update(content)
             files[PurePosixPath(f"{serial:02}.{extension}")] = content
     if digest.hexdigest() != expected:
-        raise ValueError("CGL_3_C: unexpected judge data SHA-256")
+        raise ValueError(f"{problem}: unexpected judge data SHA-256")
     return files
 
 
-def verify(name, files, expected_count, temporary):
+def verify(name, files, expected_count, temporary, tolerance=0, relative=0):
     inputs = {path: content for path, content in files.items() if path.suffix == ".in"}
     if len(inputs) != expected_count:
         raise ValueError(f"{name}: expected {expected_count} inputs, found {len(inputs)}")
@@ -104,12 +103,10 @@ def verify(name, files, expected_count, temporary):
         actual = subprocess.run([str(binary)], input=data, capture_output=True,
                                 check=True, timeout=10).stdout.split()
         expected = files[path.with_suffix(".ans")].split()
-        tolerance = 1e-6 if name == "road_times" else 0.001
-        relative = 1e-6 if name == "road_times" else 0
         if len(actual) != len(expected):
             raise ValueError(f"{name}/{path.name}: incorrect output length")
         for index, (x, y) in enumerate(zip(actual, expected)):
-            if name == "aoj_convex_polygon_queries" or (name == "road_times" and index % 4 < 2):
+            if tolerance == 0 or (name == "road_times" and index % 4 < 2):
                 matches = x == y
             else:
                 matches = math.isclose(float(x), float(y), rel_tol=relative, abs_tol=tolerance)
@@ -126,9 +123,17 @@ def main():
     with tempfile.TemporaryDirectory(prefix="cp-contest-judge-") as build:
         temporary = Path(build)
         (temporary / "printed.hpp").write_text(render_source(read_profile(PROFILE)), encoding="utf-8")
-        verify("road_times", dict(road_files(archive(args.cache, ROAD))), 54, temporary)
-        verify("cheese_if_you_please", dict(cheese_files(archive(args.cache, CHEESE))), 32, temporary)
-        verify("aoj_convex_polygon_queries", aoj_files(args.cache), 20, temporary)
+        verify("road_times", dict(road_files(archive(args.cache, ROAD))), 54, temporary, 1e-6, 1e-6)
+        verify("cheese_if_you_please", dict(cheese_files(archive(args.cache, CHEESE))), 32, temporary, 0.001)
+        for name, problem, count, digest, tolerance in (
+            ("aoj_convex_polygon_queries", "CGL_3_C", 20,
+             "454149b898ab9f6ea57231078cf88f3b83aac0c33255d64ba1bfe4c451dde832", 0),
+            ("aoj_line_hull_intersection", "CGL_4_C", 16,
+             "95d9630fb40a9c54bcedd746bd159b2d6a1aa1752d4c50d31ccb806ed83ac88a", 1e-5),
+            ("aoj_circle_intersection", "CGL_7_E", 25,
+             "fb6d1af142cd7074f6e1ff5df2deeb0a2f5cb094b0e766c0a32335fa76542c34", 1e-6),
+        ):
+            verify(name, aoj_files(args.cache, problem, count, digest), count, temporary, tolerance)
 
 
 if __name__ == "__main__":

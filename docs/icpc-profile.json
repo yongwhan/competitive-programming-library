@@ -225,6 +225,7 @@
     "segment_intersection",
     "polygon",
     "convex_polygon_queries",
+    "line_hull_intersection",
     "furthest_pair",
     {
       "header": "minimum_enclosing_circle",
@@ -234,6 +235,7 @@
       ],
       "note": "Expected O(n); exact integer inside/on/outside, approximate center and radius."
     },
+    "circle_intersection",
     "closest_pair",
     "static_rectangle_sum",
     {
