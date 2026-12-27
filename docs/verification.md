@@ -59,6 +59,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/unweighted_graph.hpp`](../include/graphs/unweighted_graph.hpp) · [Guide](reference/graphs/unweighted_graph.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`) | [`message_route`](#message-route), [`course_schedule`](#course-schedule), [`scc`](#scc) |
 | [`graphs/zero_one_bfs.hpp`](../include/graphs/zero_one_bfs.hpp) · [Guide](reference/graphs/zero_one_bfs.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_zero_one_bfs`) | [`atcoder_wizard_in_maze`](#atcoder-wizard-in-maze) |
 | [`mathematics/binomial.hpp`](../include/mathematics/binomial.hpp) · [Guide](reference/mathematics/binomial.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_binomial`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_binomial_pascal`) | [`combinations`](#combinations) |
+| [`mathematics/modular_elimination.hpp`](../include/mathematics/modular_elimination.hpp) · [Guide](reference/mathematics/modular_elimination.md) | [modular_elimination.cpp](../tests/modular_elimination.cpp) (`test_modular_system`, `test_modular_determinants`) | [`system_of_linear_equations`](#system-of-linear-equations), [`matrix_rank`](#matrix-rank), [`matrix_det`](#matrix-det), [`matrix_det_arbitrary_mod`](#matrix-det-arbitrary-mod) |
 | [`mathematics/modular_matrix.hpp`](../include/mathematics/modular_matrix.hpp) · [Guide](reference/mathematics/modular_matrix.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_modular_matrix`) | [`pow_of_matrix`](#pow-of-matrix), [`cses_graph_paths_i`](#cses-graph-paths-i) |
 | [`mathematics/prime_binomial.hpp`](../include/mathematics/prime_binomial.hpp) · [Guide](reference/mathematics/prime_binomial.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_binomial`) | [`binomial_coefficient_prime_mod`](#binomial-coefficient-prime-mod) |
 | [`mathematics/prime_sieve.hpp`](../include/mathematics/prime_sieve.hpp) · [Guide](reference/mathematics/prime_sieve.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_sieve`) | [`cses_counting_divisors`](#cses-counting-divisors) |
@@ -330,6 +331,18 @@ Local fixtures. [AOJ Longest Common Subsequence](https://judge.u-aizu.ac.jp/onli
 
 Upstream Library Checker and local fixtures. [Longest Increasing Subsequence](https://judge.yosupo.jp/problem/longest_increasing_subsequence) · [Adapter source](../examples/library-checker/longest_increasing_subsequence.cpp)
 
+### matrix-det
+
+Upstream Library Checker and local fixtures. [Determinant of Matrix](https://judge.yosupo.jp/problem/matrix_det) · [Adapter source](../examples/library-checker/matrix_det.cpp)
+
+### matrix-det-arbitrary-mod
+
+Upstream Library Checker and local fixtures. [Determinant of Matrix (Arbitrary Mod)](https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod) · [Adapter source](../examples/library-checker/matrix_det_arbitrary_mod.cpp)
+
+### matrix-rank
+
+Upstream Library Checker and local fixtures. [Rank of Matrix](https://judge.yosupo.jp/problem/matrix_rank) · [Adapter source](../examples/library-checker/matrix_rank.cpp)
+
 ### message-route
 
 Local fixtures. [CSES Message Route](https://cses.fi/problemset/task/1667/) · [Adapter source](../examples/judges/message_route.cpp)
@@ -461,6 +474,10 @@ Local fixtures. [CSES String Matching](https://cses.fi/problemset/task/1753/) ·
 ### suffixarray
 
 Upstream Library Checker and local fixtures. [Suffix Array](https://judge.yosupo.jp/problem/suffixarray) · [Adapter source](../examples/library-checker/suffixarray.cpp)
+
+### system-of-linear-equations
+
+Upstream Library Checker and local fixtures. [System of Linear Equations](https://judge.yosupo.jp/problem/system_of_linear_equations) · [Adapter source](../examples/library-checker/system_of_linear_equations.cpp)
 
 ### timus-palindromes
 

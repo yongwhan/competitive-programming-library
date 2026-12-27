@@ -897,6 +897,20 @@
         "find_linear_recurrence",
         "kth_term_of_linearly_recurrent_sequence"
       ]
+    },
+    "mathematics/modular_elimination.hpp": {
+      "tests": {
+        "modular_elimination.cpp": [
+          "test_modular_system",
+          "test_modular_determinants"
+        ]
+      },
+      "submissions": [
+        "system_of_linear_equations",
+        "matrix_rank",
+        "matrix_det",
+        "matrix_det_arbitrary_mod"
+      ]
     }
   },
   "submissions": {
@@ -1319,6 +1333,22 @@
     "kth_term_of_linearly_recurrent_sequence": {
       "title": "Kth Term of Linearly Recurrent Sequence",
       "upstream": "other/kth_term_of_linearly_recurrent_sequence"
+    },
+    "system_of_linear_equations": {
+      "title": "System of Linear Equations",
+      "upstream": "linear_algebra/system_of_linear_equations"
+    },
+    "matrix_rank": {
+      "title": "Rank of Matrix",
+      "upstream": "linear_algebra/matrix_rank"
+    },
+    "matrix_det": {
+      "title": "Determinant of Matrix",
+      "upstream": "linear_algebra/matrix_det"
+    },
+    "matrix_det_arbitrary_mod": {
+      "title": "Determinant of Matrix (Arbitrary Mod)",
+      "upstream": "linear_algebra/matrix_det_arbitrary_mod"
     }
   }
 }

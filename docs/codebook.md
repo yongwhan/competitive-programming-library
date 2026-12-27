@@ -4,7 +4,7 @@ From an extracted release or checkout of Competitive Programming Library.
 
 ## Compact ICPC booklet
 
-Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). Both landscape editions fit 59 implementations and an index in 25 total pages. The booklet covers directed minimum spanning trees, linear recurrence inference and evaluation, complete bipartite assignment, and general weighted matching. The index gives each implementation’s page number and marks directly judge-checked listings with an asterisk.
+Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). Both landscape editions fit 60 implementations and an index in 25 total pages. The booklet covers prime-field linear systems and rank, determinants with any positive 32-bit modulus, and both complete bipartite assignment and general weighted matching. The index gives each implementation’s page number and marks directly judge-checked listings with an asterisk.
 
 To build locally, install ReportLab in a Python environment and run:
 
