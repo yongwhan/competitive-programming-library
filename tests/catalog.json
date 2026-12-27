@@ -948,6 +948,27 @@
         "cheese_if_you_please",
         "road_times"
       ]
+    },
+    "geometry/convex_polygon_queries.hpp": {
+      "tests": {
+        "convex_queries_and_circle.cpp": [
+          "test_convex_queries"
+        ]
+      },
+      "submissions": [
+        "aoj_convex_polygon_queries"
+      ]
+    },
+    "geometry/minimum_enclosing_circle.hpp": {
+      "tests": {
+        "convex_queries_and_circle.cpp": [
+          "test_enclosing_circle",
+          "test_circle_against_oracle"
+        ]
+      },
+      "submissions": [
+        "minimum_enclosing_circle"
+      ]
     }
   },
   "submissions": {
@@ -1412,6 +1433,15 @@
       "title": "Cheese, If You Please",
       "url": "https://qoj.ac/problem/2457",
       "contest_data": true
+    },
+    "aoj_convex_polygon_queries": {
+      "title": "Polygon-Point Containment (CGL_3_C)",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_3_C",
+      "contest_data": true
+    },
+    "minimum_enclosing_circle": {
+      "title": "Minimum Enclosing Circle",
+      "upstream": "geo/minimum_enclosing_circle"
     }
   }
 }

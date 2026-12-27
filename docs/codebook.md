@@ -4,7 +4,7 @@ From an extracted release or checkout of Competitive Programming Library.
 
 ## Compact ICPC booklet
 
-Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). Both landscape editions fit 63 implementations and an index in 25 total pages. The booklet covers real linear solving, two-phase simplex, prime-field and binary matrix inversion, and both complete bipartite assignment and general weighted matching. The index gives each implementation’s page number and marks directly judge-checked listings with an asterisk.
+Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). Both landscape editions fit 65 implementations and an index in 25 total pages. The booklet covers convex polygon point queries, minimum enclosing circle, real linear solving, two-phase simplex, and both complete bipartite assignment and general weighted matching. The index gives each implementation’s page number and marks directly judge-checked listings with an asterisk.
 
 To build locally, install ReportLab in a Python environment and run:
 
@@ -18,7 +18,7 @@ The index gives the shared C++ includes and opens `namespace cp`. Type that prea
 
 The matching `icpc-source.hpp` contains the printed implementations with dependencies in compile order. Use it as a standalone header. The compact variants share names with the full APIs and may support fewer operations. Each compact section states its operations and input limits.
 
-CI compiles the exact exported code, runs a local fixture adapter per printed entry, and submits the registered print adapters to the pinned Library Checker generators and checkers. The real solver and simplex are also checked from the exact print source against published ICPC data. Run `python3 tests/verify_contest_data.py /tmp/icpc-contest-data` to reproduce those checks. The print-specific variants live in `print/`. A compact maintained implementation can be checked and printed directly from `include/`.
+CI compiles the exact exported code, runs a local fixture adapter per printed entry, and submits the registered print adapters to the pinned Library Checker generators and checkers. The exact printed real solver and simplex are checked on published ICPC data, and the polygon queries are checked on Aizu Online Judge data. Run `python3 tests/verify_contest_data.py /tmp/icpc-contest-data` to reproduce those checks. The print-specific variants live in `print/`. A compact maintained implementation can be checked and printed directly from `include/`.
 
 Copy [the profile](icpc-profile.json) and pass `--profile path/to/profile.json` to change the selection. A string selects the maintained header. An object specifies upstream judge IDs and a printed note. It selects the compact header in `print/` by default. Set `"source": "maintained"` to judge-check and print the maintained header. The generator rejects missing dependencies and profiles over 25 pages, including the index.
 
