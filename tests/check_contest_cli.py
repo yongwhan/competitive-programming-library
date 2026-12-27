@@ -38,6 +38,12 @@ def main():
         assert check.returncode != 0 and "fixture mismatch" in check.stderr
         assert standalone.read_bytes() == previous
         assert run("check", "unionfind", "--timeout", "nan").returncode != 0
+        check = run("judge", "missing", "--upstream", str(scratch))
+        assert check.returncode != 0 and "unknown submission ID" in check.stderr
+        check = run("judge", "atcoder_segment_tree", "--upstream", str(scratch))
+        assert check.returncode != 0 and "no upstream Library Checker problem" in check.stderr
+        check = run("judge", "bipartitematching", "--upstream", str(scratch))
+        assert check.returncode != 0 and "missing Library Checker generators" in check.stderr
     print("Contest CLI search, export and mismatch reporting passed.")
 
 

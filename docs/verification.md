@@ -14,11 +14,11 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/fenwick_tree_2d.hpp`](../include/data-structures/fenwick_tree_2d.hpp) · [Guide](reference/data-structures/fenwick_tree_2d.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_fenwick_tree_2d`, `test_fenwick_tree_2d_at_scale`) | [`point_add_rectangle_sum`](#point-add-rectangle-sum) |
 | [`data-structures/implicit_treap.hpp`](../include/data-structures/implicit_treap.hpp) · [Guide](reference/data-structures/implicit_treap.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_implicit_treap`, `test_implicit_treap_at_scale`)<br>[treap_and_incremental_assignment.cpp](../tests/treap_and_incremental_assignment.cpp) (`test_treap_split_merge`, `test_treap_split_merge_at_scale`)<br>[treap_navigation_and_assignment_duals.cpp](../tests/treap_navigation_and_assignment_duals.cpp) (`test_treap_navigation`, `test_treap_navigation_at_scale`)<br>[lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_treap`, `test_lazy_treap_at_scale`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_treap`, `test_position_dependent_treap_at_scale`) | [`cut_and_paste`](#cut-and-paste), [`dynamic_sequence_range_affine_range_sum`](#dynamic-sequence-range-affine-range-sum), [`polynomial_queries`](#polynomial-queries), [`range_reverse_range_sum`](#range-reverse-range-sum), [`robotic_sort`](#robotic-sort) |
 | [`data-structures/lazy_action.hpp`](../include/data-structures/lazy_action.hpp) · [Guide](reference/data-structures/lazy_action.md) | [lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_treap`, `test_lazy_link_cut`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_treap`, `test_position_dependent_link_cut`) | [`dynamic_sequence_range_affine_range_sum`](#dynamic-sequence-range-affine-range-sum), [`heavy_snowfall`](#heavy-snowfall), [`polynomial_queries`](#polynomial-queries), [`tree_path_affine_sum`](#tree-path-affine-sum) |
-| [`data-structures/lazy_segment_tree.hpp`](../include/data-structures/lazy_segment_tree.hpp) · [Guide](reference/data-structures/lazy_segment_tree.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_lazy_small`, `test_lazy_constraint_scale`) | [`range_affine_range_sum`](#range-affine-range-sum) |
+| [`data-structures/lazy_segment_tree.hpp`](../include/data-structures/lazy_segment_tree.hpp) · [Guide](reference/data-structures/lazy_segment_tree.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_lazy_small`, `test_lazy_constraint_scale`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`range_affine_range_sum`](#range-affine-range-sum) |
 | [`data-structures/li_chao_tree.hpp`](../include/data-structures/li_chao_tree.hpp) · [Guide](reference/data-structures/li_chao_tree.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_li_chao_tree`) | [`line_add_get_min`](#line-add-get-min), [`segment_add_get_min`](#segment-add-get-min), [`cses_monster_game_ii`](#cses-monster-game-ii) |
 | [`data-structures/range_add_sum.hpp`](../include/data-structures/range_add_sum.hpp) · [Guide](reference/data-structures/range_add_sum.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`range_add_range_sum`](#range-add-range-sum) |
 | [`data-structures/rollback_disjoint_set.hpp`](../include/data-structures/rollback_disjoint_set.hpp) · [Guide](reference/data-structures/rollback_disjoint_set.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_rollback`) | [`persistent_unionfind`](#persistent-unionfind) |
-| [`data-structures/segment_tree.hpp`](../include/data-structures/segment_tree.hpp) · [Guide](reference/data-structures/segment_tree.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_segment_tree`) | [`point_set_range_composite`](#point-set-range-composite) |
+| [`data-structures/segment_tree.hpp`](../include/data-structures/segment_tree.hpp) · [Guide](reference/data-structures/segment_tree.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_segment_tree`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`point_set_range_composite`](#point-set-range-composite), [`atcoder_segment_tree`](#atcoder-segment-tree) |
 | [`data-structures/sparse_table.hpp`](../include/data-structures/sparse_table.hpp) · [Guide](reference/data-structures/sparse_table.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`staticrmq`](#staticrmq) |
 | [`data-structures/splay_tree.hpp`](../include/data-structures/splay_tree.hpp) · [Guide](reference/data-structures/splay_tree.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_splay_tree`, `test_splay_tree_at_scale`) | [`ordered_set`](#ordered-set) |
 | [`data-structures/wavelet_matrix.hpp`](../include/data-structures/wavelet_matrix.hpp) · [Guide](reference/data-structures/wavelet_matrix.md) | [static_order_and_dynamic_connectivity.cpp](../tests/static_order_and_dynamic_connectivity.cpp) (`test_wavelet_matrix`) | [`range_kth_smallest`](#range-kth-smallest), [`static_range_frequency`](#static-range-frequency) |
@@ -58,12 +58,14 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`mathematics/modular_matrix.hpp`](../include/mathematics/modular_matrix.hpp) · [Guide](reference/mathematics/modular_matrix.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_modular_matrix`) | [`pow_of_matrix`](#pow-of-matrix), [`cses_graph_paths_i`](#cses-graph-paths-i) |
 | [`mathematics/prime_binomial.hpp`](../include/mathematics/prime_binomial.hpp) · [Guide](reference/mathematics/prime_binomial.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_binomial`) | [`binomial_coefficient_prime_mod`](#binomial-coefficient-prime-mod) |
 | [`mathematics/prime_sieve.hpp`](../include/mathematics/prime_sieve.hpp) · [Guide](reference/mathematics/prime_sieve.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_sieve`) | [`cses_counting_divisors`](#cses-counting-divisors) |
+| [`numerical-algorithms/bitwise_convolution.hpp`](../include/numerical-algorithms/bitwise_convolution.hpp) · [Guide](reference/numerical-algorithms/bitwise_convolution.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_bitwise_convolution`) | [`bitwise_and_convolution`](#bitwise-and-convolution), [`bitwise_xor_convolution`](#bitwise-xor-convolution) |
 | [`numerical-algorithms/convolution.hpp`](../include/numerical-algorithms/convolution.hpp) · [Guide](reference/numerical-algorithms/convolution.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convolution`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_fft_judge_scale`) | [`fft_polynomial_product`](#fft-polynomial-product) |
 | [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007) |
 | [`strings/aho_corasick.hpp`](../include/strings/aho_corasick.hpp) · [Guide](reference/strings/aho_corasick.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_aho_corasick`, `test_aho_corasick_at_scale`) | [`aho_corasick`](#aho-corasick) |
 | [`strings/palindrome_radii.hpp`](../include/strings/palindrome_radii.hpp) · [Guide](reference/strings/palindrome_radii.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_palindrome_radii`) | [`enumerate_palindromes`](#enumerate-palindromes) |
 | [`strings/pattern_matching.hpp`](../include/strings/pattern_matching.hpp) · [Guide](reference/strings/pattern_matching.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`string_matching`](#string-matching), [`zalgorithm`](#zalgorithm) |
 | [`strings/suffix_array.hpp`](../include/strings/suffix_array.hpp) · [Guide](reference/strings/suffix_array.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_suffix_array`, `test_suffix_array_random_bytes`)<br>[contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`number_of_substrings`](#number-of-substrings), [`suffixarray`](#suffixarray) |
+| [`strings/suffix_automaton.hpp`](../include/strings/suffix_automaton.hpp) · [Guide](reference/strings/suffix_automaton.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_suffix_automaton`) | [`cses_counting_patterns`](#cses-counting-patterns) |
 | [`trees/centroid_decomposition.hpp`](../include/trees/centroid_decomposition.hpp) · [Guide](reference/trees/centroid_decomposition.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_centroid_decomposition`, `test_centroid_decomposition_at_scale`) | [`fixed_length_paths`](#fixed-length-paths) |
 | [`trees/heavy_light.hpp`](../include/trees/heavy_light.hpp) · [Guide](reference/trees/heavy_light.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_heavy_light`, `test_long_chain`) | [`vertex_add_path_sum`](#vertex-add-path-sum), [`vertex_add_subtree_sum`](#vertex-add-subtree-sum) |
 | [`trees/link_cut_tree.hpp`](../include/trees/link_cut_tree.hpp) · [Guide](reference/trees/link_cut_tree.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_link_cut_tree`, `test_link_cut_tree_at_scale`)<br>[eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_rooted_link_cut_tree`, `test_rooted_link_cut_tree_at_scale`)<br>[lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_link_cut`, `test_lazy_link_cut_at_scale`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_link_cut`, `test_position_dependent_link_cut_at_scale`) | [`dynamic_lca`](#dynamic-lca), [`dynamic_tree_vertex_add_path_sum`](#dynamic-tree-vertex-add-path-sum), [`heavy_snowfall`](#heavy-snowfall), [`tree_path_affine_sum`](#tree-path-affine-sum) |
@@ -88,6 +90,10 @@ Upstream Library Checker and local fixtures. [Assignment Problem](https://judge.
 
 Local fixtures. [Subtree](https://atcoder.jp/contests/dp/tasks/dp_v?lang=en) · [Adapter source](../examples/judges/atcoder_dp_subtree.cpp)
 
+### atcoder-segment-tree
+
+Local fixtures. [AtCoder Segment Tree](https://atcoder.jp/contests/practice2/tasks/practice2_j) · [Adapter source](../examples/judges/atcoder_segment_tree.cpp)
+
 ### atcoder-wizard-in-maze
 
 Local fixtures. [Wizard in Maze](https://atcoder.jp/contests/abc176/tasks/abc176_d?lang=en) · [Adapter source](../examples/judges/atcoder_wizard_in_maze.cpp)
@@ -103,6 +109,14 @@ Upstream Library Checker and local fixtures. [Binomial Coefficient (Prime Mod)](
 ### bipartitematching
 
 Upstream Library Checker and local fixtures. [Matching on Bipartite Graph](https://judge.yosupo.jp/problem/bipartitematching) · [Adapter source](../examples/library-checker/bipartitematching.cpp)
+
+### bitwise-and-convolution
+
+Upstream Library Checker and local fixtures. [Bitwise AND Convolution](https://judge.yosupo.jp/problem/bitwise_and_convolution) · [Adapter source](../examples/library-checker/bitwise_and_convolution.cpp)
+
+### bitwise-xor-convolution
+
+Upstream Library Checker and local fixtures. [Bitwise XOR Convolution](https://judge.yosupo.jp/problem/bitwise_xor_convolution) · [Adapter source](../examples/library-checker/bitwise_xor_convolution.cpp)
 
 ### closest-pair
 
@@ -135,6 +149,10 @@ Local fixtures. [Book Shop](https://cses.fi/problemset/task/1158/) · [Adapter s
 ### cses-counting-divisors
 
 Local fixtures. [Counting Divisors](https://cses.fi/problemset/task/1713/) · [Adapter source](../examples/judges/cses_counting_divisors.cpp)
+
+### cses-counting-patterns
+
+Local fixtures. [CSES Counting Patterns](https://cses.fi/problemset/task/2103/) · [Adapter source](../examples/judges/cses_counting_patterns.cpp)
 
 ### cses-dynamic-connectivity
 

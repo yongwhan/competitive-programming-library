@@ -145,6 +145,8 @@ CXX=g++ bash tools/verify_judge.sh /tmp/library-checker-problems
 
 Pass a category such as `tree` as the second argument to run a subset. On macOS, set `CXX` to a GNU GCC executable if the default compiler lacks the upstream GNU headers. The generator writes cases and executables to its checkout.
 
+To verify your own source for one problem, use the [contest CLI judge command](contest.md#verify-with-a-judge-checker).
+
 ## Read more
 
 - Derivations and variants for data structures, graphs, and strings. [CP-Algorithms](https://cp-algorithms.com/)

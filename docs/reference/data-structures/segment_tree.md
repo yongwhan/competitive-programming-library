@@ -9,9 +9,15 @@ Use for point replacement and ordered range folds under an associative operation
 - Construct `cp::SegmentTree(values, identity, combine)`. The identity is neutral on both sides.
 - `set(i, value)` replaces one element. `fold(begin, end)` combines `[begin, end)` from left to right.
 
+- `all_fold()` reads the full aggregate in constant time.
+
+- `max_right(l, pred)` finds the largest `r` for which `pred(fold(l,r))` holds. `min_left(r, pred)` finds the smallest such `l`. The predicate must accept the identity, give consistent answers, and stay false when extending a failing range in the search direction. Each search takes `O(log(n+1))` time with constant-time callbacks.
+
 ## Correctness sketch
 
 Each node stores the ordered fold of its interval. A point replacement recomputes exactly the ancestors of the changed leaf. Range queries partition the target range into tree intervals. Left-side intervals are appended and right-side intervals are prepended, preserving input order even when the operation is noncommutative.
+
+A boundary search accepts whole nodes in fold order until a candidate fails. It then descends toward the first failing leaf, preserving operand order when appending on the right or prepending on the left.
 
 ## Runnable example
 
@@ -30,11 +36,15 @@ int main() {
     cp::SegmentTree tree(values, std::string{}, join);
     tree.set(2, "x");
     std::cout << tree.fold(1, 4) << '\n';
+    std::cout << tree.max_right(1, [](const auto& value) {
+        return std::string("Bx").compare(0, value.size(), value) == 0;
+    }) << '\n';
 }
 ```
 
 ```text
 BxD
+3
 ```
 
 ## Contest edge cases
@@ -42,3 +52,4 @@ BxD
 - Empty folds return the identity, including on an empty tree.
 - Minimum over signed data needs an upper-bound identity. Zero would incorrectly dominate positive values.
 - The usual complexity assumes constant-time `combine`. String concatenation is for illustration and costs time proportional to the strings involved.
+- See the [AtCoder Segment Tree adapter](../../../examples/judges/atcoder_segment_tree.cpp) for locating the first value at least a threshold.

@@ -11,9 +11,13 @@ Use for range actions such as assignment or affine updates when the tree can tra
 - `compose(newer, older)` must apply `older` first. `apply(l, r, action)` updates `[l, r)`; `set(i, value)` replaces a point.
 - `fold(l, r)` combines the interval in order. It can push pending actions. `all_fold()` reads the full aggregate in constant time.
 
+- `max_right(l, pred)` finds the largest `r` for which `pred(fold(l,r))` holds. `min_left(r, pred)` finds the smallest such `l`. The predicate must accept the identity, give consistent answers, and stay false when extending a failing range in the search direction. Each search takes `O(log(n+1))` time with constant-time callbacks.
+
 ## Correctness sketch
 
 Every stored aggregate includes its node's pending action before that action reaches the children. Composition preserves chronological order. Before accessing a subinterval or leaf, the tree pushes the action to the children, and the map law preserves their combined aggregate.
+
+A boundary search accepts whole nodes in fold order until a candidate fails. It then descends toward the first failing leaf, preserving operand order when appending on the right or prepending on the left.
 
 ## Runnable example
 
@@ -45,12 +49,14 @@ int main() {
     std::cout << tree.fold(1, 3) << '\n';
     tree.set(0, 5);
     std::cout << tree.all_fold() << '\n';
+    std::cout << tree.min_left(4, [](auto sum) { return sum <= 16; }) << '\n';
 }
 ```
 
 ```text
 16
 29
+2
 ```
 
 ## Contest edge cases

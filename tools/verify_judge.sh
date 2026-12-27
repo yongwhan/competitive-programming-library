@@ -3,12 +3,17 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-if [[ $# -lt 1 || $# -gt 2 ]]; then
-  echo "Usage: $0 LIBRARY_CHECKER_CHECKOUT [CATEGORY|CATEGORY/PROBLEM]" >&2
+if [[ $# -lt 1 || $# -gt 3 ]]; then
+  echo "Usage: $0 LIBRARY_CHECKER_CHECKOUT [CATEGORY|CATEGORY/PROBLEM [SOLUTION.cpp]]" >&2
   exit 2
 fi
 upstream="$(cd "$1" && pwd)"
 selection="${2:-}"
+solution="${3:-}"
+if [[ -n "$solution" && ( "$selection" != */* || ! -f "$solution" ) ]]; then
+  echo "A custom source file requires one exact CATEGORY/PROBLEM." >&2
+  exit 2
+fi
 compiler="${CXX:-g++}"
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
@@ -20,7 +25,11 @@ while IFS= read -r problem; do
     continue
   fi
   name="${problem##*/}"
-  python3 "$root/tools/catalog.py" export "$build" "$name"
+  if [[ -n "$solution" ]]; then
+    python3 "$root/tools/bundle.py" --source "$solution" -o "$build/$name.cpp"
+  else
+    python3 "$root/tools/catalog.py" export "$build" "$name"
+  fi
   "$compiler" -O2 -std=c++17 "$build/$name.cpp" -o "$build/submission"
 
   # The upstream runner generates hashed inputs, reference answers, and the checker.
@@ -38,7 +47,24 @@ while IFS= read -r problem; do
   count=0
   for input in "$upstream/$problem/in/"*.in; do
     case_name="${input##*/}"
-    "$build/submission" < "$input" > "$build/actual.out"
+    if [[ -n "$solution" ]]; then
+      # Limit custom programs even when a local machine lacks coreutils timeout.
+      if ! python3 -c '
+import subprocess
+import sys
+
+try:
+    sys.exit(subprocess.run(sys.argv[1:], timeout=10).returncode)
+except subprocess.TimeoutExpired:
+    sys.exit("Custom submission exceeded the 10-second time limit.")
+' \
+          "$build/submission" < "$input" > "$build/actual.out"; then
+        printf 'Custom submission failed on %s/%s\n' "$name" "$case_name" >&2
+        exit 1
+      fi
+    else
+      "$build/submission" < "$input" > "$build/actual.out"
+    fi
     if ! "$upstream/$problem/checker" "$input" "$build/actual.out" \
       "$upstream/$problem/out/${case_name%.in}.out" > "$build/checker.log" 2>&1; then
       printf 'Checker rejected %s/%s\n' "$name" "$case_name" >&2

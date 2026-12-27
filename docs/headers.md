@@ -7,14 +7,14 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Disjoint set](reference/data-structures/disjoint_set.md) | Amortized near-constant union and find |
 | Data structures | [Fenwick tree](reference/data-structures/fenwick_tree.md) | O(log n) update and range sum |
 | Data structures | [2D Fenwick tree](reference/data-structures/fenwick_tree_2d.md) | O(log²(P+1)) point additions and rectangle sums over P declared sites |
-| Data structures | [Segment tree](reference/data-structures/segment_tree.md) | O(n) build, O(log n) update and ordered fold, assuming constant-time combination |
+| Data structures | [Segment tree](reference/data-structures/segment_tree.md) | O(n) build, O(log n) update, ordered fold, and boundary search, assuming constant-time combination |
 | Data structures | [Rollback disjoint set](reference/data-structures/rollback_disjoint_set.md) | O(log n) find and union, O(1) snapshot, O(k) undo of k successful unions |
 | Data structures | [Implicit treap](reference/data-structures/implicit_treap.md) | Expected O(log(n+1)) edits, reversal, ordered folds, lazy updates, predicate splits, and node-position lookup |
 | Data structures | [Lazy action](reference/data-structures/lazy_action.md) | Shared mapping and composition policy for treap and link-cut tree updates |
 | Data structures | [Splay tree](reference/data-structures/splay_tree.md) | Amortized O(log n) ordered-set operations, ranks, and selection |
 | Data structures | [Sparse table](reference/data-structures/sparse_table.md) | O(n log n) build and space, O(1) query with a constant-time operation |
 | Data structures | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) | O(n log n) build and space, O(1) associative range fold for constant-time operations |
-| Data structures | [Generic lazy segment tree](reference/data-structures/lazy_segment_tree.md) | O(n) build and space, O(log(n + 1)) range update, ordered range fold, and point replacement for constant-time operations |
+| Data structures | [Generic lazy segment tree](reference/data-structures/lazy_segment_tree.md) | O(n) build and space, O(log(n + 1)) range update, ordered range fold, boundary search, and point replacement for constant-time operations |
 | Data structures | [Range add and sum](reference/data-structures/range_add_sum.md) | O(n) build and space, O(log n) update and query |
 | Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
 | Data structures | [Discrete Li Chao tree](reference/data-structures/li_chao_tree.md) | O(log(M+1)) line insertion and min query, O(log²(M+1)) segment insertion for M query coordinates |
@@ -44,6 +44,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Strings | [Aho–Corasick](reference/strings/aho_corasick.md) | O(26S) build and space for S states, O(text length + S) occurrence counts |
 | Strings | [Palindrome radii](reference/strings/palindrome_radii.md) | O(n) time and space for every center |
 | Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
+| Strings | [Suffix automaton](reference/strings/suffix_automaton.md) | O(n) build for lowercase text, O(pattern length) occurrence count |
 | Mathematics | [Modular square matrices](reference/mathematics/modular_matrix.md) | O(n³) multiplication, O(n³ log(k+1) + n²) power |
 | Mathematics | [Binomial coefficient](reference/mathematics/binomial.md) | O(min(k, n − k) log n) worst-case time |
 | Geometry | [Convex hull](reference/geometry/convex_hull.md) | O(n log n) time and O(n) extra space |
@@ -64,6 +65,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Dynamic programming | [Knuth interval optimization](reference/dynamic-programming/knuth_optimization.md) | O(n²) time and space for interval costs with Knuth split bounds |
 | Dynamic programming | [Convex min-plus convolution](reference/dynamic-programming/min_plus_convolution.md) | O((n+m) log(n+m+1)) for a discrete convex operand |
 | Numerical algorithms | [Exact modular convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
+| Numerical algorithms | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | O(n log(n+1)) time over n masks for AND, OR, or XOR |
 | Numerical algorithms | [FFT convolution](reference/numerical-algorithms/convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 
 ## Run a reference example

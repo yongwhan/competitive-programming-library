@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Find maintained algorithms and check a standalone submission against local fixtures."""
+"""Find maintained algorithms and verify standalone contest submissions."""
 
 import argparse
 from difflib import unified_diff
@@ -84,6 +84,22 @@ def check(catalog, name, solution, output, timeout):
         print(f"Wrote {output}")
 
 
+def judge(catalog, name, upstream, solution):
+    if name not in catalog["submissions"]:
+        raise ValueError(f"unknown submission ID: {name}")
+    problem = catalog["submissions"][name].get("upstream")
+    if problem is None:
+        raise ValueError(f"{name}: no upstream Library Checker problem is registered")
+    if not (upstream / "generate.py").is_file() or not (upstream / problem / "info.toml").is_file():
+        raise ValueError(f"{upstream}: missing Library Checker generators for {problem}")
+    command = ["bash", str(ROOT / "tools/verify_judge.sh"), str(upstream.resolve()), problem]
+    if solution is not None:
+        if not solution.is_file():
+            raise ValueError(f"source file does not exist: {solution}")
+        command.append(str(solution.resolve()))
+    subprocess.run(command, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -94,12 +110,18 @@ def main():
     test.add_argument("--source", type=Path, help="check your C++ source instead of the included adapter")
     test.add_argument("--output", type=Path, help="save the standalone C++ source after every fixture passes")
     test.add_argument("--timeout", type=float, default=10.0, help="seconds per fixture (default: 10)")
+    upstream = commands.add_parser("judge", help="verify with the Library Checker generators and checker")
+    upstream.add_argument("name", help="submission ID with upstream verification")
+    upstream.add_argument("--upstream", type=Path, required=True, help="Library Checker problems checkout")
+    upstream.add_argument("--source", type=Path, help="judge your C++ source instead of the included adapter")
     args = parser.parse_args()
 
     try:
         catalog = load()
         if args.command == "find":
             find(catalog, args.terms)
+        elif args.command == "judge":
+            judge(catalog, args.name, args.upstream, args.source)
         else:
             if not 0 < args.timeout < float("inf"):
                 raise ValueError("--timeout must be positive and finite")

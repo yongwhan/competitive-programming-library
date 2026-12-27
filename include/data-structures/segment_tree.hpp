@@ -52,7 +52,73 @@ public:
         return combine_(left, right);
     }
 
+    Value all_fold() const { return nodes_[1]; }
+
+    // Find the longest valid fold starting at begin or ending at end.
+    // The predicate accepts identity and stays false once the fold is extended past its boundary.
+    template <class Predicate>
+    std::size_t max_right(std::size_t begin, Predicate predicate) const {
+        assert(begin <= count_ && predicate(identity_));
+        if (begin == count_) {
+            return count_;
+        }
+        Value aggregate = identity_;
+        return scan_right(1, 0, base_, begin, aggregate, predicate);
+    }
+
+    template <class Predicate>
+    std::size_t min_left(std::size_t end, Predicate predicate) const {
+        assert(end <= count_ && predicate(identity_));
+        if (end == 0) {
+            return 0;
+        }
+        Value aggregate = identity_;
+        return scan_left(1, 0, base_, end, aggregate, predicate);
+    }
+
 private:
+    template <class Predicate>
+    std::size_t scan_right(std::size_t node, std::size_t left, std::size_t right,
+                           std::size_t begin, Value& aggregate, Predicate& predicate) const {
+        if (right <= begin) {
+            return count_;
+        }
+        if (begin <= left) {
+            const Value candidate = combine_(aggregate, nodes_[node]);
+            if (predicate(candidate)) {
+                aggregate = candidate;
+                return count_;
+            }
+            if (right - left == 1) {
+                return left;
+            }
+        }
+        const auto middle = left + (right - left) / 2;
+        const auto first = scan_right(2 * node, left, middle, begin, aggregate, predicate);
+        return first != count_ ? first : scan_right(2 * node + 1, middle, right, begin, aggregate, predicate);
+    }
+
+    template <class Predicate>
+    std::size_t scan_left(std::size_t node, std::size_t left, std::size_t right,
+                          std::size_t end, Value& aggregate, Predicate& predicate) const {
+        if (end <= left) {
+            return 0;
+        }
+        if (right <= end) {
+            const Value candidate = combine_(nodes_[node], aggregate);
+            if (predicate(candidate)) {
+                aggregate = candidate;
+                return 0;
+            }
+            if (right - left == 1) {
+                return right;
+            }
+        }
+        const auto middle = left + (right - left) / 2;
+        const auto first = scan_left(2 * node + 1, middle, right, end, aggregate, predicate);
+        return first != 0 ? first : scan_left(2 * node, left, middle, end, aggregate, predicate);
+    }
+
     void update_parent(std::size_t index) {
         nodes_[index] = combine_(nodes_[2 * index], nodes_[2 * index + 1]);
     }

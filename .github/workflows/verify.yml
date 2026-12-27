@@ -54,6 +54,7 @@ jobs:
           python3 -m zipfile -e cp-library.zip packaged
           bash packaged/tests/run.sh
           bash packaged/benchmarks/run.sh
+          bash packaged/tests/cmake_consumer.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cp-library
