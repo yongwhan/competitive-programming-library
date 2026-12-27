@@ -58,8 +58,9 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/two_sat.hpp`](../include/graphs/two_sat.hpp) · [Guide](reference/graphs/two_sat.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_two_sat`, `test_deep_implications`) | [`two_sat`](#two-sat) |
 | [`graphs/unweighted_graph.hpp`](../include/graphs/unweighted_graph.hpp) · [Guide](reference/graphs/unweighted_graph.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`) | [`message_route`](#message-route), [`course_schedule`](#course-schedule), [`scc`](#scc) |
 | [`graphs/zero_one_bfs.hpp`](../include/graphs/zero_one_bfs.hpp) · [Guide](reference/graphs/zero_one_bfs.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_zero_one_bfs`) | [`atcoder_wizard_in_maze`](#atcoder-wizard-in-maze) |
+| [`mathematics/binary_elimination.hpp`](../include/mathematics/binary_elimination.hpp) · [Guide](reference/mathematics/binary_elimination.md) | [binary_elimination.cpp](../tests/binary_elimination.cpp) (`test_binary_systems`, `test_binary_word_boundaries`) | [`inverse_matrix_mod_2`](#inverse-matrix-mod-2), [`matrix_rank_mod_2`](#matrix-rank-mod-2), [`system_of_linear_equations_mod_2`](#system-of-linear-equations-mod-2) |
 | [`mathematics/binomial.hpp`](../include/mathematics/binomial.hpp) · [Guide](reference/mathematics/binomial.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_binomial`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_binomial_pascal`) | [`combinations`](#combinations) |
-| [`mathematics/modular_elimination.hpp`](../include/mathematics/modular_elimination.hpp) · [Guide](reference/mathematics/modular_elimination.md) | [modular_elimination.cpp](../tests/modular_elimination.cpp) (`test_modular_system`, `test_modular_determinants`) | [`system_of_linear_equations`](#system-of-linear-equations), [`matrix_rank`](#matrix-rank), [`matrix_det`](#matrix-det), [`matrix_det_arbitrary_mod`](#matrix-det-arbitrary-mod) |
+| [`mathematics/modular_elimination.hpp`](../include/mathematics/modular_elimination.hpp) · [Guide](reference/mathematics/modular_elimination.md) | [modular_elimination.cpp](../tests/modular_elimination.cpp) (`test_modular_system`, `test_modular_determinants`, `test_modular_inversion`) | [`system_of_linear_equations`](#system-of-linear-equations), [`matrix_rank`](#matrix-rank), [`matrix_det`](#matrix-det), [`matrix_det_arbitrary_mod`](#matrix-det-arbitrary-mod), [`inverse_matrix`](#inverse-matrix) |
 | [`mathematics/modular_matrix.hpp`](../include/mathematics/modular_matrix.hpp) · [Guide](reference/mathematics/modular_matrix.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_modular_matrix`) | [`pow_of_matrix`](#pow-of-matrix), [`cses_graph_paths_i`](#cses-graph-paths-i) |
 | [`mathematics/prime_binomial.hpp`](../include/mathematics/prime_binomial.hpp) · [Guide](reference/mathematics/prime_binomial.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_binomial`) | [`binomial_coefficient_prime_mod`](#binomial-coefficient-prime-mod) |
 | [`mathematics/prime_sieve.hpp`](../include/mathematics/prime_sieve.hpp) · [Guide](reference/mathematics/prime_sieve.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_sieve`) | [`cses_counting_divisors`](#cses-counting-divisors) |
@@ -303,6 +304,14 @@ Local fixtures. [IPSC 2016 Heavy Snowfall](https://ipsc.ksp.sk/2016/real/problem
 
 Upstream Library Checker and local fixtures. [Inverse of Formal Power Series](https://judge.yosupo.jp/problem/inv_of_formal_power_series) · [Adapter source](../examples/library-checker/inv_of_formal_power_series.cpp)
 
+### inverse-matrix
+
+Upstream Library Checker and local fixtures. [Inverse Matrix](https://judge.yosupo.jp/problem/inverse_matrix) · [Adapter source](../examples/library-checker/inverse_matrix.cpp)
+
+### inverse-matrix-mod-2
+
+Upstream Library Checker and local fixtures. [Inverse Matrix (Mod 2)](https://judge.yosupo.jp/problem/inverse_matrix_mod_2) · [Adapter source](../examples/library-checker/inverse_matrix_mod_2.cpp)
+
 ### investigation
 
 Local fixtures. [CSES Investigation](https://cses.fi/problemset/task/1202/) · [Adapter source](../examples/judges/investigation.cpp)
@@ -342,6 +351,10 @@ Upstream Library Checker and local fixtures. [Determinant of Matrix (Arbitrary M
 ### matrix-rank
 
 Upstream Library Checker and local fixtures. [Rank of Matrix](https://judge.yosupo.jp/problem/matrix_rank) · [Adapter source](../examples/library-checker/matrix_rank.cpp)
+
+### matrix-rank-mod-2
+
+Upstream Library Checker and local fixtures. [Rank of Matrix (Mod 2)](https://judge.yosupo.jp/problem/matrix_rank_mod_2) · [Adapter source](../examples/library-checker/matrix_rank_mod_2.cpp)
 
 ### message-route
 
@@ -478,6 +491,10 @@ Upstream Library Checker and local fixtures. [Suffix Array](https://judge.yosupo
 ### system-of-linear-equations
 
 Upstream Library Checker and local fixtures. [System of Linear Equations](https://judge.yosupo.jp/problem/system_of_linear_equations) · [Adapter source](../examples/library-checker/system_of_linear_equations.cpp)
+
+### system-of-linear-equations-mod-2
+
+Upstream Library Checker and local fixtures. [System of Linear Equations (Mod 2)](https://judge.yosupo.jp/problem/system_of_linear_equations_mod_2) · [Adapter source](../examples/library-checker/system_of_linear_equations_mod_2.cpp)
 
 ### timus-palindromes
 

@@ -43,6 +43,30 @@ void test_modular_determinants() {
     }
 }
 
+void test_modular_inversion() {
+    const auto empty = cp::modular_inverse({});
+    assert(empty && empty->empty());
+    assert(!cp::modular_inverse<7>({{2, 4}, {1, 2}}));
+    std::mt19937 random(9851);
+    constexpr std::uint32_t prime = 101;
+    for (int trial = 0; trial < 300; ++trial) {
+        const std::size_t n = 1 + random() % 8;
+        cp::ResidueMatrix a(n, std::vector<std::uint32_t>(n));
+        for (auto& row : a)
+            for (auto& x : row) x = random() % prime;
+        const auto inverse = cp::modular_inverse<prime>(a);
+        assert(bool(inverse) == (cp::modular_rank<prime>(a) == n));
+        if (!inverse) continue;
+        for (std::size_t i = 0; i < n; ++i)
+            for (std::size_t j = 0; j < n; ++j) {
+                std::uint32_t dot = 0;
+                for (std::size_t k = 0; k < n; ++k)
+                    dot = (dot + a[i][k] * (*inverse)[k][j]) % prime;
+                assert(dot == (i == j));
+            }
+    }
+}
+
 void test_modular_system() {
     assert(cp::modular_rank({}) == 0);
     assert(cp::modular_rank<2>({{1, 1}, {1, 1}}) == 1);
@@ -106,4 +130,5 @@ void test_modular_system() {
 int main() {
     test_modular_system();
     test_modular_determinants();
+    test_modular_inversion();
 }

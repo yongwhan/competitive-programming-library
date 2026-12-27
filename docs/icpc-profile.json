@@ -253,9 +253,20 @@
         "system_of_linear_equations",
         "matrix_rank",
         "matrix_det",
-        "matrix_det_arbitrary_mod"
+        "matrix_det_arbitrary_mod",
+        "inverse_matrix"
       ],
-      "note": "Prime-field solve, kernel and rank. Determinant for any positive uint32 modulus. Normalized residues."
+      "note": "Prime-field solve, rank and inverse. Determinant for any positive uint32 modulus. Normalized residues."
+    },
+    {
+      "header": "binary_elimination",
+      "source": "maintained",
+      "judges": [
+        "inverse_matrix_mod_2",
+        "matrix_rank_mod_2",
+        "system_of_linear_equations_mod_2"
+      ],
+      "note": "Packed GF(2) elimination, rank, solve and inverse. Set bits in BinaryMatrix; reduce by XOR."
     }
   ],
   "numerical-algorithms": [

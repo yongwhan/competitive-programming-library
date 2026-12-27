@@ -79,6 +79,20 @@ std::optional<ModularLinearSolution> solve_modular_system(ResidueMatrix a,
     return result;
 }
 
+// Augment A with I and reduce only the coefficient columns.
+template<std::uint32_t Prime = 998244353>
+std::optional<ResidueMatrix> modular_inverse(ResidueMatrix a) {
+    const auto n = a.size();
+    for (std::size_t i = 0; i < n; ++i) {
+        assert(a[i].size() == n);
+        a[i].resize(2*n);
+        a[i][n+i] = 1;
+    }
+    if (elimination_detail::reduce<Prime>(a, n).size() != n) return std::nullopt;
+    for (auto& row : a) row.erase(row.begin(), row.begin() + n);
+    return a;
+}
+
 // Square matrix, normalized residues. Composite moduli are allowed.
 inline std::uint32_t modular_determinant(ResidueMatrix a, std::uint32_t mod = 998244353) {
     assert(mod > 0);

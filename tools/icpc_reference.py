@@ -14,13 +14,13 @@ from codebook import TOPICS
 
 MAX_PAGES = 25
 MARGIN = 24
-GUTTER = 12
+GUTTER = 10
 LINE_HEIGHT = 8.7
-BLANK_HEIGHT = 1.5
+BLANK_HEIGHT = 1
 BLOCK_GAP = 5
 CODE_SIZE = 7.6
-CODE_GUTTER = 14
-CONTINUATION_HEIGHT = 16
+CODE_GUTTER = 13
+CONTINUATION_HEIGHT = 12
 PROFILE = ROOT / "docs/icpc-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
 GUARD = re.compile(r"#ifndef (CP_[A-Z0-9_]+)")
@@ -179,7 +179,7 @@ def code_rows(line, width):
     rows = []
     while len(line) > width:
         breaks = [i + 1 for i in range(width // 3, width)
-                  if line[i].isspace() or line[i] in ",;"]
+                  if line[i].isspace() or line[i] in ",;()[]{}"]
         split = breaks[-1] if breaks else width
         rows.append(line[:split])
         line = line[split:]
@@ -200,7 +200,7 @@ def paginate(articles, width, capacity, columns_per_page):
         if any(row_height(rows) > capacity - max(article.height, CONTINUATION_HEIGHT) for rows in frames):
             raise ValueError(f"{entry.path}: a source line cannot fit in one column")
         gap = BLOCK_GAP if columns[-1] else 0
-        if remaining < gap + article.height + sum(row_height(rows) for rows in frames[:4]) and columns[-1]:
+        if remaining < gap + article.height + sum(row_height(rows) for rows in frames[:3]) and columns[-1]:
             columns.append([])
             remaining = capacity
             gap = 0
@@ -227,7 +227,7 @@ def render(output, paper, entries):
 
     width, height = landscape(A4 if paper == "a4" else letter)
     front_width = (width - 2 * MARGIN - GUTTER) / 2
-    content_top = height - 43
+    content_top = height - 42
     capacity = int(content_top - MARGIN - 3)
 
     def wrap(text, available, font, size):
