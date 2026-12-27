@@ -4,7 +4,7 @@ From an extracted release or checkout of Competitive Programming Library.
 
 ## Compact ICPC booklet
 
-Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). It contains A4 and US Letter landscape editions with 26 complete headers and an index in 25 total pages. PDF links and bookmarks jump to each implementation. The same index gives page numbers on paper.
+Download the `icpc-reference` artifact from a [successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml). It contains A4 and US Letter landscape editions with 27 complete headers and an index in 25 total pages. PDF links and bookmarks jump to each implementation. The same index gives page numbers on paper.
 
 To build locally, install ReportLab in a Python environment and run:
 

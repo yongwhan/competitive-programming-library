@@ -39,6 +39,7 @@
     "formal_power_series"
   ],
   "dynamic-programming": [
-    "longest_increasing_subsequence"
+    "longest_increasing_subsequence",
+    "edit_distance"
   ]
 }
