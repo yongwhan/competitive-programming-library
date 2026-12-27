@@ -49,6 +49,8 @@ jobs:
       - name: Package, unpack and test the standalone distribution
         run: |
           python3 tools/package.py cp-library.zip
+          python3 tools/package.py cp-library-rebuilt.zip
+          cmp cp-library.zip cp-library-rebuilt.zip
           python3 -m zipfile -e cp-library.zip packaged
           bash packaged/tests/run.sh
           bash packaged/benchmarks/run.sh

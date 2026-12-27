@@ -10,6 +10,15 @@ Use the [selection guide](docs/choose.md) to pick an algorithm from its operatio
 
 The [verification and submission catalog](docs/verification.md) maps every public header to named regression tests and complete judge solutions. Export all standalone submissions with `python3 tools/catalog.py export /tmp/cp-submissions`.
 
+Use the [contest CLI](docs/contest.md) to find matching headers and check a standalone submission against its fixture.
+
+```sh
+python3 tools/contest.py find palindrome
+python3 tools/contest.py check enumerate_palindromes --output /tmp/submit.cpp
+```
+
+Follow the [learning paths and self-checks](docs/learning-path.md) to see which track to try next.
+
 Compile the [connectivity example](examples/dynamic_connectivity.cpp) with any supported C++17 compiler.
 
 ```sh

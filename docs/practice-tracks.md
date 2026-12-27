@@ -1,6 +1,6 @@
 # Structured practice tracks
 
-Pick a topic and solve its three problems in order. Read the judge statement and try the problem first. Use the worked solution to check your approach, then run the standalone submission against its fixture. Each step links to the judge, adapter source, and test evidence through the submission catalog.
+Use the [learning paths and self-checks](learning-path.md) to choose a starting point. Pick a topic and solve its three problems in order. Read the judge statement and try the problem first. Use the worked solution to check your approach, then run the standalone submission against its fixture. Each step links to the judge, adapter source, and test evidence through the submission catalog.
 
 | Track | Apply | Choose | Combine |
 | --- | --- | --- | --- |
@@ -17,6 +17,7 @@ Pick a topic and solve its three problems in order. Read the judge statement and
 | [Dynamic programming state and transition order](practice-tracks/dp-state.md) | Unlimited coins | 0/1 knapsack | Subset path counts |
 | [Sweep-line geometry](practice-tracks/sweep-line.md) | Orthogonal intersections | Static rectangle sums | Rectangle union |
 | [Advanced DP optimizations](practice-tracks/optimized-dp.md) | Monotone partition splits | Knuth interval splits | Affine DP transitions |
+| [Exploiting symmetry and repeated states](practice-tracks/state-and-symmetry.md) | Palindrome radii | Exact-length walks | All-root distance sums |
 
 ## Run a submission
 

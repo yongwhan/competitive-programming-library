@@ -531,6 +531,16 @@
         "scc"
       ]
     },
+    "graphs/zero_one_bfs.hpp": {
+      "tests": {
+        "core_contest_patterns.cpp": [
+          "test_zero_one_bfs"
+        ]
+      },
+      "submissions": [
+        "atcoder_wizard_in_maze"
+      ]
+    },
     "mathematics/binomial.hpp": {
       "tests": {
         "algorithms.cpp": [
@@ -542,6 +552,17 @@
       },
       "submissions": [
         "combinations"
+      ]
+    },
+    "mathematics/modular_matrix.hpp": {
+      "tests": {
+        "core_contest_patterns.cpp": [
+          "test_modular_matrix"
+        ]
+      },
+      "submissions": [
+        "pow_of_matrix",
+        "cses_graph_paths_i"
       ]
     },
     "mathematics/prime_binomial.hpp": {
@@ -598,6 +619,16 @@
       },
       "submissions": [
         "aho_corasick"
+      ]
+    },
+    "strings/palindrome_radii.hpp": {
+      "tests": {
+        "core_contest_patterns.cpp": [
+          "test_palindrome_radii"
+        ]
+      },
+      "submissions": [
+        "enumerate_palindromes"
       ]
     },
     "strings/pattern_matching.hpp": {
@@ -684,6 +715,17 @@
       "submissions": [
         "lca"
       ]
+    },
+    "trees/rerooting.hpp": {
+      "tests": {
+        "core_contest_patterns.cpp": [
+          "test_rerooting"
+        ]
+      },
+      "submissions": [
+        "atcoder_dp_subtree",
+        "cses_tree_distances_ii"
+      ]
     }
   },
   "submissions": {
@@ -698,6 +740,14 @@
     "assignment": {
       "title": "Assignment Problem",
       "upstream": "graph/assignment"
+    },
+    "atcoder_dp_subtree": {
+      "title": "Subtree",
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_v?lang=en"
+    },
+    "atcoder_wizard_in_maze": {
+      "title": "Wizard in Maze",
+      "url": "https://atcoder.jp/contests/abc176/tasks/abc176_d?lang=en"
     },
     "biconnected_components": {
       "title": "Biconnected Components",
@@ -751,6 +801,10 @@
       "title": "Edit Distance",
       "url": "https://cses.fi/problemset/task/1639/"
     },
+    "cses_graph_paths_i": {
+      "title": "Graph Paths I",
+      "url": "https://cses.fi/problemset/task/1723/"
+    },
     "cses_hamiltonian_flights": {
       "title": "Hamiltonian Flights",
       "url": "https://cses.fi/problemset/task/1690/"
@@ -787,6 +841,10 @@
       "title": "Subarray Squares",
       "url": "https://cses.fi/problemset/task/2086/"
     },
+    "cses_tree_distances_ii": {
+      "title": "Tree Distances II",
+      "url": "https://cses.fi/problemset/task/1133/"
+    },
     "cut_and_paste": {
       "title": "CSES Cut and Paste",
       "url": "https://cses.fi/problemset/task/2072/"
@@ -814,6 +872,10 @@
     "dynamic_tree_vertex_add_path_sum": {
       "title": "Dynamic Tree Vertex Add Path Sum",
       "upstream": "tree/dynamic_tree_vertex_add_path_sum"
+    },
+    "enumerate_palindromes": {
+      "title": "Enumerate Palindromes",
+      "upstream": "string/enumerate_palindromes"
     },
     "eulerian_trail_directed": {
       "title": "Eulerian Trail (Directed)",
@@ -902,6 +964,10 @@
     "polynomial_queries": {
       "title": "CSES Polynomial Queries",
       "url": "https://cses.fi/problemset/task/1736/"
+    },
+    "pow_of_matrix": {
+      "title": "Pow of Matrix",
+      "upstream": "linear_algebra/pow_of_matrix"
     },
     "range_add_range_sum": {
       "title": "AOJ Range Add Query",
