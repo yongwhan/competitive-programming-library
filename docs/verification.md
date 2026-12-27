@@ -34,12 +34,14 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/circle_intersection.hpp`](../include/geometry/circle_intersection.hpp) · [Guide](reference/geometry/circle_intersection.md) | [geometry_intersections.cpp](../tests/geometry_intersections.cpp) (`test_circle_intersections`) | [`aoj_circle_intersection`](#aoj-circle-intersection) |
 | [`geometry/circle_polygon_area.hpp`](../include/geometry/circle_polygon_area.hpp) · [Guide](reference/geometry/circle_polygon_area.md) | [circle_tangents_and_polygon_area.cpp](../tests/circle_tangents_and_polygon_area.cpp) (`test_circle_polygon_area`) | [`aoj_circle_polygon_area`](#aoj-circle-polygon-area) |
 | [`geometry/circle_tangents.hpp`](../include/geometry/circle_tangents.hpp) · [Guide](reference/geometry/circle_tangents.md) | [circle_tangents_and_polygon_area.cpp](../tests/circle_tangents_and_polygon_area.cpp) (`test_circle_tangents`) | [`aoj_common_circle_tangents`](#aoj-common-circle-tangents), [`aoj_point_circle_tangents`](#aoj-point-circle-tangents) |
+| [`geometry/circumcircle.hpp`](../include/geometry/circumcircle.hpp) · [Guide](reference/geometry/circumcircle.md) | [circle_line_and_circumcircle.cpp](../tests/circle_line_and_circumcircle.cpp) (`test_circumcircle`) | [`aoj_circumcircle`](#aoj-circumcircle) |
 | [`geometry/closest_pair.hpp`](../include/geometry/closest_pair.hpp) · [Guide](reference/geometry/closest_pair.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_closest_pair`) | [`closest_pair`](#closest-pair) |
 | [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
 | [`geometry/convex_hull_3d.hpp`](../include/geometry/convex_hull_3d.hpp) · [Guide](reference/geometry/convex_hull_3d.md) | [delaunay_and_3d_hull.cpp](../tests/delaunay_and_3d_hull.cpp) (`test_3d_hull`) | [`omnicircumnavigation`](#omnicircumnavigation) |
 | [`geometry/convex_polygon_queries.hpp`](../include/geometry/convex_polygon_queries.hpp) · [Guide](reference/geometry/convex_polygon_queries.md) | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_convex_queries`) | [`aoj_convex_polygon_queries`](#aoj-convex-polygon-queries) |
 | [`geometry/delaunay.hpp`](../include/geometry/delaunay.hpp) · [Guide](reference/geometry/delaunay.md) | [delaunay_and_3d_hull.cpp](../tests/delaunay_and_3d_hull.cpp) (`test_delaunay`) | [`euclidean_mst`](#euclidean-mst) |
 | [`geometry/furthest_pair.hpp`](../include/geometry/furthest_pair.hpp) · [Guide](reference/geometry/furthest_pair.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_furthest_pair`) | [`furthest_pair`](#furthest-pair) |
+| [`geometry/line_circle_intersection.hpp`](../include/geometry/line_circle_intersection.hpp) · [Guide](reference/geometry/line_circle_intersection.md) | [circle_line_and_circumcircle.cpp](../tests/circle_line_and_circumcircle.cpp) (`test_line_circle_intersection`) | [`aoj_line_circle_intersection`](#aoj-line-circle-intersection) |
 | [`geometry/line_hull_intersection.hpp`](../include/geometry/line_hull_intersection.hpp) · [Guide](reference/geometry/line_hull_intersection.md) | [geometry_intersections.cpp](../tests/geometry_intersections.cpp) (`test_line_hull_intersections`) | [`aoj_line_hull_intersection`](#aoj-line-hull-intersection) |
 | [`geometry/minimum_enclosing_circle.hpp`](../include/geometry/minimum_enclosing_circle.hpp) · [Guide](reference/geometry/minimum_enclosing_circle.md) | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_enclosing_circle`, `test_circle_against_oracle`) | [`minimum_enclosing_circle`](#minimum-enclosing-circle) |
 | [`geometry/orthogonal_intersections.hpp`](../include/geometry/orthogonal_intersections.hpp) · [Guide](reference/geometry/orthogonal_intersections.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_orthogonal_intersections`) | [`cses_orthogonal_intersections`](#cses-orthogonal-intersections) |
@@ -108,6 +110,10 @@ Published judge data and local fixtures. [Cross Points of Circles](https://onlin
 
 Published judge data and local fixtures. [Intersection of a Circle and a Polygon](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_H) · [Adapter source](../examples/judges/aoj_circle_polygon_area.cpp)
 
+### aoj-circumcircle
+
+Published judge data and local fixtures. [Circumscribed Circle of a Triangle](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_C) · [Adapter source](../examples/judges/aoj_circumcircle.cpp)
+
 ### aoj-common-circle-tangents
 
 Published judge data and local fixtures. [Common Tangent](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_G) · [Adapter source](../examples/judges/aoj_common_circle_tangents.cpp)
@@ -115,6 +121,10 @@ Published judge data and local fixtures. [Common Tangent](https://onlinejudge.u-
 ### aoj-convex-polygon-queries
 
 Published judge data and local fixtures. [Polygon-Point Containment (CGL_3_C)](https://onlinejudge.u-aizu.ac.jp/problems/CGL_3_C) · [Adapter source](../examples/judges/aoj_convex_polygon_queries.cpp)
+
+### aoj-line-circle-intersection
+
+Published judge data and local fixtures. [Cross Points of a Circle and a Line](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_D) · [Adapter source](../examples/judges/aoj_line_circle_intersection.cpp)
 
 ### aoj-line-hull-intersection
 

@@ -1050,6 +1050,26 @@
       "submissions": [
         "aoj_spherical_distance"
       ]
+    },
+    "geometry/line_circle_intersection.hpp": {
+      "tests": {
+        "circle_line_and_circumcircle.cpp": [
+          "test_line_circle_intersection"
+        ]
+      },
+      "submissions": [
+        "aoj_line_circle_intersection"
+      ]
+    },
+    "geometry/circumcircle.hpp": {
+      "tests": {
+        "circle_line_and_circumcircle.cpp": [
+          "test_circumcircle"
+        ]
+      },
+      "submissions": [
+        "aoj_circumcircle"
+      ]
     }
   },
   "submissions": {
@@ -1566,6 +1586,16 @@
     "aoj_spherical_distance": {
       "title": "Surface Distance",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/0177",
+      "contest_data": true
+    },
+    "aoj_line_circle_intersection": {
+      "title": "Cross Points of a Circle and a Line",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_D",
+      "contest_data": true
+    },
+    "aoj_circumcircle": {
+      "title": "Circumscribed Circle of a Triangle",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_C",
       "contest_data": true
     }
   }
