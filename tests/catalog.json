@@ -902,14 +902,29 @@
       "tests": {
         "modular_elimination.cpp": [
           "test_modular_system",
-          "test_modular_determinants"
+          "test_modular_determinants",
+          "test_modular_inversion"
         ]
       },
       "submissions": [
         "system_of_linear_equations",
         "matrix_rank",
         "matrix_det",
-        "matrix_det_arbitrary_mod"
+        "matrix_det_arbitrary_mod",
+        "inverse_matrix"
+      ]
+    },
+    "mathematics/binary_elimination.hpp": {
+      "tests": {
+        "binary_elimination.cpp": [
+          "test_binary_systems",
+          "test_binary_word_boundaries"
+        ]
+      },
+      "submissions": [
+        "inverse_matrix_mod_2",
+        "matrix_rank_mod_2",
+        "system_of_linear_equations_mod_2"
       ]
     }
   },
@@ -1349,6 +1364,22 @@
     "matrix_det_arbitrary_mod": {
       "title": "Determinant of Matrix (Arbitrary Mod)",
       "upstream": "linear_algebra/matrix_det_arbitrary_mod"
+    },
+    "inverse_matrix": {
+      "title": "Inverse Matrix",
+      "upstream": "linear_algebra/inverse_matrix"
+    },
+    "inverse_matrix_mod_2": {
+      "title": "Inverse Matrix (Mod 2)",
+      "upstream": "linear_algebra/inverse_matrix_mod_2"
+    },
+    "matrix_rank_mod_2": {
+      "title": "Rank of Matrix (Mod 2)",
+      "upstream": "linear_algebra/matrix_rank_mod_2"
+    },
+    "system_of_linear_equations_mod_2": {
+      "title": "System of Linear Equations (Mod 2)",
+      "upstream": "linear_algebra/system_of_linear_equations_mod_2"
     }
   }
 }
