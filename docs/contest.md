@@ -9,7 +9,7 @@ python3 tools/contest.py find wavelet frequency
 python3 tools/contest.py find palindrome
 ```
 
-The results show matching headers, reference guides, submission IDs, and judge links. Search terms can match a reference title, header path, submission ID, or problem title. For operation and complexity comparisons, use the [selection guide](choose.md).
+The results show matching headers, reference guides, submission IDs, and judge links. Search terms can match a reference title, header path, submission ID, problem title, or operation phrases from the catalog. Try `find first value at least` or `find weights within a distance band`. For operation and complexity comparisons, use the [selection guide](choose.md).
 
 ## Build and check a standalone submission
 
@@ -30,3 +30,5 @@ python3 tools/contest.py judge bipartitematching --upstream /path/to/library-che
 ```
 
 This bundles your source, generates the upstream cases, and passes your output and the reference answer to the judge checker. The checker can accept any valid output. Custom programs have a ten-second limit per case. Omit `--source` to run the included adapter.
+
+Keep the [printable C++17 reference](codebook.md) handy for repeated lookups. Run `python3 benchmarks/contest_workflow.py` to measure the lookup and checked build for five statement-style prompts on your machine.

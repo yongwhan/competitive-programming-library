@@ -11,3 +11,33 @@ Run `BENCH_REPETITIONS=3 CXX=c++ bash benchmarks/run.sh`. The runner compiles wi
 | Suffix array and LCP | Suffix order and adjacent LCPs for 250,000 bytes per input (equal, periodic, random binary, and random bytes), timed separately | Suffix order on all workloads and exact prefix lengths on equal bytes |
 
 The inputs and expected values are prepared outside the timed sections. The DSU and lazy range benchmarks time operations on constructed objects. Heavy-light reports construction and queries separately.
+
+## Contest-scale time and memory
+
+Run each checked workload in a fresh process to capture its peak resident set size. This measurement is supported on macOS and Linux.
+
+```sh
+CXX=c++ python3 benchmarks/measure.py --repetitions 3
+CXX=c++ python3 benchmarks/measure.py --repetitions 3 flow
+```
+
+The reported elapsed time covers input construction, algorithm execution, and result checking inside the workload. The compiler, flags, and OS are printed before the results. Peak RSS includes the process and input storage, and excludes compilation.
+
+| Workload | Input | Result check |
+| --- | --- | --- |
+| `boundary` | 200,000 values, 100,000 point replacements, 100,000 threshold queries | Every threshold maps to a known position in the untouched half |
+| `text-index` | 100,000 seeded binary characters and 500,000 single-character queries | Counts match a direct count of the text |
+| `xor` | Two arrays of 2²⁰ values, one a scaled impulse | The answer equals a scaled XOR-index permutation |
+| `flow` | 100,000 parallel two-edge routes between distinct terminals | Max flow equals the sum of the smaller capacities and the sink is unreachable in the residual network |
+| `dynamic-tree` | 100,000 vertices in a chain and 50,000 cut, link, and query rounds | Reversed attachment preserves the full path sum |
+
+These are repeatable workload shapes. Dense or adversarial inputs can have different costs.
+
+## Contest workflow
+
+```sh
+python3 benchmarks/contest_workflow.py
+python3 benchmarks/contest_workflow.py --baseline /path/to/previous/checkout
+```
+
+The workflow probe starts with five statement-style search phrases, verifies that each locates the intended header and judge adapter, then exports and fixture-checks a single-file submission. It times lookup separately from bundling, compilation, and fixture execution. The optional baseline checks whether the same phrases locate the intended headers in an earlier tree. Use these measurements for tool latency and discoverability. Human solution-writing time depends on the problem and contestant.

@@ -16,6 +16,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/lazy_action.hpp`](../include/data-structures/lazy_action.hpp) · [Guide](reference/data-structures/lazy_action.md) | [lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_treap`, `test_lazy_link_cut`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_treap`, `test_position_dependent_link_cut`) | [`dynamic_sequence_range_affine_range_sum`](#dynamic-sequence-range-affine-range-sum), [`heavy_snowfall`](#heavy-snowfall), [`polynomial_queries`](#polynomial-queries), [`tree_path_affine_sum`](#tree-path-affine-sum) |
 | [`data-structures/lazy_segment_tree.hpp`](../include/data-structures/lazy_segment_tree.hpp) · [Guide](reference/data-structures/lazy_segment_tree.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_lazy_small`, `test_lazy_constraint_scale`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`range_affine_range_sum`](#range-affine-range-sum) |
 | [`data-structures/li_chao_tree.hpp`](../include/data-structures/li_chao_tree.hpp) · [Guide](reference/data-structures/li_chao_tree.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_li_chao_tree`) | [`line_add_get_min`](#line-add-get-min), [`segment_add_get_min`](#segment-add-get-min), [`cses_monster_game_ii`](#cses-monster-game-ii) |
+| [`data-structures/persistent_lazy_segment_tree.hpp`](../include/data-structures/persistent_lazy_segment_tree.hpp) · [Guide](reference/data-structures/persistent_lazy_segment_tree.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_persistent_versions`) | [`persistent_range_affine_range_sum`](#persistent-range-affine-range-sum) |
 | [`data-structures/range_add_sum.hpp`](../include/data-structures/range_add_sum.hpp) · [Guide](reference/data-structures/range_add_sum.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`range_add_range_sum`](#range-add-range-sum) |
 | [`data-structures/rollback_disjoint_set.hpp`](../include/data-structures/rollback_disjoint_set.hpp) · [Guide](reference/data-structures/rollback_disjoint_set.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_rollback`) | [`persistent_unionfind`](#persistent-unionfind) |
 | [`data-structures/segment_tree.hpp`](../include/data-structures/segment_tree.hpp) · [Guide](reference/data-structures/segment_tree.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_segment_tree`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`point_set_range_composite`](#point-set-range-composite), [`atcoder_segment_tree`](#atcoder-segment-tree) |
@@ -40,6 +41,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/bellman_ford.hpp`](../include/graphs/bellman_ford.hpp) · [Guide](reference/graphs/bellman_ford.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bellman_ford`, `test_bellman_ford_at_scale`) | [`shortest_path_negative_edges`](#shortest-path-negative-edges) |
 | [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) · [Guide](reference/graphs/biconnectivity.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
 | [`graphs/blossom_matching.hpp`](../include/graphs/blossom_matching.hpp) · [Guide](reference/graphs/blossom_matching.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_blossom_matching`, `test_blossom_matching_at_scale`) | [`general_matching`](#general-matching) |
+| [`graphs/directed_arborescence.hpp`](../include/graphs/directed_arborescence.hpp) · [Guide](reference/graphs/directed_arborescence.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_directed_arborescence`) | [`directedmst`](#directedmst) |
 | [`graphs/dominator_tree.hpp`](../include/graphs/dominator_tree.hpp) · [Guide](reference/graphs/dominator_tree.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_dominator_tree`, `test_dominator_tree_at_scale`) | [`dominatortree`](#dominatortree) |
 | [`graphs/eulerian_trail.hpp`](../include/graphs/eulerian_trail.hpp) · [Guide](reference/graphs/eulerian_trail.md) | [eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_eulerian_trail`, `test_eulerian_trail_at_scale`) | [`eulerian_trail_directed`](#eulerian-trail-directed) |
 | [`graphs/flow_decomposition.hpp`](../include/graphs/flow_decomposition.hpp) · [Guide](reference/graphs/flow_decomposition.md) | [assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_flow_decomposition`, `test_flow_decomposition_at_scale`) | [`distinct_routes`](#distinct-routes) |
@@ -71,6 +73,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`trees/link_cut_tree.hpp`](../include/trees/link_cut_tree.hpp) · [Guide](reference/trees/link_cut_tree.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_link_cut_tree`, `test_link_cut_tree_at_scale`)<br>[eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_rooted_link_cut_tree`, `test_rooted_link_cut_tree_at_scale`)<br>[lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_link_cut`, `test_lazy_link_cut_at_scale`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_link_cut`, `test_position_dependent_link_cut_at_scale`) | [`dynamic_lca`](#dynamic-lca), [`dynamic_tree_vertex_add_path_sum`](#dynamic-tree-vertex-add-path-sum), [`heavy_snowfall`](#heavy-snowfall), [`tree_path_affine_sum`](#tree-path-affine-sum) |
 | [`trees/lowest_common_ancestor.hpp`](../include/trees/lowest_common_ancestor.hpp) · [Guide](reference/trees/lowest_common_ancestor.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`) | [`lca`](#lca) |
 | [`trees/rerooting.hpp`](../include/trees/rerooting.hpp) · [Guide](reference/trees/rerooting.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_rerooting`) | [`atcoder_dp_subtree`](#atcoder-dp-subtree), [`cses_tree_distances_ii`](#cses-tree-distances-ii) |
+| [`trees/tree_distance_sums.hpp`](../include/trees/tree_distance_sums.hpp) · [Guide](reference/trees/tree_distance_sums.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_distance_sums`) | [`vertex_add_range_contour_sum_on_tree`](#vertex-add-range-contour-sum-on-tree) |
 
 ## Submissions
 
@@ -210,6 +213,10 @@ Local fixtures. [Tree Distances II](https://cses.fi/problemset/task/1133/) · [A
 
 Local fixtures. [CSES Cut and Paste](https://cses.fi/problemset/task/2072/) · [Adapter source](../examples/judges/cut_and_paste.cpp)
 
+### directedmst
+
+Upstream Library Checker and local fixtures. [Directed Minimum Spanning Arborescence](https://judge.yosupo.jp/problem/directedmst) · [Adapter source](../examples/library-checker/directedmst.cpp)
+
 ### distinct-routes
 
 Local fixtures. [CSES Distinct Routes](https://cses.fi/problemset/task/1711/) · [Adapter source](../examples/judges/distinct_routes.cpp)
@@ -301,6 +308,10 @@ Upstream Library Checker and local fixtures. [Number of Substrings](https://judg
 ### ordered-set
 
 Upstream Library Checker and local fixtures. [Ordered Set](https://judge.yosupo.jp/problem/ordered_set) · [Adapter source](../examples/library-checker/ordered_set.cpp)
+
+### persistent-range-affine-range-sum
+
+Upstream Library Checker and local fixtures. [Persistent Range Affine Range Sum](https://judge.yosupo.jp/problem/persistent_range_affine_range_sum) · [Adapter source](../examples/library-checker/persistent_range_affine_range_sum.cpp)
 
 ### persistent-unionfind
 
@@ -417,6 +428,10 @@ Upstream Library Checker and local fixtures. [Unionfind](https://judge.yosupo.jp
 ### vertex-add-path-sum
 
 Upstream Library Checker and local fixtures. [Vertex Add Path Sum](https://judge.yosupo.jp/problem/vertex_add_path_sum) · [Adapter source](../examples/library-checker/vertex_add_path_sum.cpp)
+
+### vertex-add-range-contour-sum-on-tree
+
+Upstream Library Checker and local fixtures. [Vertex Add Range Contour Sum on Tree](https://judge.yosupo.jp/problem/vertex_add_range_contour_sum_on_tree) · [Adapter source](../examples/library-checker/vertex_add_range_contour_sum_on_tree.cpp)
 
 ### vertex-add-subtree-sum
 

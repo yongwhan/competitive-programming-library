@@ -1,0 +1,59 @@
+# C++17 contest reference
+
+From an extracted release or checkout of Competitive Programming Library.
+
+## Choose a structure
+
+| Problem shape | Header and entry point | Time per operation |
+| --- | --- | --- |
+| Incremental components | `disjoint_set.hpp` · `DisjointSet::unite`, `connected` | Amortized near constant |
+| Point add, range sum | `fenwick_tree.hpp` · `FenwickTree::add`, `range_sum` | Logarithmic |
+| First threshold crossing, point replacement | `segment_tree.hpp` · `max_right`, `min_left`, `set` | Logarithmic |
+| Range updates and sums or ordered folds | `lazy_segment_tree.hpp` · `apply`, `fold` | Logarithmic |
+| Branching array versions | `persistent_lazy_segment_tree.hpp` · `apply`, `copy_range`, `fold` | Logarithmic |
+| Immutable range minimum | `sparse_table.hpp` · `fold` | Constant after preprocessing |
+| Kth smallest in an immutable subarray | `wavelet_matrix.hpp` · `kth` | Logarithmic in distinct keys |
+| Additive shortest paths, nonnegative weights | `shortest_paths.hpp` · `shortest_paths` | `O(V+E log(E+1))` total |
+| Rooted directed spanning tree | `directed_arborescence.hpp` · `minimum_arborescence` | `O((V+E) log(V+E+1))` total |
+| Distance interval with vertex updates, fixed tree | `tree_distance_sums.hpp` · `add`, `sum` | Logarithmic squared |
+| Dynamic forest and path aggregates | `link_cut_tree.hpp` · `link`, `cut`, `path_fold` | Amortized logarithmic |
+| Many patterns against fixed lowercase text | `suffix_automaton.hpp` · `count_occurrences` | Linear in pattern length |
+| Pair weights grouped by AND, OR, or XOR | `bitwise_convolution.hpp` · `bitwise_convolution` | `O(n log(n+1))` total |
+
+Use the [header guide](headers.md) to get topic directories, signatures, and exact requirements.
+
+## Find, bundle, and verify
+
+```sh
+python3 tools/contest.py find first value at least
+python3 tools/contest.py check atcoder_segment_tree --source main.cpp --output submit.cpp
+python3 tools/contest.py judge bipartitematching --upstream /path/to/checkers --source main.cpp
+```
+
+The last command uses the upstream checker for problems with multiple valid outputs. Omit `--source` to check a shipped adapter.
+
+## Patterns to keep handy
+
+**First element at least a threshold from index `start`.** Use a max tree with `numeric_limits<int>::lowest()` as the identity. Under the AtCoder problem's nonnegative input contract the predicate accepts that identity.
+
+```cpp
+const auto end = tree.max_right(start, [threshold](int mx) {
+    return mx < threshold;
+});
+```
+
+If the returned boundary is `n`, the threshold was never reached. For inclusive one-based input `[l,r]`, pass zero-based `[l-1,r)`.
+
+**Branching versions.** Save a root handle per logical array and assign a new handle on edit.
+
+```cpp
+roots.push_back(roots[k]);                         // Copy a logical array
+roots[k] = tree.apply(roots[k], begin, end, tag);   // Edit one version
+auto sum = tree.fold(roots[k], begin, end);         // Read without allocating nodes
+```
+
+**Ordered folds and updates.** Keep left and right operands in traversal order. For a lazy tag, `compose(newer, older)` applies the older action first. Affine sum mapping is `scale * sum + shift * length`.
+
+**Tree distances.** Use zero for inactive and one for active vertices. Add the difference when a vertex changes state. For an exact distance `d`, query `sum(vertex, d, d+1)`.
+
+**Last checks.** Try a singleton, an empty half-open interval, and an unreachable vertex where relevant. Budget for maximum-sized intermediates and all saved versions. [Selection guide](choose.md) · [Verification catalog](verification.md)

@@ -17,7 +17,11 @@ def main():
     assert "data-structures/wavelet_matrix.hpp" in lookup.stdout
     assert "static_range_frequency" in lookup.stdout
     for query, expected in (("Manacher", "strings/palindrome_radii.hpp"),
-                            ("0-1 BFS", "graphs/zero_one_bfs.hpp")):
+                            ("0-1 BFS", "graphs/zero_one_bfs.hpp"),
+                            ("first value at least", "data-structures/segment_tree.hpp"),
+                            ("branching historical versions", "data-structures/persistent_lazy_segment_tree.hpp"),
+                            ("weights within a distance band", "trees/tree_distance_sums.hpp"),
+                            ("fixed text overlapping occurrences", "strings/suffix_automaton.hpp")):
         alias = run("find", query)
         assert alias.returncode == 0 and expected in alias.stdout, alias.stderr
     assert run("find", "no--such--algorithm").returncode != 0

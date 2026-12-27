@@ -170,6 +170,9 @@ def check(catalog):
 
     used = set()
     for header, row in headers.items():
+        keywords = row.get("keywords", [])
+        require(isinstance(keywords, list) and all(isinstance(value, str) and value.strip() for value in keywords),
+                f"{header}: keywords must be a list of nonempty strings")
         require(row["tests"], f"{header}: missing regression evidence")
         for filename, functions in row["tests"].items():
             path = ROOT / "tests" / filename

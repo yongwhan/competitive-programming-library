@@ -25,3 +25,16 @@ Initialization with point adds takes `O(n log n)` and each operation takes `O(lo
 **Worked solution.** Keep the Fenwick tree from the previous step. Split the path into heavy-light intervals and sum each one. The path from 3 to 2 visits `3, 1, 0, 2` and totals 30 from the initial values. When the endpoints have different chain heads, take the interval under the deeper head and move that endpoint above the head. The intervals partition the path, so the common ancestor is counted once.
 
 A point add takes `O(log n)` and a path query takes `O(log² n)` because each light edge crossed reduces the subtree size by at least half when moving downward. A path from a vertex to itself contains that vertex’s value.
+
+### Transfer exercise
+
+**Attempt.** Given one static tree on 200,000 vertices, count unordered pairs whose distance is between two inclusive endpoints. Decide how to batch the work under the time limit and prove each valid pair is counted once. [CSES Fixed-Length Paths II](https://cses.fi/problemset/task/2081/)
+
+<details>
+<summary>Score your solution out of 3</summary>
+
+- **1 point for the choice.** Split by a centroid and count paths crossing it from the depth frequencies of its active component. Subtract pairs contained in a single branch. Include depth zero for the centroid. [Centroid decomposition](../reference/trees/centroid_decomposition.md)
+- **1 point for the constraints.** For an upper depth-sum bound (K), multiply each depth frequency by the count of eligible partner depths read from prefix sums. Remove self-pairs and divide by two. Compute the inclusive interval by differences of upper bounds. Depth tables have linear total length per decomposition level, giving `O(n log(n+1))` time.
+- **1 point for the proof.** Each pair contributes at the first centroid where its vertices split into different branches or one is the centroid. Same-branch pairs are subtracted at every earlier level.
+
+</details>

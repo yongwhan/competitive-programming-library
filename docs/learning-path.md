@@ -67,3 +67,7 @@ For a path with four vertices, find the sum of distances from every vertex. What
 The sums are `[6,4,4,6]`. Store the subtree’s vertex count and its distance sum. Moving the reference point across an edge increments the sum by that count. Prefix and suffix merges allow you to exclude exactly the neighbor you are sending to. [Rerooting guide](reference/trees/rerooting.md)
 
 </details>
+
+## Transfer exercises
+
+After the worked examples, try the unworked problem at the end of [range queries](practice-tracks/range-queries.md#transfer-exercise), [tree queries](practice-tracks/tree-queries.md#transfer-exercise), or [strings](practice-tracks/strings.md#transfer-exercise). Score one point each for the algorithm choice, constraint analysis, and correctness argument before checking the suggested reasoning.

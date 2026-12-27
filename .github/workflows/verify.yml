@@ -55,6 +55,7 @@ jobs:
           bash packaged/tests/run.sh
           bash packaged/benchmarks/run.sh
           bash packaged/tests/cmake_consumer.sh
+          python3 packaged/benchmarks/contest_workflow.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cp-library
@@ -103,3 +104,5 @@ jobs:
           persist-credentials: false
       - name: Run workloads and check benchmark results
         run: bash benchmarks/run.sh
+      - name: Record contest-scale peak memory
+        run: python3 benchmarks/measure.py --repetitions 1

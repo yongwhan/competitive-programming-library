@@ -20,6 +20,7 @@ def main():
         *sorted((ROOT / "docs/reference").rglob("*.md")),
         *sorted((ROOT / "docs/practice-tracks").glob("*.md")),
         *sorted((ROOT / "benchmarks").glob("*.cpp")),
+        *sorted((ROOT / "benchmarks").glob("*.py")),
         *sorted((ROOT / "examples").glob("*.cpp")),
         *sorted((ROOT / "examples/library-checker").glob("*.cpp")),
         *sorted((ROOT / "examples/judges").glob("*.cpp")),
@@ -29,7 +30,7 @@ def main():
         *(ROOT / path for path in (
             "CMakeLists.txt", "LICENSES/MIT.txt", "docs/cmake.md", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
             "docs/verification.md", "docs/choose.md", "docs/editor.md", "docs/contest.md",
-            "docs/learning-path.md",
+            "docs/learning-path.md", "docs/codebook.md",
             "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
             "tools/verify_judge.sh", "tools/editor_snippets.py", "tools/contest.py",
             "tests/run.sh", "tests/cmake_consumer.sh", "tests/cmake/CMakeLists.txt",
@@ -50,6 +51,7 @@ def main():
         "- [VS Code snippets](docs/editor.md) in `editor/cp.code-snippets`\n"
         "- [CMake integration](docs/cmake.md) with the `cp::library` target\n"
         "- [Header reference](docs/headers.md)\n"
+        "- [Printable C++17 reference](docs/codebook.md)\n"
         "- [Contest CLI](docs/contest.md)\n"
         "- [Learning paths and self-checks](docs/learning-path.md)\n"
         "- [Structured practice tracks](docs/practice-tracks.md)\n"
