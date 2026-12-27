@@ -5,7 +5,9 @@
     "fenwick_tree",
     "segment_tree",
     "lazy_segment_tree",
-    "sparse_table"
+    "sparse_table",
+    "disjoint_sparse_table",
+    "li_chao_tree"
   ],
   "graphs": [
     "unweighted_graph",
@@ -14,7 +16,8 @@
     "minimum_spanning_forest",
     "two_sat",
     "flow_network",
-    "hopcroft_karp"
+    "hopcroft_karp",
+    "eulerian_trail"
   ],
   "trees": [
     "lowest_common_ancestor",
@@ -24,19 +27,24 @@
     "pattern_matching",
     "palindrome_radii",
     "suffix_array",
-    "palindromic_tree"
+    "palindromic_tree",
+    "aho_corasick"
   ],
   "geometry": [
     "convex_hull",
     "segment_intersection",
-    "furthest_pair"
+    "polygon",
+    "furthest_pair",
+    "closest_pair",
+    "static_rectangle_sum"
   ],
   "mathematics": [
     "prime_binomial"
   ],
   "numerical-algorithms": [
     "modular_convolution",
-    "formal_power_series"
+    "formal_power_series",
+    "bitwise_convolution"
   ],
   "dynamic-programming": [
     "longest_increasing_subsequence",
