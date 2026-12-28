@@ -46,7 +46,7 @@ struct AssignmentSearch {
         total += d[c];
         while (c != n) {
             auto r = owner[c] = from[c];
-            c = std::exchange(match[r],c);
+            c = exchange(match[r],c);
         }
     }
 

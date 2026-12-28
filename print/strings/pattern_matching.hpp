@@ -23,15 +23,16 @@ inline Indices prefix_function(string_view s) {
 inline Indices kmp_matches(string_view text, string_view pattern) {
     Indices matches;
     auto pi = prefix_function(pattern);
-    for (size_t i = 0, k = 0; i <= text.size();) {
-        if (k == pattern.size()) {
+    auto m = pattern.size();
+    for (size_t i = 0, k = 0;; ++i) {
+        if (k == m) {
             matches.push_back(i-k);
             if (k) k = pi[k-1];
-            else ++i;
-        } else if (i == text.size()) break;
-        else if (text[i] == pattern[k]) { ++i; ++k; }
-        else if (k) k = pi[k-1];
-        else ++i;
+        }
+        if (i == text.size()) break;
+        if (!m) continue;
+        while (k && text[i] != pattern[k]) k = pi[k-1];
+        k += text[i] == pattern[k];
     }
     return matches;
 }
