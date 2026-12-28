@@ -48,8 +48,7 @@ def chars(text):
     return len(re.sub(r"\s+", "", code))
 
 
-def exported_entries(path):
-    text = path.read_text(encoding="utf-8")
+def exported_entries(text):
     entries = LISTING.split(text)[1:]
     return {name: re.sub(r"}\s*// namespace cp\s*\Z", "", code)
             for name, code in zip(entries[::2], entries[1::2])}
@@ -88,6 +87,7 @@ def probe(pdf, source, kactl, rate, legacy=False):
 
     if kactl:
         content = (source / "content").resolve()
+        setup = (content / "contest/template.cpp").read_text(encoding="utf-8").split("int main", 1)[0]
 
         def read(name):
             path = content / name
@@ -95,7 +95,9 @@ def probe(pdf, source, kactl, rate, legacy=False):
             paths = ((path.parent / child).resolve() for child in LOCAL_INCLUDE.findall(code))
             return code, [child.relative_to(content).as_posix() for child in paths]
     else:
-        entries = exported_entries(source)
+        text = source.read_text(encoding="utf-8")
+        entries = exported_entries(text)
+        setup = LISTING.split(text, maxsplit=1)[0] + "\n}"
 
         def read(name):
             code = entries[name]
@@ -113,21 +115,22 @@ def probe(pdf, source, kactl, rate, legacy=False):
                   f"{total} with dependencies ({total / rate:.1f} s)")
         else:
             print(f"  {title}: absent from selected booklet")
-    return pdf.name, found, read
+    return pdf.name, found, read, chars(setup)
 
 
 def compare(editions, rate):
-    common = set.intersection(*(set(found) for _, found, _ in editions))
+    common = set.intersection(*(set(found) for _, found, _, _ in editions))
     if not common:
         return
     print(f"Common workload: {', '.join(task[0] for task in TASKS if task[0] in common)}")
-    for label, found, read in editions:
+    for label, found, read, setup in editions:
         names = [found[title][0] for title in sorted(common)]
         starts = {found[title][1] for title in common}
         body = sum(chars(read(name)[0]) for name in names)
         total = sum(dependencies(names, read).values())
         print(f"  {label}: {body} body characters, {total} with shared dependencies counted once, "
               f"{len(starts)} distinct start pages, {total / rate:.1f} s estimated at {rate:g} chars/s")
+        print(f"    shared setup: {setup} code characters, {body + setup} including the listing bodies")
 
 
 def main():

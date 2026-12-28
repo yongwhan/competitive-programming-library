@@ -104,7 +104,6 @@ def main():
         parser.error("specify the generated header or an upstream export command")
 
     selected = {}
-    upstream_count = 0
     model_tests = []
     for entry in entries:
         if entry.test:
@@ -113,10 +112,11 @@ def main():
         names = [name for name in manifest["headers"][entry.path]["submissions"] if name in eligible]
         if not names:
             parser.exit(1, f"{entry.path}: no submission can be checked with the printed preamble and code\n")
-        name = entry.judges[0] if entry.judges else min(
-            names, key=lambda item: ("upstream" not in submissions[item], item))
-        selected[name] = eligible[name]
-        upstream_count += "upstream" in submissions[name]
+        checks = entry.judges or (min(
+            names, key=lambda item: ("upstream" not in submissions[item], item)),)
+        for name in checks:
+            selected[name] = eligible[name]
+    upstream_count = sum("upstream" in submissions[name] for name in selected)
 
     header = args.printed_header.resolve()
     if header.read_bytes() != render_source(entries).encode("utf-8"):

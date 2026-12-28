@@ -25,6 +25,7 @@ INDEX_LINE_HEIGHT = 10
 PROFILE = ROOT / "docs/icpc-profile.json"
 GEOMETRY_PROFILE = ROOT / "docs/icpc-geometry-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
+STD_IMPORT = re.compile(r"using std::([a-z][a-zA-Z0-9_]*);")
 GUARD = re.compile(r"#ifndef (CP_[A-Z0-9_]+)")
 
 
@@ -42,6 +43,7 @@ class Entry:
     source: str = "maintained"
     test: str = ""
     typing_first: bool = False
+    std_imports: tuple = ()
 
     @property
     def stem(self):
@@ -92,6 +94,13 @@ def read_header(path, topic, title, complexity, judges=(), source="maintained", 
     end = meaningful[-2][0]
     while start < end and not raw[start].strip():
         start += 1
+    imports = []
+    if typing_first:
+        while start < end and (standard := STD_IMPORT.fullmatch(raw[start].strip())):
+            imports.append(standard[1])
+            start += 1
+        while start < end and not raw[start].strip():
+            start += 1
     while end > start and not raw[end - 1].strip():
         end -= 1
     body = raw[start:end]
@@ -100,7 +109,8 @@ def read_header(path, topic, title, complexity, judges=(), source="maintained", 
     # Keep indentation intact for any multiline literal or escaped physical line.
     if not any('R"' in line or line.endswith("\\") for line in body):
         body = [re.sub(r"^ +", lambda spaces: " " * (len(spaces[0]) // 2), line) for line in body]
-    return Entry(topic, path, title, complexity, start + 1, body, dependencies, system, judges, source, test, typing_first)
+    return Entry(topic, path, title, complexity, start + 1, body, dependencies, system,
+                 judges, source, test, typing_first, tuple(imports))
 
 
 def read_profile(path):
@@ -157,7 +167,8 @@ def read_profile(path):
 
 def preamble(entries):
     includes = sorted({f"#include <{header}>" for entry in entries for header in entry.system_headers})
-    return [*includes, "namespace cp {"]
+    imports = sorted({f"using std::{name};" for entry in entries for name in entry.std_imports})
+    return [*includes, "namespace cp {", *imports]
 
 
 def render_source(entries):
