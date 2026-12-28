@@ -4,6 +4,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 
 | Area | Reference guide | Complexity |
 | --- | --- | --- |
+| Data structures | [Ranked weight comparisons and bit flips](reference/data-structures/order_update_metrics.md) | Track certain stack comparisons or the longest equal-bit run after a point update |
 | Data structures | [Disjoint set](reference/data-structures/disjoint_set.md) | Amortized near-constant union and find |
 | Data structures | [Deque with ordered aggregation](reference/data-structures/aggregate_deque.md) | Amortized O(1) updates at both ends, O(1) ordered fold for constant-time operations |
 | Data structures | [Queue with ordered aggregation](reference/data-structures/aggregate_queue.md) | Amortized O(1) push and pop, O(1) ordered fold for constant-time operations |
@@ -32,6 +33,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
 | Data structures | [Mo’s algorithm](reference/data-structures/mo_algorithm.md) | O(q log(q+1)) sorting and O(n sqrt(q) + q) window movements for q offline queries |
 | Data structures | [Discrete Li Chao tree](reference/data-structures/li_chao_tree.md) | O(log(M+1)) line insertion and min query, O(log²(M+1)) segment insertion for M query coordinates |
+| Graphs | [Constructing arrays from interval sums](reference/graphs/prefix_sum_constraints.md) | Solve a set of exact subarray-sum constraints and return one array |
+| Graphs | [Adjacent swap, letter pair, and water puzzles](reference/graphs/state_puzzles.md) | Solve small board state searches and construct legal letter or water moves |
 | Graphs | [Unweighted distances, girth, and two-path covers](reference/graphs/advanced_unweighted.md) | Run source-aware BFS, query the girth or exact-length walks, and construct priority orders or two-path covers |
 | Graphs | [Strong and even-outdegree graph orientations](reference/graphs/edge_orientation.md) | Direct each undirected edge exactly once while preserving input indices |
 | Graphs | [Minimum strong and bridge-free augmentations](reference/graphs/connectivity_augmentation.md) | Add a minimum number of connections to a directed graph or undirected tree |
@@ -88,6 +91,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Flow decomposition](reference/graphs/flow_decomposition.md) | O(V + E + L) time and space for paths and cycles with L output arc indices |
 | Graphs | [Dinic maximum flow](reference/graphs/dinic_flow.md) | O(V²E) time and O(V+E) space |
 | Graphs | [Dinic flow network](reference/graphs/flow_network.md) | O(V²E) worst case for general directed graphs |
+| Strings | [Missing subsequences and balanced letter substrings](reference/strings/balanced_substrings.md) | Find a shortest absent subsequence and count substrings balanced across the input alphabet |
 | Strings | [Distinct subsequences](reference/strings/distinct_subsequences.md) | Count distinct nonempty subsequences modulo a positive integer |
 | Strings | [Inverse Burrows–Wheeler transform](reference/strings/inverse_burrows_wheeler.md) | Linear reconstruction of marker-terminated strings |
 | Strings | [Minimum cyclic rotation](reference/strings/minimum_rotation.md) | O(n) time, O(1) auxiliary space |
@@ -101,6 +105,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
 | Strings | [Suffix index with adjacent LCPs](reference/strings/suffix_index.md) | O(n log²(n+1)) build, O(n) extra space |
 | Strings | [Suffix automaton](reference/strings/suffix_automaton.md) | O(n) build for lowercase text, O(pattern length) occurrence count |
+| Mathematics | [Digit budgets and counting with products, averages, and sums](reference/mathematics/additional_counting.md) | Count constrained selections and reconstruct lists from pair sums |
 | Mathematics | [Counting permutations with local constraints](reference/mathematics/permutation_counting.md) | Count permutation inversions, descents, score comparisons, and orderings with forbidden neighbors |
 | Mathematics | [Sparse grid paths, bishop placements, and grid completion](reference/mathematics/grid_counting.md) | Count sparse monotone paths, nonattacking bishops, or two disjoint permutations in a partially filled grid |
 | Mathematics | [Surjective sequences modulo a prime](reference/mathematics/modular_combinatorics.md) | Count sequences using every symbol in the alphabet |
@@ -121,6 +126,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Mathematics | [Linear program optimum](reference/mathematics/simplex_value.md) | O(mn) per tableau pivot |
 | Mathematics | [Two-phase simplex](reference/mathematics/simplex.md) | O(RC) work per tableau pivot, with optimal, infeasible and unbounded statuses |
 | Mathematics | [Binomial coefficient](reference/mathematics/binomial.md) | O(min(k, n − k) log n) worst-case time |
+| Geometry | [Nearest sites in Manhattan distance](reference/geometry/nearest_manhattan.md) | Find each query point’s distance to its closest site in an offline batch |
 | Geometry | [Integer point predicates](reference/geometry/integer_point.md) | Exact orientation and squared distance |
 | Geometry | [Convex hull diameter](reference/geometry/hull_diameter.md) | O(n) furthest pair on a strict convex hull |
 | Geometry | [Convex hull](reference/geometry/convex_hull.md) | O(n log n) time and O(n) extra space |
@@ -163,6 +169,9 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Introductory problems | [Knight distances and constructive grid entries](reference/introductory/grid_constructions.md) | O(1) pair and mex queries, O(n²) knight BFS, O(RC) recoloring |
 | Introductory problems | [Split, queen, and Hamiltonian grid search](reference/introductory/exhaustive_search.md) | O(n·2^ceil(n/2)) partition and subset-sum search, fixed-board backtracking for queens and grid paths |
 | Strings | [Runs and string reorderings](reference/strings/string_reordering.md) | O(n) run and rearrangement queries, O(n log(n+1) + Pn) enumeration for P distinct words |
+| Sorting and searching | [Distinct intervals, circular partitions, and rectangle maxima](reference/sorting-searching/interval_array_counts.md) | Count distinct values and partitions, split a circular array, or compute a largest rectangle |
+| Sorting and searching | [Bubble sort, permutation reconstruction, and sorting costs](reference/sorting-searching/permutation_tools.md) | Predict bubble passes and evaluate permutations, subsequences, and adjacent-swap costs |
+| Sorting and searching | [Maximum suffix and combined prefix averages](reference/sorting-searching/prefix_averages.md) | Find longest maximum-average ending subarrays and pick a prefix from each of two arrays |
 | Sorting and searching | [Constrained permutation constructions](reference/sorting-searching/permutation_constructions.md) | O(n) constructions with inversion, subsequence, position or prime-sum constraints |
 | Sorting and searching | [XOR subarray extrema and support](reference/sorting-searching/xor_subarrays.md) | O(nB) maximum and O(n+M log(M+1)) exact support |
 | Sorting and searching | [Greedy algorithms on sorted values](reference/sorting-searching/sorted_greedy.md) | O(n log(n+1)) time for one array, including sorting or tower insertion |

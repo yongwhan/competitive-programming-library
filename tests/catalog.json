@@ -3001,6 +3001,162 @@
         "surjective sequences",
         "count sequences using every symbol"
       ]
+    },
+    "data-structures/order_update_metrics.hpp": {
+      "tests": {
+        "cses_additional_i.cpp": [
+          "test_order_update_metrics"
+        ]
+      },
+      "submissions": [
+        "cses_stack_weights",
+        "cses_bit_inversions"
+      ],
+      "intents": [
+        "compare stacks of ranked coins",
+        "bit flips longest equal run"
+      ]
+    },
+    "geometry/nearest_manhattan.hpp": {
+      "tests": {
+        "cses_additional_i.cpp": [
+          "test_nearest_manhattan"
+        ]
+      },
+      "submissions": [
+        "cses_nearest_campsites_i",
+        "cses_nearest_campsites_ii"
+      ],
+      "intents": [
+        "nearest Manhattan site",
+        "nearest reserved campsite"
+      ]
+    },
+    "graphs/prefix_sum_constraints.hpp": {
+      "tests": {
+        "cses_additional_i.cpp": [
+          "test_prefix_sum_constraints"
+        ]
+      },
+      "submissions": [
+        "cses_subarray_sum_constraints"
+      ],
+      "intents": [
+        "construct array from subarray sum constraints"
+      ]
+    },
+    "graphs/state_puzzles.hpp": {
+      "tests": {
+        "cses_additional_i.cpp": [
+          "test_state_puzzles"
+        ]
+      },
+      "submissions": [
+        "cses_swap_game",
+        "cses_water_containers_moves",
+        "cses_water_containers_queries",
+        "cses_letter_pair_move_game"
+      ],
+      "intents": [
+        "3 by 3 adjacent swap distance",
+        "letter pair move game",
+        "water jug minimum volume transfers"
+      ]
+    },
+    "mathematics/additional_counting.hpp": {
+      "tests": {
+        "cses_additional_i.cpp": [
+          "test_additional_counting"
+        ]
+      },
+      "submissions": [
+        "cses_multiplication_table",
+        "cses_counting_lcm_arrays",
+        "cses_square_subsets",
+        "cses_subsets_with_fixed_average",
+        "cses_writing_numbers",
+        "cses_list_of_sums"
+      ],
+      "intents": [
+        "multiplication table median",
+        "arrays with fixed adjacent LCM",
+        "square product subsets",
+        "count subsets of fixed average",
+        "digit writing budget",
+        "reconstruct missing list from pair sums"
+      ]
+    },
+    "sorting-searching/interval_array_counts.hpp": {
+      "tests": {
+        "cses_additional_i.cpp": [
+          "test_interval_array_counts"
+        ]
+      },
+      "submissions": [
+        "cses_distinct_values_sum",
+        "cses_distinct_values_splits",
+        "cses_advertisement",
+        "cses_maximum_building_i",
+        "cses_cyclic_array"
+      ],
+      "intents": [
+        "sum distinct values over subarrays",
+        "distinct segment partitions",
+        "circular array partition by maximum sum",
+        "largest histogram rectangle or empty building"
+      ]
+    },
+    "sorting-searching/permutation_tools.hpp": {
+      "tests": {
+        "cses_additional_i.cpp": [
+          "test_permutation_tools"
+        ]
+      },
+      "submissions": [
+        "cses_beautiful_permutation_ii",
+        "cses_bubble_sort_rounds_i",
+        "cses_bubble_sort_rounds_ii",
+        "cses_pyramid_array",
+        "cses_permutation_subsequence",
+        "cses_sorting_methods"
+      ],
+      "intents": [
+        "bubble sort rounds",
+        "lexicographically first beautiful permutation",
+        "pyramid array adjacent swaps",
+        "LCS of permutations",
+        "minimum moves for sorting a permutation"
+      ]
+    },
+    "sorting-searching/prefix_averages.hpp": {
+      "tests": {
+        "cses_additional_i.cpp": [
+          "test_prefix_averages"
+        ]
+      },
+      "submissions": [
+        "cses_maximum_average_subarrays",
+        "cses_two_array_average"
+      ],
+      "intents": [
+        "maximum average subarrays by right endpoint",
+        "best combined average of two prefixes"
+      ]
+    },
+    "strings/balanced_substrings.hpp": {
+      "tests": {
+        "cses_additional_i.cpp": [
+          "test_balanced_substrings"
+        ]
+      },
+      "submissions": [
+        "cses_shortest_subsequence",
+        "cses_special_substrings"
+      ],
+      "intents": [
+        "shortest absent subsequence",
+        "substrings with equal frequencies of every alphabet letter"
+      ]
     }
   },
   "submissions": {
@@ -5260,6 +5416,156 @@
     "cses_functional_graph_distribution": {
       "title": "Functional Graph Distribution",
       "url": "https://cses.fi/problemset/task/2415/",
+      "oracle": true
+    },
+    "cses_shortest_subsequence": {
+      "title": "Shortest Subsequence",
+      "url": "https://cses.fi/problemset/task/1087/",
+      "oracle": true
+    },
+    "cses_distinct_values_sum": {
+      "title": "Distinct Values Sum",
+      "url": "https://cses.fi/problemset/task/3150/",
+      "oracle": true
+    },
+    "cses_distinct_values_splits": {
+      "title": "Distinct Values Splits",
+      "url": "https://cses.fi/problemset/task/3190/",
+      "oracle": true
+    },
+    "cses_swap_game": {
+      "title": "Swap Game",
+      "url": "https://cses.fi/problemset/task/1670/",
+      "oracle": true
+    },
+    "cses_beautiful_permutation_ii": {
+      "title": "Beautiful Permutation II",
+      "url": "https://cses.fi/problemset/task/3175/",
+      "oracle": true
+    },
+    "cses_multiplication_table": {
+      "title": "Multiplication Table",
+      "url": "https://cses.fi/problemset/task/2422/",
+      "oracle": true
+    },
+    "cses_bubble_sort_rounds_i": {
+      "title": "Bubble Sort Rounds I",
+      "url": "https://cses.fi/problemset/task/3151/",
+      "oracle": true
+    },
+    "cses_bubble_sort_rounds_ii": {
+      "title": "Bubble Sort Rounds II",
+      "url": "https://cses.fi/problemset/task/3152/",
+      "oracle": true
+    },
+    "cses_nearest_campsites_i": {
+      "title": "Nearest Campsites I",
+      "url": "https://cses.fi/problemset/task/3306/",
+      "oracle": true
+    },
+    "cses_nearest_campsites_ii": {
+      "title": "Nearest Campsites II",
+      "url": "https://cses.fi/problemset/task/3307/",
+      "oracle": true
+    },
+    "cses_advertisement": {
+      "title": "Advertisement",
+      "url": "https://cses.fi/problemset/task/1142/",
+      "oracle": true
+    },
+    "cses_special_substrings": {
+      "title": "Special Substrings",
+      "url": "https://cses.fi/problemset/task/2186/",
+      "oracle": true
+    },
+    "cses_counting_lcm_arrays": {
+      "title": "Counting LCM Arrays",
+      "url": "https://cses.fi/problemset/task/3169/",
+      "oracle": true
+    },
+    "cses_square_subsets": {
+      "title": "Square Subsets",
+      "url": "https://cses.fi/problemset/task/3193/",
+      "oracle": true
+    },
+    "cses_subarray_sum_constraints": {
+      "title": "Subarray Sum Constraints",
+      "url": "https://cses.fi/problemset/task/3294/",
+      "oracle": true
+    },
+    "cses_water_containers_moves": {
+      "title": "Water Containers Moves",
+      "url": "https://cses.fi/problemset/task/3213/",
+      "oracle": true
+    },
+    "cses_water_containers_queries": {
+      "title": "Water Containers Queries",
+      "url": "https://cses.fi/problemset/task/3214/",
+      "oracle": true
+    },
+    "cses_stack_weights": {
+      "title": "Stack Weights",
+      "url": "https://cses.fi/problemset/task/2425/",
+      "oracle": true
+    },
+    "cses_maximum_average_subarrays": {
+      "title": "Maximum Average Subarrays",
+      "url": "https://cses.fi/problemset/task/3301/",
+      "oracle": true
+    },
+    "cses_subsets_with_fixed_average": {
+      "title": "Subsets with Fixed Average",
+      "url": "https://cses.fi/problemset/task/3302/",
+      "oracle": true
+    },
+    "cses_two_array_average": {
+      "title": "Two Array Average",
+      "url": "https://cses.fi/problemset/task/3361/",
+      "oracle": true
+    },
+    "cses_pyramid_array": {
+      "title": "Pyramid Array",
+      "url": "https://cses.fi/problemset/task/1747/",
+      "oracle": true
+    },
+    "cses_permutation_subsequence": {
+      "title": "Permutation Subsequence",
+      "url": "https://cses.fi/problemset/task/3404/",
+      "oracle": true
+    },
+    "cses_bit_inversions": {
+      "title": "Bit Inversions",
+      "url": "https://cses.fi/problemset/task/1188/",
+      "oracle": true
+    },
+    "cses_writing_numbers": {
+      "title": "Writing Numbers",
+      "url": "https://cses.fi/problemset/task/1086/",
+      "oracle": true
+    },
+    "cses_letter_pair_move_game": {
+      "title": "Letter Pair Move Game",
+      "url": "https://cses.fi/problemset/task/2427/",
+      "oracle": true
+    },
+    "cses_maximum_building_i": {
+      "title": "Maximum Building I",
+      "url": "https://cses.fi/problemset/task/1147/",
+      "oracle": true
+    },
+    "cses_sorting_methods": {
+      "title": "Sorting Methods",
+      "url": "https://cses.fi/problemset/task/1162/",
+      "oracle": true
+    },
+    "cses_cyclic_array": {
+      "title": "Cyclic Array",
+      "url": "https://cses.fi/problemset/task/1191/",
+      "oracle": true
+    },
+    "cses_list_of_sums": {
+      "title": "List of Sums",
+      "url": "https://cses.fi/problemset/task/2414/",
       "oracle": true
     }
   }
