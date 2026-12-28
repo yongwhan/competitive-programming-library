@@ -7,7 +7,8 @@ Use for single-source shortest paths with nonnegative edge weights.
 ## API
 
 - Build a `std::vector<std::vector<cp::WeightedEdge>>`. Each directed edge stores `to` and an unsigned 64-bit `weight`.
-- `cp::shortest_paths(graph, source)` returns a vector of optional distances. An empty entry means there is no representable distance from the source. Use those distances to reconstruct a path when the task needs one.
+- `cp::shortest_paths(graph, source)` returns a vector of optional distances. An empty entry means there is no representable distance from the source. Use this overload when you only need distances.
+- `cp::shortest_paths_with_predecessors(graph, source)` also records one predecessor per vertex. Call `result.path_to(target)` to get the source-to-target vertex sequence, or an empty vector for a target without a representable distance. Reconstruction takes time and space proportional to the number of returned vertices.
 
 ## Correctness sketch
 
@@ -42,4 +43,4 @@ int main() {
 
 - A distance of `UINT64_MAX` is representable and distinct from an empty entry.
 - Reject negative input before converting it to an unsigned weight. Add both directions for an undirected edge.
-- Zero-weight cycles can complicate path reconstruction. The [judge adapter](../../../examples/library-checker/shortest_path.cpp) traverses edges tight under the computed distances and records each vertex once.
+- Predecessors change only on strict distance improvements from settled vertices, so equal distances and zero-weight cycles cannot form a predecessor cycle. A path from the source to itself contains one vertex. See the [judge adapter](../../../examples/library-checker/shortest_path.cpp) for a complete submission.

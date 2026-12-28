@@ -43,6 +43,19 @@ void test_shortest_paths() {
     const auto distances = cp::shortest_paths(graph, 0);
     assert(distances[0] == 0 && distances[1] == 3 && distances[2] == 2);
     assert(distances[3] == cap && !distances[4]);
+    const auto paths = cp::shortest_paths_with_predecessors(graph, 0);
+    assert(paths.distance == distances);
+    assert((paths.path_to(1) == std::vector<std::size_t>{0, 2, 1}));
+    assert((paths.path_to(3) == std::vector<std::size_t>{0, 3}));
+    assert(paths.path_to(4).empty());
+
+    const std::vector<std::vector<cp::WeightedEdge>> zero_cycle{
+        {}, {{2, 0}, {1, 0}, {0, 4}, {0, 1}}, {{1, 0}, {3, 0}}, {{2, 0}},
+    };
+    const auto from_one = cp::shortest_paths_with_predecessors(zero_cycle, 1);
+    assert(from_one.distance[0] == 1 && from_one.distance[3] == 0);
+    assert((from_one.path_to(1) == std::vector<std::size_t>{1}));
+    assert((from_one.path_to(3) == std::vector<std::size_t>{1, 2, 3}));
 }
 
 void test_flow() {

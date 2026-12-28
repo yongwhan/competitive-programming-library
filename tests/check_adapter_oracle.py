@@ -157,6 +157,7 @@ GENERATORS = {
     "cses_graph_paths_i": graphs.cses_graph_paths_i,
     "cses_hamiltonian_flights": graphs.cses_hamiltonian_flights,
     "cses_list_removals": arrays.cses_list_removals,
+    "cses_longest_flight_route": graphs.longest_flight_route,
     "cses_minimal_rotation": strings.cses_minimal_rotation,
     "cses_minimizing_coins": arrays.cses_minimizing_coins,
     "cses_monster_game_ii": arrays.cses_monster_game_ii,

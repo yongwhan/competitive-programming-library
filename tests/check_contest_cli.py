@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -34,6 +35,15 @@ def main():
         alias = run("find", query)
         assert alias.returncode == 0 and expected in alias.stdout, alias.stderr
     assert run("find", "no--such--algorithm").returncode != 0
+    lookup = run("find", "--json", "--upstream", "minimum enclosing circle")
+    assert lookup.returncode == 0, lookup.stderr
+    circle, = json.loads(lookup.stdout)
+    assert circle["header"] == "geometry/minimum_enclosing_circle.hpp" and circle["requires_int128"]
+    assert circle["submissions"][0]["id"] == "minimum_enclosing_circle"
+    lookup = run("find", "--json", "--portable", "minimum enclosing circle")
+    assert lookup.returncode == 0 and json.loads(lookup.stdout) == []
+    lookup = run("find", "--json", "--portable", "wavelet")
+    assert lookup.returncode == 0 and not json.loads(lookup.stdout)[0]["requires_int128"]
     with tempfile.TemporaryDirectory(prefix="cp-cli-test-") as temporary:
         scratch = Path(temporary)
         standalone = scratch / "standalone.cpp"
@@ -58,6 +68,15 @@ def main():
         original = scratch / "main.cpp"
         original.write_text(
             '#include <iostream>\n'
+            '/* A directive in a comment is ordinary text.\n'
+            '#include "missing-comment.hpp"\n'
+            '#if 0\n'
+            '*/\n'
+            'constexpr char example[] = R"example(\n'
+            '#include "missing-raw.hpp"\n'
+            ')example";\n'
+            '// A continued comment also hides the following line. \\\n'
+            '#include "missing-continued-comment.hpp"\n'
             '#if 0\n'
             '#include "data-structures/fenwick_tree.hpp"\n'
             '#elif 1\n'
@@ -79,6 +98,11 @@ def main():
         assert check.returncode == 0, check.stderr
         assert "PASS sample 1.in" in check.stdout and "PASS sample 2.in" in check.stdout
         previous = standalone.read_bytes()
+        assert b'#include "missing-raw.hpp"' in previous
+        assert previous.count(b"// data-structures/fenwick_tree.hpp") == 3
+        second_expected.write_text("  -6\t\n")
+        check = run("check", *cases, "--tokens")
+        assert check.returncode == 0, check.stderr
         second_expected.write_text("incorrect\n")
         check = run("check", *cases, "--output", str(standalone))
         assert check.returncode != 0 and "sample 2.in: fixture mismatch" in check.stderr
@@ -116,6 +140,23 @@ def main():
         assert (evidence / "failure.txt").read_text() == "seed -5\noutput mismatch\n"
         check = run(*stress)
         assert check.returncode != 0 and "already exists" in check.stderr
+
+        checker = scratch / "check answer.py"
+        checker.write_text(
+            "from pathlib import Path\n"
+            "import sys\n"
+            "case, actual, expected = map(Path, sys.argv[1:])\n"
+            "assert int(actual.read_text()) == int(expected.read_text()) == 2 * int(case.read_text())\n"
+        )
+        witness = scratch / "witness failure"
+        check = run(*stress, "--checker", str(checker), "--failure-dir", str(witness))
+        assert check.returncode == 0, check.stderr
+        assert not witness.exists()
+        checker.write_text("import sys\nprint('invalid witness', file=sys.stderr)\nsys.exit(1)\n")
+        check = run(*stress, "--checker", str(checker), "--failure-dir", str(witness))
+        assert check.returncode != 0 and "seed -5: checker exited with status 1" in check.stderr
+        assert (witness / "checker.err").read_text() == "invalid witness\n"
+        assert (witness / "actual.out").read_bytes() == b"-10\n"
 
         crash = scratch / "crash"
         original.write_text("int main() { return 7; }\n")

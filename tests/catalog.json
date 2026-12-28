@@ -574,14 +574,17 @@
     "graphs/unweighted_graph.hpp": {
       "tests": {
         "contest_algorithms.cpp": [
-          "test_graphs"
+          "test_graphs",
+          "test_dag_longest_path"
         ]
       },
       "submissions": [
         "message_route",
         "course_schedule",
+        "cses_longest_flight_route",
         "scc"
-      ]
+      ],
+      "keywords": ["DAG longest path topological dynamic programming"]
     },
     "graphs/zero_one_bfs.hpp": {
       "tests": {
@@ -1883,6 +1886,11 @@
     "cses_static_range_minimum": {
       "title": "Static Range Minimum Queries",
       "url": "https://cses.fi/problemset/task/1647/",
+      "oracle": true
+    },
+    "cses_longest_flight_route": {
+      "title": "CSES Longest Flight Route",
+      "url": "https://cses.fi/problemset/task/1680/",
       "oracle": true
     },
     "cses_minimal_rotation": {

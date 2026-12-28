@@ -16,6 +16,18 @@ WIDE_INTEGER_HEADERS = frozenset({
     "geometry/minimum_enclosing_circle.hpp", "geometry/polyhedron_volume.hpp",
 })
 SOURCE_CONDITIONAL = re.compile(r"^\s*#\s*(if|ifdef|ifndef|endif)\b")
+# Preserve the line count while hiding tokens that can contain fake directives.
+CPP_TEXT = re.compile(
+    r'//(?:\\\n|[^\n])*|/\*[\s\S]*?\*/'
+    r'|R"(?P<delimiter>[^ ()\\\s]{0,16})\([\s\S]*?\)(?P=delimiter)"'
+    r'|"(?:\\[\s\S]|[^"\\\n])*"'
+    r"|(?<![\w'])'(?:\\[\s\S]|[^'\\\n])*'"
+)
+
+
+def directive_lines(content):
+    masked = CPP_TEXT.sub(lambda match: re.sub(r"[^\n]", " ", match[0]), content)
+    return (line.lstrip().startswith("#") for line in masked.split("\n"))
 
 
 def all_headers(portable=False):
@@ -50,7 +62,14 @@ def bundle(headers, source, *, portable=False):
 
     def append_lines(content, origin, seen, source_file=False):
         depth = 0
-        for line in content.splitlines():
+        lines = content.split("\n")
+        if lines[-1] == "":
+            lines.pop()
+        directives = directive_lines(content) if source_file else iter((True,) * len(lines))
+        for line, is_directive in zip(lines, directives):
+            if not is_directive:
+                output.append(line + "\n")
+                continue
             if source_file and (directive := SOURCE_CONDITIONAL.match(line)):
                 depth += -1 if directive[1] == "endif" else 1
             match = LOCAL_INCLUDE.fullmatch(line)
