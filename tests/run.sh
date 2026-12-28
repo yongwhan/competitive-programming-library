@@ -58,7 +58,7 @@ if [[ -n "$header" ]]; then
     fi
   done < "$build_dir/ids"
 else
-  python3 "$root/tests/check_cses_graph_catalog.py"
+  python3 "$root/tests/check_cses_catalog.py"
   python3 "$root/tests/check_codebook.py"
   python3 "$root/tests/check_editor_snippets.py" "$root/editor/cp.code-snippets"
   python3 "$root/tests/check_contest_cli.py"
