@@ -94,6 +94,13 @@ SLIDING_WINDOW_TASKS = {
 INTERACTIVE_TASKS = {3112, 3139, 3140, 3228, 3273, 3305}
 
 
+# Bitwise Operations section from the same index.
+BITWISE_TASKS = {
+    1146, 1654, 1655, 2419, 3141, 3191, 3192, 3194, 3195, 3211,
+    3233,
+}
+
+
 def check_section(catalog, section, expected, *, interactive=False):
     adapters = {}
     for name, row in catalog["submissions"].items():
@@ -128,6 +135,7 @@ def main():
     check_section(catalog, "Advanced Techniques", ADVANCED_TASKS)
     check_section(catalog, "Sliding Window Problems", SLIDING_WINDOW_TASKS)
     check_section(catalog, "Interactive Problems", INTERACTIVE_TASKS, interactive=True)
+    check_section(catalog, "Bitwise Operations", BITWISE_TASKS)
 
 
 if __name__ == "__main__":

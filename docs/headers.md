@@ -90,6 +90,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
 | Strings | [Suffix index with adjacent LCPs](reference/strings/suffix_index.md) | O(n log²(n+1)) build, O(n) extra space |
 | Strings | [Suffix automaton](reference/strings/suffix_automaton.md) | O(n) build for lowercase text, O(pattern length) occurrence count |
+| Mathematics | [Subset XOR basis](reference/mathematics/xor_basis.md) | O(B) insertion, O(B²+kB) sorted enumeration for k results |
 | Mathematics | [Modular square matrices](reference/mathematics/modular_matrix.md) | O(n³) multiplication, O(n³ log(k+1) + n²) power |
 | Mathematics | [Gaussian elimination and determinants](reference/mathematics/modular_elimination.md) | O(RC min(R,C)) field elimination, O(n³ log(m+1)) determinant modulo m |
 | Mathematics | [Packed binary Gaussian elimination](reference/mathematics/binary_elimination.md) | O(R min(R,C) ceil(C/64) + RC) binary-field reduction, rank, systems, and inversion |
@@ -146,6 +147,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Introductory problems | [Knight distances and constructive grid entries](reference/introductory/grid_constructions.md) | O(1) pair and mex queries, O(n²) knight BFS, O(RC) recoloring |
 | Introductory problems | [Split, queen, and Hamiltonian grid search](reference/introductory/exhaustive_search.md) | O(n·2^ceil(n/2)) partition and subset-sum search, fixed-board backtracking for queens and grid paths |
 | Strings | [Runs and string reorderings](reference/strings/string_reordering.md) | O(n) run and rearrangement queries, O(n log(n+1) + Pn) enumeration for P distinct words |
+| Sorting and searching | [XOR subarray extrema and support](reference/sorting-searching/xor_subarrays.md) | O(nB) maximum and O(n+M log(M+1)) exact support |
 | Sorting and searching | [Greedy algorithms on sorted values](reference/sorting-searching/sorted_greedy.md) | O(n log(n+1)) time for one array, including sorting or tower insertion |
 | Sorting and searching | [Ordered updates and Josephus elimination](reference/sorting-searching/ordered_updates.md) | O(log(n+1)) price and gap updates, O(1) collecting swaps, O(n log(n+1)) Josephus order |
 | Sorting and searching | [Greedy interval and deadline scheduling](reference/sorting-searching/scheduling.md) | O(n log(n+1)) occupancy and scheduling, O(n) two-reader finish time |
@@ -168,6 +170,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Dynamic programming | [Divide-and-conquer partition DP](reference/dynamic-programming/divide_conquer_dp.md) | O(k n log(n+1)) time, O(n) space for k nonempty groups and monotone optimal splits |
 | Dynamic programming | [Knuth interval optimization](reference/dynamic-programming/knuth_optimization.md) | O(n²) time and space for interval costs with Knuth split bounds |
 | Dynamic programming | [Convex min-plus convolution](reference/dynamic-programming/min_plus_convolution.md) | O((n+m) log(n+m+1)) for a discrete convex operand |
+| Numerical algorithms | [XOR pyramid rows and diagonal](reference/numerical-algorithms/xor_pyramid.md) | O(n) peak and O(n log(n+1)) rows or diagonal |
+| Numerical algorithms | [Bit counts and mask transforms](reference/numerical-algorithms/mask_transforms.md) | O(log(n+1)) prefix counts and O(M log(M+1)) mask transforms |
 | Numerical algorithms | [Packed Hamming and corner counts](reference/numerical-algorithms/packed_counts.md) | O(n²) Hamming search, packed binary intersections, and uppercase pair detection |
 | Numerical algorithms | [Exact 998244353 convolution](reference/numerical-algorithms/convolution_998244353.md) | O(n log n) exact product modulo 998244353 |
 | Numerical algorithms | [Exact modular convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
