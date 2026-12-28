@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "graphs/eulerian_trail.hpp"
+#include "graphs/eulerian_walk.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);

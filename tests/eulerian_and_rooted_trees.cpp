@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "graphs/eulerian_trail.hpp"
+#include "graphs/eulerian_walk.hpp"
 #include "trees/link_cut_tree.hpp"
 
 #include <algorithm>

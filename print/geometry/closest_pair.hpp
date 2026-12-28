@@ -32,18 +32,15 @@ inline optional<ClosestPair> closest_pair(const vector<Point>& p) {
     vector<size_t> order(p.size());
     std::iota(order.begin(), order.end(), size_t{0});
     std::sort(order.begin(), order.end(), [&](auto a, auto b) { return p[a] < p[b]; });
-    std::set<pair<int64_t, size_t>> strip;
+    auto key = [&](size_t i) { return pair{p[i].y,i}; };
+    std::set<decltype(key(0))> strip;
     size_t left = 0;
     for (auto id : order) {
         auto [x,y] = p[id];
-        auto radius = static_cast<int64_t>(std::sqrt(static_cast<long double>(best.squared_distance)));
-        if (radius*radius < best.squared_distance) ++radius;
-        while (left < p.size() && x-p[order[left]].x > radius) {
-            auto old = order[left++];
-            strip.erase({p[old].y,old});
-        }
-        auto it = strip.lower_bound({y-radius,0});
-        for (; it != strip.end() && it->first <= y+radius; ++it) {
+        auto radius = 1+int64_t(std::sqrt(static_cast<long double>(best.squared_distance)));
+        while (x-p[order[left]].x >= radius) strip.erase(key(order[left++]));
+        for (auto it = strip.lower_bound({y-radius,0});
+             it != strip.end() && it->first < y+radius; ++it) {
             auto j = it->second;
             auto squared = squared_distance(p[id],p[j]);
             if (squared < best.squared_distance) {
@@ -51,7 +48,7 @@ inline optional<ClosestPair> closest_pair(const vector<Point>& p) {
                 if (!squared) return best;
             }
         }
-        strip.emplace(y,id);
+        strip.insert(key(id));
     }
     return best;
 }

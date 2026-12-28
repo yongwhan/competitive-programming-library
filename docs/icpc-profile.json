@@ -143,6 +143,7 @@
       ],
       "note": "O(V^3+VE) maximum cardinality in an undirected graph. Unmatched mate is n. IDs fit int."
     },
+    "eulerian_walk",
     {
       "header": "eulerian_trail",
       "judges": [

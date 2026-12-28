@@ -30,21 +30,21 @@ private:
     }
 
 public:
-    explicit FenwickTree2D(const vector<Point>& points) : sites(points.begin(),points.end()) {
-        for (const auto& p : sites) if (xs.empty() || xs.back() != p.first) xs.push_back(p.first);
+    explicit FenwickTree2D(vector<Point> points) : sites(points.begin(),points.end()) {
+        for (auto p : sites) if (xs.empty() || xs.back() != p.first) xs.push_back(p.first);
         ys.resize(xs.size());
-        for (auto [x,y] : sites)
-            for (int i = rank(xs,x); i < static_cast<int>(xs.size()); i |= i+1) ys[i].push_back(y);
-        for (auto& row : ys) {
-            std::sort(row.begin(),row.end());
-            row.erase(std::unique(row.begin(),row.end()),row.end());
-            tree.emplace_back(row.size());
-        }
+        std::sort(points.begin(),points.end(),[](Point a, Point b) { return a.second < b.second; });
+        for (auto [x,y] : points)
+            for (int i = rank(xs,x); i < int(xs.size()); i |= i+1) {
+                auto& row = ys[i];
+                if (row.empty() || row.back() != y) row.push_back(y);
+            }
+        for (auto& row : ys) tree.emplace_back(row.size());
     }
 
     bool add(I x, I y, I delta) {
         if (!sites.count({x,y})) return false;
-        for (int i = rank(xs,x); i < static_cast<int>(xs.size()); i |= i+1)
+        for (int i = rank(xs,x); i < int(xs.size()); i |= i+1)
             tree[i].add(rank(ys[i],y),delta);
         return true;
     }

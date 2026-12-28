@@ -30,6 +30,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | O(V + Q + I log(Q+1) log(V+1)) for I edge lifetimes over Q times, plus callback work |
 | Graphs | [Minimum spanning forest](reference/graphs/minimum_spanning_forest.md) | O(V + E log(E + 1)) time, O(V + E) extra space |
 | Graphs | [Directed arborescence](reference/graphs/directed_arborescence.md) | O((V+E) log(V+E+1)) minimum rooted directed spanning tree |
+| Graphs | [Eulerian walk from a fixed start](reference/graphs/eulerian_walk.md) | O(V + E) stack-based walk on edge-indexed adjacency |
 | Graphs | [Eulerian traversal](reference/graphs/eulerian_trail.md) | O(V + E) directed or undirected trail construction |
 | Graphs | [Biconnectivity](reference/graphs/biconnectivity.md) | O(V + E) time and space for vertex blocks, articulation points, bridges, and bridge-free components |
 | Trees | [Cartesian tree](reference/trees/cartesian_tree.md) | O(n) heap-ordered tree with inorder indices |

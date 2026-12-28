@@ -56,32 +56,37 @@ struct FlowNetwork {
         while (total < limit) {
             auto d = levels(s);
             if (d[t] < 0) return total;
-            vector<int> next(adj.size()), path{s};
-            while (!path.empty() && total < limit) {
-                int u = path.back();
+            vector<size_t> next(adj.size());
+            vector<int> path;
+            int u = s;
+            while (total < limit) {
                 if (u == t) {
-                    path.pop_back();
-                    Cap pushed = limit - total;
-                    for (int v : path) pushed = std::min(pushed, edges[adj[v][next[v]]].cap);
-                    for (int v : path) {
-                        int id = adj[v][next[v]];
-                        edges[id].cap -= pushed;
-                        edges[id ^ 1].cap += pushed;
+                    Cap pushed = limit-total;
+                    for (int e : path) pushed = std::min(pushed,edges[e].cap);
+                    for (int e : path) {
+                        edges[e].cap -= pushed;
+                        edges[e^1].cap += pushed;
                     }
                     total += pushed;
-                    path.resize(1);
+                    path.clear();
+                    u = s;
                     continue;
                 }
                 auto& i = next[u];
-                while (i < static_cast<int>(adj[u].size())) {
-                    auto [v, cap] = edges[adj[u][i]];
-                    if (cap && d[v] == d[u] + 1) break;
+                while (i < adj[u].size()) {
+                    auto [v,cap] = edges[adj[u][i]];
+                    if (cap && d[v] == d[u]+1) break;
                     ++i;
                 }
-                if (i == static_cast<int>(adj[u].size())) {
+                if (i < adj[u].size()) {
+                    path.push_back(adj[u][i]);
+                    u = edges[path.back()].to;
+                } else {
                     d[u] = -1;
+                    if (path.empty()) break;
+                    u = edges[path.back()^1].to;
                     path.pop_back();
-                } else path.push_back(edges[adj[u][i]].to);
+                }
             }
         }
         return total;

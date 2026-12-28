@@ -452,6 +452,18 @@
         "eulerian_trail_undirected"
       ]
     },
+    "graphs/eulerian_walk.hpp": {
+      "tests": {
+        "eulerian_and_rooted_trees.cpp": [
+          "test_eulerian_trail",
+          "test_eulerian_trail_at_scale"
+        ]
+      },
+      "submissions": [
+        "eulerian_trail_directed",
+        "eulerian_trail_undirected"
+      ]
+    },
     "graphs/flow_decomposition.hpp": {
       "tests": {
         "assignment_and_decomposition.cpp": [

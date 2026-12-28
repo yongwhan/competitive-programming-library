@@ -2,6 +2,7 @@
 #ifndef CP_PRINT_STRONGLY_CONNECTED_COMPONENTS_HPP
 #define CP_PRINT_STRONGLY_CONNECTED_COMPONENTS_HPP
 
+#include <algorithm>
 #include <cstddef>
 #include <utility>
 #include <vector>
@@ -17,46 +18,44 @@ struct StrongComponents {
     vector<size_t> component;
 };
 
-// Iterative Kosaraju. Component IDs are in topological order.
+// Iterative Tarjan. Component IDs are in topological order.
 inline StrongComponents strongly_connected_components(const AdjacencyList& graph) {
     auto n = graph.size();
-    AdjacencyList reverse(n);
-    vector<size_t> cursor(n), finish, stack, id(n, n);
-    for (size_t v = 0; v < n; ++v) for (auto u : graph[v]) reverse[u].push_back(v);
-    auto push = [&](size_t v) {
-        // Cursor zero means unseen. On the stack, cursor-1 is the next edge.
-        if (!cursor[v]) { cursor[v] = 1; stack.push_back(v); }
+    vector<size_t> next(n), id(n,n), low(n), path, active;
+    auto enter = [&](size_t v) {
+        id[v] = low[v] = active.size();
+        active.push_back(v);
+        path.push_back(v);
     };
-    for (size_t s = 0; s < n; ++s) {
-        push(s);
-        while (!stack.empty()) {
-            auto v = stack.back();
-            auto& i = cursor[v];
-            if (i <= graph[v].size()) {
-                auto u = graph[v][i-1];
-                ++i;
-                push(u);
-            } else {
-                finish.push_back(v);
-                stack.pop_back();
-            }
-        }
-    }
     size_t count = 0;
-    for (auto i = finish.size(); i-- > 0;) if (id[finish[i]] == n) {
-        id[finish[i]] = count;
-        stack.push_back(finish[i]);
-        while (!stack.empty()) {
-            auto v = stack.back();
-            stack.pop_back();
-            for (auto u : reverse[v]) if (id[u] == n) {
-                id[u] = count;
-                stack.push_back(u);
+    for (size_t s = 0; s < n; ++s) if (id[s] == n) {
+        enter(s);
+        while (!path.empty()) {
+            auto u = path.back();
+            if (next[u] < graph[u].size()) {
+                auto v = graph[u][next[u]++];
+                if (id[v] == n) enter(v);
+                else if (id[v] < n) low[u] = std::min(low[u],id[v]);
+                continue;
+            }
+            path.pop_back();
+            if (!path.empty()) {
+                auto p = path.back();
+                low[p] = std::min(low[p],low[u]);
+            }
+            if (low[u] == id[u]) {
+                ++count;
+                size_t v;
+                do {
+                    v = active.back();
+                    active.pop_back();
+                    id[v] = n+count;
+                } while (v != u);
             }
         }
-        ++count;
     }
-    return {count, std::move(id)};
+    for (auto& i : id) i = n+count-i;
+    return {count,std::move(id)};
 }
 }  // namespace cp
 #endif
