@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <stdexcept>
 #include <vector>
 
@@ -164,6 +165,80 @@ inline std::vector<std::uint32_t> pow_formal_power_series(
     }
     power.insert(power.begin(), shift, 0);
     return power;
+}
+
+namespace detail {
+
+// Tonelli–Shanks in the fixed NTT field: p-1 = 119 * 2^23 and 3 is primitive.
+inline std::optional<std::uint32_t> fps_leading_square_root(std::uint32_t value) {
+    constexpr auto mod = ntt_prime_a;
+    if (modular_power<mod>(value, (mod - 1) / 2) != 1) {
+        return std::nullopt;
+    }
+    auto root = modular_power<mod>(value, 60);
+    auto remainder = modular_power<mod>(value, 119);
+    auto generator = modular_power<mod>(3, 119);
+    int order = 23;
+    while (remainder != 1) {
+        int exponent = 0;
+        for (auto square = remainder; square != 1; square = fps_multiply(square, square)) {
+            ++exponent;
+        }
+        auto correction = generator;
+        for (int i = 0; i < order - exponent - 1; ++i) {
+            correction = fps_multiply(correction, correction);
+        }
+        generator = fps_multiply(correction, correction);
+        remainder = fps_multiply(remainder, generator);
+        root = fps_multiply(root, correction);
+        order = exponent;
+    }
+    return std::min(root, mod - root);
+}
+
+}  // namespace detail
+
+// Return a root modulo x^count, or nullopt if it does not exist.
+inline std::optional<std::vector<std::uint32_t>> sqrt_formal_power_series(
+    const std::vector<std::uint32_t>& f, std::size_t count) {
+    constexpr auto modulus = detail::ntt_prime_a;
+    if (count > detail::ntt_max_length / 2) {
+        throw std::length_error("series square root exceeds 2^22 coefficients");
+    }
+    const auto limit = std::min(f.size(), count);
+    std::size_t first = 0;
+    while (first < limit && f[first] % modulus == 0) {
+        ++first;
+    }
+    if (first == limit) {
+        return std::vector<std::uint32_t>(count);
+    }
+    if (first % 2 != 0) {
+        return std::nullopt;
+    }
+    const auto leading = f[first] % modulus;
+    const auto root = detail::fps_leading_square_root(leading);
+    if (!root) {
+        return std::nullopt;
+    }
+
+    const auto inverse = modular_power<modulus>(leading, modulus - 2);
+    std::vector<std::uint32_t> normalized(limit - first);
+    for (std::size_t i = 0; i < normalized.size(); ++i) {
+        normalized[i] = detail::fps_multiply(f[first + i] % modulus, inverse);
+    }
+    auto logarithm = log_formal_power_series(normalized, count - first);
+    for (auto& coefficient : logarithm) {
+        coefficient = detail::fps_multiply(coefficient, (modulus + 1) / 2);
+    }
+    auto answer = exp_formal_power_series(logarithm, count - first);
+    for (auto& coefficient : answer) {
+        coefficient = detail::fps_multiply(coefficient, *root);
+    }
+    // Coefficients at and above count-first/2 do not affect the requested square.
+    answer.insert(answer.begin(), first / 2, 0);
+    answer.resize(count);
+    return answer;
 }
 
 }  // namespace cp

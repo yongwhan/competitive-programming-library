@@ -36,7 +36,7 @@ Copy [the profile](icpc-profile.json) and pass `--profile path/to/profile.json` 
 ## Searchable offline codebook
 
 The library ZIP built from a checkout includes `codebook.html`. Open it in a browser to search by
-algorithm name, operation, or judge problem. The best matches appear above the topic sections.
+algorithm name, operation, or judge problem. The best matches appear above the topic sections. Try a specific operation such as “circle through three points,” or an algorithm name with an incomplete word or a single typo.
 Filter to portable headers or to entries with Library Checker evidence. Each entry includes the API,
 a short example, a standalone copy of that example, and a standalone header. Compile the standalone
 example directly with `c++ -std=c++17 example.cpp` and compare its output to the displayed result.

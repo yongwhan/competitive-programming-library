@@ -31,6 +31,15 @@
       ],
       "keywords": [
         "SWAG sliding window FIFO ordered aggregate queue minimum gcd function composition"
+      ],
+      "intents": [
+        "maximum of a changing sliding window",
+        "maintain window minimum as values enter and leave",
+        "fold a queue in front to back order"
+      ],
+      "concepts": [
+        "aggregate",
+        "moving_window"
       ]
     },
     "data-structures/disjoint_set.hpp": {
@@ -42,6 +51,9 @@
       },
       "submissions": [
         "unionfind"
+      ],
+      "concepts": [
+        "connectivity"
       ]
     },
     "data-structures/disjoint_sparse_table.hpp": {
@@ -69,6 +81,11 @@
       ],
       "keywords": [
         "dynamic rank selection order statistic multiplicity frequency frequencies"
+      ],
+      "concepts": [
+        "aggregate",
+        "prefix_sum",
+        "threshold_search"
       ]
     },
     "data-structures/dense_fenwick_tree_2d.hpp": {
@@ -191,6 +208,10 @@
       },
       "submissions": [
         "persistent_unionfind"
+      ],
+      "concepts": [
+        "connectivity",
+        "undo"
       ]
     },
     "data-structures/rollback_disjoint_set.hpp": {
@@ -201,6 +222,15 @@
       },
       "submissions": [
         "persistent_unionfind"
+      ],
+      "intents": [
+        "roll back the last union",
+        "union find with undo",
+        "restore earlier disjoint set snapshot"
+      ],
+      "concepts": [
+        "connectivity",
+        "undo"
       ]
     },
     "data-structures/point_range_fold.hpp": {
@@ -231,6 +261,11 @@
         "first value at least",
         "point update range maximum",
         "max right min left boundary search"
+      ],
+      "concepts": [
+        "aggregate",
+        "threshold_search",
+        "prefix_sum"
       ]
     },
     "data-structures/sparse_table.hpp": {
@@ -263,6 +298,15 @@
       "submissions": [
         "range_kth_smallest",
         "static_range_frequency"
+      ],
+      "intents": [
+        "pick kth smallest in a static subarray without updates",
+        "count occurrences of a value inside an immutable range",
+        "static range quantile and frequency"
+      ],
+      "concepts": [
+        "static_range",
+        "order_statistics"
       ]
     },
     "dynamic-programming/divide_conquer_dp.hpp": {
@@ -419,6 +463,16 @@
       "submissions": [
         "area_of_union_of_rectangles",
         "cses_area_of_rectangles"
+      ],
+      "intents": [
+        "area covered by overlapping rectangles",
+        "combined area of axis aligned rectangles",
+        "measure area or perimeter covered by rectangle union"
+      ],
+      "concepts": [
+        "rectangles",
+        "union",
+        "area"
       ]
     },
     "geometry/segment_intersection.hpp": {
@@ -455,7 +509,19 @@
         "shortest_path_negative_edges",
         "luogu_difference_constraints"
       ],
-      "keywords": ["difference constraints negative cycle feasible inequalities"]
+      "keywords": [
+        "difference constraints negative cycle feasible inequalities"
+      ],
+      "intents": [
+        "shortest path with negative edge weights",
+        "shortest route with negative edges",
+        "negative cycle reachable from the source"
+      ],
+      "concepts": [
+        "shortest_path",
+        "negative_weights",
+        "negative_cycle"
+      ]
     },
     "graphs/biconnectivity.hpp": {
       "tests": {
@@ -523,6 +589,11 @@
       "submissions": [
         "eulerian_trail_directed",
         "eulerian_trail_undirected"
+      ],
+      "intents": [
+        "walk along every undirected edge exactly once",
+        "find tour using every edge once",
+        "euler trail for graph with parallel edges"
       ]
     },
     "graphs/undirected_euler_vertices.hpp": {
@@ -699,7 +770,19 @@
       "submissions": [
         "cses_dynamic_connectivity"
       ],
-      "keywords": ["offline dynamic connectivity edges come and go edge insertion deletion rollback"]
+      "keywords": [
+        "offline dynamic connectivity edges come and go edge insertion deletion rollback"
+      ],
+      "intents": [
+        "connectivity while edges appear and disappear",
+        "remove an edge and count connected components",
+        "toggle road and query connectivity"
+      ],
+      "concepts": [
+        "connectivity",
+        "edge_removal",
+        "undo"
+      ]
     },
     "graphs/shortest_paths.hpp": {
       "tests": {
@@ -713,6 +796,10 @@
       "submissions": [
         "investigation",
         "shortest_path"
+      ],
+      "concepts": [
+        "shortest_path",
+        "nonnegative_weights"
       ]
     },
     "graphs/solve_two_sat.hpp": {
@@ -767,6 +854,10 @@
       },
       "submissions": [
         "atcoder_wizard_in_maze"
+      ],
+      "concepts": [
+        "shortest_path",
+        "nonnegative_weights"
       ]
     },
     "mathematics/binomial.hpp": {
@@ -857,6 +948,15 @@
       },
       "submissions": [
         "aho_corasick"
+      ],
+      "intents": [
+        "count overlapping matches from a dictionary",
+        "search many fixed patterns in one text",
+        "find words from a dictionary in a stream"
+      ],
+      "concepts": [
+        "pattern_matching",
+        "multiple_patterns"
       ]
     },
     "strings/palindrome_lengths.hpp": {
@@ -887,6 +987,9 @@
       },
       "submissions": [
         "string_matching"
+      ],
+      "concepts": [
+        "pattern_matching"
       ]
     },
     "strings/pattern_matching.hpp": {
@@ -897,6 +1000,9 @@
       },
       "submissions": [
         "string_matching"
+      ],
+      "concepts": [
+        "pattern_matching"
       ]
     },
     "strings/z_function.hpp": {
@@ -944,6 +1050,10 @@
         "vertex_add_path_sum",
         "vertex_add_subtree_sum",
         "vertex_set_path_composite"
+      ],
+      "concepts": [
+        "tree_path",
+        "aggregate"
       ]
     },
     "trees/heavy_path_layout.hpp": {
@@ -987,6 +1097,17 @@
       ],
       "keywords": [
         "cut and link edges dynamic forest path queries"
+      ],
+      "intents": [
+        "sum costs on a path while linking and cutting edges",
+        "query a path while adding and removing forest edges",
+        "dynamic forest with link cut path aggregate"
+      ],
+      "concepts": [
+        "dynamic_forest",
+        "edge_removal",
+        "tree_path",
+        "aggregate"
       ]
     },
     "trees/lowest_common_ancestor.hpp": {
@@ -998,6 +1119,17 @@
       "submissions": [
         "lca",
         "jump_on_tree"
+      ],
+      "intents": [
+        "kth ancestor of a node in a rooted tree",
+        "find shared ancestor for two nodes",
+        "jump towards root in a tree"
+      ],
+      "concepts": [
+        "ancestor",
+        "common_ancestor",
+        "jump",
+        "tree_path"
       ]
     },
     "trees/rerooting.hpp": {
@@ -1132,16 +1264,31 @@
         ],
         "formal_power_series.cpp": [
           "test_formal_series_operations"
+        ],
+        "advanced_polynomials.cpp": [
+          "test_series_square_root"
         ]
       },
       "submissions": [
         "inv_of_formal_power_series",
         "log_of_formal_power_series",
         "exp_of_formal_power_series",
-        "pow_of_formal_power_series"
+        "pow_of_formal_power_series",
+        "sqrt_of_formal_power_series"
       ],
       "keywords": [
-        "FPS polynomial generating function inverse reciprocal logarithm exponential integer power Newton"
+        "FPS polynomial generating function inverse reciprocal logarithm exponential integer power Newton",
+        "square root sqrt Tonelli Shanks"
+      ],
+      "intents": [
+        "recover a polynomial whose square matches a generating function",
+        "raise a generating function to an integer power"
+      ],
+      "concepts": [
+        "polynomial",
+        "inverse",
+        "square_root",
+        "modular"
       ]
     },
     "strings/palindromic_tree.hpp": {
@@ -1186,6 +1333,15 @@
         "matrix_det",
         "matrix_det_arbitrary_mod",
         "inverse_matrix"
+      ],
+      "intents": [
+        "matrix determinant for a composite modulus",
+        "solve linear equations over a finite prime field"
+      ],
+      "concepts": [
+        "determinant",
+        "composite_modulus",
+        "modular"
       ]
     },
     "mathematics/binary_elimination.hpp": {
@@ -1303,6 +1459,10 @@
       },
       "submissions": [
         "aoj_circle_polygon_area"
+      ],
+      "concepts": [
+        "circle",
+        "area"
       ]
     },
     "geometry/delaunay.hpp": {
@@ -1363,6 +1523,15 @@
       },
       "submissions": [
         "aoj_circumcircle"
+      ],
+      "intents": [
+        "circle through three points",
+        "circumcenter of a triangle",
+        "center equidistant from three noncollinear points"
+      ],
+      "concepts": [
+        "circle",
+        "three_points"
       ]
     },
     "geometry/triangle_incircle.hpp": {
@@ -1413,6 +1582,10 @@
       },
       "submissions": [
         "abstract_art"
+      ],
+      "concepts": [
+        "union",
+        "area"
       ]
     },
     "geometry/half_plane_intersection.hpp": {
@@ -1436,6 +1609,10 @@
       ],
       "keywords": [
         "aggregate deque sliding window both ends monoid"
+      ],
+      "concepts": [
+        "aggregate",
+        "moving_window"
       ]
     },
     "data-structures/static_range_minimum.hpp": {
@@ -1516,6 +1693,11 @@
       ],
       "keywords": [
         "virtual auxiliary tree compress terminals marked vertices steiner lca per color dp"
+      ],
+      "intents": [
+        "build a graph on the marked nodes and their lcas",
+        "compress marked vertices into a small tree",
+        "find minimal subtree connecting terminals"
       ]
     },
     "data-structures/mo_algorithm.hpp": {
@@ -1560,6 +1742,64 @@
       ],
       "keywords": [
         "binary lifting doubling kth successor fixed teleporter jumps steps reachable orbit cycle distance first repeat"
+      ],
+      "intents": [
+        "vertex k steps after this one",
+        "number of teleports until the first repeat",
+        "follow one successor per vertex",
+        "minimum teleport count to reach a planet"
+      ],
+      "concepts": [
+        "successor",
+        "jump"
+      ]
+    },
+    "numerical-algorithms/formal_series_composition.hpp": {
+      "tests": {
+        "advanced_polynomials.cpp": [
+          "test_series_composition"
+        ]
+      },
+      "submissions": [
+        "composition_of_formal_power_series_large",
+        "compositional_inverse_of_formal_power_series_large"
+      ],
+      "keywords": [
+        "fps composition compose substitution reversion revert compositional inverse generating function"
+      ],
+      "intents": [
+        "substitute one generating function into another",
+        "undo polynomial substitution",
+        "find a composition inverse of a series"
+      ],
+      "concepts": [
+        "polynomial",
+        "substitution",
+        "inverse"
+      ]
+    },
+    "numerical-algorithms/polynomial_arithmetic.hpp": {
+      "tests": {
+        "advanced_polynomials.cpp": [
+          "test_polynomial_arithmetic"
+        ]
+      },
+      "submissions": [
+        "polynomial_taylor_shift",
+        "division_of_polynomials"
+      ],
+      "keywords": [
+        "Taylor shift translate substitution polynomial division quotient remainder divmod"
+      ],
+      "intents": [
+        "translate a polynomial by replacing x with x plus a constant",
+        "find the quotient and remainder of two polynomials"
+      ],
+      "concepts": [
+        "polynomial",
+        "shift",
+        "division",
+        "substitution"
       ]
     }
   },
@@ -2290,6 +2530,26 @@
       "title": "CSES Planets Cycles",
       "url": "https://cses.fi/problemset/task/1751",
       "oracle": true
+    },
+    "sqrt_of_formal_power_series": {
+      "title": "Sqrt of Formal Power Series",
+      "upstream": "polynomial/sqrt_of_formal_power_series"
+    },
+    "composition_of_formal_power_series_large": {
+      "title": "Composition of Formal Power Series (Large)",
+      "upstream": "polynomial/composition_of_formal_power_series_large"
+    },
+    "compositional_inverse_of_formal_power_series_large": {
+      "title": "Compositional Inverse of Formal Power Series (Large)",
+      "upstream": "polynomial/compositional_inverse_of_formal_power_series_large"
+    },
+    "polynomial_taylor_shift": {
+      "title": "Polynomial Taylor Shift",
+      "upstream": "polynomial/polynomial_taylor_shift"
+    },
+    "division_of_polynomials": {
+      "title": "Division of Polynomials",
+      "upstream": "polynomial/division_of_polynomials"
     }
   }
 }

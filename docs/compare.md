@@ -40,4 +40,16 @@ Start with the operations and bounds from the problem. For runnable examples and
 | Suffix ranks, LCP, or substring ordering | [Suffix array](reference/strings/suffix_array.md) | O(n log n) build. Adjacent LCP is a different order from original offsets. Add RMQ for nonadjacent LCP queries. |
 | Canonical representative under rotation | [Minimum rotation](reference/strings/minimum_rotation.md) | O(n) time and O(1) auxiliary space. A periodic string can have several equivalent starts. Use the earliest offset. |
 
+
+## Polynomial and series operations
+
+| What the problem asks for | Choose | Constraint that changes the choice |
+| --- | --- | --- |
+| Evaluate at a list of inputs | [Multipoint evaluation](reference/numerical-algorithms/multipoint_evaluation.md) | The result is a list of values, one per input. |
+| Find coefficients after translating the variable by a constant | [Taylor shift](reference/numerical-algorithms/polynomial_arithmetic.md) | Preserve the full outer polynomial until after the shift. A nonzero translation can move terms into low degrees. |
+| Substitute a series with zero constant and keep a prefix | [Series composition](reference/numerical-algorithms/formal_series_composition.md) | The zero constant lets you discard higher outer coefficients. Shift a finite outer polynomial first if the inner constant is nonzero. |
+| Find a series that multiplies with the input to give one | [Series reciprocal](reference/numerical-algorithms/formal_power_series.md) | The input needs a nonzero constant coefficient. |
+| Find a series that composes with the input to give x | [Series reversion](reference/numerical-algorithms/formal_series_composition.md) | The constant must be zero and the linear coefficient must be nonzero. |
+| Divide two finite polynomials and retain the remainder | [Polynomial divmod](reference/numerical-algorithms/polynomial_arithmetic.md) | The divisor must be nonzero, and the remainder degree is below the divisor degree. |
+
 [Algorithm selection guide](choose.md) · [Practice tracks](practice-tracks.md)

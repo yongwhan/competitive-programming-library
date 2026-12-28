@@ -1,0 +1,24 @@
+{
+  "new descriptions": {
+    "what is the quickest route if some arcs have signed weights": ["graphs/bellman_ford.hpp"],
+    "maintain connectivity as bidirectional streets disappear": ["graphs/offline_dynamic_connectivity.hpp"],
+    "check whether a set of words matches substrings in a passage": ["strings/aho_corasick.hpp"],
+    "combined perimeter of axis aligned boxes": ["geometry/rectangle_union.hpp"],
+    "circumcenter coordinates of three given points": ["geometry/circumcircle.hpp"],
+    "sliding gcd of the most recent entries": ["data-structures/aggregate_queue.hpp"],
+    "aggregate along forest paths with cuts and links": ["trees/link_cut_tree.hpp"],
+    "jump ahead by a billion applications of a successor": ["graphs/functional_graph.hpp"],
+    "first shared parent above two rooted vertices": ["trees/lowest_common_ancestor.hpp"],
+    "choose smallest position where cumulative sum becomes at least the target": ["data-structures/fenwick_tree.hpp", "data-structures/segment_tree.hpp"],
+    "evaluate a polynomial at many input points": ["numerical-algorithms/multipoint_evaluation.hpp"],
+    "translate polynomial so x is replaced by x plus seven": ["numerical-algorithms/polynomial_arithmetic.hpp"],
+    "return quotient and remainder when dividing these polynomials": ["numerical-algorithms/polynomial_arithmetic.hpp"],
+    "recover a power series that composes with the given one to give x": ["numerical-algorithms/formal_series_composition.hpp"],
+    "count the minimum edges whose removal separates the endpoints": ["graphs/flow_network.hpp", "graphs/dinic_flow.hpp"]
+  },
+  "unrelated requests": {
+    "read a movie plot with a negative opinion": [],
+    "how to pick a job and find a new apartment": [],
+    "what is my last chance to win maximum points in the movie": []
+  }
+}

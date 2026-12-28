@@ -130,6 +130,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Numerical algorithms | [Exact 998244353 convolution](reference/numerical-algorithms/convolution_998244353.md) | O(n log n) exact product modulo 998244353 |
 | Numerical algorithms | [Exact modular convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 | Numerical algorithms | [Formal power series](reference/numerical-algorithms/formal_power_series.md) | O(n log(n+1)) for n coefficients modulo 998244353 |
+| Numerical algorithms | [Formal series composition and reversion](reference/numerical-algorithms/formal_series_composition.md) | O(n log²(n+1)) in the requested precision |
+| Numerical algorithms | [Polynomial shift and division](reference/numerical-algorithms/polynomial_arithmetic.md) | O(n log(n+1)) Taylor shift and Euclidean quotient/remainder modulo 998244353 |
 | Numerical algorithms | [Polynomial multipoint evaluation](reference/numerical-algorithms/multipoint_evaluation.md) | O(n log(n+1) + m log²(m+1)) for n coefficients and m points modulo 998244353 |
 | Numerical algorithms | [Linear recurrences](reference/numerical-algorithms/linear_recurrence.md) | O(N²) inference and O(d log(d+1) log(k+1)) term evaluation modulo 998244353 |
 | Numerical algorithms | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | O(n log(n+1)) time over n masks for AND, OR, or XOR |

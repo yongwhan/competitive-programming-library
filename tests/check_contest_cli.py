@@ -35,6 +35,14 @@ def main():
         alias = run("find", query)
         assert alias.returncode == 0 and expected in alias.stdout, alias.stderr
     assert run("find", "no--such--algorithm").returncode != 0
+    for query, header in (("dijsktra", "graphs/shortest_paths.hpp"),
+                          ("fenwik", "data-structures/fenwick_tree.hpp"),
+                          ("circle through three points", "geometry/circumcircle.hpp"),
+                          ("how many teleports until the first repeat", "graphs/functional_graph.hpp")):
+        lookup = run("find", "--json", query)
+        assert lookup.returncode == 0 and json.loads(lookup.stdout)[0]["header"] == header, query
+    lookup = run("find", "--json", "--upstream", "how many teleports until the first repeat")
+    assert lookup.returncode == 0 and json.loads(lookup.stdout) == []
     lookup = run("find", "--json", "--upstream", "minimum enclosing circle")
     assert lookup.returncode == 0, lookup.stderr
     circle, = json.loads(lookup.stdout)

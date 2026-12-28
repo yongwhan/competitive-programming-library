@@ -9,7 +9,7 @@ Try the prompt before opening the corresponding track. Use the check to diagnose
 | String processing | Index ranges and linear scans | [String search and indexing](practice-tracks/strings.md), [palindrome radii](reference/strings/palindrome_radii.md), then [distinct palindromes](reference/strings/palindromic_tree.md) |
 | Geometric queries | Sorting and integer arithmetic | [Integer geometry](practice-tracks/geometry.md), then [sweep lines](practice-tracks/sweep-line.md) or [rotating calipers](reference/geometry/furthest_pair.md) |
 | Dynamic programming | State and transition design | [Basic DP transitions](practice-tracks/dp-state.md), [advanced DP](practice-tracks/optimized-dp.md), then [matrix powers](reference/mathematics/modular_matrix.md) or [rerooting](reference/trees/rerooting.md) |
-| Counting | Modular arithmetic and polynomial coefficients | [Divisor queries](practice-tracks/number-theory.md), [counting and convolution](practice-tracks/counting.md), then [formal power series](reference/numerical-algorithms/formal_power_series.md) |
+| Counting | Modular arithmetic and polynomial coefficients | [Divisor queries](practice-tracks/number-theory.md), [counting and convolution](practice-tracks/counting.md), then [formal power series](reference/numerical-algorithms/formal_power_series.md) and [polynomial substitution](practice-tracks/polynomials.md) |
 
 ## Diagnostic exercises
 

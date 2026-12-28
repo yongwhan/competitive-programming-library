@@ -77,3 +77,22 @@ Use `--before-v140` when the baseline is the published v1.40.0 general booklet. 
 The default workload covers 31 tasks in range queries, graphs, trees, strings, geometry, numerical algorithms, and DP. Use `--workload original` to reproduce the starter comparison. The script reads the general booklet's index and KACTL's body listing headings. Quoted include references do not count as listings. The candidate must retain the baseline's task coverage.
 
 Totals use the tasks present in every edition. They include the selected routine bodies and count each shared dependency once. Setup declarations and macros are reported separately. A listing can support more operations than the task needs. When available, the 2D Fenwick task measures the core accepting dense row indices, as KACTL does. The sparse wrapper still compresses both axes and validates update sites. The benchmark uses the standalone source-to-sink min-cost flow listing when available and the general bounded-flow listing in older editions. The Euler trail task uses the edge-indexed adjacency routine when available. Its input includes the start vertex, as in KACTL. The vertex-block task uses the adjacency-level decomposition when available. The tree-path task uses the unordered range layout, as KACTL does. The diameter task uses the convex-hull input contract, as KACTL does. The 2-SAT task uses batch clauses when that listing is available. The suffix task uses the combined suffix array and adjacent LCP listing when available. This version uses comparison doubling, and the separate radix-sorted version remains in the booklet. Both character counts exclude comments and whitespace. The fixed-rate typing estimate omits lookup and typo correction.
+
+## Search relevance
+
+```sh
+python3 benchmarks/search_relevance.py --baseline /path/to/earlier-checkout --json /tmp/search.json
+python3 benchmarks/search_relevance.py --baseline /path/to/earlier-checkout \
+  --queries benchmarks/search_holdout.json
+```
+
+The main set contains the prior evaluation queries, contest descriptions, incomplete names and typos, and unrelated searches. It can be used when tuning the catalog. The holdout was written after the first ranking pass. It exposed misses that led to the concept-matching fallback. The final evaluation was written after that fallback was frozen. Read its per-query results with `--verbose`. Empty expected lists are negative controls and should return no matches. The reported median includes starting the Python process and loading the index. This measures lookup behavior. A timed trial would need contestants.
+
+## Advanced polynomial operations
+
+```sh
+c++ -std=c++17 -O3 -Iinclude benchmarks/advanced_polynomials.cpp -o /tmp/cp-polynomials
+/tmp/cp-polynomials 131072
+```
+
+Composition is compared with convolution-based Horner evaluation using the same modular convolution at two smaller sizes. The baseline checkout has no public composition API. The scale test times dense composition, reversion, square root, Taylor shift, and quotient/remainder. It checks composition in both orders, squares the returned root, negates the Taylor shift, and reconstructs the dividend. Input construction and validation are outside the timing. The default workload in `benchmarks/run.sh` uses 16,384 coefficients for the scale test.

@@ -10,7 +10,7 @@ import re
 
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
 from catalog import judge_link, load, verification_label
-from discovery import FILLER, search_fields
+from discovery import FILLER, NUMBERS, PATTERNS, WEIGHTS, search_fields
 from reference_examples import example, reference_pages, standalone_example
 
 TOPICS = {
@@ -72,7 +72,7 @@ PAGE_START = """<!doctype html>
 <h1>C++17 contest reference</h1>
 <p>Find an algorithm, check its API, and copy its C++ header with dependencies.</p>
 <div id="search-area" hidden>
-<label for="query">Search algorithms or problem names</label>
+<label for="query">Search algorithms, problems, or operations</label>
 <input type="search" id="query" placeholder="e.g. rotating calipers" autocomplete="off">
 <div class="search-options">
 <label><input type="checkbox" id="portable"> Portable C++17</label>
@@ -93,27 +93,9 @@ const count = document.getElementById("count");
 const ranked = document.getElementById("ranked");
 const cards = Array.from(document.querySelectorAll("article"));
 const sections = Array.from(document.querySelectorAll("main > section"));
-const words = text => text.toLowerCase().match(/[\\p{L}\\p{N}]+/gu) || [];
-const filler = new Set(FILLER_WORDS);
-const weights = [20, 16, 12, 9];
-function score(fields, terms) {
-  const phrase = terms.join(" ");
-  let total = fields[0].includes(phrase) ? 100 : fields[2].includes(phrase) ? 60 : 0;
-  const vocabularies = fields.map(field => new Set(words(field.join(" "))));
-  const significant = terms.filter(term => !filler.has(term));
-  for (const term of significant.length ? significant : terms) {
-    const hit = Math.max(...vocabularies.map((vocabulary, i) => {
-      if (vocabulary.has(term)) return weights[i];
-      if (term.length >= 3 && Array.from(vocabulary).some(word => word.startsWith(term))) return weights[i] - 8;
-      return 0;
-    }));
-    if (hit === 0) return null;
-    total += hit;
-  }
-  return total;
-}
-const indexes = cards.map(card => JSON.parse(card.dataset.search));
-const upstreamIndexes = cards.map(card => JSON.parse(card.dataset.upstream));
+SEARCH_IMPLEMENTATION
+const indexes = cards.map(card => searchIndex(JSON.parse(card.dataset.search)));
+const upstreamIndexes = cards.map(card => searchIndex(JSON.parse(card.dataset.upstream)));
 
 function filter() {
   const terms = words(query.value);
@@ -174,6 +156,16 @@ for (const button of document.querySelectorAll("button[data-copy]")) {
 </body>
 </html>
 """
+
+
+def search_script():
+    return (
+        (ROOT / "tools/discovery.js").read_text(encoding="utf-8")
+        .replace("SEARCH_FILLER", json.dumps(sorted(FILLER)))
+        .replace("SEARCH_WEIGHTS", json.dumps(WEIGHTS))
+        .replace("SEARCH_NUMBERS", json.dumps(NUMBERS))
+        .replace("SEARCH_CONCEPTS", json.dumps(PATTERNS))
+    )
 
 
 def code_block(title, code, copy=False):
@@ -249,7 +241,7 @@ def render(catalog, *, downloads=False):
             chunks.append(code_block("Standalone header", bundle([header], None), copy=True))
             chunks.append("</article>\n")
         chunks.append("</section>\n")
-    chunks.extend(["</main>\n", PAGE_END.replace("FILLER_WORDS", json.dumps(sorted(FILLER)))])
+    chunks.extend(["</main>\n", PAGE_END.replace("SEARCH_IMPLEMENTATION", search_script())])
     return "".join(chunks)
 
 
