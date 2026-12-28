@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_DIRECTED_ARBORESCENCE_HPP
 #define CP_PRINT_DIRECTED_ARBORESCENCE_HPP
+#include "../notation.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
@@ -9,6 +10,7 @@
 #include "data-structures/rollback_disjoint_set.hpp"
 
 namespace cp {
+using std::swap;
 using Indices = std::vector<std::size_t>;
 using Ints = std::vector<int>;
 using std::int64_t;
@@ -38,10 +40,10 @@ inline optional<Indices> minimum_arborescence(
     };
     auto meld = [&](auto&& self, int a, int b) -> int {
         if (!a || !b) return a ? a : b;
-        if (h[a].cost > h[b].cost) std::swap(a, b);
+        if (h[a].cost > h[b].cost) swap(a, b);
         push(a);
         h[a].r = self(self, h[a].r, b);
-        if (h[h[a].l].rank < h[h[a].r].rank) std::swap(h[a].l, h[a].r);
+        if (h[h[a].l].rank < h[h[a].r].rank) swap(h[a].l, h[a].r);
         h[a].rank = h[h[a].r].rank + 1;
         return a;
     };
@@ -49,14 +51,14 @@ inline optional<Indices> minimum_arborescence(
     RollbackDisjointSet dsu(n);
     vector<Cycle> cycles;
     Ints heap(n), seen(n,-1), take(n), path;
-    for (size_t i = 0; i < edges.size(); ++i) {
+    CP_FOR(i,edges.size()) {
         auto e = edges[i];
         if (e.from == e.to || e.to == root) continue;
         h[i+1] = {e.weight, 0, 0, 0, 1};
         heap[e.to] = meld(meld, heap[e.to], int(i+1));
     }
     seen[root] = root;
-    for (int s = 0; s < int(n); ++s) {
+    CP_FOR(s,int(n)) {
         path.clear();
         for (int x = dsu.find(s); seen[x] < 0;) {
             seen[x] = s;
@@ -95,7 +97,7 @@ inline optional<Indices> minimum_arborescence(
         take[dest(entering)] = entering;
     }
     Indices answer(n,edges.size());
-    for (size_t v = 0; v < n; ++v) if (take[v]) answer[v] = take[v]-1;
+    CP_FOR(v,n) if (take[v]) answer[v] = take[v]-1;
     return answer;
 }
 } // namespace cp

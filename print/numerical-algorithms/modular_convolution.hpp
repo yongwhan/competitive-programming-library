@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_MODULAR_CONVOLUTION_HPP
 #define CP_PRINT_MODULAR_CONVOLUTION_HPP
+#include "../notation.hpp"
 #include <algorithm>
 #include <cassert>
 #include <cstddef>
@@ -8,6 +9,7 @@
 #include <vector>
 
 namespace cp {
+using std::reverse;
 using Coefficients = std::vector<std::uint32_t>;
 using std::size_t;
 using std::uint32_t;
@@ -41,30 +43,28 @@ inline Coefficients convolve_mod(Coefficients a,
     Coefficients roots(n/2,1);
     auto w = detail::ntt_power<mod>(3,(mod-1)/n);
     for (size_t i = 1; i < roots.size(); ++i) roots[i] = mul(roots[i-1],w);
-    // Descending stages produce bit-reversed frequencies. Ascending stages
-    // consume that same order, so the product needs no permutation.
-    auto transform = [&](auto& values, bool ascending) {
-        for (size_t k = ascending ? 1 : n/2; k && k < n; k = ascending ? k*2 : k/2) {
+    Coefficients work(n);
+    auto transform = [&](auto& values) {
+        for (size_t k = 1; k < n; k *= 2) {
             auto stride = n/(2*k);
-            for (size_t i = 0; i < n; i += 2*k) for (size_t j = 0; j < k; ++j) {
-                auto& u = values[i+j];
-                auto& v = values[i+j+k];
-                if (ascending) v = mul(v,roots[j*stride]);
-                auto sum = u+v, diff = u+mod-v;
-                u = sum < mod ? sum : sum-mod;
-                v = diff < mod ? diff : diff-mod;
-                if (!ascending) v = mul(v,roots[j*stride]);
+            CP_FOR(i,n/2) {
+                auto j = i&(k-1), dest = 2*i-j;
+                auto u = values[i];
+                auto v = mul(values[i+n/2],roots[j*stride]);
+                work[dest] = (u+v)%mod;
+                work[dest+k] = (u+mod-v)%mod;
             }
+            values.swap(work);
         }
     };
     for (auto* v : {&a,&b}) {
         for (auto& x : *v) x %= mod;
         v->resize(n);
-        transform(*v,false);
+        transform(*v);
     }
-    for (size_t i = 0; i < n; ++i) a[i] = mul(a[i],b[i]);
-    transform(a,true);
-    std::reverse(a.begin()+1,a.end());
+    CP_FOR(i,n) a[i] = mul(a[i],b[i]);
+    reverse(a.begin()+1,a.end());
+    transform(a);
     a.resize(count);
     auto inverse = detail::ntt_power<mod>(n,mod-2);
     for (auto& x : a) x = mul(x,inverse);

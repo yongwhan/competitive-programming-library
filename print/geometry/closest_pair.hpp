@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_CLOSEST_PAIR_HPP
 #define CP_PRINT_CLOSEST_PAIR_HPP
+#include "../notation.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
@@ -13,6 +14,7 @@
 #include "geometry/integer_point.hpp"
 
 namespace cp {
+using std::sort;
 using std::int64_t;
 using std::optional;
 using std::size_t;
@@ -26,7 +28,7 @@ struct ClosestPair {
 inline optional<ClosestPair> closest_pair(const vector<Point>& p) {
     if (p.size() < 2) return std::nullopt;
     auto points = p;
-    std::sort(points.begin(),points.end());
+    sort(CP_ALL(points));
     auto a = points[0], b = points[1];
     auto distance = squared_distance(a,b);
     std::set<Point> strip;
@@ -47,7 +49,7 @@ inline optional<ClosestPair> closest_pair(const vector<Point>& p) {
         }
         strip.insert({y,x});
     }
-    auto i = std::find(p.begin(),p.end(),a);
+    auto i = std::find(CP_ALL(p),a);
     auto j = std::find(a == b ? i+1 : p.begin(),p.end(),b);
     auto [lo,hi] = std::minmax(i,j);
     return ClosestPair{size_t(lo-p.begin()),size_t(hi-p.begin()),distance};

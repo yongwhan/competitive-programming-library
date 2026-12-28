@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_TWO_SAT_HPP
 #define CP_PRINT_TWO_SAT_HPP
+#include "../notation.hpp"
 #include <cstddef>
 #include <optional>
 #include <vector>
@@ -34,7 +35,7 @@ public:
     optional<Flags> solve() const {
         auto ids = strongly_connected_components(graph).component;
         Flags values(graph.size() / 2);
-        for (size_t i = 0; i < values.size(); ++i) {
+        CP_FOR(i,values.size()) {
             if (ids[2*i] == ids[2*i+1]) return std::nullopt;
             values[i] = ids[2*i] > ids[2*i+1];
         }

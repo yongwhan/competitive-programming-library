@@ -6,6 +6,7 @@
 #include <vector>
 
 namespace cp {
+using std::sort;
 struct AxisAlignedRectangle { std::int64_t left, bottom, right, top; };
 struct RectangleUnion { std::int64_t area; };
 
@@ -20,9 +21,9 @@ inline RectangleUnion rectangle_union(const std::vector<AxisAlignedRectangle>& r
         ys.insert(ys.end(), {r.bottom, r.top});
     }
     if (events.empty()) return {0};
-    std::sort(ys.begin(), ys.end());
+    sort(ys.begin(), ys.end());
     ys.erase(std::unique(ys.begin(), ys.end()), ys.end());
-    std::sort(events.begin(), events.end(), [](Event a, Event b) { return a.x < b.x; });
+    sort(events.begin(), events.end(), [](Event a, Event b) { return a.x < b.x; });
     std::vector<int> cover(4 * ys.size());
     std::vector<Int> length(cover.size());
     auto update = [&](auto&& self, int i, int l, int r, int a, int b, int delta) -> void {

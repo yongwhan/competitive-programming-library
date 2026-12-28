@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_SUFFIX_ARRAY_HPP
 #define CP_PRINT_SUFFIX_ARRAY_HPP
+#include "../notation.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <numeric>
@@ -18,13 +19,13 @@ using std::vector;
 inline Indices suffix_array(string_view s) {
     const auto n = s.size()+1;
     Indices order(n), shifted(n), rank(n), next_rank(n);
-    std::iota(order.begin(),order.end(),size_t{0});
+    std::iota(CP_ALL(order),size_t{0});
     for (size_t i = 0; i+1 < n; ++i) rank[i] = 1+static_cast<unsigned char>(s[i]);
     size_t classes = 257;
     for (size_t w = 0;; w = w ? 2*w : 1) {
         Indices end(classes);
         for (auto r : rank) ++end[r];
-        std::partial_sum(end.begin(),end.end(),end.begin());
+        std::partial_sum(CP_ALL(end),end.begin());
         for (auto i = n; i-- > 0;) {
             auto p = order[i]+n-w;
             if (p >= n) p -= n;
@@ -48,7 +49,7 @@ inline Indices longest_common_prefixes(
     auto n = s.size();
     if (!n) return {};
     Indices rank(n), lcp(n-1);
-    for (size_t i = 0; i < n; ++i) rank[order[i]] = i;
+    CP_FOR(i,n) rank[order[i]] = i;
     for (size_t i = 0, k = 0; i < n; ++i) {
         if (!rank[i]) { k = 0; continue; }
         auto j = order[rank[i]-1];

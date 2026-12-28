@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_STRONGLY_CONNECTED_COMPONENTS_HPP
 #define CP_PRINT_STRONGLY_CONNECTED_COMPONENTS_HPP
+#include "../notation.hpp"
 
 #include <algorithm>
 #include <cstddef>
@@ -8,6 +9,8 @@
 #include <vector>
 
 namespace cp {
+using std::min;
+using std::move;
 using Indices = std::vector<std::size_t>;
 using std::size_t;
 using std::vector;
@@ -22,41 +25,36 @@ struct StrongComponents {
 // Iterative Tarjan. Component IDs are in topological order.
 inline StrongComponents strongly_connected_components(const AdjacencyList& graph) {
     auto n = graph.size();
-    Indices next(n), id(n,n), low(n), path, active;
-    auto enter = [&](size_t v) {
-        id[v] = low[v] = active.size();
-        active.push_back(v);
-        path.push_back(v);
-    };
+    Indices next(n), id(n,n), low(n), parent(n,n), active;
     size_t count = 0;
-    for (size_t s = 0; s < n; ++s) if (id[s] == n) {
-        enter(s);
-        while (!path.empty()) {
-            auto u = path.back();
-            if (next[u] < graph[u].size()) {
-                auto v = graph[u][next[u]++];
-                if (id[v] == n) enter(v);
-                else if (id[v] < n) low[u] = std::min(low[u],id[v]);
-                continue;
-            }
-            path.pop_back();
-            if (!path.empty()) {
-                auto p = path.back();
-                low[p] = std::min(low[p],low[u]);
-            }
-            if (low[u] == id[u]) {
-                ++count;
-                size_t v;
-                do {
-                    v = active.back();
-                    active.pop_back();
-                    id[v] = n+count;
-                } while (v != u);
-            }
+    CP_FOR(s,n) for (auto u = id[s] == n ? s : n; u < n;) {
+        if (id[u] == n) {
+            id[u] = low[u] = active.size();
+            active.push_back(u);
         }
+        if (next[u] < graph[u].size()) {
+            auto v = graph[u][next[u]++];
+            if (id[v] == n) {
+                parent[v] = u;
+                u = v;
+            } else if (id[v] < n) low[u] = min(low[u],id[v]);
+            continue;
+        }
+        if (low[u] == id[u]) {
+            ++count;
+            size_t v;
+            do {
+                v = active.back();
+                active.pop_back();
+                id[v] = n+count;
+            } while (v != u);
+        }
+        auto p = parent[u];
+        if (p < n) low[p] = min(low[p],low[u]);
+        u = p;
     }
     for (auto& i : id) i = n+count-i;
-    return {count,std::move(id)};
+    return {count,move(id)};
 }
 }  // namespace cp
 #endif

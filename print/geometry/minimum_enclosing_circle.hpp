@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_MINIMUM_ENCLOSING_CIRCLE_HPP
 #define CP_PRINT_MINIMUM_ENCLOSING_CIRCLE_HPP
+#include "../notation.hpp"
 #include <algorithm>
 #include <cmath>
 #include <complex>
@@ -19,7 +20,7 @@ using std::vector;
 using Z = complex<long double>;
 
 inline auto mec(vector<Z> p, unsigned seed = 0) {
-    shuffle(p.begin(), p.end(), mt19937(seed));
+    shuffle(CP_ALL(p), mt19937(seed));
     Z b[3], a, c;
     long double r;
     auto solve = [&](auto self, int n, int k) -> void {
@@ -32,7 +33,7 @@ inline auto mec(vector<Z> p, unsigned seed = 0) {
         }
         r = norm(c);
         if (k < 3)
-            for (int i = 0; i < n; ++i)
+            CP_FOR(i,n)
                 if (norm(p[i]-a-c) > r + r*1e-12L) {
                     b[k] = p[i];
                     self(self,i,k+1);

@@ -7,6 +7,7 @@
 #include <vector>
 
 namespace cp {
+using std::min;
 template<std::uint32_t Mod>
 class ModularMatrix {
     static_assert(0 < Mod && Mod <= 1000000007);
@@ -25,7 +26,7 @@ public:
             std::fill(sum.begin(), sum.end(), 0);
             // Sixteen products plus one residue fit in uint64 under this modulus bound.
             for (std::size_t base = 0; base < n; base += 16) {
-                for (std::size_t k = base; k < std::min(base+16,n); ++k) {
+                for (std::size_t k = base; k < min(base+16,n); ++k) {
                     std::uint64_t a = (*this)(i,k);
                     for (std::size_t j = 0; j < n; ++j) sum[j] += a * b(k,j);
                 }

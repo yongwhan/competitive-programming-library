@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_DENSE_FENWICK_TREE_2D_HPP
 #define CP_PRINT_DENSE_FENWICK_TREE_2D_HPP
+#include "../notation.hpp"
 #include <algorithm>
 #include <cstdint>
 #include <utility>
@@ -8,6 +9,7 @@
 #include "data-structures/fenwick_tree.hpp"
 
 namespace cp {
+using std::sort;
 using std::int64_t;
 using std::pair;
 using std::vector;
@@ -21,14 +23,14 @@ struct DenseFenwick2D {
     DenseFenwick2D(int n, const vector<Site>& sites) : y(n) {
         for (auto [i,v] : sites) for (; i < n; i |= i+1) y[i].push_back(v);
         for (auto& row : y) {
-            std::sort(row.begin(),row.end());
+            sort(CP_ALL(row));
             ft.emplace_back(row.size());
         }
     }
 
     int rank(int i, I v) const {
         auto& row = y[i];
-        return std::lower_bound(row.begin(),row.end(),v)-row.begin();
+        return std::lower_bound(CP_ALL(row),v)-row.begin();
     }
 
     void add(int i, I v, I delta) {

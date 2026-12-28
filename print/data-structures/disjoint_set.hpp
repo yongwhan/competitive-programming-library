@@ -6,6 +6,7 @@
 #include <vector>
 
 namespace cp {
+using std::swap;
 // Negative root links store component sizes.
 class DisjointSet {
     std::vector<int> link;
@@ -22,7 +23,7 @@ public:
         a = find(a);
         b = find(b);
         if (a == b) return false;
-        if (link[a] > link[b]) std::swap(a, b);
+        if (link[a] > link[b]) swap(a, b);
         link[a] += link[b];
         link[b] = static_cast<int>(a);
         return true;

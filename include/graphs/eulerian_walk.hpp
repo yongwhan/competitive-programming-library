@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_EULERIAN_WALK_HPP
 #define CP_EULERIAN_WALK_HPP
-#include <algorithm>
 #include <cstddef>
 #include <optional>
 #include <utility>
@@ -21,7 +20,8 @@ inline std::optional<EulerianTrail> eulerian_walk(
     EulerAdjacency::value_type path{{start,edges}};
     Indices next(n);
     std::vector<bool> used(edges);
-    EulerianTrail out;
+    EulerianTrail out{Indices(edges+1),Indices(edges)};
+    auto left = edges;
     while (!path.empty()) {
         auto [u,in] = path.back();
         auto& i = next[u];
@@ -34,16 +34,15 @@ inline std::optional<EulerianTrail> eulerian_walk(
             }
         } else {
             if (required != n && required != u) return {};
-            out.vertices.push_back(u);
-            out.edges.push_back(in);
+            out.vertices[left] = u;
             path.pop_back();
-            if (!path.empty()) required = path.back().first;
+            if (!path.empty()) {
+                out.edges[--left] = in;
+                required = path.back().first;
+            }
         }
     }
-    out.edges.pop_back();
-    if (out.edges.size() != edges) return {};
-    std::reverse(out.vertices.begin(),out.vertices.end());
-    std::reverse(out.edges.begin(),out.edges.end());
+    if (left) return {};
     return out;
 }
 } // namespace cp
