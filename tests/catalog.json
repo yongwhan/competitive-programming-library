@@ -235,7 +235,11 @@
       "submissions": [
         "line_add_get_min",
         "segment_add_get_min",
-        "cses_monster_game_ii"
+        "cses_monster_game_ii",
+        "cses_line_segments_trace_i",
+        "cses_line_segments_trace_ii",
+        "cses_lines_and_queries_i",
+        "cses_lines_and_queries_ii"
       ]
     },
     "data-structures/range_add_sum.hpp": {
@@ -460,6 +464,27 @@
         "aoj_closest_points"
       ]
     },
+    "geometry/manhattan_distance.hpp": {
+      "tests": {
+        "cses_geometry_structures.cpp": [
+          "test_manhattan_distance"
+        ]
+      },
+      "submissions": [
+        "cses_maximum_manhattan_distances",
+        "cses_all_manhattan_distances"
+      ]
+    },
+    "geometry/orthogonal_path.hpp": {
+      "tests": {
+        "cses_geometry_structures.cpp": [
+          "test_orthogonal_path"
+        ]
+      },
+      "submissions": [
+        "cses_robot_path"
+      ]
+    },
     "geometry/closest_pair.hpp": {
       "tests": {
         "coverage_gaps.cpp": [
@@ -467,7 +492,8 @@
         ]
       },
       "submissions": [
-        "closest_pair"
+        "closest_pair",
+        "cses_minimum_euclidean_distance"
       ]
     },
     "geometry/convex_hull.hpp": {
@@ -477,7 +503,8 @@
         ]
       },
       "submissions": [
-        "static_convex_hull"
+        "static_convex_hull",
+        "cses_convex_hull"
       ]
     },
     "geometry/integer_point.hpp": {
@@ -487,7 +514,8 @@
         ]
       },
       "submissions": [
-        "static_convex_hull"
+        "static_convex_hull",
+        "cses_point_location_test"
       ]
     },
     "geometry/orthogonal_intersections.hpp": {
@@ -508,7 +536,8 @@
       },
       "submissions": [
         "cses_point_in_polygon",
-        "cses_polygon_area"
+        "cses_polygon_area",
+        "cses_polygon_lattice_points"
       ]
     },
     "geometry/rectangle_union.hpp": {
@@ -2081,6 +2110,61 @@
     "course_schedule": {
       "title": "CSES Course Schedule",
       "url": "https://cses.fi/problemset/task/1679/",
+      "oracle": true
+    },
+    "cses_all_manhattan_distances": {
+      "title": "All Manhattan Distances",
+      "url": "https://cses.fi/problemset/task/3411/",
+      "oracle": true
+    },
+    "cses_convex_hull": {
+      "title": "Convex Hull",
+      "url": "https://cses.fi/problemset/task/2195/",
+      "oracle": true
+    },
+    "cses_line_segments_trace_i": {
+      "title": "Line Segments Trace I",
+      "url": "https://cses.fi/problemset/task/3427/",
+      "oracle": true
+    },
+    "cses_line_segments_trace_ii": {
+      "title": "Line Segments Trace II",
+      "url": "https://cses.fi/problemset/task/3428/",
+      "oracle": true
+    },
+    "cses_lines_and_queries_i": {
+      "title": "Lines and Queries I",
+      "url": "https://cses.fi/problemset/task/3429/",
+      "oracle": true
+    },
+    "cses_lines_and_queries_ii": {
+      "title": "Lines and Queries II",
+      "url": "https://cses.fi/problemset/task/3430/",
+      "oracle": true
+    },
+    "cses_maximum_manhattan_distances": {
+      "title": "Maximum Manhattan Distances",
+      "url": "https://cses.fi/problemset/task/3410/",
+      "oracle": true
+    },
+    "cses_minimum_euclidean_distance": {
+      "title": "Minimum Euclidean Distance",
+      "url": "https://cses.fi/problemset/task/2194/",
+      "oracle": true
+    },
+    "cses_point_location_test": {
+      "title": "Point Location Test",
+      "url": "https://cses.fi/problemset/task/2189/",
+      "oracle": true
+    },
+    "cses_polygon_lattice_points": {
+      "title": "Polygon Lattice Points",
+      "url": "https://cses.fi/problemset/task/2193/",
+      "oracle": true
+    },
+    "cses_robot_path": {
+      "title": "Robot Path",
+      "url": "https://cses.fi/problemset/task/1742/",
       "oracle": true
     },
     "cses_area_of_rectangles": {

@@ -97,6 +97,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Integer point predicates](reference/geometry/integer_point.md) | Exact orientation and squared distance |
 | Geometry | [Convex hull diameter](reference/geometry/hull_diameter.md) | O(n) furthest pair on a strict convex hull |
 | Geometry | [Convex hull](reference/geometry/convex_hull.md) | O(n log n) time and O(n) extra space |
+| Geometry | [Manhattan distances](reference/geometry/manhattan_distance.md) | Insertion-only diameter and exact pairwise distance total |
+| Geometry | [Orthogonal path](reference/geometry/orthogonal_path.md) | Find the first repeated point in an integer orthogonal walk |
 | Geometry | [Closed segment intersection](reference/geometry/segment_intersection.md) | O(1) with exact integer predicates |
 | Geometry | [Polygon area and point location](reference/geometry/polygon.md) | O(n) time and O(1) extra space |
 | Geometry | [Polygon centroid](reference/geometry/polygon_centroid.md) | O(n) area centroid of a simple polygon. Empty at zero area. |

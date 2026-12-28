@@ -224,6 +224,10 @@ void test_convex_hull() {
     assert((cp::convex_hull({{2, 2}, {3, 3}, {0, 0}}) == std::vector<cp::Point>{{0, 0}, {3, 3}}));
     const auto hull = cp::convex_hull({{4, 4}, {2, 2}, {4, 0}, {0, 0}, {0, 4}, {0, 0}, {2, 4}});
     assert((hull == std::vector<cp::Point>{{0, 0}, {4, 0}, {4, 4}, {0, 4}}));
+    const auto boundary = cp::convex_hull_boundary({{4, 4}, {2, 2}, {4, 0}, {0, 0}, {0, 4}, {0, 0}, {2, 4}});
+    assert((boundary == std::vector<cp::Point>{{0, 0}, {4, 0}, {4, 4}, {2, 4}, {0, 4}}));
+    assert((cp::convex_hull_boundary({{3, 3}, {2, 2}, {2, 2}, {0, 0}}) ==
+            std::vector<cp::Point>{{0, 0}, {2, 2}, {3, 3}}));
     constexpr std::int64_t edge = 1'000'000'000;
     assert(cp::orientation({-edge, -edge}, {edge, -edge}, {edge, edge}) > 0);
 }
