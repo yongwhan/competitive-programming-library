@@ -4,13 +4,13 @@
 
 import argparse
 from collections import deque
-from functools import lru_cache
+from functools import lru_cache, partial
 from itertools import combinations
 from pathlib import Path
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_advanced, cses_bitwise, cses_construction, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
+from adapter_oracles import arrays, cses_advanced, cses_advanced_graph, cses_bitwise, cses_construction, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -316,6 +316,34 @@ GENERATORS = {
     "cses_monotone_subsequences": cses_construction.monotone_subsequences,
     "cses_permutation_prime_sums": cses_construction.permutation_prime_sums,
     "cses_third_permutation": cses_construction.third_permutation,
+    "cses_acyclic_graph_edges": partial(cses_advanced_graph.oracle, "acyclic_graph_edges"),
+    "cses_bus_companies": partial(cses_advanced_graph.oracle, "bus_companies"),
+    "cses_course_schedule_ii": partial(cses_advanced_graph.oracle, "course_schedule_ii"),
+    "cses_creating_offices": partial(cses_advanced_graph.oracle, "creating_offices"),
+    "cses_critical_cities": partial(cses_advanced_graph.oracle, "critical_cities"),
+    "cses_even_outdegree_edges": partial(cses_advanced_graph.oracle, "even_outdegree_edges"),
+    "cses_fixed_length_walk_queries": partial(cses_advanced_graph.oracle, "fixed_length_walk_queries"),
+    "cses_flight_route_requests": partial(cses_advanced_graph.oracle, "flight_route_requests"),
+    "cses_forbidden_cities": partial(cses_advanced_graph.oracle, "forbidden_cities"),
+    "cses_graph_coloring": partial(cses_advanced_graph.oracle, "graph_coloring"),
+    "cses_graph_girth": partial(cses_advanced_graph.oracle, "graph_girth"),
+    "cses_mst_edge_check": partial(cses_advanced_graph.oracle, "mst_edge_check"),
+    "cses_mst_edge_cost": partial(cses_advanced_graph.oracle, "mst_edge_cost"),
+    "cses_mst_edge_set_check": partial(cses_advanced_graph.oracle, "mst_edge_set_check"),
+    "cses_nearest_shops": partial(cses_advanced_graph.oracle, "nearest_shops"),
+    "cses_network_breakdown": partial(cses_advanced_graph.oracle, "network_breakdown"),
+    "cses_network_renovation": partial(cses_advanced_graph.oracle, "network_renovation"),
+    "cses_new_flight_routes": partial(cses_advanced_graph.oracle, "new_flight_routes"),
+    "cses_prufer_code": partial(cses_advanced_graph.oracle, "prufer_code"),
+    "cses_split_into_two_paths": partial(cses_advanced_graph.oracle, "split_into_two_paths"),
+    "cses_strongly_connected_edges": partial(cses_advanced_graph.oracle, "strongly_connected_edges"),
+    "cses_transfer_speeds_sum": partial(cses_advanced_graph.oracle, "transfer_speeds_sum"),
+    "cses_tree_coin_collecting_i": partial(cses_advanced_graph.oracle, "tree_coin_collecting_i"),
+    "cses_tree_coin_collecting_ii": partial(cses_advanced_graph.oracle, "tree_coin_collecting_ii"),
+    "cses_tree_isomorphism_i": partial(cses_advanced_graph.oracle, "tree_isomorphism_i"),
+    "cses_tree_isomorphism_ii": partial(cses_advanced_graph.oracle, "tree_isomorphism_ii"),
+    "cses_tree_traversals": partial(cses_advanced_graph.oracle, "tree_traversals"),
+    "cses_visiting_cities": partial(cses_advanced_graph.oracle, "visiting_cities"),
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
     "cses_building_roads": cses_graphs.building_roads,
