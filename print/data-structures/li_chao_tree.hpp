@@ -8,6 +8,9 @@
 #include <vector>
 
 namespace cp {
+using std::move;
+using std::sort;
+using std::swap;
 struct AffineLine {
     std::int64_t slope, intercept;
     std::int64_t at(std::int64_t x) const { return slope * x + intercept; }
@@ -23,7 +26,7 @@ class LiChaoTree {
         int m = (l + r) / 2;
         bool left = line.at(xs[l]) < current->at(xs[l]);
         bool middle = line.at(xs[m]) < current->at(xs[m]);
-        if (middle) std::swap(line, *current);
+        if (middle) swap(line, *current);
         if (r - l == 1) return;
         if (left != middle) insert(2*i, l, m, line);
         else insert(2*i+1, m, r, line);
@@ -31,8 +34,8 @@ class LiChaoTree {
 
 public:
     explicit LiChaoTree(std::vector<std::int64_t> coordinates)
-        : xs(std::move(coordinates)) {
-        std::sort(xs.begin(), xs.end());
+        : xs(move(coordinates)) {
+        sort(xs.begin(), xs.end());
         xs.erase(std::unique(xs.begin(), xs.end()), xs.end());
         tree.resize(4 * xs.size());
     }

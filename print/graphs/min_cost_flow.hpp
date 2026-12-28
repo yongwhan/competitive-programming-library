@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_MIN_COST_FLOW_HPP
 #define CP_PRINT_MIN_COST_FLOW_HPP
+#include "../notation.hpp"
 #include <algorithm>
 #include <cstdint>
 #include <limits>
@@ -9,6 +10,8 @@
 #include "graphs/flow_network.hpp"
 
 namespace cp {
+using std::max;
+using std::min;
 class MinCostFlow {
 public:
     using Integer = std::int64_t;
@@ -37,17 +40,17 @@ public:
             I scaled = u == v || lo == hi ? 0 : c*scale;
             g.add_arc(u,v,u == v ? 0 : hi-lo);
             cost.push_back(scaled);
-            epsilon = std::max({epsilon,scaled,-scaled});
+            epsilon = max({epsilon,scaled,-scaled});
             if (u != v) { excess[u] -= lo; excess[v] += lo; }
         }
-        for (int u = 0; u < n; ++u) {
+        CP_FOR(u,n) {
             if (excess[u] > 0) { g.add_arc(n,u,excess[u]); supply += excess[u]; }
             if (excess[u] < 0) { g.add_arc(u,n+1,-excess[u]); demand -= excess[u]; }
         }
         if (supply != demand || g.send(n,n+1,supply) != FlowNetwork::Cap(supply)) return {};
         // Keep the feasible flow on ordinary arcs and drop the auxiliary arcs.
-        for (int u = 0; u < n; ++u) if (excess[u]) g.adj[u].pop_back();
-        std::fill(excess.begin(),excess.end(),0);
+        CP_FOR(u,n) if (excess[u]) g.adj[u].pop_back();
+        std::fill(CP_ALL(excess),0);
 
         auto reduced = [&](int u, int e) {
             I c = cost[e/2];
@@ -62,9 +65,9 @@ public:
         do {
             epsilon -= epsilon/2;
             std::vector<int> active, next(n);
-            for (int u = 0; u < n; ++u) for (int e : g.adj[u])
+            CP_FOR(u,n) for (int e : g.adj[u])
                 if (g.edges[e].cap && reduced(u,e) < 0) push(u,e,g.edges[e].cap);
-            for (int u = 0; u < n; ++u) if (excess[u] > 0) active.push_back(u);
+            CP_FOR(u,n) if (excess[u] > 0) active.push_back(u);
             while (!active.empty()) {
                 int u = active.back();
                 active.pop_back();
@@ -72,7 +75,7 @@ public:
                     auto& i = next[u];
                     if (i == static_cast<int>(g.adj[u].size())) {
                         I best = std::numeric_limits<I>::max();
-                        for (int e : g.adj[u]) if (g.edges[e].cap) best = std::min(best,reduced(u,e));
+                        for (int e : g.adj[u]) if (g.edges[e].cap) best = min(best,reduced(u,e));
                         price[u] -= best + epsilon;
                         i = 0;
                         continue;
@@ -80,7 +83,7 @@ public:
                     int e = g.adj[u][i], v = g.edges[e].to;
                     if (!g.edges[e].cap || reduced(u,e) >= 0) { ++i; continue; }
                     I old = excess[v];
-                    push(u,e,std::min(excess[u],I(g.edges[e].cap)));
+                    push(u,e,min(excess[u],I(g.edges[e].cap)));
                     if (old <= 0 && excess[v] > 0) active.push_back(v);
                 }
             }
@@ -88,9 +91,9 @@ public:
 
         auto residue = [&](I x) { I r = x%scale; return r < 0 ? r+scale : r; };
         std::vector<bool> blocked(scale);
-        for (int u = 0; u < n; ++u) for (int e : g.adj[u])
+        CP_FOR(u,n) for (int e : g.adj[u])
             if (g.edges[e].cap && reduced(u,e) == -1) blocked[scale-1-residue(price[u])] = true;
-        I shift = std::find(blocked.begin(),blocked.end(),false)-blocked.begin();
+        I shift = std::find(CP_ALL(blocked),false)-blocked.begin();
         for (auto& p : price) p = p/scale - (p%scale < 0) + (residue(p) >= scale-shift);
         for (std::size_t i = 0; i < flow.size(); ++i) flow[i] += I(g.edges[2*i+1].cap);
         return Result{flow,price};

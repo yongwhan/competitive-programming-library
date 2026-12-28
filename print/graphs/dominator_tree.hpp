@@ -8,6 +8,7 @@
 #include <vector>
 
 namespace cp {
+using std::min;
 using AdjacencyList = std::vector<std::vector<std::size_t>>;
 
 // Number reachable vertices by DFS preorder. Index zero means absent.
@@ -48,7 +49,7 @@ inline std::vector<std::optional<std::size_t>> dominator_tree(
         return label[v];
     };
     for (V w = n; --w > 1;) {
-        for (V v : incoming[w]) semi[w] = std::min(semi[w], semi[eval(v)]);
+        for (V v : incoming[w]) semi[w] = min(semi[w], semi[eval(v)]);
         bucket[semi[w]].push_back(w);
         V p = link[w] = parent[w];
         for (V v : bucket[p]) {

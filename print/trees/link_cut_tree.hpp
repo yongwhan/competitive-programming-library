@@ -7,6 +7,7 @@
 #include <vector>
 
 namespace cp {
+using std::swap;
 // The represented root may change. Public vertex IDs start at zero.
 template<class T, class Op>
 class LinkCutTree {
@@ -33,8 +34,8 @@ class LinkCutTree {
     void flip(int u) {
         if (!u) return;
         auto& x = tree[u];
-        std::swap(x.child[0],x.child[1]);
-        std::swap(x.forward,x.backward);
+        swap(x.child[0],x.child[1]);
+        swap(x.forward,x.backward);
         x.flipped = !x.flipped;
     }
     void push(int u) {

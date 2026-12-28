@@ -26,7 +26,11 @@ PROFILE = ROOT / "docs/icpc-profile.json"
 GEOMETRY_PROFILE = ROOT / "docs/icpc-geometry-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
 STD_IMPORT = re.compile(r"using std::([a-z][a-zA-Z0-9_]*);")
-SHARED_PRINT_TYPES = {"vector", "pair", "size_t", "int64_t", "uint64_t", "uint32_t", "string_view", "optional"}
+PRINT_NOTATION = "../notation.hpp"
+SHARED_PRINT_IMPORTS = {
+    "vector", "pair", "size_t", "int64_t", "uint64_t", "uint32_t", "string_view", "optional",
+    "min", "max", "swap", "move", "abs", "sort", "reverse",
+}
 # These aliases have the same meaning in every listing that declares them.
 SHARED_TYPE_ALIASES = {
     "using Indices = std::vector<std::size_t>;",
@@ -53,6 +57,7 @@ class Entry:
     typing_first: bool = False
     std_imports: tuple = ()
     type_aliases: tuple = ()
+    notation: bool = False
 
     @property
     def stem(self):
@@ -86,6 +91,7 @@ def read_header(path, topic, title, complexity, judges=(), source="maintained", 
         raise ValueError(f"{path}: expected a conventional header guard")
     dependencies = []
     system = []
+    notation = False
     start = meaningful[-1][0]
     for i, line in meaningful[2:-1]:
         standard = SYSTEM_INCLUDE.fullmatch(line)
@@ -93,7 +99,10 @@ def read_header(path, topic, title, complexity, judges=(), source="maintained", 
         if standard:
             system.append(standard[1])
         elif local:
-            dependencies.append(local[1])
+            if source == "print" and local[1] == PRINT_NOTATION:
+                notation = True
+            else:
+                dependencies.append(local[1])
         else:
             start = i
             break
@@ -109,7 +118,7 @@ def read_header(path, topic, title, complexity, judges=(), source="maintained", 
         standard = STD_IMPORT.fullmatch(declaration)
         if declaration in SHARED_TYPE_ALIASES:
             aliases.append(declaration)
-        elif standard and (typing_first or (source == "print" and standard[1] in SHARED_PRINT_TYPES)):
+        elif standard and (typing_first or (source == "print" and standard[1] in SHARED_PRINT_IMPORTS)):
             imports.append(standard[1])
         else:
             break
@@ -125,7 +134,7 @@ def read_header(path, topic, title, complexity, judges=(), source="maintained", 
     if not any('R"' in line or line.endswith("\\") for line in body):
         body = [re.sub(r"^ +", lambda spaces: " " * (len(spaces[0]) // 2), line) for line in body]
     return Entry(topic, path, title, complexity, start + 1, body, dependencies, system,
-                 judges, source, test, typing_first, tuple(imports), tuple(aliases))
+                 judges, source, test, typing_first, tuple(imports), tuple(aliases), notation)
 
 
 def read_profile(path):
@@ -187,7 +196,12 @@ def preamble(entries):
     imports = sorted({f"std::{name}" for entry in entries for name in entry.std_imports} | alias_imports)
     declarations = ["using " + ", ".join(imports[i:i + 2]) + ";"
                     for i in range(0, len(imports), 2)]
-    return [*includes, "namespace cp {", *declarations, *(a.replace("std::", "") for a in aliases)]
+    notation = []
+    if any(entry.notation for entry in entries):
+        source = (ROOT / "print/notation.hpp").read_text()
+        declarations_text = source.split("#define CP_PRINT_NOTATION_HPP\n", 1)[1].rsplit("#endif", 1)[0]
+        notation = declarations_text.strip().splitlines()
+    return [*includes, *notation, "namespace cp {", *declarations, *(a.replace("std::", "") for a in aliases)]
 
 
 def render_source(entries):
@@ -303,7 +317,7 @@ def render(output, paper, entries):
     from reportlab.pdfgen.canvas import Canvas
 
     width, height = landscape(A4 if paper == "a4" else letter)
-    front_width = (width - 2 * MARGIN - GUTTER) / 2
+    front_width = width - 2 * MARGIN - GUTTER
     content_top = height - 38
     capacity = int(content_top - MARGIN - 2)
 
@@ -445,12 +459,31 @@ def render(output, paper, entries):
     label(MARGIN, height - 77, notation, size=9)
 
     includes = preamble(entries)
-    license_rows = []
     license_text = (ROOT / "LICENSES/MIT.txt").read_text(encoding="utf-8").strip()
-    for paragraph in license_text.split("\n\n"):
-        if paragraph != "MIT License":
-            license_rows.extend(wrap(paragraph, front_width, "Helvetica", 6.6) + [""])
-    bottom_top = MARGIN + 15 + max((len(includes) + 1) // 2 * 8, len(license_rows) * 8)
+    license_paragraphs = license_text.split("\n\n")[1:]
+    preamble_pitch = 7.6
+    preamble_layouts = []
+    cuts_available = [i for i in range(1, len(includes)) if not includes[i - 1].endswith(chr(92))]
+    widths = [stringWidth(line, "Courier", CODE_SIZE) for line in includes]
+    for columns in (2, 3):
+        for cuts in combinations(cuts_available, columns - 1):
+            bounds = (0, *cuts, len(includes))
+            ranges = list(zip(bounds, bounds[1:]))
+            column_widths = [max(widths[a:b]) for a, b in ranges]
+            space = sum(column_widths) + (columns - 1) * GUTTER
+            if space > front_width * 0.68:
+                continue
+            license_rows = []
+            for paragraph in license_paragraphs:
+                license_rows.extend(wrap(paragraph, front_width - space, "Helvetica", 6.6) + [""])
+            code_height = max(b - a for a, b in ranges) * preamble_pitch
+            height_needed = max(code_height, len(license_rows) * 8)
+            preamble_layouts.append((height_needed, space, ranges, column_widths, license_rows))
+    if not preamble_layouts:
+        raise ValueError("shared preamble exceeds the index width")
+    bottom_height, preamble_width, preamble_ranges, preamble_columns, license_rows = min(
+        preamble_layouts, key=lambda layout: layout[:2])
+    bottom_top = MARGIN + 15 + bottom_height
     index_top = height - 93
 
     def index_height(group):
@@ -492,11 +525,12 @@ def render(output, paper, entries):
             last_topic = entry.topic
 
     label(MARGIN, bottom_top, "Shared preamble", "Helvetica-Bold", 10, blue)
-    split = (len(includes) + 1) // 2
-    for column, group in enumerate((includes[:split], includes[split:])):
-        for i, line in enumerate(group, start=1):
-            label(MARGIN + column * front_width / 2, bottom_top - 8 * i, line, "Courier", CODE_SIZE)
-    license_x = MARGIN + front_width + GUTTER
+    x = MARGIN
+    for (a, b), column_width in zip(preamble_ranges, preamble_columns):
+        for i, line in enumerate(includes[a:b], start=1):
+            label(x, bottom_top - preamble_pitch * i, line, "Courier", CODE_SIZE)
+        x += column_width + GUTTER
+    license_x = MARGIN + preamble_width + GUTTER
     label(license_x, bottom_top, "MIT license", "Helvetica-Bold", 10, blue)
     for i, line in enumerate(license_rows, start=1):
         label(license_x, bottom_top - 8 * i, line, size=6.6, color=muted)

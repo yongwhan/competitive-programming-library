@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_FENWICK_TREE_2D_HPP
 #define CP_PRINT_FENWICK_TREE_2D_HPP
+#include "../notation.hpp"
 #include <algorithm>
 #include <cstdint>
 #include <set>
@@ -25,11 +26,11 @@ private:
     DenseFenwick2D tree;
 
     static int rank(const vector<I>& a, I x) {
-        return static_cast<int>(std::lower_bound(a.begin(),a.end(),x)-a.begin());
+        return static_cast<int>(std::lower_bound(CP_ALL(a),x)-a.begin());
     }
 
 public:
-    explicit FenwickTree2D(vector<Point> points) : sites(points.begin(),points.end()), tree(0,{}) {
+    explicit FenwickTree2D(vector<Point> points) : sites(CP_ALL(points)), tree(0,{}) {
         for (auto p : sites) if (xs.empty() || xs.back() != p.first) xs.push_back(p.first);
         vector<DenseFenwick2D::Site> rows;
         for (auto [x,y] : sites) rows.emplace_back(rank(xs,x),y);

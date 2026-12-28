@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_HOPCROFT_KARP_HPP
 #define CP_PRINT_HOPCROFT_KARP_HPP
+#include "../notation.hpp"
 #include <cstddef>
 #include <vector>
 #include "graphs/flow_network.hpp"
@@ -21,7 +22,7 @@ inline BipartiteMatching hopcroft_karp(const AdjacencyList& g, size_t right_coun
     const int n = g.size(), m = right_count;
     const int s = n+m, t = s+1;
     FlowNetwork flow(t+1);
-    for (int u = 0; u < n; ++u) {
+    CP_FOR(u,n) {
         flow.add_arc(s,u,1);
         for (auto v : g[u]) flow.add_arc(u,n+v,1);
     }
@@ -29,7 +30,7 @@ inline BipartiteMatching hopcroft_karp(const AdjacencyList& g, size_t right_coun
     BipartiteMatching out{Indices(n,m),
                           Indices(m,n),
                           static_cast<size_t>(flow.send(s,t))};
-    for (int u = 0; u < n; ++u) for (int e : flow.adj[u]) {
+    CP_FOR(u,n) for (int e : flow.adj[u]) {
         auto [v,cap] = flow.edges[e];
         // Even arcs leaving the left side are the original unit edges.
         if (e%2 == 0 && !cap) {

@@ -5,14 +5,15 @@
 #include "geometry/convex_hull.hpp"
 
 namespace cp {
+using std::swap;
 inline bool point_on_segment(Point p, Point a, Point b) {
-    if (b < a) std::swap(a,b);
+    if (b < a) swap(a,b);
     return !(p < a || b < p) && !orientation(a,b,p);
 }
 
 inline bool segments_intersect(Point a, Point b, Point c, Point d) {
-    if (b < a) std::swap(a,b);
-    if (d < c) std::swap(c,d);
+    if (b < a) swap(a,b);
+    if (d < c) swap(c,d);
     auto side = [](Point u, Point v, Point p) {
         auto x = orientation(u,v,p);
         return (x > 0) - (x < 0);

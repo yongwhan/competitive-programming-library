@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_SEGMENT_TREE_HPP
 #define CP_PRINT_SEGMENT_TREE_HPP
+#include "../notation.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <vector>
@@ -21,7 +22,7 @@ public:
         : count(values.size()), identity(identity), op(op) {
         while (base < count) base *= 2;
         tree.assign(2 * base, identity);
-        std::copy(values.begin(), values.end(), tree.begin() + base);
+        std::copy(CP_ALL(values), tree.begin() + base);
         for (auto i = base - 1; i; --i) tree[i] = op(tree[2*i], tree[2*i+1]);
     }
 

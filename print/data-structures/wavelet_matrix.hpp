@@ -7,6 +7,8 @@
 #include <vector>
 
 namespace cp {
+using std::move;
+using std::sort;
 template<class T>
 class WaveletMatrix {
     struct Level { std::vector<int> zeros; int count; };
@@ -15,7 +17,7 @@ class WaveletMatrix {
 
 public:
     explicit WaveletMatrix(const std::vector<T>& input) : values(input) {
-        std::sort(values.begin(), values.end());
+        sort(values.begin(), values.end());
         values.erase(std::unique(values.begin(), values.end()), values.end());
         std::vector<int> ranks, next(input.size());
         for (const auto& value : input) {
@@ -32,7 +34,7 @@ public:
             int zero = 0, one = level.count;
             for (int rank : ranks) next[rank >> bit & 1 ? one++ : zero++] = rank;
             ranks.swap(next);
-            levels.push_back(std::move(level));
+            levels.push_back(move(level));
         }
     }
 

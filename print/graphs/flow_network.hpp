@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_FLOW_NETWORK_HPP
 #define CP_PRINT_FLOW_NETWORK_HPP
+#include "../notation.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
@@ -8,6 +9,7 @@
 #include <vector>
 
 namespace cp {
+using std::min;
 using Ints = std::vector<int>;
 using Flags = std::vector<bool>;
 using std::size_t;
@@ -32,7 +34,7 @@ struct FlowNetwork {
     Ints levels(int s) const {
         Ints d(adj.size(), -1), q{s};
         d[s] = 0;
-        for (size_t i = 0; i < q.size(); ++i) {
+        CP_FOR(i,q.size()) {
             int u = q[i];
             for (int id : adj[u]) {
                 auto [v, cap] = edges[id];
@@ -48,7 +50,7 @@ struct FlowNetwork {
     Flags residual_reachable(int s) const {
         auto d = levels(s);
         Flags reached(d.size());
-        for (size_t i = 0; i < d.size(); ++i) reached[i] = d[i] >= 0;
+        CP_FOR(i,d.size()) reached[i] = d[i] >= 0;
         return reached;
     }
 
@@ -64,7 +66,7 @@ struct FlowNetwork {
                 if (u == t) {
                     path.pop_back();
                     Cap pushed = limit - total;
-                    for (int v : path) pushed = std::min(pushed, edges[adj[v][next[v]]].cap);
+                    for (int v : path) pushed = min(pushed, edges[adj[v][next[v]]].cap);
                     for (int v : path) {
                         int id = adj[v][next[v]];
                         edges[id].cap -= pushed;

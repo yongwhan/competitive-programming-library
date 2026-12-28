@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_AHO_CORASICK_HPP
 #define CP_PRINT_AHO_CORASICK_HPP
+#include "../notation.hpp"
 #include <array>
 #include <cstddef>
 #include <string_view>
@@ -40,9 +41,9 @@ public:
 
     // Insert all patterns before this single build.
     void build() {
-        for (size_t i = 0; i < order.size(); ++i) {
+        CP_FOR(i,order.size()) {
             State v = order[i];
-            for (int c = 0; c < 26; ++c) {
+            CP_FOR(c,26) {
                 State fallback = nodes[nodes[v].failure].next[c];
                 auto& to = nodes[v].next[c];
                 if (to) {

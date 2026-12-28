@@ -6,6 +6,7 @@
 #include <vector>
 
 namespace cp {
+using std::move;
 using std::size_t;
 using std::vector;
 
@@ -26,7 +27,7 @@ public:
 
     void add_row(Row row) {
         Id n = price.size(), source = costs.size(), c;
-        costs.push_back(std::move(row));
+        costs.push_back(move(row));
         match.push_back(n);
         Row d = costs.back();
         Ids from(n,source);
@@ -56,7 +57,7 @@ public:
     Result result() const {
         Row dual;
         for (Id r = 0; r < match.size(); ++r) dual.push_back(costs[r][match[r]]-price[match[r]]);
-        return {std::move(dual),price,match};
+        return {move(dual),price,match};
     }
 };
 } // namespace cp
