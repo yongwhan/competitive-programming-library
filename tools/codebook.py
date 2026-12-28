@@ -4,12 +4,14 @@
 
 import argparse
 from html import escape
+import json
 from pathlib import Path
 import re
 
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
 from catalog import judge_link, load, verification_label
-from reference_examples import example, reference_pages
+from discovery import FILLER, search_fields
+from reference_examples import example, reference_pages, standalone_example
 
 TOPICS = {
     "data-structures": "Data structures",
@@ -40,6 +42,9 @@ PAGE_START = """<!doctype html>
           font: inherit; border: 1px solid #627871; border-radius: .3rem; background: #fff; }
   :focus-visible { outline: 3px solid #156a55; outline-offset: 3px; }
   #count { margin-top: .35rem; color: #3c554e; }
+  #ranked { padding-left: 1.5rem; }
+  #ranked li { margin: .2rem 0; }
+  .search-options label { display: inline-block; margin: .2rem 1rem .2rem 0; }
   nav ul { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; padding: 0; list-style: none; }
   article { background: #fff; padding: .8rem 1rem; margin-bottom: .6rem;
             border: 1px solid #cddbd5; border-radius: .4rem; }
@@ -69,8 +74,12 @@ PAGE_START = """<!doctype html>
 <div id="search-area" hidden>
 <label for="query">Search algorithms or problem names</label>
 <input type="search" id="query" placeholder="e.g. rotating calipers" autocomplete="off">
-<label><input type="checkbox" id="portable"> Portable C++17 headers only</label>
+<div class="search-options">
+<label><input type="checkbox" id="portable"> Portable C++17</label>
+<label><input type="checkbox" id="upstream"> Upstream Library Checker</label>
+</div>
 <p id="count" role="status"></p>
+<ol id="ranked" aria-label="Best matches" hidden></ol>
 </div>
 </header>
 """
@@ -79,30 +88,68 @@ PAGE_END = """<script>
 const searchArea = document.getElementById("search-area");
 const query = document.getElementById("query");
 const portable = document.getElementById("portable");
+const upstream = document.getElementById("upstream");
 const count = document.getElementById("count");
+const ranked = document.getElementById("ranked");
 const cards = Array.from(document.querySelectorAll("article"));
 const sections = Array.from(document.querySelectorAll("main > section"));
 const words = text => text.toLowerCase().match(/[\\p{L}\\p{N}]+/gu) || [];
-const indexes = cards.map(card => new Set(words(card.dataset.search)));
+const filler = new Set(FILLER_WORDS);
+const weights = [20, 16, 12, 9];
+function score(fields, terms) {
+  const phrase = terms.join(" ");
+  let total = fields[0].includes(phrase) ? 100 : fields[2].includes(phrase) ? 60 : 0;
+  const vocabularies = fields.map(field => new Set(words(field.join(" "))));
+  const significant = terms.filter(term => !filler.has(term));
+  for (const term of significant.length ? significant : terms) {
+    const hit = Math.max(...vocabularies.map((vocabulary, i) => {
+      if (vocabulary.has(term)) return weights[i];
+      if (term.length >= 3 && Array.from(vocabulary).some(word => word.startsWith(term))) return weights[i] - 8;
+      return 0;
+    }));
+    if (hit === 0) return null;
+    total += hit;
+  }
+  return total;
+}
+const indexes = cards.map(card => JSON.parse(card.dataset.search));
+const upstreamIndexes = cards.map(card => JSON.parse(card.dataset.upstream));
 
 function filter() {
   const terms = words(query.value);
-  let shown = 0;
+  const matches = [];
   cards.forEach((card, index) => {
-    card.hidden = (portable.checked && card.dataset.portable === "false") ||
-                  !terms.every(term => indexes[index].has(term));
-    if (!card.hidden) shown++;
+    const fields = upstream.checked ? upstreamIndexes[index] : indexes[index];
+    const rank = fields && (!portable.checked || card.dataset.portable === "true")
+      ? score(fields, terms) : null;
+    card.hidden = rank === null;
+    if (!card.hidden) matches.push({card, rank});
   });
   sections.forEach(section => {
     section.hidden = !section.querySelector("article:not([hidden])");
     document.getElementById("nav-" + section.id).hidden = section.hidden;
   });
-  count.textContent = shown === 0 ? "No matching headers" : `${shown} of ${cards.length} headers`;
+  count.textContent = matches.length === 0 ? "No matching headers" : `${matches.length} of ${cards.length} headers`;
+  ranked.replaceChildren();
+  ranked.hidden = !terms.length || !matches.length;
+  if (!ranked.hidden) {
+    // Cards start in header-path order. Stable sorting keeps ties in that order.
+    matches.sort((a, b) => b.rank - a.rank);
+    for (const {card} of matches.slice(0, 8)) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = "#" + card.id;
+      link.textContent = card.querySelector("h3").textContent;
+      item.append(link);
+      ranked.append(item);
+    }
+  }
 }
 
 searchArea.hidden = false;
 query.addEventListener("input", filter);
 portable.addEventListener("change", filter);
+upstream.addEventListener("change", filter);
 filter();
 
 for (const button of document.querySelectorAll("button[data-copy]")) {
@@ -178,16 +225,17 @@ def render(catalog, *, downloads=False):
             complexity = bounds[header.removesuffix(".hpp")].replace("`", "")
             portable = header not in WIDE_INTEGER_HEADERS
             requirement = "Portable C++17" if portable else "Requires 128-bit integers"
-            search = [title, header, api, complexity, requirement, *row.get("keywords", []), *row["submissions"]]
+            submissions = [(name, catalog["submissions"][name]) for name in row["submissions"]]
+            search = search_fields(header, title, row, submissions, api)
+            judge_submissions = [(name, spec) for name, spec in submissions if "upstream" in spec]
+            upstream = search_fields(header, title, row, judge_submissions, api) if judge_submissions else None
             links = []
-            for name in row["submissions"]:
-                spec = catalog["submissions"][name]
+            for name, spec in submissions:
                 label = verification_label(spec)
-                search.extend((spec["title"], label))
                 links.append(f'<a href="{escape(judge_link(name, spec))}">{escape(spec["title"])}</a> ({escape(label)})')
             card_id = header[:-4].replace("/", "-")
             chunks.append(
-                f'<article id="{card_id}" data-portable="{str(portable).lower()}" data-search="{escape(" ".join(search))}">\n'
+                f'<article id="{card_id}" data-portable="{str(portable).lower()}" data-search="{escape(json.dumps(search))}" data-upstream="{escape(json.dumps(upstream))}">\n'
                 f"<h3>{escape(title)}</h3><p><code>{escape(header)}</code></p>\n"
                 f"<p>{escape(complexity)} · {escape(requirement)}</p>\n"
                 f"{prose_block(api)}"
@@ -195,12 +243,13 @@ def render(catalog, *, downloads=False):
             )
             chunks.append("<details><summary>Correctness and edge cases</summary>\n")
             chunks.extend([prose_block(correctness), prose_block(edge_cases), "</details>\n"])
-            chunks.append(code_block("Runnable example", program, copy=True))
+            chunks.append(code_block("Example walkthrough", program))
+            chunks.append(code_block("Standalone runnable example", standalone_example(header, program), copy=True))
             chunks.append(code_block("Expected output", expected))
             chunks.append(code_block("Standalone header", bundle([header], None), copy=True))
             chunks.append("</article>\n")
         chunks.append("</section>\n")
-    chunks.extend(["</main>\n", PAGE_END])
+    chunks.extend(["</main>\n", PAGE_END.replace("FILLER_WORDS", json.dumps(sorted(FILLER)))])
     return "".join(chunks)
 
 

@@ -30,9 +30,11 @@ check_regression() {
 }
 
 check_example() {
-  "$compiler" "${flags[@]}" "${include[@]}" "$1" -o "$build_dir/example"
+  local program="$1" expected="$2"
+  shift 2
+  "$compiler" "${flags[@]}" "$@" "$program" -o "$build_dir/example"
   "$build_dir/example" > "$build_dir/actual"
-  diff -u "$2" "$build_dir/actual"
+  diff -u "$expected" "$build_dir/actual"
 }
 
 python3 "$root/tools/catalog.py" check
@@ -47,7 +49,7 @@ if [[ -n "$header" ]]; then
     printf 'Checking regression %s\n' "$name"
     check_regression "$root/tests/$name"
   done < "$build_dir/tests"
-  python3 "$root/tools/reference_examples.py" "$build_dir/reference" "$header"
+  python3 "$root/tools/reference_examples.py" "$build_dir/reference" "$header" --standalone
   check_example "$build_dir/reference/${header%.hpp}.cpp" "$build_dir/reference/${header%.hpp}.out"
   while IFS= read -r name; do
     python3 "$root/tools/catalog.py" export "$build_dir/submissions" "$name"
@@ -74,10 +76,10 @@ else
 
   for file in "$root/examples/"*.cpp; do
     name="${file##*/}"
-    check_example "$file" "$root/tests/fixtures/${name%.cpp}.out"
+    check_example "$file" "$root/tests/fixtures/${name%.cpp}.out" "${include[@]}"
   done
 
-  python3 "$root/tools/reference_examples.py" "$build_dir/reference"
+  python3 "$root/tools/reference_examples.py" "$build_dir/reference" --standalone
   while IFS= read -r -d '' file; do
     check_example "$file" "${file%.cpp}.out"
   done < <(find "$build_dir/reference" -name '*.cpp' -print0)

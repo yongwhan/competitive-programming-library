@@ -9,7 +9,7 @@ python3 tools/contest.py find wavelet frequency
 python3 tools/contest.py find palindrome
 ```
 
-The results show matching headers, reference guides, submission IDs, judge links, and verification levels. Use `find --upstream` to show only adapters that can run through the pinned Library Checker workflow. Search terms can match a reference title, header path, submission ID, problem title, or operation phrases from the catalog. Try `find first value at least` or `find weights within a distance band`. For operation and complexity comparisons, use the [selection guide](choose.md).
+The results show matching headers, reference guides, submission IDs, judge links, and verification levels. Exact algorithm names and problem titles rank ahead of broader matches. Partial words of at least three characters also match. Use `find --upstream` to show only adapters that can run through the pinned Library Checker workflow. Search terms can match a reference title, header path, submission ID, problem title, or operation phrases from the catalog. Try `find first value at least` or `find weights within a distance band`. For operation and complexity comparisons, use the [selection guide](choose.md).
 
 Add `--portable` to limit results to headers in the portable bundle. Add `--json` for scripts and editor integrations. JSON searches return an empty array when a query has no matches.
 
@@ -72,4 +72,4 @@ python3 tools/contest.py judge bipartitematching --upstream /path/to/library-che
 
 This bundles your source, generates the upstream cases, and passes your output and the reference answer to the judge checker. The checker can accept any valid output. Custom programs have a ten-second limit per case. Omit `--source` to run the included adapter.
 
-Keep the [printable C++17 reference](codebook.md) handy for repeated lookups. Run `python3 benchmarks/contest_workflow.py` to measure the lookup and checked build for ten statement-style prompts on your machine.
+Keep the [printable C++17 reference](codebook.md) handy for repeated lookups. Run `python3 benchmarks/contest_workflow.py` to measure ranked search and checked submission builds. Use `--search-only --baseline /path/to/earlier-checkout` to compare the rankings alone.

@@ -8,55 +8,48 @@ from itertools import islice
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
 
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
 from catalog import FIXTURES, judge_link, load, source, verification_label
-
-
-def words(text):
-    return re.findall(r"[^\W_]+", text.casefold())
+from discovery import reference_title_and_context, search_fields, search_score, words
 
 
 def find(catalog, terms, upstream_only, portable, json_output):
     tokens = words(" ".join(terms))
     if not tokens:
         raise ValueError("enter at least one search term")
-    matches = []
-    for header, row in sorted(catalog["headers"].items()):
+    ranked = []
+    for header, row in catalog["headers"].items():
         requires_int128 = header in WIDE_INTEGER_HEADERS
         if portable and requires_int128:
             continue
-        submissions = row["submissions"]
+        submissions = [(name, catalog["submissions"][name]) for name in row["submissions"]]
         if upstream_only:
-            submissions = [name for name in submissions if "upstream" in catalog["submissions"][name]]
+            submissions = [(name, spec) for name, spec in submissions if "upstream" in spec]
         if not submissions:
             continue
-        guide = Path(header).with_suffix(".md")
-        with (ROOT / "docs/reference" / guide).open(encoding="utf-8") as file:
-            title = file.readline().lstrip("# ").strip()
-        descriptions = [header, title, *row.get("keywords", []), *submissions]
-        descriptions.extend(catalog["submissions"][name]["title"] for name in submissions)
-        haystack = set(words(" ".join(descriptions)))
-        if all(token in haystack for token in tokens):
-            matches.append({
+        guide, title, context = reference_title_and_context(header)
+        score = search_score(search_fields(header, title, row, submissions, context), tokens)
+        if score is not None:
+            ranked.append((score, header, {
                 "header": header,
-                "guide": f"docs/reference/{guide.as_posix()}",
+                "guide": guide,
                 "title": title,
                 "requires_int128": requires_int128,
                 "submissions": [
                     {
                         "id": name,
-                        "title": catalog["submissions"][name]["title"],
-                        "url": judge_link(name, catalog["submissions"][name]),
-                        "verification": verification_label(catalog["submissions"][name]),
+                        "title": spec["title"],
+                        "url": judge_link(name, spec),
+                        "verification": verification_label(spec),
                     }
-                    for name in submissions
+                    for name, spec in submissions
                 ],
-            })
+            }))
+    matches = [match for _, _, match in sorted(ranked, key=lambda entry: (-entry[0], entry[1]))]
     if json_output:
         print(json.dumps(matches, indent=2))
         return

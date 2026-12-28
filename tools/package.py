@@ -38,6 +38,7 @@ def main():
             "docs/learning-path.md", "docs/codebook.md", "docs/icpc-profile.json", "docs/icpc-geometry-profile.json", "docs/releases.md", "docs/compare.md",
             "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
             "tools/verify_judge.sh", "tools/editor_snippets.py", "tools/contest.py", "tools/codebook.py",
+            "tools/discovery.py",
             "tools/icpc_reference.py", "tools/release_bundle.py",
             "tests/run.sh", "tests/cmake_consumer.sh", "tests/portability.cpp.in", "tests/cmake/CMakeLists.txt",
             "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",

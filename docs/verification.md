@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 156 submissions includes 81 pinned Library Checker adapters, 49 adapters with an independent oracle, and 24 adapters with published judge data. 3 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 162 submissions includes 84 pinned Library Checker adapters, 55 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -85,6 +85,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/eulerian_walk.hpp`](../include/graphs/eulerian_walk.hpp) · [Guide](reference/graphs/eulerian_walk.md) | [eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_eulerian_trail`, `test_eulerian_trail_at_scale`) | [`eulerian_trail_directed`](#eulerian-trail-directed), [`eulerian_trail_undirected`](#eulerian-trail-undirected) |
 | [`graphs/flow_decomposition.hpp`](../include/graphs/flow_decomposition.hpp) · [Guide](reference/graphs/flow_decomposition.md) | [assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_flow_decomposition`, `test_flow_decomposition_at_scale`) | [`distinct_routes`](#distinct-routes) |
 | [`graphs/flow_network.hpp`](../include/graphs/flow_network.hpp) · [Guide](reference/graphs/flow_network.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_flow`, `test_deep_flow`)<br>[assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_flow_decomposition`, `test_flow_decomposition_at_scale`) | [`distinct_routes`](#distinct-routes), [`download_speed`](#download-speed), [`police_chase`](#police-chase) |
+| [`graphs/functional_graph.hpp`](../include/graphs/functional_graph.hpp) · [Guide](reference/graphs/functional_graph.md) | [functional_graph.cpp](../tests/functional_graph.cpp) (`test_functional_graph`) | [`cses_planets_queries_i`](#cses-planets-queries-i), [`cses_planets_queries_ii`](#cses-planets-queries-ii), [`cses_planets_cycles`](#cses-planets-cycles) |
 | [`graphs/general_weighted_matching.hpp`](../include/graphs/general_weighted_matching.hpp) · [Guide](reference/graphs/general_weighted_matching.md) | [general_weighted_matching.cpp](../tests/general_weighted_matching.cpp) (`test_weighted_blossom`, `test_weighted_blossom_against_subsets`) | [`general_weighted_matching`](#general-weighted-matching) |
 | [`graphs/gomory_hu_tree.hpp`](../include/graphs/gomory_hu_tree.hpp) · [Guide](reference/graphs/gomory_hu_tree.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_gomory_hu_tree`, `test_gomory_hu_tree_at_scale`) | [`gomory_hu_min_cut`](#gomory-hu-min-cut) |
 | [`graphs/hopcroft_karp.hpp`](../include/graphs/hopcroft_karp.hpp) · [Guide](reference/graphs/hopcroft_karp.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_hopcroft_karp`, `test_hopcroft_karp_at_scale`) | [`bipartitematching`](#bipartitematching) |
@@ -115,7 +116,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`numerical-algorithms/bitwise_convolution.hpp`](../include/numerical-algorithms/bitwise_convolution.hpp) · [Guide](reference/numerical-algorithms/bitwise_convolution.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_bitwise_convolution`) | [`bitwise_and_convolution`](#bitwise-and-convolution), [`bitwise_xor_convolution`](#bitwise-xor-convolution) |
 | [`numerical-algorithms/convolution.hpp`](../include/numerical-algorithms/convolution.hpp) · [Guide](reference/numerical-algorithms/convolution.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convolution`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_fft_judge_scale`) | [`fft_polynomial_product`](#fft-polynomial-product) |
 | [`numerical-algorithms/convolution_998244353.hpp`](../include/numerical-algorithms/convolution_998244353.hpp) · [Guide](reference/numerical-algorithms/convolution_998244353.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_convolution_998244353`) | [`convolution_mod`](#convolution-mod) |
-| [`numerical-algorithms/formal_power_series.hpp`](../include/numerical-algorithms/formal_power_series.hpp) · [Guide](reference/numerical-algorithms/formal_power_series.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_series_inverse`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series) |
+| [`numerical-algorithms/formal_power_series.hpp`](../include/numerical-algorithms/formal_power_series.hpp) · [Guide](reference/numerical-algorithms/formal_power_series.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_series_inverse`)<br>[formal_power_series.cpp](../tests/formal_power_series.cpp) (`test_formal_series_operations`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`log_of_formal_power_series`](#log-of-formal-power-series), [`exp_of_formal_power_series`](#exp-of-formal-power-series), [`pow_of_formal_power_series`](#pow-of-formal-power-series) |
 | [`numerical-algorithms/linear_recurrence.hpp`](../include/numerical-algorithms/linear_recurrence.hpp) · [Guide](reference/numerical-algorithms/linear_recurrence.md) | [linear_recurrence.cpp](../tests/linear_recurrence.cpp) (`test_linear_recurrence`, `test_linear_recurrence_against_dp`) | [`find_linear_recurrence`](#find-linear-recurrence), [`kth_term_of_linearly_recurrent_sequence`](#kth-term-of-linearly-recurrent-sequence) |
 | [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007) |
 | [`numerical-algorithms/multipoint_evaluation.hpp`](../include/numerical-algorithms/multipoint_evaluation.hpp) · [Guide](reference/numerical-algorithms/multipoint_evaluation.md) | [multipoint_evaluation.cpp](../tests/multipoint_evaluation.cpp) (`test_multipoint_against_horner`, `test_multipoint_sparse_at_scale`) | [`multipoint_evaluation`](#multipoint-evaluation) |
@@ -169,7 +170,7 @@ Published judge data and local fixtures. [Circumscribed Circle of a Triangle](ht
 
 ### aoj-closest-points
 
-Local fixtures. [Closest Pair Distance (CGL_5_A)](https://onlinejudge.u-aizu.ac.jp/problems/CGL_5_A) · [Adapter source](../examples/judges/aoj_closest_points.cpp)
+Semantic oracle and local fixtures. [Closest Pair Distance (CGL_5_A)](https://onlinejudge.u-aizu.ac.jp/problems/CGL_5_A) · [Adapter source](../examples/judges/aoj_closest_points.cpp)
 
 ### aoj-common-circle-tangents
 
@@ -341,7 +342,7 @@ Semantic oracle and local fixtures. [CSES Longest Flight Route](https://cses.fi/
 
 ### cses-mail-delivery
 
-Local fixtures. [CSES Mail Delivery](https://cses.fi/problemset/task/1691/) · [Adapter source](../examples/judges/cses_mail_delivery.cpp)
+Semantic oracle and local fixtures. [CSES Mail Delivery](https://cses.fi/problemset/task/1691/) · [Adapter source](../examples/judges/cses_mail_delivery.cpp)
 
 ### cses-minimal-rotation
 
@@ -367,6 +368,18 @@ Semantic oracle and local fixtures. [Intersection Points](https://cses.fi/proble
 
 Semantic oracle and local fixtures. [Parcel Delivery](https://cses.fi/problemset/task/2121/) · [Adapter source](../examples/judges/cses_parcel_delivery.cpp)
 
+### cses-planets-cycles
+
+Semantic oracle and local fixtures. [CSES Planets Cycles](https://cses.fi/problemset/task/1751) · [Adapter source](../examples/judges/cses_planets_cycles.cpp)
+
+### cses-planets-queries-i
+
+Semantic oracle and local fixtures. [CSES Planets Queries I](https://cses.fi/problemset/task/1750) · [Adapter source](../examples/judges/cses_planets_queries_i.cpp)
+
+### cses-planets-queries-ii
+
+Semantic oracle and local fixtures. [CSES Planets Queries II](https://cses.fi/problemset/task/1160) · [Adapter source](../examples/judges/cses_planets_queries_ii.cpp)
+
 ### cses-point-in-polygon
 
 Semantic oracle and local fixtures. [Point in Polygon](https://cses.fi/problemset/task/2192/) · [Adapter source](../examples/judges/cses_point_in_polygon.cpp)
@@ -377,7 +390,7 @@ Semantic oracle and local fixtures. [Polygon Area](https://cses.fi/problemset/ta
 
 ### cses-school-dance
 
-Local fixtures. [CSES School Dance](https://cses.fi/problemset/task/1696/) · [Adapter source](../examples/judges/cses_school_dance.cpp)
+Semantic oracle and local fixtures. [CSES School Dance](https://cses.fi/problemset/task/1696/) · [Adapter source](../examples/judges/cses_school_dance.cpp)
 
 ### cses-segment-intersection
 
@@ -455,6 +468,10 @@ Upstream Library Checker and local fixtures. [Eulerian Trail (Directed)](https:/
 
 Upstream Library Checker and local fixtures. [Undirected Eulerian Trail](https://judge.yosupo.jp/problem/eulerian_trail_undirected) · [Adapter source](../examples/library-checker/eulerian_trail_undirected.cpp)
 
+### exp-of-formal-power-series
+
+Upstream Library Checker and local fixtures. [Exp of Formal Power Series](https://judge.yosupo.jp/problem/exp_of_formal_power_series) · [Adapter source](../examples/library-checker/exp_of_formal_power_series.cpp)
+
 ### fft-polynomial-product
 
 Semantic oracle and local fixtures. [AtCoder ATC001 C](https://atcoder.jp/contests/atc001/tasks/fft_c) · [Adapter source](../examples/judges/fft_polynomial_product.cpp)
@@ -518,6 +535,10 @@ Upstream Library Checker and local fixtures. [Lowest Common Ancestor](https://ju
 ### line-add-get-min
 
 Upstream Library Checker and local fixtures. [Line Add Get Min](https://judge.yosupo.jp/problem/line_add_get_min) · [Adapter source](../examples/library-checker/line_add_get_min.cpp)
+
+### log-of-formal-power-series
+
+Upstream Library Checker and local fixtures. [Log of Formal Power Series](https://judge.yosupo.jp/problem/log_of_formal_power_series) · [Adapter source](../examples/library-checker/log_of_formal_power_series.cpp)
 
 ### longest-common-subsequence
 
@@ -614,6 +635,10 @@ Published judge data and local fixtures. [Polycut (total volume across pieces)](
 ### polynomial-queries
 
 Semantic oracle and local fixtures. [CSES Polynomial Queries](https://cses.fi/problemset/task/1736/) · [Adapter source](../examples/judges/polynomial_queries.cpp)
+
+### pow-of-formal-power-series
+
+Upstream Library Checker and local fixtures. [Pow of Formal Power Series](https://judge.yosupo.jp/problem/pow_of_formal_power_series) · [Adapter source](../examples/library-checker/pow_of_formal_power_series.cpp)
 
 ### pow-of-matrix
 

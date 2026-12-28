@@ -2,6 +2,7 @@
 """Explicit graph searches and exhaustive cuts, walks, and spanning trees."""
 
 from collections import deque
+from functools import lru_cache
 from itertools import combinations, permutations, product
 
 from .common import MOD, adjacency, lines, one_based, parents_from
@@ -358,3 +359,102 @@ def parcel_delivery(rng, index):
             best = cost if best is None else min(best, cost)
     return lines((n, len(edges), k),
                  *((u + 1, v + 1, cap, cost) for u, v, cap, cost in edges)), [-1 if best is None else best]
+
+
+def planets_case(rng, variant):
+    count = rng.randrange(1, 15)
+    successor = [rng.randrange(count) for _ in range(count)]
+
+    def walk(start, steps):
+        for _ in range(steps):
+            start = successor[start]
+        return start + 1
+
+    def visits(start):
+        seen = []
+        while start not in seen:
+            seen.append(start)
+            start = successor[start]
+        return seen
+
+    if variant == 'cycles':
+        return lines((count,), [v + 1 for v in successor]), [len(visits(v)) for v in range(count)]
+    if variant == 'jump':
+        queries = [(start, rng.randrange(0, 4 * count)) for start in range(count)]
+        expected = [walk(start, steps) for start, steps in queries]
+        rows = [(start + 1, steps) for start, steps in queries]
+    else:
+        queries = list(product(range(count), repeat=2))
+        expected = []
+        for start, target in queries:
+            route = visits(start)
+            expected.append(route.index(target) if target in route else -1)
+        rows = one_based(queries)
+    return lines((count, len(queries)), [v + 1 for v in successor], *rows), expected
+
+
+def school_dance(rng, case):
+    left, right = rng.randrange(1, 9), rng.randrange(1, 9)
+    edges = [(a, b) for a in range(left) for b in range(right) if rng.randrange(3) != 0]
+    if case % 4 == 0:
+        edges = [(0, 0)]
+    elif not edges:
+        edges.append((0, 0))
+    rng.shuffle(edges)
+    choices = [{b for a, b in edges if a == v} for v in range(left)]
+
+    @lru_cache(None)
+    def maximum(a, used):
+        if a == left:
+            return 0
+        return max(maximum(a + 1, used),
+                   max((1 + maximum(a + 1, used | (1 << b))
+                        for b in choices[a] if not (used & (1 << b))), default=0))
+
+    def check(output):
+        tokens = list(map(int, output.split()))
+        size = maximum(0, 0)
+        if not tokens or tokens[0] != size or len(tokens) != 1 + 2 * size:
+            raise ValueError("wrong maximum matching size or output length")
+        pairs = [(a - 1, b - 1) for a, b in zip(tokens[1::2], tokens[2::2])]
+        if not set(pairs) <= set(edges):
+            raise ValueError("matching uses a forbidden pair")
+        if len({a for a, _ in pairs}) != size or len({b for _, b in pairs}) != size:
+            raise ValueError("a participant appears more than once")
+
+    return lines((left, right, len(edges)), *one_based(edges)), check
+
+
+def mail_delivery(rng, case):
+    count = rng.randrange(5, 12)
+    cycle = [0, *rng.sample(range(1, count), rng.randrange(2, count))]
+    if case % 4 == 0:
+        edges = list(zip(cycle, cycle[1:] + cycle[:1]))
+    elif case % 4 == 1:
+        edges = [(1, 2), (2, 3), (3, 1)]
+    elif case % 4 == 2:
+        edges = [(0, 1), (1, 2), (2, 0), (0, 3), (3, 4), (4, 0)]
+    else:
+        possible = list(combinations(range(count), 2))
+        edges = rng.sample(possible, rng.randrange(1, len(possible) + 1))
+    graph = adjacency(count, edges)
+    reached = parents_from(graph, 0)
+    feasible = all(not neighbors or (v in reached and len(neighbors) % 2 == 0)
+                   for v, neighbors in enumerate(graph))
+    ordered = {tuple(sorted(edge)) for edge in edges}
+    rng.shuffle(edges)
+
+    def check(output):
+        tokens = output.split()
+        if not feasible:
+            if tokens != ["IMPOSSIBLE"]:
+                raise ValueError("reported a circuit where none exists")
+            return
+        route = [int(token) - 1 for token in tokens]
+        if len(route) != len(edges) + 1 or route[0] != 0 or route[-1] != 0:
+            raise ValueError("invalid circuit length or start")
+        used = {tuple(sorted(edge)) for edge in zip(route, route[1:])}
+        if used != ordered:
+            raise ValueError("circuit must traverse each street exactly once")
+
+    return lines((count, len(edges)), *one_based(edges)), check

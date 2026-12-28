@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 import re
 
-from bundle import INCLUDE, LOCAL_INCLUDE, ROOT
+from bundle import INCLUDE, LOCAL_INCLUDE, ROOT, bundle
 
 REFERENCE = ROOT / "docs/reference"
 INDEX = ROOT / "docs/headers.md"
@@ -52,10 +52,15 @@ def example(header, page):
     return program, expected
 
 
+def standalone_example(header, program):
+    return bundle([], Path(header).with_suffix(".cpp"), source_text=program)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="destination for example sources and expected output")
     parser.add_argument("header", nargs="?", help="export a single header path relative to include/")
+    parser.add_argument("--standalone", action="store_true", help="inline the library dependencies")
     args = parser.parse_args()
     try:
         pages = reference_pages()
@@ -64,6 +69,8 @@ def main():
         headers = [args.header] if args.header is not None else sorted(pages)
         for header in headers:
             program, expected = example(header, pages[header])
+            if args.standalone:
+                program = standalone_example(header, program)
             path = args.directory / header
             path.parent.mkdir(parents=True, exist_ok=True)
             path.with_suffix(".cpp").write_text(program, encoding="utf-8")
