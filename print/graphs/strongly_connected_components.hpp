@@ -8,20 +8,21 @@
 #include <vector>
 
 namespace cp {
+using Indices = std::vector<std::size_t>;
 using std::size_t;
 using std::vector;
 
-using AdjacencyList = vector<vector<size_t>>;
+using AdjacencyList = vector<Indices>;
 
 struct StrongComponents {
     size_t count;
-    vector<size_t> component;
+    Indices component;
 };
 
 // Iterative Tarjan. Component IDs are in topological order.
 inline StrongComponents strongly_connected_components(const AdjacencyList& graph) {
     auto n = graph.size();
-    vector<size_t> next(n), id(n,n), low(n), path, active;
+    Indices next(n), id(n,n), low(n), path, active;
     auto enter = [&](size_t v) {
         id[v] = low[v] = active.size();
         active.push_back(v);

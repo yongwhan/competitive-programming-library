@@ -8,8 +8,9 @@
 #include <vector>
 
 namespace cp {
+using Indices = std::vector<std::size_t>;
 using EulerAdjacency = std::vector<std::vector<std::pair<std::size_t,std::size_t>>>;
-struct EulerianTrail { std::vector<std::size_t> vertices, edges; };
+struct EulerianTrail { Indices vertices, edges; };
 
 // Adjacency entries are (destination, edge ID); the two directions of
 // an undirected edge share an ID. Start and adjacency encode the graph.
@@ -18,7 +19,7 @@ inline std::optional<EulerianTrail> eulerian_walk(
     auto n = adj.size(), required = n;
     if (start >= n) return {};
     EulerAdjacency::value_type path{{start,edges}};
-    std::vector<std::size_t> next(n);
+    Indices next(n);
     std::vector<bool> used(edges);
     EulerianTrail out;
     while (!path.empty()) {

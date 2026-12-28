@@ -7,13 +7,14 @@
 #include <vector>
 
 namespace cp {
+using Indices = std::vector<std::size_t>;
 using std::size_t;
 using std::vector;
 
 template<class T, class Less = std::less<T>>
-vector<size_t> longest_increasing_subsequence(const vector<T>& a, Less less = {}) {
+Indices longest_increasing_subsequence(const vector<T>& a, Less less = {}) {
     auto n = a.size();
-    vector<size_t> prev(n), tails{n}, out;
+    Indices prev(n), tails{n}, out;
     for (size_t i = 0; i < n; ++i) {
         auto p = std::lower_bound(tails.begin()+1,tails.end(),a[i],
             [&](size_t j, const T& x) { return less(a[j],x); });

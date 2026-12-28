@@ -7,16 +7,17 @@
 #include "data-structures/sparse_table.hpp"
 
 namespace cp {
+using Ints = std::vector<int>;
 using std::minmax;
 using std::pair;
 using std::vector;
 
 struct LCA {
     using P = pair<int,int>;
-    vector<int> in;
+    Ints in;
     RMQ<P> q;
 
-    LCA(const vector<vector<int>>& g, int root) : in(g.size()), q([&] {
+    LCA(const vector<Ints>& g, int root) : in(g.size()), q([&] {
         vector<P> s{{root,root}}, a;
         while (!s.empty()) {
             auto [v,p] = s.back();

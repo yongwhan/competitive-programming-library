@@ -5,18 +5,16 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <numeric>
 #include <optional>
 #include <set>
 #include <utility>
 #include <vector>
 
-#include "geometry/convex_hull.hpp"
+#include "geometry/integer_point.hpp"
 
 namespace cp {
 using std::int64_t;
 using std::optional;
-using std::pair;
 using std::size_t;
 using std::vector;
 
@@ -27,30 +25,32 @@ struct ClosestPair {
 
 inline optional<ClosestPair> closest_pair(const vector<Point>& p) {
     if (p.size() < 2) return std::nullopt;
-    ClosestPair best{0,1,squared_distance(p[0],p[1])};
-    if (!best.squared_distance) return best;
-    vector<size_t> order(p.size());
-    std::iota(order.begin(), order.end(), size_t{0});
-    std::sort(order.begin(), order.end(), [&](auto a, auto b) { return p[a] < p[b]; });
-    auto key = [&](size_t i) { return pair{p[i].y,i}; };
-    std::set<decltype(key(0))> strip;
-    size_t left = 0;
-    for (auto id : order) {
-        auto [x,y] = p[id];
-        auto radius = 1+int64_t(std::sqrt(static_cast<long double>(best.squared_distance)));
-        while (x-p[order[left]].x >= radius) strip.erase(key(order[left++]));
-        for (auto it = strip.lower_bound({y-radius,0});
-             it != strip.end() && it->first < y+radius; ++it) {
-            auto j = it->second;
-            auto squared = squared_distance(p[id],p[j]);
-            if (squared < best.squared_distance) {
-                best = {std::min(id,j),std::max(id,j),squared};
-                if (!squared) return best;
-            }
+    auto points = p;
+    std::sort(points.begin(),points.end());
+    auto a = points[0], b = points[1];
+    auto distance = squared_distance(a,b);
+    std::set<Point> strip;
+    size_t first = 0;
+    for (auto q : points) {
+        if (!distance) break;
+        auto [x,y] = q;
+        auto radius = 1+int64_t(std::sqrt(static_cast<long double>(distance)));
+        while (x-points[first].x >= radius) {
+            auto old = points[first++];
+            strip.erase({old.y,old.x});
         }
-        strip.insert(key(id));
+        for (auto it = strip.lower_bound({y-radius,0});
+             it != strip.end() && it->x < y+radius; ++it) {
+            Point other{it->y,it->x};
+            auto d = squared_distance(q,other);
+            if (d < distance) { a = q; b = other; distance = d; }
+        }
+        strip.insert({y,x});
     }
-    return best;
+    auto i = std::find(p.begin(),p.end(),a);
+    auto j = std::find(a == b ? i+1 : p.begin(),p.end(),b);
+    auto [lo,hi] = std::minmax(i,j);
+    return ClosestPair{size_t(lo-p.begin()),size_t(hi-p.begin()),distance};
 }
 } // namespace cp
 #endif

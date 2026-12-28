@@ -8,6 +8,7 @@
 #include <vector>
 
 namespace cp {
+using Coefficients = std::vector<std::uint32_t>;
 using std::size_t;
 using std::uint32_t;
 using std::uint64_t;
@@ -25,8 +26,8 @@ uint32_t ntt_power(uint64_t a, uint32_t e) {
 }
 } // namespace detail
 
-inline vector<uint32_t> convolve_mod(vector<uint32_t> a,
-    vector<uint32_t> b, uint32_t modulus = detail::ntt_prime_a) {
+inline Coefficients convolve_mod(Coefficients a,
+    Coefficients b, uint32_t modulus = detail::ntt_prime_a) {
     constexpr auto mod = detail::ntt_prime_a;
     assert(modulus == mod);
     (void)modulus;
@@ -37,7 +38,7 @@ inline vector<uint32_t> convolve_mod(vector<uint32_t> a,
     while (n < count) n *= 2;
 
     auto mul = [](auto x, auto y) { return uint64_t(x)*y % mod; };
-    vector<uint32_t> roots(n/2,1);
+    Coefficients roots(n/2,1);
     auto w = detail::ntt_power<mod>(3,(mod-1)/n);
     for (size_t i = 1; i < roots.size(); ++i) roots[i] = mul(roots[i-1],w);
     // Descending stages produce bit-reversed frequencies. Ascending stages

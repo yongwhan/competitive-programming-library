@@ -7,6 +7,7 @@
 #include <vector>
 
 namespace cp {
+using Indices = std::vector<std::size_t>;
 using std::size_t;
 using std::string_view;
 using std::vector;
@@ -57,8 +58,8 @@ public:
     State failure(State v) const { return nodes[v].failure; }
     State advance(State v, char letter) const { return nodes[v].next[letter-'a']; }
 
-    vector<size_t> count_occurrences(string_view text) const {
-        vector<size_t> result(nodes.size());
+    Indices count_occurrences(string_view text) const {
+        Indices result(nodes.size());
         State v = 0;
         for (char letter : text) ++result[v = advance(v, letter)];
         for (auto i = order.size(); i-- > 1;) result[failure(order[i])] += result[order[i]];

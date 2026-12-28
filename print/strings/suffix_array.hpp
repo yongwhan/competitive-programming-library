@@ -9,19 +9,20 @@
 #include <vector>
 
 namespace cp {
+using Indices = std::vector<std::size_t>;
 using std::pair;
 using std::size_t;
 using std::string_view;
 using std::vector;
 
-inline vector<size_t> suffix_array(string_view s) {
+inline Indices suffix_array(string_view s) {
     const auto n = s.size()+1;
-    vector<size_t> order(n), shifted(n), rank(n), next_rank(n);
+    Indices order(n), shifted(n), rank(n), next_rank(n);
     std::iota(order.begin(),order.end(),size_t{0});
     for (size_t i = 0; i+1 < n; ++i) rank[i] = 1+static_cast<unsigned char>(s[i]);
     size_t classes = 257;
     for (size_t w = 0;; w = w ? 2*w : 1) {
-        vector<size_t> end(classes);
+        Indices end(classes);
         for (auto r : rank) ++end[r];
         std::partial_sum(end.begin(),end.end(),end.begin());
         for (auto i = n; i-- > 0;) {
@@ -42,11 +43,11 @@ inline vector<size_t> suffix_array(string_view s) {
     }
 }
 
-inline vector<size_t> longest_common_prefixes(
-    string_view s, const vector<size_t>& order) {
+inline Indices longest_common_prefixes(
+    string_view s, const Indices& order) {
     auto n = s.size();
     if (!n) return {};
-    vector<size_t> rank(n), lcp(n-1);
+    Indices rank(n), lcp(n-1);
     for (size_t i = 0; i < n; ++i) rank[order[i]] = i;
     for (size_t i = 0, k = 0; i < n; ++i) {
         if (!rank[i]) { k = 0; continue; }
