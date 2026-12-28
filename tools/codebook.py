@@ -16,6 +16,7 @@ from reference_examples import example, reference_pages, standalone_example
 TOPICS = {
     "data-structures": "Data structures",
     "dynamic-programming": "Dynamic programming",
+    "sorting-searching": "Sorting and searching",
     "geometry": "Geometry",
     "graphs": "Graphs",
     "mathematics": "Mathematics",

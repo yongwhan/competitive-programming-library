@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: MIT
+#include <cstddef>
+#include <cstdint>
+#include <iostream>
+#include <vector>
+
+#include "sorting-searching/subarray_search.hpp"
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int n;
+    std::int64_t target;
+    if (!(std::cin >> n >> target)) return 0;
+    std::vector<std::int64_t> values(n);
+    for (auto& value : values) std::cin >> value;
+    std::cout << cp::positive_subarrays_with_sum(values, target) << '\n';
+}
