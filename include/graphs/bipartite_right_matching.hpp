@@ -18,9 +18,13 @@ inline pair<size_t,Indices> bipartite_right_matching(const AdjacencyList& g, int
     DinicFlow flow(t+1);
     for (int u = 0; u < n; ++u) if (!g[u].empty()) {
         flow.add_arc(s,u,1);
-        for (auto v : g[u]) flow.add_arc(u,n+v,1);
+        for (auto v : g[u]) {
+            v += n;
+            // An isolated right vertex does not need a sink arc.
+            if (flow.adj[v].empty()) flow.add_arc(v,t,1);
+            flow.add_arc(u,v,1);
+        }
     }
-    for (int v = n; v < s; ++v) flow.add_arc(v,t,1);
     auto count = size_t(flow.send(s,t));
     Indices mate(m,n);
     for (int v = n; v < s; ++v) for (int e : flow.adj[v]) {

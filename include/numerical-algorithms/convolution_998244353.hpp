@@ -54,8 +54,7 @@ inline Coefficients convolution_998244353(Coefficients a, Coefficients b) {
     transform(a);
     a.resize(count);
     // n divides mod-1, so n*(mod-(mod-1)/n) is 1 modulo mod.
-    auto inverse = mod-(mod-1)/n;
-    for (auto& x : a) x = mul(x,inverse);
+    for (auto& x : a) x = mul(x,mod-(mod-1)/n);
     return a;
 }
 } // namespace cp

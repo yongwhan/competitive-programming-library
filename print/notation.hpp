@@ -4,6 +4,6 @@
 
 #define REP(i,n) \
     for(decltype(+(n)) i=0;i<(n);++i)
-#define ALL(x) (x).begin(),(x).end()
+#define ALL(x) begin(x),end(x)
 
 #endif
