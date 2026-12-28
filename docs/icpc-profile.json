@@ -148,7 +148,11 @@
       ],
       "note": "O(V^3+VE) maximum cardinality in an undirected graph. Unmatched mate is n. IDs fit int."
     },
-    "eulerian_walk",
+    {
+      "header": "eulerian_walk",
+      "judges": [],
+      "note": "O(V+E) trail from a supplied start. Adjacency stores destination and original edge ID."
+    },
     {
       "header": "eulerian_trail",
       "judges": [
@@ -165,7 +169,11 @@
       ],
       "note": "Iterative Lengauer-Tarjan. O((V+E) log(V+1)). Unreachable entries are empty."
     },
-    "vertex_biconnected_blocks",
+    {
+      "header": "vertex_biconnected_blocks",
+      "judges": [],
+      "note": "O(V+E) iterative vertex blocks with optional bridge flags. Adjacency uses shared edge IDs."
+    },
     {
       "header": "biconnectivity",
       "judges": [
@@ -207,7 +215,6 @@
     },
     {
       "header": "heavy_path_layout",
-      "source": "maintained",
       "judges": [],
       "test": "heavy_path_layout",
       "note": "O(n) layout. O(log n) path ranges in arbitrary order and O(1) subtree intervals."
@@ -355,7 +362,11 @@
       "note": "Packed GF(2) elimination, rank, solve and inverse. Set bits in BinaryMatrix; reduce by XOR."
     },
     "real_linear_system",
-    "simplex",
+    {
+      "header": "simplex",
+      "judges": [],
+      "note": "Two-phase maximization with Bland's rule. Finite long double tableau; tolerance is absolute."
+    },
     "modular_power"
   ],
   "numerical-algorithms": [
