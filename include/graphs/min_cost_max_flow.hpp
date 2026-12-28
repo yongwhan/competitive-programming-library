@@ -4,7 +4,6 @@
 #include <algorithm>
 #include <cassert>
 #include <cstdint>
-#include <limits>
 #include <optional>
 #include <set>
 #include <utility>
@@ -37,7 +36,7 @@ public:
     // means the input has a negative-cost residual cycle.
     optional<Result> send(int s, int t, I limit) {
         assert(s != t && limit >= 0);
-        const auto inf = std::numeric_limits<I>::max();
+        const I inf = INT64_MAX;
         const int n = adj.size();
         vector<I> price(n), dist(n);
         Ints parent(n), path;

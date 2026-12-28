@@ -18,7 +18,7 @@ using std::pair;
 using std::set;
 using std::size_t;
 using std::sort;
-using std::sqrt;
+using std::sqrtl;
 using std::vector;
 
 // Sweep adapted from Simon Lindholm's CC0 KACTL ClosestPair.h.
@@ -32,7 +32,7 @@ inline pair<Point,Point> closest_points(vector<Point> points) {
     size_t first = 0;
     for (auto p : points) {
         if (!best.first) break;
-        auto r = 1+int64_t(sqrt(static_cast<long double>(best.first)));
+        auto r = 1+int64_t(sqrtl(best.first));
         while (p.y-points[first].y >= r) strip.erase(points[first++]);
         auto lo = strip.lower_bound({p.x-r,p.y}), hi = strip.upper_bound({p.x+r,p.y});
         for (; lo != hi; ++lo) best = min(best,{squared_distance(*lo,p),{*lo,p}});

@@ -9,6 +9,7 @@
 #include "data-structures/fenwick_tree.hpp"
 
 namespace cp {
+using std::lower_bound;
 using std::sort;
 using std::int64_t;
 using std::pair;
@@ -30,7 +31,7 @@ struct DenseFenwick2D {
 
     int rank(int i, I v) const {
         auto& row = y[i];
-        return std::lower_bound(CP_ALL(row),v)-row.begin();
+        return lower_bound(CP_ALL(row),v)-row.begin();
     }
 
     void add(int i, I v, I delta) {

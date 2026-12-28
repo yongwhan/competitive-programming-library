@@ -7,6 +7,7 @@
 #include "graphs/minimum_spanning_forest.hpp"
 #include "graphs/strongly_connected_components.hpp"
 #include "graphs/unweighted_graph.hpp"
+#include "strings/pattern_occurrences.hpp"
 #include "strings/pattern_matching.hpp"
 #include "strings/z_function.hpp"
 #include "strings/suffix_array.hpp"
@@ -252,6 +253,7 @@ void test_strings_and_lis(std::mt19937& rng) {
                 }
             }
             assert(cp::kmp_matches(text, pattern) == expected);
+            assert(cp::pattern_occurrences(text, pattern) == expected);
         }
 
         std::vector<int> values(bits % 32);

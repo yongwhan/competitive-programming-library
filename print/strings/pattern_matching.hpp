@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <string_view>
 #include <vector>
+#include "strings/pattern_occurrences.hpp"
 
 namespace cp {
 using Indices = std::vector<std::size_t>;
@@ -21,20 +22,7 @@ inline Indices prefix_function(string_view s) {
 }
 
 inline Indices kmp_matches(string_view text, string_view pattern) {
-    Indices matches;
-    auto pi = prefix_function(pattern);
-    auto m = pattern.size();
-    for (size_t i = 0, k = 0;; ++i) {
-        if (k == m) {
-            matches.push_back(i-k);
-            if (k) k = pi[k-1];
-        }
-        if (i == text.size()) break;
-        if (!m) continue;
-        while (k && text[i] != pattern[k]) k = pi[k-1];
-        k += text[i] == pattern[k];
-    }
-    return matches;
+    return pattern_occurrences(text,pattern);
 }
 } // namespace cp
 #endif

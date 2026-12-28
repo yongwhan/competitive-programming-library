@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "graphs/eulerian_trail.hpp"
 #include "graphs/eulerian_walk.hpp"
+#include "graphs/undirected_euler_vertices.hpp"
 #include "trees/link_cut_tree.hpp"
 
 #include <algorithm>
@@ -76,6 +77,13 @@ void test_eulerian_trail() {
                     if (walk) {
                         assert(walk->vertices.front() == start);
                         check_trail(edges,kind,*walk);
+                    }
+                    if (kind == cp::EulerianKind::undirected) {
+                        const auto vertices = cp::undirected_euler_vertices(adjacency,m,start);
+                        assert(vertices.empty() == !expected);
+                        if (walk) {
+                            assert(vertices == walk->vertices);
+                        }
                     }
                     const auto trail = cp::eulerian_trail(n, edges, kind, start);
                     assert(trail.has_value() == expected);

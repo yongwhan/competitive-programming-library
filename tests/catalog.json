@@ -505,6 +505,16 @@
         "eulerian_trail_undirected"
       ]
     },
+    "graphs/undirected_euler_vertices.hpp": {
+      "tests": {
+        "eulerian_and_rooted_trees.cpp": [
+          "test_eulerian_trail"
+        ]
+      },
+      "submissions": [
+        "cses_mail_delivery"
+      ]
+    },
     "graphs/eulerian_walk.hpp": {
       "tests": {
         "eulerian_and_rooted_trees.cpp": [
@@ -794,6 +804,16 @@
         "aho_corasick"
       ]
     },
+    "strings/palindrome_lengths.hpp": {
+      "tests": {
+        "core_contest_patterns.cpp": [
+          "test_palindrome_lengths"
+        ]
+      },
+      "submissions": [
+        "enumerate_palindromes"
+      ]
+    },
     "strings/palindrome_radii.hpp": {
       "tests": {
         "core_contest_patterns.cpp": [
@@ -802,6 +822,16 @@
       },
       "submissions": [
         "enumerate_palindromes"
+      ]
+    },
+    "strings/pattern_occurrences.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_strings_and_lis"
+        ]
+      },
+      "submissions": [
+        "string_matching"
       ]
     },
     "strings/pattern_matching.hpp": {
@@ -1645,6 +1675,10 @@
     "enumerate_palindromes": {
       "title": "Enumerate Palindromes",
       "upstream": "string/enumerate_palindromes"
+    },
+    "cses_mail_delivery": {
+      "title": "CSES Mail Delivery",
+      "url": "https://cses.fi/problemset/task/1691/"
     },
     "eulerian_trail_directed": {
       "title": "Eulerian Trail (Directed)",
