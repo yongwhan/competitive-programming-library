@@ -78,6 +78,90 @@ def longest_flight_route(rng, index):
     return lines((count, len(edges)), *one_based(shuffled)), check
 
 
+def peddler(rng, _):
+    count = rng.randint(2, 9)
+    possible = list(combinations(range(count), 2))
+    edges = rng.sample(possible, rng.randint(1, len(possible)))
+    prices = [rng.randint(1, 100) for _ in range(count)]
+    profit = []
+    for start in range(count):
+        reached = {start}
+        for a, b in sorted(edges):
+            if a in reached:
+                reached.add(b)
+        profit.extend(prices[end] - prices[start] for end in reached - {start})
+    return lines((count, len(edges)), prices, *one_based(edges)), [max(profit)]
+
+
+def difference_constraints(rng, index):
+    count = rng.randint(2, 8)
+    witness = [rng.randint(-20, 20) for _ in range(count)]
+    edges = [(a, b, witness[b] - witness[a] + rng.randint(0, 4))
+             for a, b in product(range(count), repeat=2) if a != b and rng.randrange(4) == 0]
+    if index % 2 == 0:
+        edges.extend([(0, 1, -3), (1, 0, 2)])
+    if not edges:
+        edges.append((0, 1, witness[1] - witness[0]))
+    rng.shuffle(edges)
+
+    def check(output):
+        tokens = output.split()
+        if index % 2 == 0:
+            if tokens != ["NO"]:
+                raise ValueError("reported values for contradictory constraints")
+            return
+        values = list(map(int, tokens))
+        if len(values) != count or any(values[b] - values[a] > bound for a, b, bound in edges):
+            raise ValueError("reported values violate a difference constraint")
+
+    return lines((count, len(edges)), *((b + 1, a + 1, bound) for a, b, bound in edges)), check
+
+
+def monsters(rng, _):
+    rows, columns = rng.randint(1, 6), rng.randint(1, 6)
+    grid = [[rng.choice("....##M") for _ in range(columns)] for _ in range(rows)]
+    start = (rng.randrange(rows), rng.randrange(columns))
+    grid[start[0]][start[1]] = "A"
+    steps = {"D": (1, 0), "U": (-1, 0), "R": (0, 1), "L": (0, -1)}
+    floor = {(r, c) for r in range(rows) for c in range(columns) if grid[r][c] != "#"}
+    boundary = {(r, c) for r, c in floor if r in (0, rows - 1) or c in (0, columns - 1)}
+    threat = [{(r, c) for r, c in floor if grid[r][c] == "M"}]
+
+    def advance(cells):
+        return {(r + dr, c + dc) for r, c in cells for dr, dc in steps.values()} & floor
+
+    positions = {start}
+    escapes = bool(positions & boundary)
+    for _ in range(rows * columns):
+        threat.append(threat[-1] | advance(threat[-1]))
+        positions = advance(positions) - threat[-1]
+        escapes |= bool(positions & boundary)
+
+    def check(output):
+        tokens = output.split()
+        if not escapes:
+            if tokens != ["NO"]:
+                raise ValueError("reported escape from a trapped position")
+            return
+        if len(tokens) not in (2, 3) or tokens[0] != "YES":
+            raise ValueError("missing valid escape")
+        path = tokens[2] if len(tokens) == 3 else ""
+        if int(tokens[1]) != len(path) or len(path) > rows * columns:
+            raise ValueError("invalid path length")
+        r, c = start
+        for minute, step in enumerate(path, 1):
+            if step not in steps:
+                raise ValueError("unknown direction")
+            dr, dc = steps[step]
+            r, c = r + dr, c + dc
+            if (r, c) not in floor or (r, c) in threat[minute]:
+                raise ValueError("path hits a wall or a monster")
+        if (r, c) not in boundary:
+            raise ValueError("path did not reach an exit")
+
+    return f"{rows} {columns}\n" + "".join("".join(row) + "\n" for row in grid), check
+
+
 def components(count, edges):
     graph = adjacency(count, edges)
     unseen = set(range(count))

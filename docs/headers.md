@@ -23,7 +23,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Range add and sum](reference/data-structures/range_add_sum.md) | O(n) build and space, O(log n) update and query |
 | Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
 | Data structures | [Discrete Li Chao tree](reference/data-structures/li_chao_tree.md) | O(log(M+1)) line insertion and min query, O(log²(M+1)) segment insertion for M query coordinates |
-| Graphs | [BFS, topological sort, DAG longest path, SCC](reference/graphs/unweighted_graph.md) | O(V + E) time for each, O(V + E) additional space for SCC, O(V) for the rest |
+| Graphs | [Single- and multi-source BFS, topological sort, DAG longest path, SCC](reference/graphs/unweighted_graph.md) | O(V + E) time for each, O(V + E) additional space for SCC, O(V) for the rest |
 | Graphs | [Dominator tree](reference/graphs/dominator_tree.md) | O((V + E) log(V+1)) time and O(V + E) space for immediate dominators |
 | Graphs | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | O(V + Q + I log(Q+1) log(V+1)) for I edge lifetimes over Q times, plus callback work |
 | Graphs | [Minimum spanning forest](reference/graphs/minimum_spanning_forest.md) | O(V + E log(E + 1)) time, O(V + E) extra space |
@@ -38,7 +38,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Trees | [Tree distance sums](reference/trees/tree_distance_sums.md) | O(n log(n+1)) build and O(log²(n+1)) point additions and distance-interval sums |
 | Trees | [Tree rerooting](reference/trees/rerooting.md) | O(n) time and space with constant-time callbacks and fixed-size state |
 | Trees | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | O(n log(n + 1)) build and space, O(log(n + 1)) ancestor, LCA and distance queries |
-| Graphs | [Bellman–Ford](reference/graphs/bellman_ford.md) | O(VE + V) time, signed distances and reachable negative cycles |
+| Graphs | [Bellman–Ford and difference constraints](reference/graphs/bellman_ford.md) | O(VE + V) time, signed distances, negative cycles, and feasible potentials |
+| Graphs | [Weighted DAG shortest paths](reference/graphs/dag_shortest_paths.md) | O(V + E) time with signed edge weights |
 | Graphs | [0–1 BFS](reference/graphs/zero_one_bfs.md) | O(V + E) time for zero-one edge weights, O(V) auxiliary space |
 | Graphs | [Dijkstra shortest paths](reference/graphs/shortest_paths.md) | O(V + E log(E + 1)) with a binary heap |
 | Graphs | [2-SAT](reference/graphs/two_sat.md) | O(V + C) time and space, where V is the number of variables and C is the number of clauses |

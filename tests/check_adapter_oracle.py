@@ -144,6 +144,7 @@ def steiner_case(rng):
 GENERATORS = {
     "atcoder_dp_subtree": trees.atcoder_dp_subtree,
     "atcoder_minimum_steiner_tree": lambda rng, _: steiner_case(rng),
+    "atcoder_peddler": graphs.peddler,
     "atcoder_segment_tree": arrays.atcoder_segment_tree,
     "atcoder_wizard_in_maze": graphs.atcoder_wizard_in_maze,
     "combinations": arrays.combinations_case,
@@ -160,6 +161,7 @@ GENERATORS = {
     "cses_longest_flight_route": graphs.longest_flight_route,
     "cses_minimal_rotation": strings.cses_minimal_rotation,
     "cses_minimizing_coins": arrays.cses_minimizing_coins,
+    "cses_monsters": graphs.monsters,
     "cses_monster_game_ii": arrays.cses_monster_game_ii,
     "cses_orthogonal_intersections": geometry.cses_orthogonal_intersections,
     "cses_point_in_polygon": geometry.cses_point_in_polygon,
@@ -177,6 +179,7 @@ GENERATORS = {
     "investigation": graphs.investigation,
     "polynomial_queries": arrays.polynomial_queries,
     "range_add_range_sum": arrays.range_add_range_sum,
+    "luogu_difference_constraints": graphs.difference_constraints,
     "road_reparation": graphs.road_reparation,
     "robotic_sort": arrays.robotic_sort,
     "string_matching": strings.string_matching,
