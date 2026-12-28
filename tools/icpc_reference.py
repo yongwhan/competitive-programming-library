@@ -194,10 +194,7 @@ def read_profile(path):
 def preamble(entries):
     includes = sorted({f"#include <{header}>" for entry in entries for header in entry.system_headers})
     aliases = sorted({alias for entry in entries for alias in entry.type_aliases})
-    alias_imports = {f"std::{name}" for alias in aliases for name in re.findall(r"std::(\w+)", alias)}
-    imports = sorted({f"std::{name}" for entry in entries for name in entry.std_imports} | alias_imports)
-    declarations = ["using " + ", ".join(imports[i:i + 2]) + ";"
-                    for i in range(0, len(imports), 2)]
+    declarations = ["using namespace std;"] if aliases or any(entry.std_imports for entry in entries) else []
     notation = []
     if any(entry.notation for entry in entries):
         source = (ROOT / "print/notation.hpp").read_text()

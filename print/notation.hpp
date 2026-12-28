@@ -2,8 +2,8 @@
 #ifndef CP_PRINT_NOTATION_HPP
 #define CP_PRINT_NOTATION_HPP
 
-#define CP_FOR(i,n) \
+#define REP(i,n) \
     for(decltype(+(n)) i=0;i<(n);++i)
-#define CP_ALL(x) (x).begin(),(x).end()
+#define ALL(x) begin(x),end(x)
 
 #endif

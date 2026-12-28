@@ -17,7 +17,7 @@ inline PalindromeRadii palindrome_radii(string_view text) {
     auto lengths = palindrome_lengths(text);
     auto n = text.size();
     PalindromeRadii out{Indices(n),Indices(n)};
-    CP_FOR(i,n) {
+    REP(i,n) {
         out.odd[i] = (lengths[2*i]+1)/2;
         if (i) out.even[i] = lengths[2*i-1]/2;
     }

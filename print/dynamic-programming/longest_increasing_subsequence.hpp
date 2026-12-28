@@ -17,7 +17,7 @@ template<class T, class Less = std::less<T>>
 Indices longest_increasing_subsequence(const vector<T>& a, Less less = {}) {
     auto n = a.size();
     Indices prev(n), tails{n};
-    CP_FOR(i,n) {
+    REP(i,n) {
         auto p = lower_bound(tails.begin()+1,tails.end(),i,
             [&](auto j, auto k) { return less(a[j],a[k]); });
         prev[i] = p[-1];

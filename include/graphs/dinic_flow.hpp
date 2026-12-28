@@ -48,10 +48,9 @@ struct DinicFlow {
 
     Cap send(int s, int t, Cap limit = UINT64_MAX) {
         Cap total = 0;
-        if (s == t) return total;
-        while (total < limit) {
+        while (s != t && total < limit) {
             auto d = levels(s,t);
-            if (d[t] < 0) return total;
+            if (d[t] < 0) break;
             Ints next(adj.size()), path;
             for (int u = s;;) {
                 if (u == t) {
@@ -64,14 +63,14 @@ struct DinicFlow {
                         edges[e].cap -= pushed;
                         edges[e^1].cap += pushed;
                     }
-                    total += pushed;
-                    if (total == limit) return total;
+                    if ((total += pushed) == limit) return total;
                     path.clear();
                     u = s;
                 } else if (next[u] == int(adj[u].size())) {
                     d[u] = -1;
                     if (path.empty()) break;
                     u = edges[path.back()^1].to;
+                    ++next[u]; // The child has exhausted its level arcs.
                     path.pop_back();
                 } else {
                     int e = adj[u][next[u]];

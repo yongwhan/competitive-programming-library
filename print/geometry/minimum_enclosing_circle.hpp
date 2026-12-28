@@ -20,7 +20,7 @@ using std::vector;
 using Z = complex<long double>;
 
 inline auto mec(vector<Z> p, unsigned seed = 0) {
-    shuffle(CP_ALL(p), mt19937(seed));
+    shuffle(ALL(p), mt19937(seed));
     Z b[3], a, c;
     long double r;
     auto solve = [&](auto self, int n, int k) -> void {
@@ -33,7 +33,7 @@ inline auto mec(vector<Z> p, unsigned seed = 0) {
         }
         r = norm(c);
         if (k < 3)
-            CP_FOR(i,n)
+            REP(i,n)
                 if (norm(p[i]-a-c) > r + r*1e-12L) {
                     b[k] = p[i];
                     self(self,i,k+1);

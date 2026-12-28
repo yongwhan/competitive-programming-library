@@ -222,7 +222,7 @@ def compare(editions, rate, tasks):
         total = sum(dependencies(names, read).values())
         print(f"  {label}: {body} body characters, {total} with shared dependencies counted once, "
               f"{len(starts)} distinct start pages, {total / rate:.1f} s estimated at {rate:g} chars/s")
-        print(f"    shared setup: {setup} code characters, {body + setup} including the listing bodies")
+        print(f"    shared setup: {setup} code characters, {total + setup} with dependencies and setup")
         totals.append({"body": body, "with_dependencies": total, "start_pages": len(starts),
                        "setup": setup, "with_dependencies_and_setup": total + setup})
     return totals

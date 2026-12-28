@@ -26,7 +26,7 @@ inline StrongComponents strongly_connected_components(const AdjacencyList& graph
     // A nonactive ID is at least n. Slot n is the DFS parent of each root.
     Indices next(n), id(n,n), low(n+1), parent(n,n), active;
     size_t count = 0;
-    CP_FOR(s,n) for (auto u = id[s] == n ? s : n; u < n;) {
+    REP(s,n) for (auto u = id[s] == n ? s : n; u < n;) {
         if (id[u] == n) {
             id[u] = low[u] = active.size();
             active.push_back(u);

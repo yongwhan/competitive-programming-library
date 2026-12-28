@@ -24,14 +24,13 @@ struct DenseFenwick2D {
     DenseFenwick2D(int n, const vector<Site>& sites) : y(n) {
         for (auto [i,v] : sites) for (; i < n; i |= i+1) y[i].push_back(v);
         for (auto& row : y) {
-            sort(CP_ALL(row));
+            sort(ALL(row));
             ft.emplace_back(row.size());
         }
     }
 
     int rank(int i, I v) const {
-        auto& row = y[i];
-        return lower_bound(CP_ALL(row),v)-row.begin();
+        return lower_bound(ALL(y[i]),v)-y[i].begin();
     }
 
     void add(int i, I v, I delta) {

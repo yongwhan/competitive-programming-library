@@ -21,8 +21,8 @@ using std::vector;
 inline Indices suffix_array(string_view s) {
     auto n = s.size();
     Indices order(n), rank(n), next(n), start(max(n,size_t{256}));
-    std::iota(CP_ALL(order),size_t{0});
-    CP_FOR(i,n) ++start[rank[i] = static_cast<unsigned char>(s[i])];
+    std::iota(ALL(order),size_t{0});
+    REP(i,n) ++start[rank[i] = static_cast<unsigned char>(s[i])];
     size_t count = 0;
     for (auto& x : start) count += exchange(x,count);
     for (size_t w = 0;; w = w ? 2*w : 1) {
@@ -32,7 +32,7 @@ inline Indices suffix_array(string_view s) {
         for (auto i : order) if (i >= w) put(i-w);
         auto key = [&](auto i) { return pair{rank[i],i+w < n ? rank[i+w]+1 : 0}; };
         size_t left = 0, groups = 0;
-        CP_FOR(i,n) {
+        REP(i,n) {
             if (!i || key(next[i-1]) != key(next[i])) {
                 start[i] = left = i;
                 ++groups;
@@ -48,7 +48,7 @@ inline Indices suffix_array(string_view s) {
 inline Indices longest_common_prefixes(string_view s, const Indices& order) {
     auto n = s.size();
     Indices rank(n), lcp(n-(n != 0));
-    CP_FOR(i,n) rank[order[i]] = i;
+    REP(i,n) rank[order[i]] = i;
     for (size_t i = 0, k = 0; i < n; ++i) {
         if (auto r = rank[i]; r+1 < n) {
             auto j = order[r+1], bound = n-max(i,j);

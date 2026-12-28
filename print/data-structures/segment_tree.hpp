@@ -24,7 +24,7 @@ public:
     SegmentTree(const vector<T>& values, T id, Op op)
         : PointRangeFold<T,Op>(capacity(values.size()),id,op), count(values.size()) {
         auto n = this->base;
-        std::copy(CP_ALL(values),this->tree.begin()+n);
+        std::copy(ALL(values),this->tree.begin()+n);
         for (auto i = n; --i;) this->pull(i);
     }
 

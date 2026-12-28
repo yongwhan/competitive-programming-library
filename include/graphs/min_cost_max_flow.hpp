@@ -62,11 +62,9 @@ public:
                 for (int e : adj[u]) {
                     auto [v,cap,c] = arcs[e];
                     if (!cap) continue;
-                    I next = d + (c + price[u] - price[v]);
-                    if (next < dist[v]) {
+                    if (I next = d + (c + price[u] - price[v]); next < dist[v]) {
                         q.erase({dist[v],v});
-                        q.emplace(next,v);
-                        dist[v] = next;
+                        q.emplace(dist[v] = next,v);
                         parent[v] = e;
                     }
                 }

@@ -32,7 +32,7 @@ struct AssignmentSearch {
         T base{};
         for (;;) {
             c = n;
-            CP_FOR(j,n) if (!used[j]) {
+            REP(j,n) if (!used[j]) {
                 auto next = base+a[r][j]-price[j];
                 if (r == source || next < d[j]) { d[j] = next; from[j] = r; }
                 if (c == n || d[j] < d[c]) c = j;
@@ -43,7 +43,7 @@ struct AssignmentSearch {
             // A matched edge has zero reduced cost. Eliminate its row potential.
             base = d[c]+price[c]-a[r][c];
         }
-        CP_FOR(j,n) if (used[j]) price[j] += d[j]-d[c];
+        REP(j,n) if (used[j]) price[j] += d[j]-d[c];
         total += d[c];
         while (c != n) {
             auto r = owner[c] = from[c];

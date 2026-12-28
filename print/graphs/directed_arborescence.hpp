@@ -54,7 +54,7 @@ inline optional<Indices> minimum_arborescence(
     RollbackUnionFind uf(n);
     vector<Node> nodes(edges.size());
     vector<Node*> heap(n);
-    CP_FOR(i,edges.size()) {
+    REP(i,edges.size()) {
         auto b = edges[i].to;
         nodes[i].w = edges[i].weight;
         heap[b] = meld(heap[b],&nodes[i]);
@@ -65,7 +65,7 @@ inline optional<Indices> minimum_arborescence(
     struct Cycle { int u; size_t time; Ints edges; };
     std::deque<Cycle> cycles;
     seen[root] = root;
-    CP_FOR(s,int(n)) {
+    REP(s,int(n)) {
         int u = s, k = 0;
         while (seen[u] < 0) {
             auto p = heap[u];
@@ -94,7 +94,7 @@ inline optional<Indices> minimum_arborescence(
                 cycles.push_front({u,time,{selected.begin()+k,selected.begin()+end}});
             }
         }
-        CP_FOR(i,k) in[dest(selected[i])] = selected[i];
+        REP(i,k) in[dest(selected[i])] = selected[i];
     }
 
     for (auto& [u,time,cycle] : cycles) {
@@ -104,7 +104,7 @@ inline optional<Indices> minimum_arborescence(
         in[dest(e)] = e;
     }
     Indices result(n,edges.size());
-    CP_FOR(v,n) if (in[v] >= 0) result[v] = in[v];
+    REP(v,n) if (in[v] >= 0) result[v] = in[v];
     return result;
 }
 } // namespace cp
