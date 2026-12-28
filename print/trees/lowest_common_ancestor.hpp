@@ -7,33 +7,30 @@
 #include "data-structures/sparse_table.hpp"
 
 namespace cp {
-struct LowestCommonAncestor {
-    using Pair = std::pair<int, int>;
-    std::vector<int> time;
-    SparseTable<Pair> parents;
+using std::minmax;
+using std::pair;
+using std::vector;
 
-    template<class Tree>
-    LowestCommonAncestor(const Tree& tree, int root)
-        : time(tree.size()), parents(visit(tree, root)) {}
+struct LCA {
+    using P = pair<int,int>;
+    vector<int> in;
+    RMQ<P> q;
 
-    template<class Tree>
-    std::vector<Pair> visit(const Tree& tree, int root) {
-        std::vector<Pair> stack{{root, root}}, edges;
-        int next = 0;
-        while (!stack.empty()) {
-            auto [v, p] = stack.back();
-            stack.pop_back();
-            time[v] = next++;
-            if (v != root) edges.emplace_back(time[p], p);
-            for (int u : tree[v]) if (u != p) stack.emplace_back(u, v);
+    LCA(const vector<vector<int>>& g, int root) : in(g.size()), q([&] {
+        vector<P> s{{root,root}}, a;
+        while (!s.empty()) {
+            auto [v,p] = s.back();
+            s.pop_back();
+            in[v] = a.size();
+            a.emplace_back(in[p], p);
+            for (int u : g[v]) if (u != p) s.emplace_back(u,v);
         }
-        return edges;
-    }
+        return a;
+    }()) {}
 
-    int lca(int a, int b) const {
-        if (a == b) return a;
-        auto [l, r] = std::minmax(time[a], time[b]);
-        return parents.fold(l, r).second;
+    int get(int a, int b) {
+        auto [l,r] = minmax(in[a],in[b]);
+        return l == r ? a : q.get(l+1,r+1).second;
     }
 };
 } // namespace cp

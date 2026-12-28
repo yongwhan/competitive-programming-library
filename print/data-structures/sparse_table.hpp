@@ -5,23 +5,25 @@
 #include <vector>
 
 namespace cp {
-template<class T>
-struct SparseTable {
-    std::vector<std::vector<T>> row;
+using std::min;
+using std::vector;
 
-    explicit SparseTable(const std::vector<T>& a) : row{a} {
-        int n = int(a.size());
-        for (int k = 1, span = 1; span <= n / 2; ++k, span *= 2) {
-            row.emplace_back(n - 2 * span + 1);
-            auto& prev = row[k - 1];
-            for (int i = 0; i < int(row[k].size()); ++i)
-                row[k][i] = std::min(prev[i], prev[i + span]);
+template<class T>
+struct RMQ {
+    vector<vector<T>> t;
+    RMQ(const vector<T>& a) : t{a} {
+        int n = a.size();
+        for (int s = 1; s <= n / 2; s *= 2) {
+            t.emplace_back(n - 2*s + 1);
+            const auto& b = t[t.size()-2];
+            for (int i = 0; i <= n-2*s; ++i)
+                t.back()[i] = min(b[i], b[i+s]);
         }
     }
 
-    T fold(int l, int r) const {
-        int k = 31 - __builtin_clz(unsigned(r - l));
-        return std::min(row[k][l], row[k][r - (1 << k)]);
+    T get(int l, int r) {
+        int k = 31 - __builtin_clz(r-l);
+        return min(t[k][l], t[k][r-(1<<k)]);
     }
 };
 } // namespace cp
