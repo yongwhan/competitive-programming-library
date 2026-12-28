@@ -50,7 +50,10 @@
         ]
       },
       "submissions": [
-        "unionfind"
+        "unionfind",
+        "cses_counting_rooms",
+        "cses_building_roads",
+        "cses_road_construction"
       ],
       "concepts": [
         "connectivity"
@@ -541,7 +544,9 @@
       },
       "submissions": [
         "shortest_path_negative_edges",
-        "luogu_difference_constraints"
+        "luogu_difference_constraints",
+        "cses_high_score",
+        "cses_cycle_finding"
       ],
       "keywords": [
         "difference constraints negative cycle feasible inequalities"
@@ -622,7 +627,8 @@
       },
       "submissions": [
         "eulerian_trail_directed",
-        "eulerian_trail_undirected"
+        "eulerian_trail_undirected",
+        "cses_teleporters_path"
       ],
       "intents": [
         "walk along every undirected edge exactly once",
@@ -649,7 +655,8 @@
       },
       "submissions": [
         "eulerian_trail_directed",
-        "eulerian_trail_undirected"
+        "eulerian_trail_undirected",
+        "cses_de_bruijn_sequence"
       ]
     },
     "graphs/flow_decomposition.hpp": {
@@ -837,7 +844,10 @@
       },
       "submissions": [
         "investigation",
-        "shortest_path"
+        "shortest_path",
+        "cses_shortest_routes_i",
+        "cses_flight_discount",
+        "cses_flight_routes"
       ],
       "concepts": [
         "shortest_path",
@@ -846,7 +856,7 @@
     },
     "graphs/solve_two_sat.hpp": {
       "tests": {"constraint_algorithms.cpp": ["test_two_sat"]},
-      "submissions": ["two_sat"]
+      "submissions": ["two_sat", "cses_giant_pizza"]
     },
     "graphs/two_sat.hpp": {
       "tests": {
@@ -866,9 +876,25 @@
         ]
       },
       "submissions": [
-        "scc"
+        "scc",
+        "cses_flight_routes_check",
+        "cses_planets_and_kingdoms",
+        "cses_coin_collector"
       ],
       "keywords": ["SCC Kosaraju strongly connected condensation components"]
+    },
+    "graphs/knight_tour.hpp": {
+      "tests": {
+        "routing_recipes.cpp": [
+          "test_knight_tour"
+        ]
+      },
+      "submissions": [
+        "cses_knights_tour"
+      ],
+      "keywords": [
+        "knight tour chessboard Warnsdorff backtracking"
+      ]
     },
     "graphs/unweighted_graph.hpp": {
       "tests": {
@@ -877,14 +903,19 @@
           "test_dag_longest_path"
         ],
         "routing_recipes.cpp": [
-          "test_multi_source_distances"
+          "test_multi_source_distances",
+          "test_graph_cycle"
         ]
       },
       "submissions": [
         "message_route",
         "course_schedule",
         "cses_longest_flight_route",
-        "cses_monsters"
+        "cses_monsters",
+        "cses_labyrinth",
+        "cses_round_trip",
+        "cses_round_trip_ii",
+        "cses_game_routes"
       ],
       "keywords": ["DAG longest path topological dynamic programming", "multi source shortest path simultaneous grid escape"]
     },
@@ -1932,6 +1963,101 @@
     "cses_area_of_rectangles": {
       "title": "Area of Rectangles",
       "url": "https://cses.fi/problemset/task/1741/",
+      "oracle": true
+    },
+    "cses_building_roads": {
+      "title": "Building Roads",
+      "url": "https://cses.fi/problemset/task/1666/",
+      "oracle": true
+    },
+    "cses_coin_collector": {
+      "title": "Coin Collector",
+      "url": "https://cses.fi/problemset/task/1686/",
+      "oracle": true
+    },
+    "cses_counting_rooms": {
+      "title": "Counting Rooms",
+      "url": "https://cses.fi/problemset/task/1192/",
+      "oracle": true
+    },
+    "cses_cycle_finding": {
+      "title": "Cycle Finding",
+      "url": "https://cses.fi/problemset/task/1197/",
+      "oracle": true
+    },
+    "cses_de_bruijn_sequence": {
+      "title": "De Bruijn Sequence",
+      "url": "https://cses.fi/problemset/task/1692/",
+      "oracle": true
+    },
+    "cses_flight_discount": {
+      "title": "Flight Discount",
+      "url": "https://cses.fi/problemset/task/1195/",
+      "oracle": true
+    },
+    "cses_flight_routes": {
+      "title": "Flight Routes",
+      "url": "https://cses.fi/problemset/task/1196/",
+      "oracle": true
+    },
+    "cses_flight_routes_check": {
+      "title": "Flight Routes Check",
+      "url": "https://cses.fi/problemset/task/1682/",
+      "oracle": true
+    },
+    "cses_game_routes": {
+      "title": "Game Routes",
+      "url": "https://cses.fi/problemset/task/1681/",
+      "oracle": true
+    },
+    "cses_giant_pizza": {
+      "title": "Giant Pizza",
+      "url": "https://cses.fi/problemset/task/1684/",
+      "oracle": true
+    },
+    "cses_high_score": {
+      "title": "High Score",
+      "url": "https://cses.fi/problemset/task/1673/",
+      "oracle": true
+    },
+    "cses_knights_tour": {
+      "title": "Knight's Tour",
+      "url": "https://cses.fi/problemset/task/1689/",
+      "oracle": true
+    },
+    "cses_labyrinth": {
+      "title": "Labyrinth",
+      "url": "https://cses.fi/problemset/task/1193/",
+      "oracle": true
+    },
+    "cses_planets_and_kingdoms": {
+      "title": "Planets and Kingdoms",
+      "url": "https://cses.fi/problemset/task/1683/",
+      "oracle": true
+    },
+    "cses_road_construction": {
+      "title": "Road Construction",
+      "url": "https://cses.fi/problemset/task/1676/",
+      "oracle": true
+    },
+    "cses_round_trip": {
+      "title": "Round Trip",
+      "url": "https://cses.fi/problemset/task/1669/",
+      "oracle": true
+    },
+    "cses_round_trip_ii": {
+      "title": "Round Trip II",
+      "url": "https://cses.fi/problemset/task/1678/",
+      "oracle": true
+    },
+    "cses_shortest_routes_i": {
+      "title": "Shortest Routes I",
+      "url": "https://cses.fi/problemset/task/1671/",
+      "oracle": true
+    },
+    "cses_teleporters_path": {
+      "title": "Teleporters Path",
+      "url": "https://cses.fi/problemset/task/1693/",
       "oracle": true
     },
     "cses_building_teams": {

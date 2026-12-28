@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <optional>
 #include <queue>
+#include <utility>
 #include <vector>
 
 #include "graphs/strongly_connected_components.hpp"
@@ -53,6 +54,50 @@ inline std::vector<std::optional<std::size_t>> multi_source_breadth_first_distan
 inline std::vector<std::optional<std::size_t>> breadth_first_distances(
     const AdjacencyList& graph, std::size_t source) {
     return multi_source_breadth_first_distances(graph, {source});
+}
+
+// Returns a simple cycle with the first vertex repeated, or an empty vector.
+// For an undirected graph, supply symmetric adjacency without parallel edges.
+inline std::vector<std::size_t> find_graph_cycle(const AdjacencyList& graph, bool directed) {
+    enum class State { unseen, active, complete };
+    std::vector<State> state(graph.size(), State::unseen);
+    std::vector<std::size_t> parent(graph.size(), graph.size());
+    std::vector<std::pair<std::size_t, std::size_t>> search;
+    for (std::size_t root = 0; root < graph.size(); ++root) {
+        if (state[root] != State::unseen) {
+            continue;
+        }
+        state[root] = State::active;
+        search.emplace_back(root, 0);
+        while (!search.empty()) {
+            auto& [vertex, edge] = search.back();
+            if (edge == graph[vertex].size()) {
+                state[vertex] = State::complete;
+                search.pop_back();
+                continue;
+            }
+            const auto to = graph[vertex][edge++];
+            assert(to < graph.size());
+            if (!directed && to == parent[vertex]) {
+                continue;
+            }
+            if (state[to] == State::active) {
+                std::vector<std::size_t> cycle{to};
+                for (auto v = vertex; v != to; v = parent[v]) {
+                    cycle.push_back(v);
+                }
+                cycle.push_back(to);
+                std::reverse(cycle.begin(), cycle.end());
+                return cycle;
+            }
+            if (state[to] == State::unseen) {
+                parent[to] = vertex;
+                state[to] = State::active;
+                search.emplace_back(to, 0);
+            }
+        }
+    }
+    return {};
 }
 
 // Returns an empty optional when the directed graph contains a cycle.

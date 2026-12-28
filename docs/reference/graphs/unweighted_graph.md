@@ -2,7 +2,7 @@
 
 [Header source](../../../include/graphs/unweighted_graph.hpp) · [All reference guides](../../headers.md)
 
-Use an adjacency list for unweighted distances, topological ordering, longest paths in DAGs, or [strongly connected components](strongly_connected_components.md).
+Use an adjacency list for unweighted distances, topological ordering, cycle witnesses, longest paths in DAGs, or [strongly connected components](strongly_connected_components.md).
 
 ## API
 
@@ -12,6 +12,7 @@ Use an adjacency list for unweighted distances, topological ordering, longest pa
 - `topological_order(graph)` returns an ordering of all vertices, or `std::nullopt` on a cycle.
 - `dag_longest_path(graph, source, target)` returns the vertices of a maximum-length directed path, including both endpoints. A cycle anywhere returns `std::nullopt`. A valid DAG with no route returns an engaged optional holding an empty vector. It takes O(V + E) time and O(V) additional space.
 - `strongly_connected_components(graph)` returns a component count and an ID per vertex. IDs increase along edges between different components.
+- `cp::find_graph_cycle(graph, directed)` returns a simple cycle with its first vertex repeated, or an empty vector. For undirected input, pass a symmetric adjacency list without parallel edges. Iterative depth-first search uses `O(V + E)` time and `O(V)` auxiliary space. An edge to the active path closes a cycle. Undirected traversal skips the edge to the DFS parent.
 
 ## Correctness sketch
 

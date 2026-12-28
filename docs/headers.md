@@ -27,6 +27,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
 | Data structures | [Mo’s algorithm](reference/data-structures/mo_algorithm.md) | O(q log(q+1)) sorting and O(n sqrt(q) + q) window movements for q offline queries |
 | Data structures | [Discrete Li Chao tree](reference/data-structures/li_chao_tree.md) | O(log(M+1)) line insertion and min query, O(log²(M+1)) segment insertion for M query coordinates |
+| Graphs | [Knight’s tour](reference/graphs/knight_tour.md) | Number an eight-by-eight board with legal knight moves from a given square |
 | Graphs | [Functional graph](reference/graphs/functional_graph.md) | O(n (1 + log(D+1))) build for maximum tail depth D, O(log(D+1)) worst-case jump and distance |
 | Graphs | [BFS, topological sort, DAG longest path](reference/graphs/unweighted_graph.md) | O(V + E) time for each, plus O(S) to scan S BFS source entries. O(V) additional space |
 | Graphs | [Strongly connected components](reference/graphs/strongly_connected_components.md) | O(V + E) time and auxiliary space, with component IDs in topological order |
