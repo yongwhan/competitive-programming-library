@@ -8,6 +8,7 @@
 #include "graphs/strongly_connected_components.hpp"
 #include "graphs/unweighted_graph.hpp"
 #include "strings/pattern_matching.hpp"
+#include "strings/z_function.hpp"
 #include "strings/suffix_array.hpp"
 #include "trees/lowest_common_ancestor.hpp"
 

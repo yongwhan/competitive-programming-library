@@ -13,34 +13,10 @@ constexpr std::uint32_t ntt_prime_a = 998244353;
 constexpr std::size_t ntt_max_length = std::size_t{1} << 23;
 
 template<std::uint32_t Mod>
-std::uint32_t ntt_power(std::uint64_t base, std::uint32_t exponent) {
-    std::uint64_t result = 1;
-    for (; exponent; exponent >>= 1, base = base * base % Mod) {
-        if (exponent & 1) result = result * base % Mod;
-    }
-    return static_cast<std::uint32_t>(result);
-}
-
-inline void print_ntt(std::vector<std::uint32_t>& a,
-                      const std::vector<std::uint32_t>& roots) {
-    constexpr auto mod = ntt_prime_a;
-    auto n = a.size();
-    for (std::size_t i = 1, j = 0; i < n; ++i) {
-        auto bit = n / 2;
-        while (bit & j) { j ^= bit; bit /= 2; }
-        j ^= bit;
-        if (i < j) std::swap(a[i], a[j]);
-    }
-    for (std::size_t half = 1; half < n; half *= 2) {
-        for (std::size_t l = 0; l < n; l += 2*half) {
-            for (std::size_t j = 0; j < half; ++j) {
-                auto u = a[l+j];
-                auto v = std::uint64_t{roots[half+j]} * a[l+j+half] % mod;
-                a[l+j] = u+v < mod ? u+v : u+v-mod;
-                a[l+j+half] = u >= v ? u-v : u+mod-v;
-            }
-        }
-    }
+std::uint32_t ntt_power(std::uint64_t a, std::uint32_t e) {
+    std::uint64_t r = 1;
+    for (; e; e /= 2, a = a*a%Mod) if (e%2) r = r*a%Mod;
+    return static_cast<std::uint32_t>(r);
 }
 } // namespace detail
 
@@ -50,30 +26,44 @@ inline std::vector<std::uint32_t> convolve_mod(std::vector<std::uint32_t> a,
     assert(modulus == mod);
     (void)modulus;
     if (a.empty() || b.empty()) return {};
-    auto count = a.size() + b.size() - 1;
+    auto count = a.size()+b.size()-1;
     assert(count <= detail::ntt_max_length);
-    std::size_t n = 1;
-    while (n < count) n *= 2;
+    int n = 1;
+    while (static_cast<std::size_t>(n) < count) n *= 2;
     for (auto& x : a) x %= mod;
     for (auto& x : b) x %= mod;
     a.resize(n);
     b.resize(n);
-    std::vector<std::uint32_t> roots(n);
-    for (std::size_t half = 1; half < n; half *= 2) {
-        auto step = detail::ntt_power<mod>(3, (mod-1)/(2*half));
-        roots[half] = 1;
-        for (std::size_t j = 1; j < half; ++j)
-            roots[half+j] = std::uint64_t{roots[half+j-1]} * step % mod;
+
+    auto mul = [](auto x, auto y) { return std::uint64_t(x)*y % mod; };
+    std::vector<std::uint32_t> roots(n,1);
+    for (int k = 1; k < n; k *= 2) {
+        auto w = detail::ntt_power<mod>(3,(mod-1)/(2*k));
+        for (int j = 1; j < k; ++j) roots[k+j] = mul(roots[k+j-1],w);
     }
-    detail::print_ntt(a, roots);
-    detail::print_ntt(b, roots);
-    for (std::size_t i = 0; i < n; ++i) a[i] = std::uint64_t{a[i]} * b[i] % mod;
-    // A forward transform with reversed frequency indices gives the inverse.
-    std::reverse(a.begin() + 1, a.end());
-    detail::print_ntt(a, roots);
-    auto scale = detail::ntt_power<mod>(n, mod-2);
+    auto transform = [&](auto& values) {
+        for (int i = 1, j = 0; i < n; ++i) {
+            int bit = n/2;
+            for (; j & bit; bit /= 2) j ^= bit;
+            j ^= bit;
+            if (i < j) std::swap(values[i],values[j]);
+        }
+        for (int k = 1; k < n; k *= 2) for (int i = 0; i < n; i += 2*k) {
+            for (int j = 0; j < k; ++j) {
+                auto u = values[i+j], v = static_cast<std::uint32_t>(mul(roots[k+j],values[i+j+k]));
+                values[i+j] = u+v < mod ? u+v : u+v-mod;
+                values[i+j+k] = u >= v ? u-v : u+mod-v;
+            }
+        }
+    };
+    transform(a);
+    transform(b);
+    for (int i = 0; i < n; ++i) a[i] = mul(a[i],b[i]);
+    std::reverse(a.begin()+1,a.end());
+    transform(a);
     a.resize(count);
-    for (auto& x : a) x = std::uint64_t{x} * scale % mod;
+    auto inverse = detail::ntt_power<mod>(n,mod-2);
+    for (auto& x : a) x = mul(x,inverse);
     return a;
 }
 } // namespace cp

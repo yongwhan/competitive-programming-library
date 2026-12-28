@@ -4,9 +4,10 @@
 #include <cstddef>
 #include <utility>
 #include <vector>
-#include "graphs/unweighted_graph.hpp"
 
 namespace cp {
+using AdjacencyList = std::vector<std::vector<std::size_t>>;
+
 class HeavyLight {
     using Vertex = std::size_t;
     std::vector<Vertex> parent, depth, size, head, pos, vertex_at_pos;

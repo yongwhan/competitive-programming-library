@@ -6,9 +6,10 @@
 #include <numeric>
 #include <optional>
 #include <vector>
-#include "graphs/unweighted_graph.hpp"
 
 namespace cp {
+using AdjacencyList = std::vector<std::vector<std::size_t>>;
+
 // Number reachable vertices by DFS preorder. Index zero means absent.
 inline std::vector<std::optional<std::size_t>> dominator_tree(
     const AdjacencyList& g, std::size_t source) {

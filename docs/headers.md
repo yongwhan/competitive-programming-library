@@ -46,6 +46,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Dijkstra shortest paths](reference/graphs/shortest_paths.md) | O(V + E log(E + 1)) with a binary heap |
 | Graphs | [2-SAT](reference/graphs/two_sat.md) | O(V + C) time and space, where V is the number of variables and C is the number of clauses |
 | Graphs | [Minimum-cost flow](reference/graphs/min_cost_flow.md) | O(V²(V + E) log(VC + 2)) worst-case time and O(V + E) space, where C bounds the absolute arc cost |
+| Graphs | [Successive shortest paths](reference/graphs/min_cost_max_flow.md) | O(VE + F(V + E log(E+1))) for F path augmentations, with no negative-cost residual cycle |
 | Graphs | [Hungarian assignment](reference/graphs/hungarian_assignment.md) | O(R²C) minimum-cost assignment of R rows to distinct columns, with incremental insertion and dual potentials |
 | Graphs | [General weighted matching](reference/graphs/general_weighted_matching.md) | O(V³) maximum-weight matching in an undirected graph, with optional unmatched vertices |
 | Graphs | [Blossom matching](reference/graphs/blossom_matching.md) | O(V³ + VE) maximum-cardinality matching in an undirected graph |
@@ -54,7 +55,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Flow decomposition](reference/graphs/flow_decomposition.md) | O(V + E + L) time and space for paths and cycles with L output arc indices |
 | Graphs | [Dinic flow network](reference/graphs/flow_network.md) | O(V²E) worst case for general directed graphs |
 | Strings | [Minimum cyclic rotation](reference/strings/minimum_rotation.md) | O(n) time, O(1) auxiliary space |
-| Strings | [KMP, prefix function and Z-function](reference/strings/pattern_matching.md) | Linear in the length of the input strings |
+| Strings | [KMP and prefix function](reference/strings/pattern_matching.md) | O(n + m) pattern search and O(n) prefix function |
+| Strings | [Z-function](reference/strings/z_function.md) | O(n) prefix-match lengths |
 | Strings | [Aho–Corasick](reference/strings/aho_corasick.md) | O(26S) build and space for S states, O(text length + S) occurrence counts |
 | Strings | [Palindrome radii](reference/strings/palindrome_radii.md) | O(n) time and space for every center |
 | Strings | [Palindromic tree](reference/strings/palindromic_tree.md) | Amortized O(n) total appends, O(d) snapshot for d distinct palindromes |

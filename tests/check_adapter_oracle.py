@@ -162,6 +162,7 @@ GENERATORS = {
     "cses_minimal_rotation": strings.cses_minimal_rotation,
     "cses_minimizing_coins": arrays.cses_minimizing_coins,
     "cses_monsters": graphs.monsters,
+    "cses_parcel_delivery": graphs.parcel_delivery,
     "cses_monster_game_ii": arrays.cses_monster_game_ii,
     "cses_orthogonal_intersections": geometry.cses_orthogonal_intersections,
     "cses_point_in_polygon": geometry.cses_point_in_polygon,

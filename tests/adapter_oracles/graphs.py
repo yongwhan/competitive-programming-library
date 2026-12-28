@@ -337,3 +337,24 @@ def atcoder_wizard_in_maze(rng, index):
                 queue.append(target)
     data = lines((height, width), tuple(i + 1 for i in start), tuple(i + 1 for i in goal), *grid)
     return data, [distance.get(region[goal], -1)]
+
+
+def parcel_delivery(rng, index):
+    n = rng.randint(2, 6)
+    k = rng.randint(1, 4)
+    edges = [(rng.randrange(n), rng.randrange(n), rng.randint(1, 3), rng.randint(1, 9))
+             for _ in range(rng.randint(1, 7))]
+    if index % 4 == 0:
+        edges.append((0, n - 1, k, rng.randint(1, 9)))
+    best = None
+    for amounts in product(*(range(capacity + 1) for _, _, capacity, _ in edges)):
+        supply = [0] * n
+        cost = 0
+        for flow, (u, v, _, price) in zip(amounts, edges):
+            supply[u] += flow
+            supply[v] -= flow
+            cost += price * flow
+        if supply[0] == k and supply[-1] == -k and not any(supply[1:-1]):
+            best = cost if best is None else min(best, cost)
+    return lines((n, len(edges), k),
+                 *((u + 1, v + 1, cap, cost) for u, v, cap, cost in edges)), [-1 if best is None else best]
