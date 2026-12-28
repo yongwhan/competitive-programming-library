@@ -3,6 +3,7 @@
 #define CP_HEAVY_LIGHT_HPP
 
 #include "graphs/unweighted_graph.hpp"
+#include "trees/heavy_path_layout.hpp"
 
 #include <array>
 #include <cassert>
@@ -13,7 +14,7 @@
 
 namespace cp {
 
-class HeavyLight {
+class HeavyLight : private HeavyPathLayout {
 public:
     struct Segment {
         std::size_t begin;
@@ -23,53 +24,8 @@ public:
 
     // Requires a nonempty connected undirected tree with valid vertex indices.
     HeavyLight(const AdjacencyList& tree, std::size_t root)
-        : parent_(tree.size(), tree.size()), depth_(tree.size()), size_(tree.size(), 1),
-          head_(tree.size()), position_(tree.size()) {
-        const auto count = tree.size();
-        assert(root < count);
-        std::vector<std::size_t> order{root};
-        order.reserve(count);
-        parent_[root] = root;
-        for (std::size_t i = 0; i < order.size(); ++i) {
-            const auto vertex = order[i];
-            for (const auto to : tree[vertex]) {
-                assert(to < count);
-                if (parent_[to] == count) {
-                    parent_[to] = vertex;
-                    depth_[to] = depth_[vertex] + 1;
-                    order.push_back(to);
-                }
-            }
-        }
-        assert(order.size() == count);
-
-        std::vector<std::size_t> heavy(count, count);
-        for (auto i = order.size(); i > 1; --i) {
-            const auto vertex = order[i - 1];
-            const auto parent = parent_[vertex];
-            size_[parent] += size_[vertex];
-            if (heavy[parent] == count || size_[heavy[parent]] < size_[vertex]) {
-                heavy[parent] = vertex;
-            }
-        }
-
-        // Finish each heavy chain before visiting its deferred light subtrees.
-        std::vector<std::size_t> pending{root};
-        vertex_at_.reserve(count);
-        while (!pending.empty()) {
-            const auto head = pending.back();
-            pending.pop_back();
-            for (auto vertex = head; vertex != count; vertex = heavy[vertex]) {
-                head_[vertex] = head;
-                position_[vertex] = vertex_at_.size();
-                vertex_at_.push_back(vertex);
-                for (const auto to : tree[vertex]) {
-                    if (to != parent_[vertex] && to != heavy[vertex]) {
-                        pending.push_back(to);
-                    }
-                }
-            }
-        }
+        : HeavyPathLayout(tree,root), depth_(tree.size()) {
+        for (auto v : vertex_at_) if (v != root) depth_[v] = depth_[parent_[v]]+1;
     }
 
     std::size_t position(std::size_t vertex) const {
@@ -145,12 +101,7 @@ public:
     }
 
 private:
-    std::vector<std::size_t> parent_;
     std::vector<std::size_t> depth_;
-    std::vector<std::size_t> size_;
-    std::vector<std::size_t> head_;
-    std::vector<std::size_t> position_;
-    std::vector<std::size_t> vertex_at_;
 };
 
 }  // namespace cp

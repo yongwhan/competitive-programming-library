@@ -429,6 +429,18 @@
         "two_edge_connected_components"
       ]
     },
+    "graphs/vertex_biconnected_blocks.hpp": {
+      "tests": {
+        "tree_connectivity.cpp": [
+          "test_biconnectivity",
+          "test_long_chain"
+        ]
+      },
+      "submissions": [
+        "biconnected_components",
+        "two_edge_connected_components"
+      ]
+    },
     "graphs/blossom_matching.hpp": {
       "tests": {
         "matching_and_cuts.cpp": [
@@ -793,6 +805,19 @@
       ]
     },
     "trees/heavy_light.hpp": {
+      "tests": {
+        "tree_connectivity.cpp": [
+          "test_heavy_light",
+          "test_long_chain"
+        ]
+      },
+      "submissions": [
+        "vertex_add_path_sum",
+        "vertex_add_subtree_sum",
+        "vertex_set_path_composite"
+      ]
+    },
+    "trees/heavy_path_layout.hpp": {
       "tests": {
         "tree_connectivity.cpp": [
           "test_heavy_light",

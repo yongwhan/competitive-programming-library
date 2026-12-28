@@ -6,6 +6,7 @@
 
 #include "data-structures/segment_tree.hpp"
 #include "trees/heavy_light.hpp"
+#include "trees/heavy_path_layout.hpp"
 
 constexpr std::uint64_t modulus = 998244353;
 

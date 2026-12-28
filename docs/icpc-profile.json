@@ -165,6 +165,7 @@
       ],
       "note": "Iterative Lengauer-Tarjan. O((V+E) log(V+1)). Unreachable entries are empty."
     },
+    "vertex_biconnected_blocks",
     {
       "header": "biconnectivity",
       "judges": [
@@ -198,6 +199,13 @@
       "note": "O(1) LCA after O(n log n) build. Iterative DFS. One tree; IDs fit int.",
       "typing_first": true,
       "title": "Lowest common ancestor"
+    },
+    {
+      "header": "heavy_path_layout",
+      "source": "maintained",
+      "judges": [],
+      "test": "heavy_path_layout",
+      "note": "O(n) layout. O(log n) path ranges in arbitrary order and O(1) subtree intervals."
     },
     {
       "header": "heavy_light",

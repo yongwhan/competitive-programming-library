@@ -33,8 +33,10 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Directed arborescence](reference/graphs/directed_arborescence.md) | O((V+E) log(V+E+1)) minimum rooted directed spanning tree |
 | Graphs | [Eulerian walk from a fixed start](reference/graphs/eulerian_walk.md) | O(V + E) stack-based walk on edge-indexed adjacency |
 | Graphs | [Eulerian traversal](reference/graphs/eulerian_trail.md) | O(V + E) directed or undirected trail construction |
+| Graphs | [Vertex blocks](reference/graphs/vertex_biconnected_blocks.md) | O(V + E) stack-based vertex block decomposition on indexed adjacency |
 | Graphs | [Biconnectivity](reference/graphs/biconnectivity.md) | O(V + E) time and space for vertex blocks, articulation points, bridges, and bridge-free components |
 | Trees | [Cartesian tree](reference/trees/cartesian_tree.md) | O(n) heap-ordered tree with inorder indices |
+| Trees | [Heavy-path layout](reference/trees/heavy_path_layout.md) | O(V) layout and O(log V) unordered path ranges |
 | Trees | [Heavy-light decomposition](reference/trees/heavy_light.md) | O(n) build and space, O(log(n + 1)) time and segments for paths, O(1) subtree interval |
 | Trees | [Virtual tree](reference/trees/virtual_tree.md) | O(k log(k+1) + k log(n+1)) time and O(k) query space for k terminals after linear preprocessing |
 | Trees | [Link-cut tree](reference/trees/link_cut_tree.md) | Amortized O(log n) link, cut, rooted LCA, ordered path folds, and lazy path updates for constant-time value operations |
