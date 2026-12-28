@@ -6,12 +6,14 @@ const filler = new Set(SEARCH_FILLER);
 const weights = SEARCH_WEIGHTS;
 const numbers = SEARCH_NUMBERS;
 const conceptPatterns = SEARCH_CONCEPTS;
+const conceptGaps = new Set(SEARCH_CONCEPT_GAPS);
+const exactJudgeId = new RegExp(SEARCH_JUDGE_ID);
 let previousTerms = null;
 let previousConcepts = null;
 
 function queryConcepts(terms) {
   if (terms === previousTerms) return previousConcepts;
-  const query = " " + terms.map(stem).join(" ") + " ";
+  const query = " " + terms.filter(term => !conceptGaps.has(term)).map(stem).join(" ") + " ";
   previousTerms = terms;
   previousConcepts = Object.entries(conceptPatterns).flatMap(([concept, aliases]) => {
     const support = aliases.filter(alias => query.includes(" " + alias + " ")).flatMap(words);
@@ -48,31 +50,62 @@ function searchIndex(fields) {
     fields,
     vocabulary,
     inflected: vocabulary.map(field => new Set(Array.from(field, stem))),
+    ordered: vocabulary.map(field => Array.from(field).sort()),
     intents: fields[4].map(intent => new Set(words(intent).filter(term => !filler.has(term)).map(stem))),
   };
 }
 
+function hasPrefix(ordered, term) {
+  let low = 0;
+  let high = ordered.length;
+  while (low < high) {
+    const mid = (low + high) >>> 1;
+    if (ordered[mid] < term) low = mid + 1;
+    else high = mid;
+  }
+  return low < ordered.length && ordered[low].startsWith(term);
+}
+
+const preparedQueries = new WeakMap();
+
+function prepareQuery(terms) {
+  let prepared = preparedQueries.get(terms);
+  if (!prepared) {
+    const significant = terms.filter(term => !filler.has(term));
+    const active = significant.length ? significant : terms;
+    const normalized = active.map(stem);
+    const phrase = terms.join(" ");
+    prepared = { phrase, active, normalized, query: new Set(normalized), judgeId: exactJudgeId.test(phrase) };
+    preparedQueries.set(terms, prepared);
+  }
+  return prepared;
+}
+
 function score(index, terms) {
-  const { fields, vocabulary, inflected, intents } = index;
-  const phrase = terms.join(" ");
+  const { fields, vocabulary, inflected, ordered, intents } = index;
+  const { phrase, active, normalized, query, judgeId } = prepareQuery(terms);
   if (phrase && fields[0].includes(phrase)) return 6000;
-  if (phrase && fields[2].includes(phrase)) {
+  const exactProblem = phrase && fields[2].includes(phrase);
+  if (judgeId && !exactProblem) return null;
+  if (exactProblem) {
     return 5000 + terms.reduce((total, term) => total +
       Math.max(...vocabulary.map((field, i) => field.has(term) ? weights[i] : 0)), 0);
   }
 
-  const significant = terms.filter(term => !filler.has(term));
-  const active = significant.length ? significant : terms;
   let total = 0;
   const missing = [];
-  for (const term of active) {
-    const canonical = stem(term);
-    const hit = Math.max(...vocabulary.map((field, i) => {
-      if (field.has(term)) return weights[i];
-      if (inflected[i].has(canonical)) return weights[i] - 3;
-      if (term.length >= 3 && Array.from(field).some(word => word.startsWith(term))) return weights[i] - 8;
-      return 0;
-    }));
+  for (let position = 0; position < active.length; position++) {
+    const term = active[position];
+    const canonical = normalized[position];
+    let hit = 0;
+    for (let i = 0; i < weights.length && weights[i] > hit; i++) {
+      if (vocabulary[i].has(term)) {
+        hit = weights[i];
+        break;
+      }
+      if (inflected[i].has(canonical)) hit = Math.max(hit, weights[i] - 3);
+      else if (term.length >= 3 && hasPrefix(ordered[i], term)) hit = Math.max(hit, weights[i] - 8);
+    }
     if (hit === 0) missing.push(term);
     total += hit;
   }
@@ -81,7 +114,6 @@ function score(index, terms) {
     return 3000 + total + namePrefix;
   }
 
-  const query = new Set(active.map(stem));
   let best = 0;
   for (const intent of intents) {
     const common = Array.from(query).filter(term => intent.has(term)).length;

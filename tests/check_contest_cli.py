@@ -41,6 +41,21 @@ def main():
                           ("how many teleports until the first repeat", "graphs/functional_graph.hpp")):
         lookup = run("find", "--json", query)
         assert lookup.returncode == 0 and json.loads(lookup.stdout)[0]["header"] == header, query
+    for query, header in (
+        ("circumcenter coordinates of three given points", "geometry/circumcircle.hpp"),
+        ("sliding gcd of the most recent entries", "data-structures/aggregate_queue.hpp"),
+        ("first shared parent above two rooted vertices", "trees/lowest_common_ancestor.hpp"),
+        ("count the minimum edges whose removal separates the endpoints", "graphs/flow_network.hpp"),
+        ("CGL_7_C", "geometry/circumcircle.hpp"),
+        ("minimum enclosing disk", "geometry/minimum_enclosing_circle.hpp"),
+    ):
+        lookup = run("find", "--json", query)
+        assert lookup.returncode == 0 and json.loads(lookup.stdout)[0]["header"] == header, query
+    lookup = run("find", "--json", "CGL_4_Z")
+    assert lookup.returncode == 0 and json.loads(lookup.stdout) == []
+    for modifier, query in (("--upstream", "CGL_7_C"), ("--portable", "minimum enclosing disk")):
+        lookup = run("find", "--json", modifier, query)
+        assert lookup.returncode == 0 and json.loads(lookup.stdout) == [], query
     lookup = run("find", "--json", "--upstream", "how many teleports until the first repeat")
     assert lookup.returncode == 0 and json.loads(lookup.stdout) == []
     lookup = run("find", "--json", "--upstream", "minimum enclosing circle")
