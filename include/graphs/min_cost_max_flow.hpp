@@ -12,11 +12,15 @@
 
 namespace cp {
 using Ints = std::vector<int>;
+using std::min;
+using std::optional;
+using std::pair;
+using std::vector;
 class MinCostMaxFlow {
     using I = std::int64_t;
     struct Arc { int to; I cap, cost; };
-    std::vector<Ints> adj;
-    std::vector<Arc> arcs;
+    vector<Ints> adj;
+    vector<Arc> arcs;
 
 public:
     struct Result { I flow, cost; };
@@ -31,12 +35,12 @@ public:
 
     // Sends up to limit through the current residual network. An empty result
     // means the input has a negative-cost residual cycle.
-    std::optional<Result> send(int s, int t, I limit) {
+    optional<Result> send(int s, int t, I limit) {
         assert(s != t && limit >= 0);
         const auto inf = std::numeric_limits<I>::max();
         const int n = adj.size();
-        std::vector<I> price(n), dist(n);
-        Ints parent(n);
+        vector<I> price(n), dist(n);
+        Ints parent(n), path;
         for (int pass = n;;) {
             bool changed = false;
             for (int u = 0; u < n; ++u) for (int e : adj[u]) {
@@ -51,7 +55,7 @@ public:
         }
         Result out{};
         while (out.flow < limit) {
-            std::set<std::pair<I,int>> q{{0,s}};
+            std::set<pair<I,int>> q{{0,s}};
             dist.assign(n,inf);
             dist[s] = 0;
             while (!q.empty()) {
@@ -71,10 +75,14 @@ public:
             if (dist[t] == inf) break;
             for (int u = 0; u < n; ++u) if (dist[u] != inf) price[u] += dist[u];
             I sent = limit-out.flow;
-            for (int v = t; v != s; v = arcs[parent[v]^1].to)
-                sent = std::min(sent,arcs[parent[v]].cap);
-            for (int v = t; v != s; v = arcs[parent[v]^1].to) {
+            path.clear();
+            for (int v = t; v != s;) {
                 int e = parent[v];
+                path.push_back(e);
+                sent = min(sent,arcs[e].cap);
+                v = arcs[e^1].to;
+            }
+            for (int e : path) {
                 arcs[e].cap -= sent;
                 arcs[e^1].cap += sent;
             }

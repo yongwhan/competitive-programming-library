@@ -2,7 +2,7 @@
 #ifndef CP_PRINT_SEGMENT_INTERSECTION_HPP
 #define CP_PRINT_SEGMENT_INTERSECTION_HPP
 #include <algorithm>
-#include "geometry/convex_hull.hpp"
+#include "geometry/integer_point.hpp"
 
 namespace cp {
 using std::swap;

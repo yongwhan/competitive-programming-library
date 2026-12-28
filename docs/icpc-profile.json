@@ -95,7 +95,7 @@
     {
       "header": "strongly_connected_components",
       "judges": ["scc"],
-      "note": "Iterative Kosaraju in O(V+E). Component IDs are in topological order."
+      "note": "Iterative Tarjan in O(V+E). Component IDs are in topological order."
     },
     {
       "header": "shortest_paths",
@@ -133,7 +133,13 @@
       ],
       "note": "Cost scaling with lower and upper bounds, supplies, and dual prices. Vertex and paired arc counts fit int; scaled costs and balances fit int64."
     },
-    "min_cost_max_flow",
+    {
+      "header": "min_cost_max_flow",
+      "source": "maintained",
+      "typing_first": true,
+      "judges": [],
+      "note": "Successive shortest paths. Requires no negative residual cycle. Capacities and costs fit int64."
+    },
     {
       "header": "hopcroft_karp",
       "judges": [
@@ -279,7 +285,11 @@
   ],
   "geometry": [
     "integer_point",
-    "hull_diameter",
+    {
+      "header": "hull_diameter",
+      "judges": [],
+      "note": "O(n) diameter of a counterclockwise strict hull with no duplicate vertices."
+    },
     {
       "header": "convex_hull",
       "judges": ["static_convex_hull"],
@@ -365,7 +375,8 @@
     {
       "header": "simplex",
       "judges": [],
-      "note": "Two-phase maximization with Bland's rule. Finite long double tableau; tolerance is absolute."
+      "test": "real_linear_programs",
+      "note": "Find a feasible basis by dual simplex, then optimize by primal simplex. Bland's rule and absolute tolerance."
     },
     "modular_power"
   ],

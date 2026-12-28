@@ -24,23 +24,23 @@ struct AssignmentSearch {
     void extend(const vector<vector<T>>& a) {
         auto n = price.size(), source = match.size(), c = n;
         match.push_back(n);
-        auto d = a[source];
-        Indices from(n,source);
+        vector<T> d(n);
+        Indices from(n);
         Flags used(n);
-        CP_FOR(j,n) d[j] -= price[j];
+        auto r = source;
+        T base{};
         for (;;) {
             c = n;
-            CP_FOR(j,n)
-                if (!used[j] && (c == n || d[j] < d[c])) c = j;
-            auto r = owner[c];
+            CP_FOR(j,n) if (!used[j]) {
+                auto next = base+a[r][j]-price[j];
+                if (r == source || next < d[j]) { d[j] = next; from[j] = r; }
+                if (c == n || d[j] < d[c]) c = j;
+            }
+            r = owner[c];
             if (r == n) break;
             used[c] = true;
             // A matched edge has zero reduced cost. Eliminate its row potential.
-            auto base = d[c]+price[c]-a[r][c];
-            CP_FOR(j,n) if (!used[j]) {
-                auto next = base+a[r][j]-price[j];
-                if (next < d[j]) { d[j] = next; from[j] = r; }
-            }
+            base = d[c]+price[c]-a[r][c];
         }
         CP_FOR(j,n) if (used[j]) price[j] += d[j]-d[c];
         total += d[c];
