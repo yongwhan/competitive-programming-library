@@ -3157,6 +3157,174 @@
         "shortest absent subsequence",
         "substrings with equal frequencies of every alphabet letter"
       ]
+    },
+    "dynamic-programming/bounded_selection.hpp": {
+      "tests": {
+        "cses_additional_ii.cpp": [
+          "test_bounded_selection"
+        ]
+      },
+      "submissions": [
+        "cses_school_excursion",
+        "cses_replace_with_difference",
+        "cses_book_shop_ii",
+        "cses_coding_company"
+      ],
+      "intents": [
+        "connected component subset sizes",
+        "construct absolute difference operations",
+        "bounded multiplicity knapsack",
+        "count partitions by summed group ranges"
+      ]
+    },
+    "dynamic-programming/grid_histogram_distribution.hpp": {
+      "tests": {
+        "cses_additional_ii.cpp": [
+          "test_grid_histogram_distribution"
+        ]
+      },
+      "submissions": [
+        "cses_coin_arrangement",
+        "cses_maximum_building_ii"
+      ],
+      "intents": [
+        "count empty rectangles by height and width",
+        "redistribute coins in two rows"
+      ]
+    },
+    "graphs/grid_assignment.hpp": {
+      "tests": {
+        "cses_additional_ii.cpp": [
+          "test_grid_assignment"
+        ]
+      },
+      "submissions": [
+        "cses_coin_grid",
+        "cses_grid_coloring_ii",
+        "cses_grid_puzzle_i",
+        "cses_grid_puzzle_ii"
+      ],
+      "intents": [
+        "minimum grid row column cover",
+        "three letter grid recoloring",
+        "weighted row column quota selection"
+      ]
+    },
+    "mathematics/decimal_digit_removal.hpp": {
+      "tests": {
+        "cses_additional_ii.cpp": [
+          "test_decimal_digit_removal"
+        ]
+      },
+      "submissions": [
+        "cses_removing_digits_ii"
+      ],
+      "intents": [
+        "subtract a decimal digit minimum moves"
+      ]
+    },
+    "mathematics/lattice_motion.hpp": {
+      "tests": {
+        "cses_additional_ii.cpp": [
+          "test_lattice_motion"
+        ]
+      },
+      "submissions": [
+        "cses_bouncing_ball_steps",
+        "cses_bouncing_ball_cycle",
+        "cses_knight_moves_queries",
+        "cses_mex_grid_queries"
+      ],
+      "intents": [
+        "diagonal bouncing ball position and cycle",
+        "infinite board knight distance",
+        "mex grid cell"
+      ]
+    },
+    "numerical-algorithms/subset_and_substring_distributions.hpp": {
+      "tests": {
+        "cses_additional_ii.cpp": [
+          "test_subset_and_substring_distributions"
+        ]
+      },
+      "submissions": [
+        "cses_bit_substrings",
+        "cses_gcd_subsets"
+      ],
+      "intents": [
+        "count subsets by exact gcd",
+        "count substrings by number of ones"
+      ]
+    },
+    "sorting-searching/partition_optimization.hpp": {
+      "tests": {
+        "cses_additional_ii.cpp": [
+          "test_partition_optimization"
+        ]
+      },
+      "submissions": [
+        "cses_increasing_array_ii",
+        "cses_food_division",
+        "cses_programmers_and_artists",
+        "cses_minimum_cost_pairs",
+        "cses_stick_divisions",
+        "cses_stick_difference"
+      ],
+      "intents": [
+        "minimum L1 isotonic adjustment",
+        "redistribute food around a cycle",
+        "select disjoint two role teams",
+        "minimum stick cutting cost",
+        "stick length spread after cuts",
+        "minimum cost for all pair counts"
+      ]
+    },
+    "sorting-searching/permutation_sort_witnesses.hpp": {
+      "tests": {
+        "cses_additional_ii.cpp": [
+          "test_permutation_sort_witnesses"
+        ]
+      },
+      "submissions": [
+        "cses_swap_round_sorting",
+        "cses_reversal_sorting",
+        "cses_two_stacks_sorting"
+      ],
+      "intents": [
+        "minimum disjoint swap rounds",
+        "sort permutation using interval reversals",
+        "sort permutation using two stacks"
+      ]
+    },
+    "sorting-searching/subset_sum_enumeration.hpp": {
+      "tests": {
+        "cses_additional_ii.cpp": [
+          "test_subset_sum_enumeration"
+        ]
+      },
+      "submissions": [
+        "cses_k_subset_sums_i",
+        "cses_k_subset_sums_ii",
+        "cses_same_sum_subsets"
+      ],
+      "intents": [
+        "enumerate k smallest subset sums",
+        "fixed cardinality k smallest subset sums",
+        "find two disjoint equal sum subsets"
+      ]
+    },
+    "strings/subsequence_construction.hpp": {
+      "tests": {
+        "cses_additional_ii.cpp": [
+          "test_binary_subsequence_construction"
+        ]
+      },
+      "submissions": [
+        "cses_binary_subsequences"
+      ],
+      "intents": [
+        "shortest binary word with prescribed distinct subsequences"
+      ]
     }
   },
   "submissions": {
@@ -5566,6 +5734,156 @@
     "cses_list_of_sums": {
       "title": "List of Sums",
       "url": "https://cses.fi/problemset/task/2414/",
+      "oracle": true
+    },
+    "cses_bouncing_ball_steps": {
+      "title": "Bouncing Ball Steps",
+      "url": "https://cses.fi/problemset/task/3215/",
+      "oracle": true
+    },
+    "cses_bouncing_ball_cycle": {
+      "title": "Bouncing Ball Cycle",
+      "url": "https://cses.fi/problemset/task/3216/",
+      "oracle": true
+    },
+    "cses_knight_moves_queries": {
+      "title": "Knight Moves Queries",
+      "url": "https://cses.fi/problemset/task/3218/",
+      "oracle": true
+    },
+    "cses_k_subset_sums_i": {
+      "title": "K Subset Sums I",
+      "url": "https://cses.fi/problemset/task/3108/",
+      "oracle": true
+    },
+    "cses_k_subset_sums_ii": {
+      "title": "K Subset Sums II",
+      "url": "https://cses.fi/problemset/task/3109/",
+      "oracle": true
+    },
+    "cses_increasing_array_ii": {
+      "title": "Increasing Array II",
+      "url": "https://cses.fi/problemset/task/2132/",
+      "oracle": true
+    },
+    "cses_food_division": {
+      "title": "Food Division",
+      "url": "https://cses.fi/problemset/task/1189/",
+      "oracle": true
+    },
+    "cses_swap_round_sorting": {
+      "title": "Swap Round Sorting",
+      "url": "https://cses.fi/problemset/task/1698/",
+      "oracle": true
+    },
+    "cses_binary_subsequences": {
+      "title": "Binary Subsequences",
+      "url": "https://cses.fi/problemset/task/2430/",
+      "oracle": true
+    },
+    "cses_school_excursion": {
+      "title": "School Excursion",
+      "url": "https://cses.fi/problemset/task/1706/",
+      "oracle": true
+    },
+    "cses_coin_grid": {
+      "title": "Coin Grid",
+      "url": "https://cses.fi/problemset/task/1709/",
+      "oracle": true
+    },
+    "cses_grid_coloring_ii": {
+      "title": "Grid Coloring II",
+      "url": "https://cses.fi/problemset/task/3312/",
+      "oracle": true
+    },
+    "cses_programmers_and_artists": {
+      "title": "Programmers and Artists",
+      "url": "https://cses.fi/problemset/task/2426/",
+      "oracle": true
+    },
+    "cses_removing_digits_ii": {
+      "title": "Removing Digits II",
+      "url": "https://cses.fi/problemset/task/2174/",
+      "oracle": true
+    },
+    "cses_coin_arrangement": {
+      "title": "Coin Arrangement",
+      "url": "https://cses.fi/problemset/task/2180/",
+      "oracle": true
+    },
+    "cses_replace_with_difference": {
+      "title": "Replace with Difference",
+      "url": "https://cses.fi/problemset/task/3159/",
+      "oracle": true
+    },
+    "cses_grid_puzzle_i": {
+      "title": "Grid Puzzle I",
+      "url": "https://cses.fi/problemset/task/2432/",
+      "oracle": true
+    },
+    "cses_grid_puzzle_ii": {
+      "title": "Grid Puzzle II",
+      "url": "https://cses.fi/problemset/task/2131/",
+      "oracle": true
+    },
+    "cses_bit_substrings": {
+      "title": "Bit Substrings",
+      "url": "https://cses.fi/problemset/task/2115/",
+      "oracle": true
+    },
+    "cses_reversal_sorting": {
+      "title": "Reversal Sorting",
+      "url": "https://cses.fi/problemset/task/2075/",
+      "oracle": true
+    },
+    "cses_book_shop_ii": {
+      "title": "Book Shop II",
+      "url": "https://cses.fi/problemset/task/1159/",
+      "oracle": true
+    },
+    "cses_gcd_subsets": {
+      "title": "GCD Subsets",
+      "url": "https://cses.fi/problemset/task/3161/",
+      "oracle": true
+    },
+    "cses_minimum_cost_pairs": {
+      "title": "Minimum Cost Pairs",
+      "url": "https://cses.fi/problemset/task/3402/",
+      "oracle": true
+    },
+    "cses_same_sum_subsets": {
+      "title": "Same Sum Subsets",
+      "url": "https://cses.fi/problemset/task/3425/",
+      "oracle": true
+    },
+    "cses_mex_grid_queries": {
+      "title": "Mex Grid Queries",
+      "url": "https://cses.fi/problemset/task/1157/",
+      "oracle": true
+    },
+    "cses_maximum_building_ii": {
+      "title": "Maximum Building II",
+      "url": "https://cses.fi/problemset/task/1148/",
+      "oracle": true
+    },
+    "cses_stick_divisions": {
+      "title": "Stick Divisions",
+      "url": "https://cses.fi/problemset/task/1161/",
+      "oracle": true
+    },
+    "cses_stick_difference": {
+      "title": "Stick Difference",
+      "url": "https://cses.fi/problemset/task/3401/",
+      "oracle": true
+    },
+    "cses_coding_company": {
+      "title": "Coding Company",
+      "url": "https://cses.fi/problemset/task/1665/",
+      "oracle": true
+    },
+    "cses_two_stacks_sorting": {
+      "title": "Two Stacks Sorting",
+      "url": "https://cses.fi/problemset/task/2402/",
       "oracle": true
     }
   }

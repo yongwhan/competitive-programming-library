@@ -10,7 +10,7 @@ from pathlib import Path
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_additional_i, cses_advanced, cses_advanced_graph, cses_bitwise, cses_construction, cses_counting, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
+from adapter_oracles import arrays, cses_additional_i, cses_additional_ii, cses_advanced, cses_advanced_graph, cses_bitwise, cses_construction, cses_counting, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -392,6 +392,36 @@ GENERATORS = {
     "cses_water_containers_moves": partial(cses_additional_i.oracle, "water_containers_moves"),
     "cses_water_containers_queries": partial(cses_additional_i.oracle, "water_containers_queries"),
     "cses_writing_numbers": partial(cses_additional_i.oracle, "writing_numbers"),
+    "cses_binary_subsequences": partial(cses_additional_ii.oracle, "binary_subsequences"),
+    "cses_bit_substrings": partial(cses_additional_ii.oracle, "bit_substrings"),
+    "cses_book_shop_ii": partial(cses_additional_ii.oracle, "book_shop_ii"),
+    "cses_bouncing_ball_cycle": partial(cses_additional_ii.oracle, "bouncing_ball_cycle"),
+    "cses_bouncing_ball_steps": partial(cses_additional_ii.oracle, "bouncing_ball_steps"),
+    "cses_coding_company": partial(cses_additional_ii.oracle, "coding_company"),
+    "cses_coin_arrangement": partial(cses_additional_ii.oracle, "coin_arrangement"),
+    "cses_coin_grid": partial(cses_additional_ii.oracle, "coin_grid"),
+    "cses_food_division": partial(cses_additional_ii.oracle, "food_division"),
+    "cses_gcd_subsets": partial(cses_additional_ii.oracle, "gcd_subsets"),
+    "cses_grid_coloring_ii": partial(cses_additional_ii.oracle, "grid_coloring_ii"),
+    "cses_grid_puzzle_i": partial(cses_additional_ii.oracle, "grid_puzzle_i"),
+    "cses_grid_puzzle_ii": partial(cses_additional_ii.oracle, "grid_puzzle_ii"),
+    "cses_increasing_array_ii": partial(cses_additional_ii.oracle, "increasing_array_ii"),
+    "cses_k_subset_sums_i": partial(cses_additional_ii.oracle, "k_subset_sums_i"),
+    "cses_k_subset_sums_ii": partial(cses_additional_ii.oracle, "k_subset_sums_ii"),
+    "cses_knight_moves_queries": partial(cses_additional_ii.oracle, "knight_moves_queries"),
+    "cses_maximum_building_ii": partial(cses_additional_ii.oracle, "maximum_building_ii"),
+    "cses_mex_grid_queries": partial(cses_additional_ii.oracle, "mex_grid_queries"),
+    "cses_minimum_cost_pairs": partial(cses_additional_ii.oracle, "minimum_cost_pairs"),
+    "cses_programmers_and_artists": partial(cses_additional_ii.oracle, "programmers_and_artists"),
+    "cses_removing_digits_ii": partial(cses_additional_ii.oracle, "removing_digits_ii"),
+    "cses_replace_with_difference": partial(cses_additional_ii.oracle, "replace_with_difference"),
+    "cses_reversal_sorting": partial(cses_additional_ii.oracle, "reversal_sorting"),
+    "cses_same_sum_subsets": partial(cses_additional_ii.oracle, "same_sum_subsets"),
+    "cses_school_excursion": partial(cses_additional_ii.oracle, "school_excursion"),
+    "cses_stick_difference": partial(cses_additional_ii.oracle, "stick_difference"),
+    "cses_stick_divisions": partial(cses_additional_ii.oracle, "stick_divisions"),
+    "cses_swap_round_sorting": partial(cses_additional_ii.oracle, "swap_round_sorting"),
+    "cses_two_stacks_sorting": partial(cses_additional_ii.oracle, "two_stacks_sorting"),
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
     "cses_building_roads": cses_graphs.building_roads,
