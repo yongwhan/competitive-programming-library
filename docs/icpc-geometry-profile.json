@@ -96,6 +96,12 @@
     },
     "real_linear_system",
     {
+      "header": "simplex_value",
+      "source": "maintained",
+      "judges": [],
+      "note": "Dual simplex for feasibility, primal simplex for optimization. Absolute tolerance."
+    },
+    {
       "header": "simplex",
       "judges": [],
       "test": "real_linear_programs",

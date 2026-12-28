@@ -8,6 +8,7 @@
 
 #include "mathematics/real_linear_system.hpp"
 #include "mathematics/simplex.hpp"
+#include "mathematics/simplex_value.hpp"
 
 namespace {
 
@@ -57,6 +58,14 @@ void test_real_systems() {
             for (std::size_t j = 0; j < solution->kernel.size(); ++j)
                 assert(near(solution->kernel[i][rank+j], i == j));
     }
+}
+
+void test_simplex_value() {
+    cp::RealVector x;
+    const auto optimum = cp::simplex_value({{-1}, {1}}, {-2, 5}, {1}, x);
+    assert(near(optimum,5) && x.size() == 1 && near(x[0],5));
+    assert(cp::simplex_value({{-1}, {1}}, {-2, 1}, {1}, x) == -HUGE_VALL);
+    assert(cp::simplex_value({{-1}}, {-2}, {1}, x) == HUGE_VALL);
 }
 
 void test_simplex_statuses() {
@@ -123,5 +132,6 @@ void test_simplex_against_vertices() {
 int main() {
     test_real_systems();
     test_simplex_statuses();
+    test_simplex_value();
     test_simplex_against_vertices();
 }

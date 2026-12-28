@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: MIT
 #include <iomanip>
+#include <cmath>
 #include <iostream>
 #include <vector>
 
 #include "mathematics/simplex.hpp"
+#include "mathematics/simplex_value.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);
@@ -21,7 +23,8 @@ int main() {
         }
         std::cin >> price[j];
     }
-    const auto result = cp::simplex(recipe, available, price);
-    if (result.status != cp::LinearProgramStatus::optimal) return 1;
-    std::cout << std::fixed << std::setprecision(2) << result.value << '\n';
+    cp::RealVector x;
+    const auto value = cp::simplex_value(recipe, available, price, x);
+    if (!std::isfinite(value)) return 1;
+    std::cout << std::fixed << std::setprecision(2) << value << '\n';
 }

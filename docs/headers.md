@@ -36,6 +36,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Undirected Euler trail vertices](reference/graphs/undirected_euler_vertices.md) | O(V + E) walk over undirected adjacency |
 | Graphs | [Eulerian walk from a fixed start](reference/graphs/eulerian_walk.md) | O(V + E) stack-based walk on edge-indexed adjacency |
 | Graphs | [Eulerian traversal](reference/graphs/eulerian_trail.md) | O(V + E) directed or undirected trail construction |
+| Graphs | [Vertex-block decomposition](reference/graphs/vertex_blocks.md) | O(V + E) vertex blocks in an undirected multigraph |
 | Graphs | [Vertex blocks](reference/graphs/vertex_biconnected_blocks.md) | O(V + E) stack-based vertex block decomposition on indexed adjacency |
 | Graphs | [Biconnectivity](reference/graphs/biconnectivity.md) | O(V + E) time and space for vertex blocks, articulation points, bridges, and bridge-free components |
 | Trees | [Cartesian tree](reference/trees/cartesian_tree.md) | O(n) heap-ordered tree with inorder indices |
@@ -79,6 +80,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Mathematics | [Packed binary Gaussian elimination](reference/mathematics/binary_elimination.md) | O(R min(R,C) ceil(C/64) + RC) binary-field reduction, rank, systems, and inversion |
 | Mathematics | [Real linear systems](reference/mathematics/real_linear_system.md) | O(RC min(R,C)) partial-pivot elimination with a nullspace basis |
 | Mathematics | [Modular power](reference/mathematics/modular_power.md) | O(log(k + 1)) for exponent k and a 32-bit modulus greater than one |
+| Mathematics | [Linear program optimum](reference/mathematics/simplex_value.md) | O(mn) per tableau pivot |
 | Mathematics | [Two-phase simplex](reference/mathematics/simplex.md) | O(RC) work per tableau pivot, with optimal, infeasible and unbounded statuses |
 | Mathematics | [Binomial coefficient](reference/mathematics/binomial.md) | O(min(k, n − k) log n) worst-case time |
 | Geometry | [Integer point predicates](reference/geometry/integer_point.md) | Exact orientation and squared distance |
@@ -122,6 +124,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Dynamic programming | [Divide-and-conquer partition DP](reference/dynamic-programming/divide_conquer_dp.md) | O(k n log(n+1)) time, O(n) space for k nonempty groups and monotone optimal splits |
 | Dynamic programming | [Knuth interval optimization](reference/dynamic-programming/knuth_optimization.md) | O(n²) time and space for interval costs with Knuth split bounds |
 | Dynamic programming | [Convex min-plus convolution](reference/dynamic-programming/min_plus_convolution.md) | O((n+m) log(n+m+1)) for a discrete convex operand |
+| Numerical algorithms | [Exact 998244353 convolution](reference/numerical-algorithms/convolution_998244353.md) | O(n log n) exact product modulo 998244353 |
 | Numerical algorithms | [Exact modular convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 | Numerical algorithms | [Formal power series inverse](reference/numerical-algorithms/formal_power_series.md) | O(n log(n+1)) for n coefficients modulo 998244353 |
 | Numerical algorithms | [Polynomial multipoint evaluation](reference/numerical-algorithms/multipoint_evaluation.md) | O(n log(n+1) + m log²(m+1)) for n coefficients and m points modulo 998244353 |

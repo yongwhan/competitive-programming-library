@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 
+#include "numerical-algorithms/convolution_998244353.hpp"
 #include "numerical-algorithms/modular_convolution.hpp"
 
 int main() {
@@ -21,7 +22,7 @@ int main() {
     for (auto& value : second) {
         std::cin >> value;
     }
-    const auto product = cp::convolve_mod(first, second, 998244353);
+    const auto product = cp::convolution_998244353(first, second);
     for (std::size_t i = 0; i < product.size(); ++i) {
         if (i != 0) {
             std::cout << ' ';
