@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include <iostream>
 
-#include "graphs/unweighted_graph.hpp"
+#include "graphs/strongly_connected_components.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);

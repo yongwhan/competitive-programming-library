@@ -596,6 +596,17 @@
         "two_sat"
       ]
     },
+    "graphs/strongly_connected_components.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_graphs"
+        ]
+      },
+      "submissions": [
+        "scc"
+      ],
+      "keywords": ["SCC Kosaraju strongly connected condensation components"]
+    },
     "graphs/unweighted_graph.hpp": {
       "tests": {
         "contest_algorithms.cpp": [
@@ -610,8 +621,7 @@
         "message_route",
         "course_schedule",
         "cses_longest_flight_route",
-        "cses_monsters",
-        "scc"
+        "cses_monsters"
       ],
       "keywords": ["DAG longest path topological dynamic programming", "multi source shortest path simultaneous grid escape"]
     },

@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <optional>
 #include <vector>
-#include "graphs/unweighted_graph.hpp"
+#include "graphs/strongly_connected_components.hpp"
 
 namespace cp {
 class TwoSat {

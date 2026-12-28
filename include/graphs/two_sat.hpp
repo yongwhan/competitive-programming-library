@@ -2,7 +2,7 @@
 #ifndef CP_TWO_SAT_HPP
 #define CP_TWO_SAT_HPP
 
-#include "graphs/unweighted_graph.hpp"
+#include "graphs/strongly_connected_components.hpp"
 
 #include <cassert>
 #include <cstddef>

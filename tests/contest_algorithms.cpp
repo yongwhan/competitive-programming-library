@@ -5,6 +5,7 @@
 #include "data-structures/sparse_table.hpp"
 #include "dynamic-programming/longest_increasing_subsequence.hpp"
 #include "graphs/minimum_spanning_forest.hpp"
+#include "graphs/strongly_connected_components.hpp"
 #include "graphs/unweighted_graph.hpp"
 #include "strings/pattern_matching.hpp"
 #include "strings/suffix_array.hpp"

@@ -2,7 +2,7 @@
 
 [Header source](../../../include/graphs/unweighted_graph.hpp) · [All reference guides](../../headers.md)
 
-Use an adjacency list for unweighted distances, topological ordering, longest paths in DAGs, or strongly connected components.
+Use an adjacency list for unweighted distances, topological ordering, longest paths in DAGs, or [strongly connected components](strongly_connected_components.md).
 
 ## API
 

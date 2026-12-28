@@ -84,10 +84,13 @@
   "graphs": [
     {
       "header": "unweighted_graph",
-      "judges": [
-        "scc"
-      ],
-      "note": "Linear BFS, topological order, and iterative strongly connected components."
+      "judges": [],
+      "note": "Linear BFS and topological order."
+    },
+    {
+      "header": "strongly_connected_components",
+      "judges": ["scc"],
+      "note": "Iterative Kosaraju in O(V+E). Component IDs are in topological order."
     },
     {
       "header": "shortest_paths",
@@ -112,7 +115,12 @@
       ],
       "note": "Linear 2-SAT via SCC. A literal is true when its variable equals its value."
     },
-    "flow_network",
+    {
+      "header": "flow_network",
+      "judges": [],
+      "test": "flow_network",
+      "note": "Iterative Dinic. Vertex and paired arc IDs fit int; capacities and total flow fit uint64."
+    },
     {
       "header": "min_cost_flow",
       "judges": [
@@ -253,7 +261,11 @@
     "circle_overlap_area",
     "circle_tangents",
     "circle_polygon_area",
-    "closest_pair",
+    {
+      "header": "closest_pair",
+      "judges": ["closest_pair"],
+      "note": "O(n log n) sweep by x. Original IDs; integer coordinates in [-1e9,1e9]."
+    },
     {
       "header": "rectangle_union",
       "judges": [
