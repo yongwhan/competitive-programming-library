@@ -7,11 +7,13 @@
 #include <vector>
 
 namespace cp {
+using Flags = std::vector<bool>;
 using std::optional;
+using std::pair;
 using std::size_t;
 using std::vector;
 using Indices = std::vector<std::size_t>;
-using EulerAdjacency = std::vector<std::vector<std::pair<std::size_t,std::size_t>>>;
+using EulerAdjacency = vector<vector<pair<size_t,size_t>>>;
 struct EulerianTrail { Indices vertices, edges; };
 
 // Adjacency entries are (destination, edge ID); the two directions of
@@ -24,7 +26,7 @@ inline optional<EulerianTrail> eulerian_walk(
     auto& v = out.vertices;
     auto& e = out.edges;
     Indices next(n);
-    vector<bool> used(m);
+    Flags used(m);
     // The live walk occupies the prefix. Each unwind fills the suffix.
     v[0] = start;
     for (size_t depth = 1; depth;) {

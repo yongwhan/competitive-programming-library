@@ -13,8 +13,7 @@ using std::min;
 using Indices = std::vector<std::size_t>;
 using std::size_t;
 using std::vector;
-
-using AdjacencyList = vector<Indices>;
+using AdjacencyList = std::vector<std::vector<std::size_t>>;
 
 struct StrongComponents {
     size_t count;

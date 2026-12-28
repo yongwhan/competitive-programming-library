@@ -11,8 +11,7 @@ namespace cp {
 using std::pair;
 using std::size_t;
 using std::vector;
-
-using AdjacencyList = vector<vector<size_t>>;
+using AdjacencyList = std::vector<std::vector<std::size_t>>;
 
 class HeavyLight : private HeavyPathLayout {
     using Vertex = size_t;

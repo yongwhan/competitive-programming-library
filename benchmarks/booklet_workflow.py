@@ -23,8 +23,8 @@ ORIGINAL_TASKS = (
     ("Delaunay triangulation", ("Delaunay triangulation",), "geometry/delaunay.hpp", "geometry/FastDelaunay.h"),
 )
 EXPANDED_TASKS = ORIGINAL_TASKS + (
-    ("Point update and range fold", ("Segment tree",), "data-structures/segment_tree.hpp",
-     "data-structures/SegmentTree.h"),
+    ("Point update and range fold", ("Point update and range fold", "Segment tree"),
+     ("data-structures/point_range_fold.hpp", "data-structures/segment_tree.hpp"), "data-structures/SegmentTree.h"),
     ("Rollback connectivity", ("Rollback disjoint set",), "data-structures/rollback_disjoint_set.hpp",
      "data-structures/UnionFindRollback.h"),
     ("Offline 2D point updates and rectangle sum", ("2D Fenwick over indexed rows", "2D Fenwick tree"),

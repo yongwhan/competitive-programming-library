@@ -5,47 +5,31 @@
 #include <algorithm>
 #include <cstddef>
 #include <vector>
+#include "data-structures/point_range_fold.hpp"
 
 namespace cp {
 using std::size_t;
 using std::vector;
-using std::copy;
 
 template<class T, class Op>
-class SegmentTree {
-    using Index = size_t;
-    Index base = 1, count;
-    T identity;
-    Op op;
-    vector<T> tree;
-
-    void pull(Index i) { tree[i] = op(tree[2*i],tree[2*i+1]); }
+class SegmentTree : public PointRangeFold<T,Op> {
+    size_t count;
+    static size_t capacity(size_t n) {
+        size_t p = 1;
+        while (p < n) p *= 2;
+        return p;
+    }
 
 public:
-    SegmentTree(const vector<T>& values, T identity, Op op)
-        : count(values.size()), identity(identity), op(op) {
-        while (base < count) base *= 2;
-        tree.assign(2 * base, identity);
-        copy(CP_ALL(values),tree.begin()+base);
-        for (auto i = base; --i;) pull(i);
+    SegmentTree(const vector<T>& values, T id, Op op)
+        : PointRangeFold<T,Op>(capacity(values.size()),id,op), count(values.size()) {
+        auto n = this->base;
+        std::copy(CP_ALL(values),this->tree.begin()+n);
+        for (auto i = n; --i;) this->pull(i);
     }
 
-    Index size() const { return count; }
-    T all_fold() const { return tree[1]; }
-
-    void set(Index i, const T& value) {
-        tree[i += base] = value;
-        while (i /= 2) pull(i);
-    }
-
-    T fold(Index l, Index r) const {
-        T front = identity, back = identity;
-        for (l += base, r += base; l < r; l /= 2, r /= 2) {
-            if (l % 2) front = op(front, tree[l++]);
-            if (r % 2) back = op(tree[--r], back);
-        }
-        return op(front, back);
-    }
+    size_t size() const { return count; }
+    T all_fold() const { return this->tree[1]; }
 };
 } // namespace cp
 #endif

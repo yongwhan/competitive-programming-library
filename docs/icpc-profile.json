@@ -23,11 +23,15 @@
       "typing_first": true
     },
     {
+      "header": "point_range_fold",
+      "source": "maintained",
+      "judges": ["point_set_range_composite"],
+      "note": "Identity initialization. O(log n) point replacement and ordered half-open fold over a monoid."
+    },
+    {
       "header": "segment_tree",
-      "judges": [
-        "point_set_range_composite"
-      ],
-      "note": "O(log n) point set and ordered fold with an associative operation and identity."
+      "judges": [],
+      "note": "O(n) bulk construction and O(1) full fold with power-of-two padding."
     },
     {
       "header": "lazy_segment_tree",

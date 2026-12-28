@@ -10,8 +10,7 @@ namespace cp {
 using Indices = std::vector<std::size_t>;
 using std::size_t;
 using std::vector;
-
-using AdjacencyList = vector<Indices>;
+using AdjacencyList = std::vector<std::vector<std::size_t>>;
 
 struct BipartiteMatching {
     Indices left_to_right, right_to_left;
@@ -29,7 +28,7 @@ inline BipartiteMatching hopcroft_karp(const AdjacencyList& g, size_t right_coun
     for (int v = n; v < s; ++v) flow.add_arc(v,t,1);
     BipartiteMatching out{Indices(n,m),
                           Indices(m,n),
-                          static_cast<size_t>(flow.send(s,t))};
+                          size_t(flow.send(s,t))};
     CP_FOR(u,n) for (int e : flow.adj[u]) {
         auto [v,cap] = flow.edges[e];
         // Even arcs leaving the left side are the original unit edges.

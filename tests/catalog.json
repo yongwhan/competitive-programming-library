@@ -193,6 +193,16 @@
         "persistent_unionfind"
       ]
     },
+    "data-structures/point_range_fold.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_point_range_fold"
+        ]
+      },
+      "submissions": [
+        "point_set_range_composite"
+      ]
+    },
     "data-structures/segment_tree.hpp": {
       "tests": {
         "algorithms.cpp": [

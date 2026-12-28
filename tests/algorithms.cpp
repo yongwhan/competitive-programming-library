@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 
+#include "data-structures/point_range_fold.hpp"
 #include "data-structures/segment_tree.hpp"
 #include "dynamic-programming/longest_common_subsequence.hpp"
 #include "geometry/convex_hull.hpp"
@@ -19,6 +20,23 @@
 #include "mathematics/binomial.hpp"
 #include "numerical-algorithms/convolution.hpp"
 #include "strings/suffix_array.hpp"
+
+void test_point_range_fold() {
+    std::vector<std::string> values{"a", "b", "c", "d", "e"};
+    auto concat = [](const std::string& a, const std::string& b) { return a + b; };
+    cp::PointRangeFold tree(values.size(), std::string{}, concat);
+    for (std::size_t i = 0; i < values.size(); ++i) {
+        tree.set(i, values[i]);
+    }
+    assert(tree.fold(0, 5) == "abcde");
+    assert(tree.fold(1, 4) == "bcd");
+    assert(tree.fold(3, 3).empty());
+    tree.set(2, "X");
+    assert(tree.fold(0, 5) == "abXde");
+    assert(tree.fold(2, 5) == "Xde");
+    cp::PointRangeFold empty(0, std::string{}, concat);
+    assert(empty.fold(0, 0).empty());
+}
 
 void test_segment_tree() {
     const auto join = [](const std::string& a, const std::string& b) { return a + b; };
@@ -236,6 +254,7 @@ void test_convolution() {
 }
 
 int main() {
+    test_point_range_fold();
     test_segment_tree();
     test_shortest_paths();
     test_flow();

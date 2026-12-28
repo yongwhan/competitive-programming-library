@@ -10,6 +10,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Fenwick tree](reference/data-structures/fenwick_tree.md) | O(n) build and O(log(n+1)) update, range sum, and frequency selection |
 | Data structures | [2D Fenwick over indexed rows](reference/data-structures/dense_fenwick_tree_2d.md) | Point additions and prefix sums on dense rows and sparse columns |
 | Data structures | [2D Fenwick tree](reference/data-structures/fenwick_tree_2d.md) | O(log²(P+1)) point additions and rectangle sums over P declared sites |
+| Data structures | [Point update and range fold](reference/data-structures/point_range_fold.md) | O(n) build, O(log n) point update and ordered range fold |
 | Data structures | [Segment tree](reference/data-structures/segment_tree.md) | O(n) build, O(log n) update, ordered fold, and boundary search, assuming constant-time combination |
 | Data structures | [Rollback disjoint set](reference/data-structures/rollback_disjoint_set.md) | O(log n) find and union, O(1) snapshot, O(k) undo of k successful unions |
 | Data structures | [Implicit treap](reference/data-structures/implicit_treap.md) | Expected O(log(n+1)) edits, reversal, ordered folds, lazy updates, predicate splits, and node-position lookup |
