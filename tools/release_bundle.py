@@ -14,7 +14,10 @@ from icpc_reference import GEOMETRY_PROFILE, PROFILE, ROOT, read_profile, render
 
 
 def build(output):
-    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    version_path = ROOT / "VERSION"
+    if not version_path.is_file():
+        version_path = ROOT / "VERSION.txt"
+    version = version_path.read_text(encoding="utf-8").strip()
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("VERSION must be a three-part release version")
 

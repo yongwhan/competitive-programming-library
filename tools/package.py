@@ -33,7 +33,7 @@ def main():
         *sorted((ROOT / "tests").glob("*.py")),
         *sorted((ROOT / "tests/adapter_oracles").glob("*.py")),
         *(ROOT / path for path in (
-            "CMakeLists.txt", "VERSION", "LICENSES/MIT.txt", "docs/cmake.md", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
+            "CMakeLists.txt", "LICENSES/MIT.txt", "docs/cmake.md", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
             "docs/verification.md", "docs/choose.md", "docs/editor.md", "docs/contest.md",
             "docs/learning-path.md", "docs/codebook.md", "docs/icpc-profile.json", "docs/icpc-geometry-profile.json", "docs/releases.md", "docs/compare.md",
             "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
@@ -44,6 +44,11 @@ def main():
         )),
     ]
     members = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in paths}
+    version = ROOT / "VERSION"
+    if not version.is_file():
+        version = ROOT / "VERSION.txt"
+    # VERSION would shadow the C++ <version> header on case-insensitive filesystems.
+    members["VERSION.txt"] = version.read_bytes()
     catalog = load()
     members["codebook.html"] = render_codebook(catalog).encode("utf-8")
     members["editor/cp.code-snippets"] = render_snippets().encode("utf-8")
