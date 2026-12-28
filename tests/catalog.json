@@ -1264,6 +1264,35 @@
       "keywords": [
         "virtual auxiliary tree compress terminals marked vertices steiner lca per color dp"
       ]
+    },
+    "data-structures/mo_algorithm.hpp": {
+      "tests": {
+        "mo_algorithm.cpp": [
+          "test_mo_callbacks",
+          "test_mo_movement"
+        ]
+      },
+      "submissions": [
+        "static_range_count_distinct",
+        "static_range_inversions_query"
+      ],
+      "keywords": [
+        "mo offline static range queries distinct frequency inversions square root window order"
+      ]
+    },
+    "numerical-algorithms/multipoint_evaluation.hpp": {
+      "tests": {
+        "multipoint_evaluation.cpp": [
+          "test_multipoint_against_horner",
+          "test_multipoint_sparse_at_scale"
+        ]
+      },
+      "submissions": [
+        "multipoint_evaluation"
+      ],
+      "keywords": [
+        "polynomial multipoint evaluate many points values remainder tree subproduct tree horner"
+      ]
     }
   },
   "submissions": {
@@ -1924,6 +1953,18 @@
       "title": "Minimum Steiner Tree",
       "url": "https://atcoder.jp/contests/abc368/tasks/abc368_d?lang=en",
       "oracle": true
+    },
+    "static_range_count_distinct": {
+      "title": "Static Range Count Distinct",
+      "upstream": "data_structure/static_range_count_distinct"
+    },
+    "static_range_inversions_query": {
+      "title": "Static Range Inversions Query",
+      "upstream": "data_structure/static_range_inversions_query"
+    },
+    "multipoint_evaluation": {
+      "title": "Multipoint Evaluation",
+      "upstream": "polynomial/multipoint_evaluation"
     }
   }
 }

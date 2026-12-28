@@ -1,10 +1,18 @@
 // SPDX-License-Identifier: MIT
 #include "cp-portable.hpp"
 
+#include <cstdint>
 #include <vector>
 
 int main() {
     cp::DisjointSet sets(2);
     const cp::StaticRangeMinimum table(std::vector<int>{3, 1, 1, 7});
-    return !(sets.unite(0, 1) && table.argmin(0, 4) == 1 && cp::minimum_rotation("ba") == 1);
+    int active = 0, answer = -1;
+    const auto add = [&](std::size_t) { ++active; };
+    const auto remove = [&](std::size_t) { --active; };
+    cp::mo_algorithm(2, {{0, 2}}, add, add, remove, remove,
+                     [&](std::size_t) { answer = active; });
+    const auto values = cp::multipoint_evaluation({2, 1}, {0, 2});
+    return !(sets.unite(0, 1) && table.argmin(0, 4) == 1 && cp::minimum_rotation("ba") == 1 &&
+             answer == 2 && values == std::vector<std::uint32_t>{2, 4});
 }

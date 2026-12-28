@@ -22,7 +22,7 @@ The example prints `true` and then `false`. The focused check compiles one publi
 
 ## Build version-matched assets
 
-Use a checkout whose `VERSION` agrees with the intended tag. From that checkout, install ReportLab in a Python environment and stage the artifacts.
+Use a checkout whose `VERSION` agrees with the intended tag. The generated ZIP stores that metadata as `VERSION.txt` to avoid a collision with the C++ standard header `<version>` on case-insensitive filesystems. From that checkout, install ReportLab in a Python environment and stage the artifacts.
 
 ```sh
 python3 -m pip install reportlab
