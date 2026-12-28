@@ -1,4 +1,4 @@
-# Exact modular and bounded integer convolution
+# Exact modular convolution
 
 [Header source](../../../include/numerical-algorithms/modular_convolution.hpp) · [All reference guides](../../headers.md)
 

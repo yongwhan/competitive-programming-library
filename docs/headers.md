@@ -166,7 +166,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Dynamic programming | [Convex min-plus convolution](reference/dynamic-programming/min_plus_convolution.md) | O((n+m) log(n+m+1)) for a discrete convex operand |
 | Numerical algorithms | [Packed Hamming and corner counts](reference/numerical-algorithms/packed_counts.md) | O(n²) Hamming search, packed binary intersections, and uppercase pair detection |
 | Numerical algorithms | [Exact 998244353 convolution](reference/numerical-algorithms/convolution_998244353.md) | O(n log n) exact product modulo 998244353 |
-| Numerical algorithms | [Exact modular and bounded integer convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
+| Numerical algorithms | [Exact modular convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 | Numerical algorithms | [Formal power series](reference/numerical-algorithms/formal_power_series.md) | O(n log(n+1)) for n coefficients modulo 998244353 |
 | Numerical algorithms | [Formal series composition and reversion](reference/numerical-algorithms/formal_series_composition.md) | O(n log²(n+1)) in the requested precision |
 | Numerical algorithms | [Polynomial shift and division](reference/numerical-algorithms/polynomial_arithmetic.md) | O(n log(n+1)) Taylor shift and Euclidean quotient/remainder modulo 998244353 |
