@@ -54,7 +54,8 @@
         "cses_counting_rooms",
         "cses_building_roads",
         "cses_road_construction",
-        "cses_eulerian_subgraphs"
+        "cses_eulerian_subgraphs",
+        "cses_network_breakdown"
       ],
       "concepts": [
         "connectivity"
@@ -909,7 +910,8 @@
       },
       "submissions": [
         "road_reparation",
-        "minimum_spanning_tree"
+        "minimum_spanning_tree",
+        "cses_transfer_speeds_sum"
       ]
     },
     "graphs/offline_dynamic_connectivity.hpp": {
@@ -950,7 +952,8 @@
         "shortest_path",
         "cses_shortest_routes_i",
         "cses_flight_discount",
-        "cses_flight_routes"
+        "cses_flight_routes",
+        "cses_bus_companies"
       ],
       "concepts": [
         "shortest_path",
@@ -2749,6 +2752,155 @@
         "prescribe longest monotone subsequence length",
         "avoid two permutations",
         "prime sums of two permutations"
+      ]
+    },
+    "graphs/advanced_unweighted.hpp": {
+      "tests": {
+        "cses_advanced_graph.cpp": [
+          "test_advanced_unweighted"
+        ]
+      },
+      "submissions": [
+        "cses_nearest_shops",
+        "cses_course_schedule_ii",
+        "cses_graph_girth",
+        "cses_fixed_length_walk_queries",
+        "cses_split_into_two_paths"
+      ],
+      "intents": [
+        "nearest other source distance",
+        "shortest cycle girth",
+        "fixed length walk query parity",
+        "two path cover of a DAG",
+        "minimize vertex positions in a topological order"
+      ]
+    },
+    "graphs/edge_orientation.hpp": {
+      "tests": {
+        "cses_advanced_graph.cpp": [
+          "test_edge_orientation"
+        ]
+      },
+      "submissions": [
+        "cses_acyclic_graph_edges",
+        "cses_strongly_connected_edges",
+        "cses_even_outdegree_edges"
+      ],
+      "intents": [
+        "orient graph strongly connected",
+        "even outdegree orientation",
+        "acyclic graph edge directions"
+      ]
+    },
+    "graphs/connectivity_augmentation.hpp": {
+      "tests": {
+        "cses_advanced_graph.cpp": [
+          "test_connectivity_augmentation"
+        ]
+      },
+      "submissions": [
+        "cses_network_renovation",
+        "cses_new_flight_routes"
+      ],
+      "intents": [
+        "add minimum arcs for strong connectivity",
+        "remove bridges from a tree by adding edges"
+      ]
+    },
+    "graphs/mst_edge_queries.hpp": {
+      "tests": {
+        "cses_advanced_graph.cpp": [
+          "test_mst_edge_queries"
+        ]
+      },
+      "submissions": [
+        "cses_mst_edge_check",
+        "cses_mst_edge_set_check",
+        "cses_mst_edge_cost"
+      ],
+      "intents": [
+        "MST edge eligibility",
+        "edge set in a minimum spanning tree",
+        "forced MST edge cost"
+      ]
+    },
+    "graphs/route_connectivity.hpp": {
+      "tests": {
+        "cses_advanced_graph.cpp": [
+          "test_route_connectivity"
+        ]
+      },
+      "submissions": [
+        "cses_flight_route_requests",
+        "cses_critical_cities",
+        "cses_visiting_cities",
+        "cses_forbidden_cities"
+      ],
+      "intents": [
+        "connectivity avoiding a vertex",
+        "critical cities on every route",
+        "mandatory vertex on every shortest path",
+        "minimum arcs for reachability requests"
+      ]
+    },
+    "graphs/exact_coloring.hpp": {
+      "tests": {
+        "cses_advanced_graph.cpp": [
+          "test_exact_coloring"
+        ]
+      },
+      "submissions": [
+        "cses_graph_coloring"
+      ],
+      "intents": [
+        "minimum graph coloring chromatic number"
+      ]
+    },
+    "trees/marked_tree_queries.hpp": {
+      "tests": {
+        "cses_advanced_graph.cpp": [
+          "test_marked_tree_queries"
+        ]
+      },
+      "submissions": [
+        "cses_tree_coin_collecting_i",
+        "cses_tree_coin_collecting_ii",
+        "cses_creating_offices"
+      ],
+      "intents": [
+        "visit nearest marked coin on a tree walk",
+        "visit every marked node on a tree walk",
+        "maximize distance separated offices"
+      ]
+    },
+    "trees/tree_isomorphism.hpp": {
+      "tests": {
+        "cses_advanced_graph.cpp": [
+          "test_tree_isomorphism"
+        ]
+      },
+      "submissions": [
+        "cses_tree_isomorphism_i",
+        "cses_tree_isomorphism_ii"
+      ],
+      "intents": [
+        "rooted tree isomorphism",
+        "unrooted tree isomorphism"
+      ]
+    },
+    "trees/tree_reconstruction.hpp": {
+      "tests": {
+        "cses_advanced_graph.cpp": [
+          "test_tree_reconstruction"
+        ]
+      },
+      "submissions": [
+        "cses_prufer_code",
+        "cses_tree_traversals"
+      ],
+      "intents": [
+        "decode Prüfer code",
+        "binary tree postorder from preorder and inorder"
       ]
     }
   },
@@ -4779,6 +4931,146 @@
     "cses_grid_path_construction": {
       "title": "Grid Path Construction",
       "url": "https://cses.fi/problemset/task/2418/",
+      "oracle": true
+    },
+    "cses_nearest_shops": {
+      "title": "Nearest Shops",
+      "url": "https://cses.fi/problemset/task/3303/",
+      "oracle": true
+    },
+    "cses_prufer_code": {
+      "title": "Prüfer Code",
+      "url": "https://cses.fi/problemset/task/1134/",
+      "oracle": true
+    },
+    "cses_tree_traversals": {
+      "title": "Tree Traversals",
+      "url": "https://cses.fi/problemset/task/1702/",
+      "oracle": true
+    },
+    "cses_course_schedule_ii": {
+      "title": "Course Schedule II",
+      "url": "https://cses.fi/problemset/task/1757/",
+      "oracle": true
+    },
+    "cses_acyclic_graph_edges": {
+      "title": "Acyclic Graph Edges",
+      "url": "https://cses.fi/problemset/task/1756/",
+      "oracle": true
+    },
+    "cses_strongly_connected_edges": {
+      "title": "Strongly Connected Edges",
+      "url": "https://cses.fi/problemset/task/2177/",
+      "oracle": true
+    },
+    "cses_even_outdegree_edges": {
+      "title": "Even Outdegree Edges",
+      "url": "https://cses.fi/problemset/task/2179/",
+      "oracle": true
+    },
+    "cses_graph_girth": {
+      "title": "Graph Girth",
+      "url": "https://cses.fi/problemset/task/1707/",
+      "oracle": true
+    },
+    "cses_fixed_length_walk_queries": {
+      "title": "Fixed Length Walk Queries",
+      "url": "https://cses.fi/problemset/task/3357/",
+      "oracle": true
+    },
+    "cses_transfer_speeds_sum": {
+      "title": "Transfer Speeds Sum",
+      "url": "https://cses.fi/problemset/task/3111/",
+      "oracle": true
+    },
+    "cses_mst_edge_check": {
+      "title": "MST Edge Check",
+      "url": "https://cses.fi/problemset/task/3407/",
+      "oracle": true
+    },
+    "cses_mst_edge_set_check": {
+      "title": "MST Edge Set Check",
+      "url": "https://cses.fi/problemset/task/3408/",
+      "oracle": true
+    },
+    "cses_mst_edge_cost": {
+      "title": "MST Edge Cost",
+      "url": "https://cses.fi/problemset/task/3409/",
+      "oracle": true
+    },
+    "cses_network_breakdown": {
+      "title": "Network Breakdown",
+      "url": "https://cses.fi/problemset/task/1677/",
+      "oracle": true
+    },
+    "cses_tree_coin_collecting_i": {
+      "title": "Tree Coin Collecting I",
+      "url": "https://cses.fi/problemset/task/3114/",
+      "oracle": true
+    },
+    "cses_tree_coin_collecting_ii": {
+      "title": "Tree Coin Collecting II",
+      "url": "https://cses.fi/problemset/task/3149/",
+      "oracle": true
+    },
+    "cses_tree_isomorphism_i": {
+      "title": "Tree Isomorphism I",
+      "url": "https://cses.fi/problemset/task/1700/",
+      "oracle": true
+    },
+    "cses_tree_isomorphism_ii": {
+      "title": "Tree Isomorphism II",
+      "url": "https://cses.fi/problemset/task/1701/",
+      "oracle": true
+    },
+    "cses_flight_route_requests": {
+      "title": "Flight Route Requests",
+      "url": "https://cses.fi/problemset/task/1699/",
+      "oracle": true
+    },
+    "cses_critical_cities": {
+      "title": "Critical Cities",
+      "url": "https://cses.fi/problemset/task/1703/",
+      "oracle": true
+    },
+    "cses_visiting_cities": {
+      "title": "Visiting Cities",
+      "url": "https://cses.fi/problemset/task/1203/",
+      "oracle": true
+    },
+    "cses_graph_coloring": {
+      "title": "Graph Coloring",
+      "url": "https://cses.fi/problemset/task/3308/",
+      "oracle": true
+    },
+    "cses_bus_companies": {
+      "title": "Bus Companies",
+      "url": "https://cses.fi/problemset/task/3158/",
+      "oracle": true
+    },
+    "cses_split_into_two_paths": {
+      "title": "Split into Two Paths",
+      "url": "https://cses.fi/problemset/task/3358/",
+      "oracle": true
+    },
+    "cses_network_renovation": {
+      "title": "Network Renovation",
+      "url": "https://cses.fi/problemset/task/1704/",
+      "oracle": true
+    },
+    "cses_forbidden_cities": {
+      "title": "Forbidden Cities",
+      "url": "https://cses.fi/problemset/task/1705/",
+      "oracle": true
+    },
+    "cses_creating_offices": {
+      "title": "Creating Offices",
+      "url": "https://cses.fi/problemset/task/1752/",
+      "oracle": true
+    },
+    "cses_new_flight_routes": {
+      "title": "New Flight Routes",
+      "url": "https://cses.fi/problemset/task/1685/",
       "oracle": true
     }
   }

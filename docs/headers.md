@@ -32,6 +32,12 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
 | Data structures | [Mo’s algorithm](reference/data-structures/mo_algorithm.md) | O(q log(q+1)) sorting and O(n sqrt(q) + q) window movements for q offline queries |
 | Data structures | [Discrete Li Chao tree](reference/data-structures/li_chao_tree.md) | O(log(M+1)) line insertion and min query, O(log²(M+1)) segment insertion for M query coordinates |
+| Graphs | [Unweighted distances, girth, and two-path covers](reference/graphs/advanced_unweighted.md) | Run source-aware BFS, query the girth or exact-length walks, and construct priority orders or two-path covers |
+| Graphs | [Strong and even-outdegree graph orientations](reference/graphs/edge_orientation.md) | Direct each undirected edge exactly once while preserving input indices |
+| Graphs | [Minimum strong and bridge-free augmentations](reference/graphs/connectivity_augmentation.md) | Add a minimum number of connections to a directed graph or undirected tree |
+| Graphs | [Exact graph coloring on small graphs](reference/graphs/exact_coloring.md) | Compute the chromatic number and reconstruct an optimal coloring of a simple graph |
+| Graphs | [Minimum spanning tree edge queries](reference/graphs/mst_edge_queries.md) | Check which edges or edge sets can occur in an MST, and compute forced-edge costs |
+| Graphs | [Route connectivity and mandatory vertices](reference/graphs/route_connectivity.md) | Answer vertex deletion reachability, find unavoidable vertices, and count arcs for reachability requests |
 | Graphs | [Earliest connection under edge insertion](reference/graphs/connection_history.md) | O(M α(N) + N log(N+1)) preprocessing and O(log(N+1)) queries |
 | Graphs | [Reachability by destination blocks](reference/graphs/blocked_reachability.md) | Packed transitive propagation with at most 16 words per condensed vertex |
 | Graphs | [Simple graph from vertex degrees](reference/graphs/degree_sequence.md) | O((n+m) log(n+1)) reconstruction of an undirected graph |
@@ -50,6 +56,9 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Vertex-block decomposition](reference/graphs/vertex_blocks.md) | O(V + E) vertex blocks in an undirected multigraph |
 | Graphs | [Vertex blocks](reference/graphs/vertex_biconnected_blocks.md) | O(V + E) stack-based vertex block decomposition on indexed adjacency |
 | Graphs | [Biconnectivity](reference/graphs/biconnectivity.md) | O(V + E) time and space for vertex blocks, articulation points, bridges, and bridge-free components |
+| Trees | [Marked walks and separated vertices in trees](reference/trees/marked_tree_queries.md) | Connect endpoints while visiting selected vertices, or choose a maximum separated subset of a tree |
+| Trees | [Exact rooted and unrooted tree isomorphism](reference/trees/tree_isomorphism.md) | Compare tree shapes with or without an assigned root |
+| Trees | [Reconstruct trees from codes and traversals](reference/trees/tree_reconstruction.md) | Decode a Prüfer code or reconstruct postorder from preorder and inorder |
 | Trees | [Cartesian tree](reference/trees/cartesian_tree.md) | O(n) heap-ordered tree with inorder indices |
 | Trees | [Heavy-path layout](reference/trees/heavy_path_layout.md) | O(V) layout and O(log V) unordered path ranges |
 | Trees | [Heavy-light decomposition](reference/trees/heavy_light.md) | O(n) build and space, O(log(n + 1)) time and segments for paths, O(1) subtree interval |
