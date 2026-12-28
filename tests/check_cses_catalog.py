@@ -50,6 +50,14 @@ MATHEMATICS_TASKS = {
 }
 
 
+# Dynamic Programming section from the same index.
+DYNAMIC_PROGRAMMING_TASKS = {
+    1093, 1097, 1140, 1145, 1158, 1633, 1634, 1635, 1636, 1637,
+    1638, 1639, 1653, 1744, 1745, 1746, 1748, 2181, 2220, 2413,
+    3314, 3359, 3403,
+}
+
+
 def check_section(catalog, section, expected):
     adapters = {}
     for name, row in catalog["submissions"].items():
@@ -76,6 +84,7 @@ def main():
     check_section(catalog, "String Algorithms", STRING_TASKS)
     check_section(catalog, "Geometry", GEOMETRY_TASKS)
     check_section(catalog, "Mathematics", MATHEMATICS_TASKS)
+    check_section(catalog, "Dynamic Programming", DYNAMIC_PROGRAMMING_TASKS)
 
 
 if __name__ == "__main__":

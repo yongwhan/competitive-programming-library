@@ -136,7 +136,13 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Static rectangle sums](reference/geometry/static_rectangle_sum.md) | O((P+Q) log(P+Q+1)) for P points and Q queries |
 | Mathematics | [Bounded prime and divisor queries](reference/mathematics/prime_sieve.md) | O(L) time and space through L, O(1) primality and O(log(n+1)) divisor count |
 | Mathematics | [Binomial coefficients modulo a prime](reference/mathematics/prime_binomial.md) | O(L + log p) build through L, one step per base-p query digit |
-| Dynamic programming | [Longest common subsequence length](reference/dynamic-programming/longest_common_subsequence.md) | O(nm) time and O(min(n, m)) extra space |
+| Dynamic programming | [Counting with rolling dynamic programs](reference/dynamic-programming/counting_recurrences.md) | O(kT + k log k) coin sums, O(nm) array counts, O(H) tower table |
+| Dynamic programming | [Decimal digit dynamic programs](reference/dynamic-programming/digit_dp.md) | O(n log(n+1)) subtraction, O(10² log(B+2)) prefix count |
+| Dynamic programming | [Domino tilings by column profiles](reference/dynamic-programming/domino_tilings.md) | O(W · 3^W + H(2^W + T)) time for T profile transitions |
+| Dynamic programming | [Right and down grid paths](reference/dynamic-programming/grid_path_dp.md) | O(RC) time, one counting row or one diagonal frontier |
+| Dynamic programming | [Interval cuts, end games and scheduling](reference/dynamic-programming/interval_dp.md) | O(RC(R+C)) cutting, O(n²) end games, O(n log n) scheduling |
+| Dynamic programming | [Subset sums and minimum bins](reference/dynamic-programming/subset_dp.md) | O(nT+n+T) subset sums and O(n·2^n) minimum bins |
+| Dynamic programming | [Longest common subsequence](reference/dynamic-programming/longest_common_subsequence.md) | O(nm) time, O(min(n,m)) space for length or O(nm) for reconstruction |
 | Dynamic programming | [Longest increasing subsequence](reference/dynamic-programming/longest_increasing_subsequence.md) | O(n log(n + 1)) time and O(n) extra space |
 | Dynamic programming | [Levenshtein edit distance](reference/dynamic-programming/edit_distance.md) | O(nm + n + m) time and O(min(n,m) + 1) extra space |
 | Dynamic programming | [0/1 knapsack and minimum coins](reference/dynamic-programming/knapsack.md) | O(n(C+1)) time and O(C+1) space for n items or denominations and capacity C |

@@ -9,7 +9,7 @@ from itertools import combinations
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_graphs, cses_ranges, geometry, graphs, mathematics, strings, trees
+from adapter_oracles import arrays, cses_dp, cses_graphs, cses_ranges, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -187,6 +187,26 @@ GENERATORS = {
     "cses_system_of_linear_equations": mathematics.system_of_linear_equations,
     "cses_throwing_dice": mathematics.throwing_dice,
     "cses_triangle_number_sums": mathematics.triangle_number_sums,
+    "cses_array_description": cses_dp.array_description,
+    "cses_coin_combinations_i": cses_dp.coin_combinations_i,
+    "cses_coin_combinations_ii": cses_dp.coin_combinations_ii,
+    "cses_counting_numbers": cses_dp.counting_numbers,
+    "cses_counting_tilings": cses_dp.counting_tilings,
+    "cses_counting_towers": cses_dp.counting_towers,
+    "cses_dice_combinations": cses_dp.dice_combinations,
+    "cses_elevator_rides": cses_dp.elevator_rides,
+    "cses_grid_paths_i": cses_dp.grid_paths_i,
+    "cses_increasing_subsequence": cses_dp.increasing_subsequence,
+    "cses_increasing_subsequence_ii": cses_dp.increasing_subsequence_ii,
+    "cses_longest_common_subsequence": cses_dp.longest_common_subsequence,
+    "cses_minimal_grid_path": cses_dp.minimal_grid_path,
+    "cses_money_sums": cses_dp.money_sums,
+    "cses_mountain_range": cses_dp.mountain_range,
+    "cses_projects": cses_dp.projects,
+    "cses_rectangle_cutting": cses_dp.rectangle_cutting,
+    "cses_removal_game": cses_dp.removal_game,
+    "cses_removing_digits": cses_dp.removing_digits,
+    "cses_two_sets_ii": cses_dp.two_sets_ii,
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
     "cses_building_roads": cses_graphs.building_roads,
