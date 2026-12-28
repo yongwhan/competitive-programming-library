@@ -115,6 +115,31 @@ inline std::int64_t minimum_weight_partition_difference(const std::vector<std::i
     return best;
 }
 
+// Count indexed subsets with the requested sum, for at most 40 weights.
+inline std::uint64_t count_subsets_with_sum(const std::vector<std::int64_t>& weights,
+                                            std::int64_t target) {
+    assert(weights.size() <= 40);
+    const auto middle = weights.size() / 2;
+    auto left = exhaustive_detail::subset_sums(weights, 0, middle);
+    auto right = exhaustive_detail::subset_sums(weights, middle, weights.size());
+    std::sort(left.begin(), left.end());
+    std::sort(right.begin(), right.end());
+    std::size_t a = 0, b = right.size();
+    std::uint64_t count = 0;
+    while (a < left.size() && b > 0) {
+        const auto sum = left[a] + right[b - 1];
+        if (sum < target) ++a;
+        else if (sum > target) --b;
+        else {
+            const auto first = a, last = b;
+            while (a < left.size() && left[a] == left[first]) ++a;
+            while (b > 0 && right[b - 1] == right[last - 1]) --b;
+            count += std::uint64_t{a - first} * (last - b);
+        }
+    }
+    return count;
+}
+
 inline int count_eight_queens(const std::array<std::string, 8>& board, char blocked) {
     std::array<unsigned, 8> open{};
     for (std::size_t r = 0; r < board.size(); ++r) {

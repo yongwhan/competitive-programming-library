@@ -30,6 +30,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
 | Data structures | [Mo’s algorithm](reference/data-structures/mo_algorithm.md) | O(q log(q+1)) sorting and O(n sqrt(q) + q) window movements for q offline queries |
 | Data structures | [Discrete Li Chao tree](reference/data-structures/li_chao_tree.md) | O(log(M+1)) line insertion and min query, O(log²(M+1)) segment insertion for M query coordinates |
+| Graphs | [Earliest connection under edge insertion](reference/graphs/connection_history.md) | O(M α(N) + N log(N+1)) preprocessing and O(log(N+1)) queries |
+| Graphs | [Reachability by destination blocks](reference/graphs/blocked_reachability.md) | Packed transitive propagation with at most 16 words per condensed vertex |
 | Graphs | [Knight’s tour](reference/graphs/knight_tour.md) | Number an eight-by-eight board with legal knight moves from a given square |
 | Graphs | [Functional graph](reference/graphs/functional_graph.md) | O(n (1 + log(D+1))) build for maximum tail depth D, O(log(D+1)) worst-case jump and distance |
 | Graphs | [BFS, topological sort, DAG longest path](reference/graphs/unweighted_graph.md) | O(V + E) time for each, plus O(S) to scan S BFS source entries. O(V) additional space |
@@ -139,7 +141,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Introductory problems | [Integer sequences and digit positions](reference/introductory/integer_sequences.md) | Linear scans, O(log(n+1)) factorial or digit queries, O(1) spiral and coin piles |
 | Introductory problems | [Constructive permutations, partitions, and moves](reference/introductory/constructive_sequences.md) | O(n) for permutations and partitions, O(1) Gray lookup, O(2^n) Hanoi enumeration |
 | Introductory problems | [Knight distances and constructive grid entries](reference/introductory/grid_constructions.md) | O(1) pair and mex queries, O(n²) knight BFS, O(RC) recoloring |
-| Introductory problems | [Split, queen, and Hamiltonian grid search](reference/introductory/exhaustive_search.md) | O(n·2^ceil(n/2)) partition search, fixed-board backtracking for queens and grid paths |
+| Introductory problems | [Split, queen, and Hamiltonian grid search](reference/introductory/exhaustive_search.md) | O(n·2^ceil(n/2)) partition and subset-sum search, fixed-board backtracking for queens and grid paths |
 | Strings | [Runs and string reorderings](reference/strings/string_reordering.md) | O(n) run and rearrangement queries, O(n log(n+1) + Pn) enumeration for P distinct words |
 | Sorting and searching | [Greedy algorithms on sorted values](reference/sorting-searching/sorted_greedy.md) | O(n log(n+1)) time for one array, including sorting or tower insertion |
 | Sorting and searching | [Ordered updates and Josephus elimination](reference/sorting-searching/ordered_updates.md) | O(log(n+1)) price and gap updates, O(1) collecting swaps, O(n log(n+1)) Josephus order |
@@ -162,6 +164,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Dynamic programming | [Divide-and-conquer partition DP](reference/dynamic-programming/divide_conquer_dp.md) | O(k n log(n+1)) time, O(n) space for k nonempty groups and monotone optimal splits |
 | Dynamic programming | [Knuth interval optimization](reference/dynamic-programming/knuth_optimization.md) | O(n²) time and space for interval costs with Knuth split bounds |
 | Dynamic programming | [Convex min-plus convolution](reference/dynamic-programming/min_plus_convolution.md) | O((n+m) log(n+m+1)) for a discrete convex operand |
+| Numerical algorithms | [Packed Hamming and corner counts](reference/numerical-algorithms/packed_counts.md) | O(n²) Hamming search, packed binary intersections, and uppercase pair detection |
 | Numerical algorithms | [Exact 998244353 convolution](reference/numerical-algorithms/convolution_998244353.md) | O(n log n) exact product modulo 998244353 |
 | Numerical algorithms | [Exact modular convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 | Numerical algorithms | [Formal power series](reference/numerical-algorithms/formal_power_series.md) | O(n log(n+1)) for n coefficients modulo 998244353 |

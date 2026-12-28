@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 367 submissions includes 89 pinned Library Checker adapters, 255 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 386 submissions includes 89 pinned Library Checker adapters, 274 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -13,15 +13,15 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/aggregate_deque.hpp`](../include/data-structures/aggregate_deque.hpp) · [Guide](reference/data-structures/aggregate_deque.md) | [compact_sequence_algorithms.cpp](../tests/compact_sequence_algorithms.cpp) (`test_aggregate_deque`) | [`deque_operate_all_composite`](#deque-operate-all-composite) |
 | [`data-structures/aggregate_queue.hpp`](../include/data-structures/aggregate_queue.hpp) · [Guide](reference/data-structures/aggregate_queue.md) | [data_structures.cpp](../tests/data_structures.cpp) (`test_aggregate_queue`) | [`queue_operate_all_composite`](#queue-operate-all-composite) |
 | [`data-structures/dense_fenwick_tree_2d.hpp`](../include/data-structures/dense_fenwick_tree_2d.hpp) · [Guide](reference/data-structures/dense_fenwick_tree_2d.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_fenwick_tree_2d`, `test_fenwick_tree_2d_at_scale`) | [`point_add_rectangle_sum`](#point-add-rectangle-sum) |
-| [`data-structures/disjoint_set.hpp`](../include/data-structures/disjoint_set.hpp) · [Guide](reference/data-structures/disjoint_set.md) | [data_structures.cpp](../tests/data_structures.cpp) (`test_known_cases`, `test_against_reference_models`) | [`unionfind`](#unionfind), [`cses_counting_rooms`](#cses-counting-rooms), [`cses_building_roads`](#cses-building-roads), [`cses_road_construction`](#cses-road-construction) |
+| [`data-structures/disjoint_set.hpp`](../include/data-structures/disjoint_set.hpp) · [Guide](reference/data-structures/disjoint_set.md) | [data_structures.cpp](../tests/data_structures.cpp) (`test_known_cases`, `test_against_reference_models`) | [`unionfind`](#unionfind), [`cses_counting_rooms`](#cses-counting-rooms), [`cses_building_roads`](#cses-building-roads), [`cses_road_construction`](#cses-road-construction), [`cses_eulerian_subgraphs`](#cses-eulerian-subgraphs) |
 | [`data-structures/disjoint_sparse_table.hpp`](../include/data-structures/disjoint_sparse_table.hpp) · [Guide](reference/data-structures/disjoint_sparse_table.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_disjoint_sparse_table`, `test_disjoint_sparse_table_at_scale`) | [`static_range_sum`](#static-range-sum), [`cses_subarray_sum_queries_ii`](#cses-subarray-sum-queries-ii) |
 | [`data-structures/fenwick_tree.hpp`](../include/data-structures/fenwick_tree.hpp) · [Guide](reference/data-structures/fenwick_tree.md) | [data_structures.cpp](../tests/data_structures.cpp) (`test_known_cases`, `test_against_reference_models`, `test_fenwick_build_and_order`) | [`point_add_range_sum`](#point-add-range-sum), [`cses_list_removals`](#cses-list-removals), [`cses_subtree_queries`](#cses-subtree-queries), [`cses_path_queries`](#cses-path-queries), [`cses_distinct_colors`](#cses-distinct-colors), [`cses_dynamic_range_sum`](#cses-dynamic-range-sum), [`cses_range_update_queries`](#cses-range-update-queries), [`cses_salary_queries`](#cses-salary-queries), [`cses_visible_buildings_queries`](#cses-visible-buildings-queries), [`cses_distinct_values_queries`](#cses-distinct-values-queries), [`cses_increasing_subsequence_ii`](#cses-increasing-subsequence-ii) |
 | [`data-structures/fenwick_tree_2d.hpp`](../include/data-structures/fenwick_tree_2d.hpp) · [Guide](reference/data-structures/fenwick_tree_2d.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_fenwick_tree_2d`, `test_fenwick_tree_2d_at_scale`) | [`point_add_rectangle_sum`](#point-add-rectangle-sum) |
 | [`data-structures/grid_range_sum.hpp`](../include/data-structures/grid_range_sum.hpp) · [Guide](reference/data-structures/grid_range_sum.md) | [range_query_structures.cpp](../tests/range_query_structures.cpp) (`test_grid_range_sum`) | [`cses_forest_queries`](#cses-forest-queries), [`cses_forest_queries_ii`](#cses-forest-queries-ii) |
-| [`data-structures/implicit_treap.hpp`](../include/data-structures/implicit_treap.hpp) · [Guide](reference/data-structures/implicit_treap.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_implicit_treap`, `test_implicit_treap_at_scale`)<br>[treap_and_incremental_assignment.cpp](../tests/treap_and_incremental_assignment.cpp) (`test_treap_split_merge`, `test_treap_split_merge_at_scale`)<br>[treap_navigation_and_assignment_duals.cpp](../tests/treap_navigation_and_assignment_duals.cpp) (`test_treap_navigation`, `test_treap_navigation_at_scale`)<br>[lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_treap`, `test_lazy_treap_at_scale`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_treap`, `test_position_dependent_treap_at_scale`) | [`cut_and_paste`](#cut-and-paste), [`dynamic_sequence_range_affine_range_sum`](#dynamic-sequence-range-affine-range-sum), [`polynomial_queries`](#polynomial-queries), [`range_reverse_range_sum`](#range-reverse-range-sum), [`robotic_sort`](#robotic-sort) |
+| [`data-structures/implicit_treap.hpp`](../include/data-structures/implicit_treap.hpp) · [Guide](reference/data-structures/implicit_treap.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_implicit_treap`, `test_implicit_treap_at_scale`)<br>[treap_and_incremental_assignment.cpp](../tests/treap_and_incremental_assignment.cpp) (`test_treap_split_merge`, `test_treap_split_merge_at_scale`)<br>[treap_navigation_and_assignment_duals.cpp](../tests/treap_navigation_and_assignment_duals.cpp) (`test_treap_navigation`, `test_treap_navigation_at_scale`)<br>[lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_treap`, `test_lazy_treap_at_scale`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_treap`, `test_position_dependent_treap_at_scale`) | [`cut_and_paste`](#cut-and-paste), [`dynamic_sequence_range_affine_range_sum`](#dynamic-sequence-range-affine-range-sum), [`polynomial_queries`](#polynomial-queries), [`range_reverse_range_sum`](#range-reverse-range-sum), [`robotic_sort`](#robotic-sort), [`cses_reversals_and_sums`](#cses-reversals-and-sums), [`cses_substring_reversals`](#cses-substring-reversals) |
 | [`data-structures/lazy_action.hpp`](../include/data-structures/lazy_action.hpp) · [Guide](reference/data-structures/lazy_action.md) | [lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_treap`, `test_lazy_link_cut`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_treap`, `test_position_dependent_link_cut`) | [`dynamic_sequence_range_affine_range_sum`](#dynamic-sequence-range-affine-range-sum), [`heavy_snowfall`](#heavy-snowfall), [`polynomial_queries`](#polynomial-queries), [`tree_path_affine_sum`](#tree-path-affine-sum) |
 | [`data-structures/lazy_segment_tree.hpp`](../include/data-structures/lazy_segment_tree.hpp) · [Guide](reference/data-structures/lazy_segment_tree.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_lazy_small`, `test_lazy_constraint_scale`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`range_affine_range_sum`](#range-affine-range-sum), [`range_add_range_min`](#range-add-range-min), [`range_affine_point_get`](#range-affine-point-get), [`cses_increasing_array_queries`](#cses-increasing-array-queries), [`cses_range_updates_and_sums`](#cses-range-updates-and-sums) |
-| [`data-structures/li_chao_tree.hpp`](../include/data-structures/li_chao_tree.hpp) · [Guide](reference/data-structures/li_chao_tree.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_li_chao_tree`) | [`line_add_get_min`](#line-add-get-min), [`segment_add_get_min`](#segment-add-get-min), [`cses_monster_game_ii`](#cses-monster-game-ii), [`cses_line_segments_trace_i`](#cses-line-segments-trace-i), [`cses_line_segments_trace_ii`](#cses-line-segments-trace-ii), [`cses_lines_and_queries_i`](#cses-lines-and-queries-i), [`cses_lines_and_queries_ii`](#cses-lines-and-queries-ii) |
+| [`data-structures/li_chao_tree.hpp`](../include/data-structures/li_chao_tree.hpp) · [Guide](reference/data-structures/li_chao_tree.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_li_chao_tree`) | [`line_add_get_min`](#line-add-get-min), [`segment_add_get_min`](#segment-add-get-min), [`cses_monster_game_ii`](#cses-monster-game-ii), [`cses_line_segments_trace_i`](#cses-line-segments-trace-i), [`cses_line_segments_trace_ii`](#cses-line-segments-trace-ii), [`cses_lines_and_queries_i`](#cses-lines-and-queries-i), [`cses_lines_and_queries_ii`](#cses-lines-and-queries-ii), [`cses_monster_game_i`](#cses-monster-game-i) |
 | [`data-structures/max_subarray_fold.hpp`](../include/data-structures/max_subarray_fold.hpp) · [Guide](reference/data-structures/max_subarray_fold.md) | [range_query_structures.cpp](../tests/range_query_structures.cpp) (`test_max_subarray_fold`) | [`cses_subarray_sum_queries`](#cses-subarray-sum-queries), [`cses_subarray_sum_queries_ii`](#cses-subarray-sum-queries-ii) |
 | [`data-structures/mo_algorithm.hpp`](../include/data-structures/mo_algorithm.hpp) · [Guide](reference/data-structures/mo_algorithm.md) | [mo_algorithm.cpp](../tests/mo_algorithm.cpp) (`test_mo_callbacks`, `test_mo_movement`) | [`static_range_count_distinct`](#static-range-count-distinct), [`static_range_inversions_query`](#static-range-inversions-query) |
 | [`data-structures/persistent_lazy_segment_tree.hpp`](../include/data-structures/persistent_lazy_segment_tree.hpp) · [Guide](reference/data-structures/persistent_lazy_segment_tree.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_persistent_versions`) | [`persistent_range_affine_range_sum`](#persistent-range-affine-range-sum), [`cses_range_queries_and_copies`](#cses-range-queries-and-copies) |
@@ -38,7 +38,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/wavelet_matrix.hpp`](../include/data-structures/wavelet_matrix.hpp) · [Guide](reference/data-structures/wavelet_matrix.md) | [static_order_and_dynamic_connectivity.cpp](../tests/static_order_and_dynamic_connectivity.cpp) (`test_wavelet_matrix`) | [`range_kth_smallest`](#range-kth-smallest), [`static_range_frequency`](#static-range-frequency), [`cses_range_interval_queries`](#cses-range-interval-queries) |
 | [`dynamic-programming/counting_recurrences.hpp`](../include/dynamic-programming/counting_recurrences.hpp) · [Guide](reference/dynamic-programming/counting_recurrences.md) | [cses_dp_structures.cpp](../tests/cses_dp_structures.cpp) (`test_counting_recurrences`) | [`cses_array_description`](#cses-array-description), [`cses_coin_combinations_i`](#cses-coin-combinations-i), [`cses_coin_combinations_ii`](#cses-coin-combinations-ii), [`cses_counting_towers`](#cses-counting-towers), [`cses_dice_combinations`](#cses-dice-combinations) |
 | [`dynamic-programming/digit_dp.hpp`](../include/dynamic-programming/digit_dp.hpp) · [Guide](reference/dynamic-programming/digit_dp.md) | [cses_dp_structures.cpp](../tests/cses_dp_structures.cpp) (`test_digit_dp`) | [`cses_counting_numbers`](#cses-counting-numbers), [`cses_removing_digits`](#cses-removing-digits) |
-| [`dynamic-programming/divide_conquer_dp.hpp`](../include/dynamic-programming/divide_conquer_dp.hpp) · [Guide](reference/dynamic-programming/divide_conquer_dp.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_divide_conquer_dp`) | [`cses_subarray_squares`](#cses-subarray-squares) |
+| [`dynamic-programming/divide_conquer_dp.hpp`](../include/dynamic-programming/divide_conquer_dp.hpp) · [Guide](reference/dynamic-programming/divide_conquer_dp.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_divide_conquer_dp`) | [`cses_subarray_squares`](#cses-subarray-squares), [`cses_houses_and_schools`](#cses-houses-and-schools) |
 | [`dynamic-programming/domino_tilings.hpp`](../include/dynamic-programming/domino_tilings.hpp) · [Guide](reference/dynamic-programming/domino_tilings.md) | [cses_dp_structures.cpp](../tests/cses_dp_structures.cpp) (`test_domino_tilings`) | [`cses_counting_tilings`](#cses-counting-tilings) |
 | [`dynamic-programming/edit_distance.hpp`](../include/dynamic-programming/edit_distance.hpp) · [Guide](reference/dynamic-programming/edit_distance.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_edit_distance`) | [`cses_edit_distance`](#cses-edit-distance) |
 | [`dynamic-programming/grid_path_dp.hpp`](../include/dynamic-programming/grid_path_dp.hpp) · [Guide](reference/dynamic-programming/grid_path_dp.md) | [cses_dp_structures.cpp](../tests/cses_dp_structures.cpp) (`test_grid_path_dp`) | [`cses_grid_paths_i`](#cses-grid-paths-i), [`cses_minimal_grid_path`](#cses-minimal-grid-path) |
@@ -85,26 +85,28 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/triangle_incircle.hpp`](../include/geometry/triangle_incircle.hpp) · [Guide](reference/geometry/triangle_incircle.md) | [incircle_and_circle_overlap.cpp](../tests/incircle_and_circle_overlap.cpp) (`test_triangle_incircle`) | [`aoj_triangle_incircle`](#aoj-triangle-incircle) |
 | [`graphs/assignment_matching.hpp`](../include/graphs/assignment_matching.hpp) · [Guide](reference/graphs/assignment_matching.md) | [assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_hungarian_assignment`) | [`assignment`](#assignment) |
 | [`graphs/bellman_ford.hpp`](../include/graphs/bellman_ford.hpp) · [Guide](reference/graphs/bellman_ford.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bellman_ford`, `test_bellman_ford_at_scale`)<br>[routing_recipes.cpp](../tests/routing_recipes.cpp) (`test_difference_constraints`) | [`shortest_path_negative_edges`](#shortest-path-negative-edges), [`luogu_difference_constraints`](#luogu-difference-constraints), [`cses_high_score`](#cses-high-score), [`cses_cycle_finding`](#cses-cycle-finding) |
-| [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) · [Guide](reference/graphs/biconnectivity.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
+| [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) · [Guide](reference/graphs/biconnectivity.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components), [`cses_necessary_cities`](#cses-necessary-cities), [`cses_necessary_roads`](#cses-necessary-roads) |
 | [`graphs/bipartite_coloring.hpp`](../include/graphs/bipartite_coloring.hpp) · [Guide](reference/graphs/bipartite_coloring.md) | [routing_recipes.cpp](../tests/routing_recipes.cpp) (`test_bipartite_coloring`) | [`cses_building_teams`](#cses-building-teams) |
 | [`graphs/bipartite_right_matching.hpp`](../include/graphs/bipartite_right_matching.hpp) · [Guide](reference/graphs/bipartite_right_matching.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bipartite_right_matching`) | [`cses_school_dance`](#cses-school-dance) |
+| [`graphs/blocked_reachability.hpp`](../include/graphs/blocked_reachability.hpp) · [Guide](reference/graphs/blocked_reachability.md) | [cses_advanced_structures.cpp](../tests/cses_advanced_structures.cpp) (`test_blocked_reachability`) | [`cses_reachability_queries`](#cses-reachability-queries), [`cses_reachable_nodes`](#cses-reachable-nodes) |
 | [`graphs/blossom_matching.hpp`](../include/graphs/blossom_matching.hpp) · [Guide](reference/graphs/blossom_matching.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_blossom_matching`, `test_blossom_matching_at_scale`) | [`general_matching`](#general-matching) |
+| [`graphs/connection_history.hpp`](../include/graphs/connection_history.hpp) · [Guide](reference/graphs/connection_history.md) | [cses_advanced_structures.cpp](../tests/cses_advanced_structures.cpp) (`test_connection_history`) | [`cses_new_roads_queries`](#cses-new-roads-queries) |
 | [`graphs/dag_shortest_paths.hpp`](../include/graphs/dag_shortest_paths.hpp) · [Guide](reference/graphs/dag_shortest_paths.md) | [routing_recipes.cpp](../tests/routing_recipes.cpp) (`test_dag_shortest_paths`) | [`atcoder_peddler`](#atcoder-peddler) |
 | [`graphs/dinic_flow.hpp`](../include/graphs/dinic_flow.hpp) · [Guide](reference/graphs/dinic_flow.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_dinic_flow`) | [`download_speed`](#download-speed) |
 | [`graphs/directed_arborescence.hpp`](../include/graphs/directed_arborescence.hpp) · [Guide](reference/graphs/directed_arborescence.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_directed_arborescence`) | [`directedmst`](#directedmst) |
 | [`graphs/dominator_tree.hpp`](../include/graphs/dominator_tree.hpp) · [Guide](reference/graphs/dominator_tree.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_dominator_tree`, `test_dominator_tree_at_scale`) | [`dominatortree`](#dominatortree) |
 | [`graphs/eulerian_trail.hpp`](../include/graphs/eulerian_trail.hpp) · [Guide](reference/graphs/eulerian_trail.md) | [eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_eulerian_trail`, `test_eulerian_trail_at_scale`) | [`eulerian_trail_directed`](#eulerian-trail-directed), [`eulerian_trail_undirected`](#eulerian-trail-undirected), [`cses_teleporters_path`](#cses-teleporters-path) |
 | [`graphs/eulerian_walk.hpp`](../include/graphs/eulerian_walk.hpp) · [Guide](reference/graphs/eulerian_walk.md) | [eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_eulerian_trail`, `test_eulerian_trail_at_scale`) | [`eulerian_trail_directed`](#eulerian-trail-directed), [`eulerian_trail_undirected`](#eulerian-trail-undirected), [`cses_de_bruijn_sequence`](#cses-de-bruijn-sequence) |
-| [`graphs/flow_decomposition.hpp`](../include/graphs/flow_decomposition.hpp) · [Guide](reference/graphs/flow_decomposition.md) | [assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_flow_decomposition`, `test_flow_decomposition_at_scale`) | [`distinct_routes`](#distinct-routes) |
+| [`graphs/flow_decomposition.hpp`](../include/graphs/flow_decomposition.hpp) · [Guide](reference/graphs/flow_decomposition.md) | [assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_flow_decomposition`, `test_flow_decomposition_at_scale`) | [`distinct_routes`](#distinct-routes), [`cses_distinct_routes_ii`](#cses-distinct-routes-ii) |
 | [`graphs/flow_network.hpp`](../include/graphs/flow_network.hpp) · [Guide](reference/graphs/flow_network.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_flow`, `test_deep_flow`)<br>[assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_flow_decomposition`, `test_flow_decomposition_at_scale`) | [`distinct_routes`](#distinct-routes), [`download_speed`](#download-speed), [`police_chase`](#police-chase) |
 | [`graphs/floyd_warshall.hpp`](../include/graphs/floyd_warshall.hpp) · [Guide](reference/graphs/floyd_warshall.md) | [routing_recipes.cpp](../tests/routing_recipes.cpp) (`test_floyd_warshall`) | [`cses_shortest_routes_ii`](#cses-shortest-routes-ii) |
 | [`graphs/functional_graph.hpp`](../include/graphs/functional_graph.hpp) · [Guide](reference/graphs/functional_graph.md) | [functional_graph.cpp](../tests/functional_graph.cpp) (`test_functional_graph`, `test_tail_steps_while`) | [`cses_planets_queries_i`](#cses-planets-queries-i), [`cses_planets_queries_ii`](#cses-planets-queries-ii), [`cses_planets_cycles`](#cses-planets-cycles), [`cses_movie_festival_queries`](#cses-movie-festival-queries) |
 | [`graphs/general_weighted_matching.hpp`](../include/graphs/general_weighted_matching.hpp) · [Guide](reference/graphs/general_weighted_matching.md) | [general_weighted_matching.cpp](../tests/general_weighted_matching.cpp) (`test_weighted_blossom`, `test_weighted_blossom_against_subsets`) | [`general_weighted_matching`](#general-weighted-matching) |
 | [`graphs/gomory_hu_tree.hpp`](../include/graphs/gomory_hu_tree.hpp) · [Guide](reference/graphs/gomory_hu_tree.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_gomory_hu_tree`, `test_gomory_hu_tree_at_scale`) | [`gomory_hu_min_cut`](#gomory-hu-min-cut) |
 | [`graphs/hopcroft_karp.hpp`](../include/graphs/hopcroft_karp.hpp) · [Guide](reference/graphs/hopcroft_karp.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_hopcroft_karp`, `test_hopcroft_karp_at_scale`) | [`bipartitematching`](#bipartitematching) |
-| [`graphs/hungarian_assignment.hpp`](../include/graphs/hungarian_assignment.hpp) · [Guide](reference/graphs/hungarian_assignment.md) | [assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_hungarian_assignment`, `test_hungarian_assignment_at_scale`)<br>[treap_and_incremental_assignment.cpp](../tests/treap_and_incremental_assignment.cpp) (`test_incremental_hungarian`, `test_incremental_hungarian_at_scale`)<br>[treap_navigation_and_assignment_duals.cpp](../tests/treap_navigation_and_assignment_duals.cpp) (`test_hungarian_duals`, `test_hungarian_duals_at_scale`) | [`assignment`](#assignment) |
+| [`graphs/hungarian_assignment.hpp`](../include/graphs/hungarian_assignment.hpp) · [Guide](reference/graphs/hungarian_assignment.md) | [assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_hungarian_assignment`, `test_hungarian_assignment_at_scale`)<br>[treap_and_incremental_assignment.cpp](../tests/treap_and_incremental_assignment.cpp) (`test_incremental_hungarian`, `test_incremental_hungarian_at_scale`)<br>[treap_navigation_and_assignment_duals.cpp](../tests/treap_navigation_and_assignment_duals.cpp) (`test_hungarian_duals`, `test_hungarian_duals_at_scale`) | [`assignment`](#assignment), [`cses_task_assignment`](#cses-task-assignment) |
 | [`graphs/knight_tour.hpp`](../include/graphs/knight_tour.hpp) · [Guide](reference/graphs/knight_tour.md) | [routing_recipes.cpp](../tests/routing_recipes.cpp) (`test_knight_tour`) | [`cses_knights_tour`](#cses-knights-tour) |
-| [`graphs/min_cost_flow.hpp`](../include/graphs/min_cost_flow.hpp) · [Guide](reference/graphs/min_cost_flow.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_min_cost_flow`, `test_large_capacities`) | [`min_cost_b_flow`](#min-cost-b-flow) |
+| [`graphs/min_cost_flow.hpp`](../include/graphs/min_cost_flow.hpp) · [Guide](reference/graphs/min_cost_flow.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_min_cost_flow`, `test_large_capacities`) | [`min_cost_b_flow`](#min-cost-b-flow), [`cses_distinct_routes_ii`](#cses-distinct-routes-ii) |
 | [`graphs/min_cost_max_flow.hpp`](../include/graphs/min_cost_max_flow.hpp) · [Guide](reference/graphs/min_cost_max_flow.md) | [min_cost_max_flow.cpp](../tests/min_cost_max_flow.cpp) (`test_cost_flow`) | [`cses_parcel_delivery`](#cses-parcel-delivery) |
 | [`graphs/minimum_spanning_forest.hpp`](../include/graphs/minimum_spanning_forest.hpp) · [Guide](reference/graphs/minimum_spanning_forest.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_forest_prim`) | [`road_reparation`](#road-reparation), [`minimum_spanning_tree`](#minimum-spanning-tree) |
 | [`graphs/offline_dynamic_connectivity.hpp`](../include/graphs/offline_dynamic_connectivity.hpp) · [Guide](reference/graphs/offline_dynamic_connectivity.md) | [static_order_and_dynamic_connectivity.cpp](../tests/static_order_and_dynamic_connectivity.cpp) (`test_offline_dynamic_connectivity`, `test_offline_dynamic_connectivity_at_scale`) | [`cses_dynamic_connectivity`](#cses-dynamic-connectivity) |
@@ -118,7 +120,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/vertex_blocks.hpp`](../include/graphs/vertex_blocks.hpp) · [Guide](reference/graphs/vertex_blocks.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_vertex_blocks`) | [`biconnected_components`](#biconnected-components) |
 | [`graphs/zero_one_bfs.hpp`](../include/graphs/zero_one_bfs.hpp) · [Guide](reference/graphs/zero_one_bfs.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_zero_one_bfs`) | [`atcoder_wizard_in_maze`](#atcoder-wizard-in-maze) |
 | [`introductory/constructive_sequences.hpp`](../include/introductory/constructive_sequences.hpp) · [Guide](reference/introductory/constructive_sequences.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_constructive_sequences`) | [`cses_gray_code`](#cses-gray-code), [`cses_permutations`](#cses-permutations), [`cses_raab_game_i`](#cses-raab-game-i), [`cses_tower_of_hanoi`](#cses-tower-of-hanoi), [`cses_two_sets`](#cses-two-sets) |
-| [`introductory/exhaustive_search.hpp`](../include/introductory/exhaustive_search.hpp) · [Guide](reference/introductory/exhaustive_search.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_exhaustive_search`) | [`cses_apple_division`](#cses-apple-division), [`cses_chessboard_and_queens`](#cses-chessboard-and-queens), [`cses_grid_path_description`](#cses-grid-path-description) |
+| [`introductory/exhaustive_search.hpp`](../include/introductory/exhaustive_search.hpp) · [Guide](reference/introductory/exhaustive_search.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_exhaustive_search`)<br>[cses_advanced_structures.cpp](../tests/cses_advanced_structures.cpp) (`test_subset_target_counts`) | [`cses_apple_division`](#cses-apple-division), [`cses_chessboard_and_queens`](#cses-chessboard-and-queens), [`cses_grid_path_description`](#cses-grid-path-description), [`cses_meet_in_the_middle`](#cses-meet-in-the-middle) |
 | [`introductory/grid_constructions.hpp`](../include/introductory/grid_constructions.hpp) · [Guide](reference/introductory/grid_constructions.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_grid_constructions`) | [`cses_grid_coloring_i`](#cses-grid-coloring-i), [`cses_knight_moves_grid`](#cses-knight-moves-grid), [`cses_mex_grid_construction`](#cses-mex-grid-construction), [`cses_two_knights`](#cses-two-knights) |
 | [`introductory/integer_sequences.hpp`](../include/introductory/integer_sequences.hpp) · [Guide](reference/introductory/integer_sequences.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_integer_sequences`) | [`cses_coin_piles`](#cses-coin-piles), [`cses_digit_queries`](#cses-digit-queries), [`cses_increasing_array`](#cses-increasing-array), [`cses_missing_number`](#cses-missing-number), [`cses_number_spiral`](#cses-number-spiral), [`cses_trailing_zeros`](#cses-trailing-zeros), [`cses_weird_algorithm`](#cses-weird-algorithm) |
 | [`mathematics/binary_elimination.hpp`](../include/mathematics/binary_elimination.hpp) · [Guide](reference/mathematics/binary_elimination.md) | [binary_elimination.cpp](../tests/binary_elimination.cpp) (`test_binary_systems`, `test_binary_word_boundaries`) | [`inverse_matrix_mod_2`](#inverse-matrix-mod-2), [`matrix_rank_mod_2`](#matrix-rank-mod-2), [`system_of_linear_equations_mod_2`](#system-of-linear-equations-mod-2) |
@@ -130,7 +132,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`mathematics/impartial_games.hpp`](../include/mathematics/impartial_games.hpp) · [Guide](reference/mathematics/impartial_games.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_impartial_games`) | [`cses_another_game`](#cses-another-game), [`cses_grundys_game`](#cses-grundys-game), [`cses_nim_game_i`](#cses-nim-game-i), [`cses_nim_game_ii`](#cses-nim-game-ii), [`cses_stair_game`](#cses-stair-game), [`cses_stick_game`](#cses-stick-game) |
 | [`mathematics/modular_elimination.hpp`](../include/mathematics/modular_elimination.hpp) · [Guide](reference/mathematics/modular_elimination.md) | [modular_elimination.cpp](../tests/modular_elimination.cpp) (`test_modular_system`, `test_modular_determinants`, `test_modular_inversion`) | [`system_of_linear_equations`](#system-of-linear-equations), [`matrix_rank`](#matrix-rank), [`matrix_det`](#matrix-det), [`matrix_det_arbitrary_mod`](#matrix-det-arbitrary-mod), [`inverse_matrix`](#inverse-matrix), [`cses_system_of_linear_equations`](#cses-system-of-linear-equations) |
 | [`mathematics/modular_matrix.hpp`](../include/mathematics/modular_matrix.hpp) · [Guide](reference/mathematics/modular_matrix.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_modular_matrix`) | [`pow_of_matrix`](#pow-of-matrix), [`cses_graph_paths_i`](#cses-graph-paths-i), [`cses_fibonacci_numbers`](#cses-fibonacci-numbers), [`cses_throwing_dice`](#cses-throwing-dice) |
-| [`mathematics/modular_power.hpp`](../include/mathematics/modular_power.hpp) · [Guide](reference/mathematics/modular_power.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`cses_counting_grids`](#cses-counting-grids), [`cses_counting_necklaces`](#cses-counting-necklaces), [`cses_divisor_analysis`](#cses-divisor-analysis), [`cses_exponentiation`](#cses-exponentiation), [`cses_exponentiation_ii`](#cses-exponentiation-ii), [`cses_permutation_rounds`](#cses-permutation-rounds), [`cses_bit_strings`](#cses-bit-strings) |
+| [`mathematics/modular_power.hpp`](../include/mathematics/modular_power.hpp) · [Guide](reference/mathematics/modular_power.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`cses_counting_grids`](#cses-counting-grids), [`cses_counting_necklaces`](#cses-counting-necklaces), [`cses_divisor_analysis`](#cses-divisor-analysis), [`cses_exponentiation`](#cses-exponentiation), [`cses_exponentiation_ii`](#cses-exponentiation-ii), [`cses_permutation_rounds`](#cses-permutation-rounds), [`cses_bit_strings`](#cses-bit-strings), [`cses_eulerian_subgraphs`](#cses-eulerian-subgraphs) |
 | [`mathematics/permutation_index.hpp`](../include/mathematics/permutation_index.hpp) · [Guide](reference/mathematics/permutation_index.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_permutation_index`) | [`cses_christmas_party`](#cses-christmas-party), [`cses_josephus_queries`](#cses-josephus-queries), [`cses_permutation_order`](#cses-permutation-order) |
 | [`mathematics/prime_binomial.hpp`](../include/mathematics/prime_binomial.hpp) · [Guide](reference/mathematics/prime_binomial.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_binomial`) | [`binomial_coefficient_prime_mod`](#binomial-coefficient-prime-mod), [`cses_binomial_coefficients`](#cses-binomial-coefficients), [`cses_bracket_sequences_i`](#cses-bracket-sequences-i), [`cses_bracket_sequences_ii`](#cses-bracket-sequences-ii), [`cses_creating_strings_ii`](#cses-creating-strings-ii), [`cses_distributing_apples`](#cses-distributing-apples) |
 | [`mathematics/prime_sieve.hpp`](../include/mathematics/prime_sieve.hpp) · [Guide](reference/mathematics/prime_sieve.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_sieve`) | [`cses_counting_divisors`](#cses-counting-divisors), [`cses_counting_coprime_pairs`](#cses-counting-coprime-pairs), [`cses_counting_necklaces`](#cses-counting-necklaces), [`cses_inversion_probability`](#cses-inversion-probability), [`cses_next_prime`](#cses-next-prime), [`cses_permutation_rounds`](#cses-permutation-rounds), [`cses_triangle_number_sums`](#cses-triangle-number-sums) |
@@ -144,8 +146,9 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`numerical-algorithms/formal_power_series.hpp`](../include/numerical-algorithms/formal_power_series.hpp) · [Guide](reference/numerical-algorithms/formal_power_series.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_series_inverse`)<br>[formal_power_series.cpp](../tests/formal_power_series.cpp) (`test_formal_series_operations`)<br>[advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_series_square_root`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`log_of_formal_power_series`](#log-of-formal-power-series), [`exp_of_formal_power_series`](#exp-of-formal-power-series), [`pow_of_formal_power_series`](#pow-of-formal-power-series), [`sqrt_of_formal_power_series`](#sqrt-of-formal-power-series) |
 | [`numerical-algorithms/formal_series_composition.hpp`](../include/numerical-algorithms/formal_series_composition.hpp) · [Guide](reference/numerical-algorithms/formal_series_composition.md) | [advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_series_composition`) | [`composition_of_formal_power_series_large`](#composition-of-formal-power-series-large), [`compositional_inverse_of_formal_power_series_large`](#compositional-inverse-of-formal-power-series-large) |
 | [`numerical-algorithms/linear_recurrence.hpp`](../include/numerical-algorithms/linear_recurrence.hpp) · [Guide](reference/numerical-algorithms/linear_recurrence.md) | [linear_recurrence.cpp](../tests/linear_recurrence.cpp) (`test_linear_recurrence`, `test_linear_recurrence_against_dp`) | [`find_linear_recurrence`](#find-linear-recurrence), [`kth_term_of_linearly_recurrent_sequence`](#kth-term-of-linearly-recurrent-sequence) |
-| [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007) |
+| [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`)<br>[cses_advanced_structures.cpp](../tests/cses_advanced_structures.cpp) (`test_bounded_exact_convolution`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007), [`cses_apples_and_bananas`](#cses-apples-and-bananas), [`cses_one_bit_positions`](#cses-one-bit-positions), [`cses_signal_processing`](#cses-signal-processing) |
 | [`numerical-algorithms/multipoint_evaluation.hpp`](../include/numerical-algorithms/multipoint_evaluation.hpp) · [Guide](reference/numerical-algorithms/multipoint_evaluation.md) | [multipoint_evaluation.cpp](../tests/multipoint_evaluation.cpp) (`test_multipoint_against_horner`, `test_multipoint_sparse_at_scale`) | [`multipoint_evaluation`](#multipoint-evaluation) |
+| [`numerical-algorithms/packed_counts.hpp`](../include/numerical-algorithms/packed_counts.hpp) · [Guide](reference/numerical-algorithms/packed_counts.md) | [cses_advanced_structures.cpp](../tests/cses_advanced_structures.cpp) (`test_packed_counts`) | [`cses_corner_subgrid_check`](#cses-corner-subgrid-check), [`cses_corner_subgrid_count`](#cses-corner-subgrid-count), [`cses_hamming_distance`](#cses-hamming-distance) |
 | [`numerical-algorithms/polynomial_arithmetic.hpp`](../include/numerical-algorithms/polynomial_arithmetic.hpp) · [Guide](reference/numerical-algorithms/polynomial_arithmetic.md) | [advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_polynomial_arithmetic`) | [`polynomial_taylor_shift`](#polynomial-taylor-shift), [`division_of_polynomials`](#division-of-polynomials) |
 | [`numerical-algorithms/subset_convolution.hpp`](../include/numerical-algorithms/subset_convolution.hpp) · [Guide](reference/numerical-algorithms/subset_convolution.md) | [range_clamps_and_subset_convolution.cpp](../tests/range_clamps_and_subset_convolution.cpp) (`test_subset_convolution`) | [`subset_convolution`](#subset-convolution) |
 | [`sorting-searching/interval_containment.hpp`](../include/sorting-searching/interval_containment.hpp) · [Guide](reference/sorting-searching/interval_containment.md) | [cses_sorting_structures.cpp](../tests/cses_sorting_structures.cpp) (`test_interval_containment`) | [`cses_nested_ranges_check`](#cses-nested-ranges-check), [`cses_nested_ranges_count`](#cses-nested-ranges-count) |
@@ -361,6 +364,10 @@ Semantic oracle and local fixtures. [Apartments](https://cses.fi/problemset/task
 
 Semantic oracle and local fixtures. [Apple Division](https://cses.fi/problemset/task/1623/) · [Adapter source](../examples/judges/cses_apple_division.cpp)
 
+### cses-apples-and-bananas
+
+Semantic oracle and local fixtures. [Apples and Bananas](https://cses.fi/problemset/task/2111/) · [Adapter source](../examples/judges/cses_apples_and_bananas.cpp)
+
 ### cses-area-of-rectangles
 
 Semantic oracle and local fixtures. [Area of Rectangles](https://cses.fi/problemset/task/1741/) · [Adapter source](../examples/judges/cses_area_of_rectangles.cpp)
@@ -457,6 +464,14 @@ Semantic oracle and local fixtures. [Concert Tickets](https://cses.fi/problemset
 
 Semantic oracle and local fixtures. [Convex Hull](https://cses.fi/problemset/task/2195/) · [Adapter source](../examples/judges/cses_convex_hull.cpp)
 
+### cses-corner-subgrid-check
+
+Semantic oracle and local fixtures. [Corner Subgrid Check](https://cses.fi/problemset/task/3360/) · [Adapter source](../examples/judges/cses_corner_subgrid_check.cpp)
+
+### cses-corner-subgrid-count
+
+Semantic oracle and local fixtures. [Corner Subgrid Count](https://cses.fi/problemset/task/2137/) · [Adapter source](../examples/judges/cses_corner_subgrid_count.cpp)
+
 ### cses-counting-coprime-pairs
 
 Semantic oracle and local fixtures. [Counting Coprime Pairs](https://cses.fi/problemset/task/2417/) · [Adapter source](../examples/judges/cses_counting_coprime_pairs.cpp)
@@ -537,6 +552,10 @@ Semantic oracle and local fixtures. [Distinct Colors](https://cses.fi/problemset
 
 Semantic oracle and local fixtures. [Distinct Numbers](https://cses.fi/problemset/task/1621/) · [Adapter source](../examples/judges/cses_distinct_numbers.cpp)
 
+### cses-distinct-routes-ii
+
+Semantic oracle and local fixtures. [Distinct Routes II](https://cses.fi/problemset/task/2130/) · [Adapter source](../examples/judges/cses_distinct_routes_ii.cpp)
+
 ### cses-distinct-subsequences
 
 Semantic oracle and local fixtures. [Distinct Subsequences](https://cses.fi/problemset/task/1149/) · [Adapter source](../examples/judges/cses_distinct_subsequences.cpp)
@@ -592,6 +611,10 @@ Semantic oracle and local fixtures. [Edit Distance](https://cses.fi/problemset/t
 ### cses-elevator-rides
 
 Semantic oracle and local fixtures. [Elevator Rides](https://cses.fi/problemset/task/1653/) · [Adapter source](../examples/judges/cses_elevator_rides.cpp)
+
+### cses-eulerian-subgraphs
+
+Semantic oracle and local fixtures. [Eulerian Subgraphs](https://cses.fi/problemset/task/2078/) · [Adapter source](../examples/judges/cses_eulerian_subgraphs.cpp)
 
 ### cses-exponentiation
 
@@ -693,6 +716,10 @@ Semantic oracle and local fixtures. [Grundy's Game](https://cses.fi/problemset/t
 
 Semantic oracle and local fixtures. [Hamiltonian Flights](https://cses.fi/problemset/task/1690/) · [Adapter source](../examples/judges/cses_hamiltonian_flights.cpp)
 
+### cses-hamming-distance
+
+Semantic oracle and local fixtures. [Hamming Distance](https://cses.fi/problemset/task/2136/) · [Adapter source](../examples/judges/cses_hamming_distance.cpp)
+
 ### cses-high-score
 
 Semantic oracle and local fixtures. [High Score](https://cses.fi/problemset/task/1673/) · [Adapter source](../examples/judges/cses_high_score.cpp)
@@ -700,6 +727,10 @@ Semantic oracle and local fixtures. [High Score](https://cses.fi/problemset/task
 ### cses-hotel-queries
 
 Semantic oracle and local fixtures. [Hotel Queries](https://cses.fi/problemset/task/1143/) · [Adapter source](../examples/judges/cses_hotel_queries.cpp)
+
+### cses-houses-and-schools
+
+Semantic oracle and local fixtures. [Houses and Schools](https://cses.fi/problemset/task/2087/) · [Adapter source](../examples/judges/cses_houses_and_schools.cpp)
 
 ### cses-increasing-array
 
@@ -801,6 +832,10 @@ Semantic oracle and local fixtures. [Maximum Subarray Sum](https://cses.fi/probl
 
 Semantic oracle and local fixtures. [Maximum Subarray Sum II](https://cses.fi/problemset/task/1644/) · [Adapter source](../examples/judges/cses_maximum_subarray_sum_ii.cpp)
 
+### cses-meet-in-the-middle
+
+Semantic oracle and local fixtures. [Meet in the Middle](https://cses.fi/problemset/task/1628/) · [Adapter source](../examples/judges/cses_meet_in_the_middle.cpp)
+
 ### cses-mex-grid-construction
 
 Semantic oracle and local fixtures. [Mex Grid Construction](https://cses.fi/problemset/task/3419/) · [Adapter source](../examples/judges/cses_mex_grid_construction.cpp)
@@ -837,6 +872,10 @@ Semantic oracle and local fixtures. [Missing Number](https://cses.fi/problemset/
 
 Semantic oracle and local fixtures. [Money Sums](https://cses.fi/problemset/task/1745/) · [Adapter source](../examples/judges/cses_money_sums.cpp)
 
+### cses-monster-game-i
+
+Semantic oracle and local fixtures. [Monster Game I](https://cses.fi/problemset/task/2084/) · [Adapter source](../examples/judges/cses_monster_game_i.cpp)
+
 ### cses-monster-game-ii
 
 Semantic oracle and local fixtures. [Monster Game II](https://cses.fi/problemset/task/2085/) · [Adapter source](../examples/judges/cses_monster_game_ii.cpp)
@@ -869,6 +908,14 @@ Semantic oracle and local fixtures. [Moving Robots](https://cses.fi/problemset/t
 
 Semantic oracle and local fixtures. [Nearest Smaller Values](https://cses.fi/problemset/task/1645/) · [Adapter source](../examples/judges/cses_nearest_smaller_values.cpp)
 
+### cses-necessary-cities
+
+Semantic oracle and local fixtures. [Necessary Cities](https://cses.fi/problemset/task/2077/) · [Adapter source](../examples/judges/cses_necessary_cities.cpp)
+
+### cses-necessary-roads
+
+Semantic oracle and local fixtures. [Necessary Roads](https://cses.fi/problemset/task/2076/) · [Adapter source](../examples/judges/cses_necessary_roads.cpp)
+
 ### cses-nested-ranges-check
 
 Semantic oracle and local fixtures. [Nested Ranges Check](https://cses.fi/problemset/task/2168/) · [Adapter source](../examples/judges/cses_nested_ranges_check.cpp)
@@ -876,6 +923,10 @@ Semantic oracle and local fixtures. [Nested Ranges Check](https://cses.fi/proble
 ### cses-nested-ranges-count
 
 Semantic oracle and local fixtures. [Nested Ranges Count](https://cses.fi/problemset/task/2169/) · [Adapter source](../examples/judges/cses_nested_ranges_count.cpp)
+
+### cses-new-roads-queries
+
+Semantic oracle and local fixtures. [New Roads Queries](https://cses.fi/problemset/task/2101/) · [Adapter source](../examples/judges/cses_new_roads_queries.cpp)
 
 ### cses-next-prime
 
@@ -892,6 +943,10 @@ Semantic oracle and local fixtures. [Nim Game II](https://cses.fi/problemset/tas
 ### cses-number-spiral
 
 Semantic oracle and local fixtures. [Number Spiral](https://cses.fi/problemset/task/1071/) · [Adapter source](../examples/judges/cses_number_spiral.cpp)
+
+### cses-one-bit-positions
+
+Semantic oracle and local fixtures. [One Bit Positions](https://cses.fi/problemset/task/2112/) · [Adapter source](../examples/judges/cses_one_bit_positions.cpp)
 
 ### cses-orthogonal-intersections
 
@@ -1009,6 +1064,14 @@ Semantic oracle and local fixtures. [Range Updates and Sums](https://cses.fi/pro
 
 Semantic oracle and local fixtures. [Range Xor Queries](https://cses.fi/problemset/task/1650/) · [Adapter source](../examples/judges/cses_range_xor.cpp)
 
+### cses-reachability-queries
+
+Semantic oracle and local fixtures. [Reachability Queries](https://cses.fi/problemset/task/2143/) · [Adapter source](../examples/judges/cses_reachability_queries.cpp)
+
+### cses-reachable-nodes
+
+Semantic oracle and local fixtures. [Reachable Nodes](https://cses.fi/problemset/task/2138/) · [Adapter source](../examples/judges/cses_reachable_nodes.cpp)
+
 ### cses-reading-books
 
 Semantic oracle and local fixtures. [Reading Books](https://cses.fi/problemset/task/1631/) · [Adapter source](../examples/judges/cses_reading_books.cpp)
@@ -1040,6 +1103,10 @@ Semantic oracle and local fixtures. [Required Substring](https://cses.fi/problem
 ### cses-restaurant-customers
 
 Semantic oracle and local fixtures. [Restaurant Customers](https://cses.fi/problemset/task/1619/) · [Adapter source](../examples/judges/cses_restaurant_customers.cpp)
+
+### cses-reversals-and-sums
+
+Semantic oracle and local fixtures. [Reversals and Sums](https://cses.fi/problemset/task/2074/) · [Adapter source](../examples/judges/cses_reversals_and_sums.cpp)
 
 ### cses-road-construction
 
@@ -1080,6 +1147,10 @@ Semantic oracle and local fixtures. [Shortest Routes I](https://cses.fi/problems
 ### cses-shortest-routes-ii
 
 Semantic oracle and local fixtures. [Shortest Routes II](https://cses.fi/problemset/task/1672/) · [Adapter source](../examples/judges/cses_shortest_routes_ii.cpp)
+
+### cses-signal-processing
+
+Semantic oracle and local fixtures. [Signal Processing](https://cses.fi/problemset/task/2113/) · [Adapter source](../examples/judges/cses_signal_processing.cpp)
 
 ### cses-stair-game
 
@@ -1153,6 +1224,10 @@ Semantic oracle and local fixtures. [Substring Order I](https://cses.fi/problems
 
 Semantic oracle and local fixtures. [Substring Order II](https://cses.fi/problemset/task/2109/) · [Adapter source](../examples/judges/cses_substring_order_ii.cpp)
 
+### cses-substring-reversals
+
+Semantic oracle and local fixtures. [Substring Reversals](https://cses.fi/problemset/task/2073/) · [Adapter source](../examples/judges/cses_substring_reversals.cpp)
+
 ### cses-subtree-queries
 
 Semantic oracle and local fixtures. [Subtree Queries](https://cses.fi/problemset/task/1137/) · [Adapter source](../examples/judges/cses_subtree_queries.cpp)
@@ -1180,6 +1255,10 @@ Semantic oracle and local fixtures. [Sum of Two Values](https://cses.fi/problems
 ### cses-system-of-linear-equations
 
 Semantic oracle and local fixtures. [System of Linear Equations](https://cses.fi/problemset/task/3154/) · [Adapter source](../examples/judges/cses_system_of_linear_equations.cpp)
+
+### cses-task-assignment
+
+Semantic oracle and local fixtures. [Task Assignment](https://cses.fi/problemset/task/2129/) · [Adapter source](../examples/judges/cses_task_assignment.cpp)
 
 ### cses-tasks-and-deadlines
 

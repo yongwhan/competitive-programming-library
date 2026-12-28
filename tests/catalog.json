@@ -53,7 +53,8 @@
         "unionfind",
         "cses_counting_rooms",
         "cses_building_roads",
-        "cses_road_construction"
+        "cses_road_construction",
+        "cses_eulerian_subgraphs"
       ],
       "concepts": [
         "connectivity"
@@ -185,7 +186,9 @@
         "dynamic_sequence_range_affine_range_sum",
         "polynomial_queries",
         "range_reverse_range_sum",
-        "robotic_sort"
+        "robotic_sort",
+        "cses_reversals_and_sums",
+        "cses_substring_reversals"
       ]
     },
     "data-structures/lazy_action.hpp": {
@@ -240,7 +243,8 @@
         "cses_line_segments_trace_i",
         "cses_line_segments_trace_ii",
         "cses_lines_and_queries_i",
-        "cses_lines_and_queries_ii"
+        "cses_lines_and_queries_ii",
+        "cses_monster_game_i"
       ]
     },
     "data-structures/range_add_sum.hpp": {
@@ -379,7 +383,8 @@
         ]
       },
       "submissions": [
-        "cses_subarray_squares"
+        "cses_subarray_squares",
+        "cses_houses_and_schools"
       ]
     },
     "dynamic-programming/edit_distance.hpp": {
@@ -664,7 +669,9 @@
       },
       "submissions": [
         "biconnected_components",
-        "two_edge_connected_components"
+        "two_edge_connected_components",
+        "cses_necessary_cities",
+        "cses_necessary_roads"
       ]
     },
     "graphs/vertex_blocks.hpp": {
@@ -760,7 +767,8 @@
         ]
       },
       "submissions": [
-        "distinct_routes"
+        "distinct_routes",
+        "cses_distinct_routes_ii"
       ]
     },
     "graphs/dinic_flow.hpp": {
@@ -859,7 +867,8 @@
         ]
       },
       "submissions": [
-        "assignment"
+        "assignment",
+        "cses_task_assignment"
       ]
     },
     "graphs/general_weighted_matching.hpp": {
@@ -885,7 +894,8 @@
         ]
       },
       "submissions": [
-        "min_cost_b_flow"
+        "min_cost_b_flow",
+        "cses_distinct_routes_ii"
       ]
     },
     "graphs/minimum_spanning_forest.hpp": {
@@ -1115,11 +1125,17 @@
         "lazy_and_convolution.cpp": [
           "test_modular_convolution_small",
           "test_modular_convolution_constraint_scale"
+        ],
+        "cses_advanced_structures.cpp": [
+          "test_bounded_exact_convolution"
         ]
       },
       "submissions": [
         "convolution_mod",
-        "convolution_mod_1000000007"
+        "convolution_mod_1000000007",
+        "cses_apples_and_bananas",
+        "cses_one_bit_positions",
+        "cses_signal_processing"
       ]
     },
     "strings/aho_corasick.hpp": {
@@ -1627,7 +1643,8 @@
         "cses_exponentiation",
         "cses_exponentiation_ii",
         "cses_permutation_rounds",
-        "cses_bit_strings"
+        "cses_bit_strings",
+        "cses_eulerian_subgraphs"
       ]
     },
     "mathematics/simplex_value.hpp": {
@@ -2455,12 +2472,16 @@
       "tests": {
         "cses_intro_structures.cpp": [
           "test_exhaustive_search"
+        ],
+        "cses_advanced_structures.cpp": [
+          "test_subset_target_counts"
         ]
       },
       "submissions": [
         "cses_apple_division",
         "cses_chessboard_and_queens",
-        "cses_grid_path_description"
+        "cses_grid_path_description",
+        "cses_meet_in_the_middle"
       ],
       "intents": [
         "balance group weights by meet in the middle",
@@ -2483,6 +2504,51 @@
         "find the longest equal-letter run",
         "construct the smallest reorder without equal adjacent letters",
         "enumerate unique string permutations or form a palindrome"
+      ]
+    },
+    "graphs/blocked_reachability.hpp": {
+      "tests": {
+        "cses_advanced_structures.cpp": [
+          "test_blocked_reachability"
+        ]
+      },
+      "submissions": [
+        "cses_reachability_queries",
+        "cses_reachable_nodes"
+      ],
+      "intents": [
+        "count reachable nodes in a directed acyclic graph",
+        "answer offline reachability queries after SCC contraction"
+      ]
+    },
+    "graphs/connection_history.hpp": {
+      "tests": {
+        "cses_advanced_structures.cpp": [
+          "test_connection_history"
+        ]
+      },
+      "submissions": [
+        "cses_new_roads_queries"
+      ],
+      "intents": [
+        "find the earliest query day when roads connect two cities",
+        "time of first connection under edge insertions"
+      ]
+    },
+    "numerical-algorithms/packed_counts.hpp": {
+      "tests": {
+        "cses_advanced_structures.cpp": [
+          "test_packed_counts"
+        ]
+      },
+      "submissions": [
+        "cses_corner_subgrid_check",
+        "cses_corner_subgrid_count",
+        "cses_hamming_distance"
+      ],
+      "intents": [
+        "find minimum pairwise Hamming distance of bit strings",
+        "detect or count same-color corners in a subgrid"
       ]
     }
   },
@@ -4232,6 +4298,101 @@
     "cses_weird_algorithm": {
       "title": "Weird Algorithm",
       "url": "https://cses.fi/problemset/task/1068/",
+      "oracle": true
+    },
+    "cses_apples_and_bananas": {
+      "title": "Apples and Bananas",
+      "url": "https://cses.fi/problemset/task/2111/",
+      "oracle": true
+    },
+    "cses_corner_subgrid_check": {
+      "title": "Corner Subgrid Check",
+      "url": "https://cses.fi/problemset/task/3360/",
+      "oracle": true
+    },
+    "cses_corner_subgrid_count": {
+      "title": "Corner Subgrid Count",
+      "url": "https://cses.fi/problemset/task/2137/",
+      "oracle": true
+    },
+    "cses_distinct_routes_ii": {
+      "title": "Distinct Routes II",
+      "url": "https://cses.fi/problemset/task/2130/",
+      "oracle": true
+    },
+    "cses_eulerian_subgraphs": {
+      "title": "Eulerian Subgraphs",
+      "url": "https://cses.fi/problemset/task/2078/",
+      "oracle": true
+    },
+    "cses_hamming_distance": {
+      "title": "Hamming Distance",
+      "url": "https://cses.fi/problemset/task/2136/",
+      "oracle": true
+    },
+    "cses_houses_and_schools": {
+      "title": "Houses and Schools",
+      "url": "https://cses.fi/problemset/task/2087/",
+      "oracle": true
+    },
+    "cses_meet_in_the_middle": {
+      "title": "Meet in the Middle",
+      "url": "https://cses.fi/problemset/task/1628/",
+      "oracle": true
+    },
+    "cses_monster_game_i": {
+      "title": "Monster Game I",
+      "url": "https://cses.fi/problemset/task/2084/",
+      "oracle": true
+    },
+    "cses_necessary_cities": {
+      "title": "Necessary Cities",
+      "url": "https://cses.fi/problemset/task/2077/",
+      "oracle": true
+    },
+    "cses_necessary_roads": {
+      "title": "Necessary Roads",
+      "url": "https://cses.fi/problemset/task/2076/",
+      "oracle": true
+    },
+    "cses_new_roads_queries": {
+      "title": "New Roads Queries",
+      "url": "https://cses.fi/problemset/task/2101/",
+      "oracle": true
+    },
+    "cses_one_bit_positions": {
+      "title": "One Bit Positions",
+      "url": "https://cses.fi/problemset/task/2112/",
+      "oracle": true
+    },
+    "cses_reachability_queries": {
+      "title": "Reachability Queries",
+      "url": "https://cses.fi/problemset/task/2143/",
+      "oracle": true
+    },
+    "cses_reachable_nodes": {
+      "title": "Reachable Nodes",
+      "url": "https://cses.fi/problemset/task/2138/",
+      "oracle": true
+    },
+    "cses_reversals_and_sums": {
+      "title": "Reversals and Sums",
+      "url": "https://cses.fi/problemset/task/2074/",
+      "oracle": true
+    },
+    "cses_signal_processing": {
+      "title": "Signal Processing",
+      "url": "https://cses.fi/problemset/task/2113/",
+      "oracle": true
+    },
+    "cses_substring_reversals": {
+      "title": "Substring Reversals",
+      "url": "https://cses.fi/problemset/task/2073/",
+      "oracle": true
+    },
+    "cses_task_assignment": {
+      "title": "Task Assignment",
+      "url": "https://cses.fi/problemset/task/2129/",
       "oracle": true
     }
   }
