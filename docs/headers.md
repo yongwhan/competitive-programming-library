@@ -34,6 +34,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Discrete Li Chao tree](reference/data-structures/li_chao_tree.md) | O(log(M+1)) line insertion and min query, O(log²(M+1)) segment insertion for M query coordinates |
 | Graphs | [Earliest connection under edge insertion](reference/graphs/connection_history.md) | O(M α(N) + N log(N+1)) preprocessing and O(log(N+1)) queries |
 | Graphs | [Reachability by destination blocks](reference/graphs/blocked_reachability.md) | Packed transitive propagation with at most 16 words per condensed vertex |
+| Graphs | [Simple graph from vertex degrees](reference/graphs/degree_sequence.md) | O((n+m) log(n+1)) reconstruction of an undirected graph |
+| Graphs | [Hamiltonian paths in rectangular grids](reference/graphs/rectangular_hamilton_path.md) | O(rows × cols × (rows+cols)) decomposition with prescribed endpoints |
 | Graphs | [Knight’s tour](reference/graphs/knight_tour.md) | Number an eight-by-eight board with legal knight moves from a given square |
 | Graphs | [Functional graph](reference/graphs/functional_graph.md) | O(n (1 + log(D+1))) build for maximum tail depth D, O(log(D+1)) worst-case jump and distance |
 | Graphs | [BFS, topological sort, DAG longest path](reference/graphs/unweighted_graph.md) | O(V + E) time for each, plus O(S) to scan S BFS source entries. O(V) additional space |
@@ -142,11 +144,13 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Mathematics | [Bounded prime and divisor queries](reference/mathematics/prime_sieve.md) | O(L) time and space through L, O(1) primality and O(log(n+1)) divisor count |
 | Mathematics | [Binomial coefficients modulo a prime](reference/mathematics/prime_binomial.md) | O(L + log p) build through L, one step per base-p query digit |
 | Interactive problems | [Interactive search and reconstruction](reference/interactive/protocol_algorithms.md) | Bounded binary search, merge comparisons, bit probes, and inversion feedback |
+| Introductory problems | [Distinct-sum grids and L-tromino tilings](reference/introductory/grid_board_constructions.md) | Linear time in the output area |
 | Introductory problems | [Integer sequences and digit positions](reference/introductory/integer_sequences.md) | Linear scans, O(log(n+1)) factorial or digit queries, O(1) spiral and coin piles |
 | Introductory problems | [Constructive permutations, partitions, and moves](reference/introductory/constructive_sequences.md) | O(n) for permutations and partitions, O(1) Gray lookup, O(2^n) Hanoi enumeration |
 | Introductory problems | [Knight distances and constructive grid entries](reference/introductory/grid_constructions.md) | O(1) pair and mex queries, O(n²) knight BFS, O(RC) recoloring |
 | Introductory problems | [Split, queen, and Hamiltonian grid search](reference/introductory/exhaustive_search.md) | O(n·2^ceil(n/2)) partition and subset-sum search, fixed-board backtracking for queens and grid paths |
 | Strings | [Runs and string reorderings](reference/strings/string_reordering.md) | O(n) run and rearrangement queries, O(n log(n+1) + Pn) enumeration for P distinct words |
+| Sorting and searching | [Constrained permutation constructions](reference/sorting-searching/permutation_constructions.md) | O(n) constructions with inversion, subsequence, position or prime-sum constraints |
 | Sorting and searching | [XOR subarray extrema and support](reference/sorting-searching/xor_subarrays.md) | O(nB) maximum and O(n+M log(M+1)) exact support |
 | Sorting and searching | [Greedy algorithms on sorted values](reference/sorting-searching/sorted_greedy.md) | O(n log(n+1)) time for one array, including sorting or tower insertion |
 | Sorting and searching | [Ordered updates and Josephus elimination](reference/sorting-searching/ordered_updates.md) | O(log(n+1)) price and gap updates, O(1) collecting swaps, O(n log(n+1)) Josephus order |

@@ -101,6 +101,12 @@ BITWISE_TASKS = {
 }
 
 
+# Construction Problems section from the same index.
+CONSTRUCTION_TASKS = {
+    1697, 2214, 2215, 2418, 2423, 3422, 3423, 3424,
+}
+
+
 def check_section(catalog, section, expected, *, interactive=False):
     adapters = {}
     for name, row in catalog["submissions"].items():
@@ -136,6 +142,7 @@ def main():
     check_section(catalog, "Sliding Window Problems", SLIDING_WINDOW_TASKS)
     check_section(catalog, "Interactive Problems", INTERACTIVE_TASKS, interactive=True)
     check_section(catalog, "Bitwise Operations", BITWISE_TASKS)
+    check_section(catalog, "Construction Problems", CONSTRUCTION_TASKS)
 
 
 if __name__ == "__main__":
