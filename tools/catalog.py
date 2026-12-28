@@ -45,6 +45,8 @@ def judge_link(name, submission):
 def verification_label(submission):
     if "upstream" in submission:
         return "Upstream Library Checker and local fixtures"
+    if submission.get("interactive"):
+        return "Interactive judge, semantic oracle, and local fixtures"
     if submission.get("oracle") and submission.get("contest_data"):
         return "Semantic oracle, published judge data, and local fixtures"
     if submission.get("oracle"):
@@ -71,7 +73,8 @@ def render(catalog):
         "local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and "
         "checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. "
         "**Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. "
-        "**Fixtures** means CI checks the input/output fixtures locally.",
+        "**Fixtures** means CI checks the input/output fixtures locally. **Interactive judge** means fixtures and "
+        "seeded tests use a live local protocol judge to check messages, query limits, and the final result.",
         "",
         f"Coverage across {len(submissions)} submissions includes {upstream_count} pinned Library Checker adapters, "
         f"{oracle_count} adapters with an independent oracle, and {published_count} adapters with published judge data. "
@@ -188,6 +191,10 @@ def check(catalog):
         if "oracle" in submission:
             require(submission["oracle"] is True and "upstream" not in submission,
                     f"{name}: invalid oracle evidence")
+        if "interactive" in submission:
+            require(submission["interactive"] is True and submission.get("oracle")
+                    and "contest_data" not in submission,
+                    f"{name}: interactive submissions need a live semantic oracle")
         upstream = submission.get("upstream")
         url = submission.get("url", "")
         require(bool(upstream) != bool(url), f"{name}: specify one judge location")
@@ -256,6 +263,7 @@ def main():
     commands.add_parser("upstream", help="print pinned Library Checker problem paths")
     commands.add_parser("categories", help="print a JSON array of upstream categories")
     commands.add_parser("oracle-ids", help="print IDs with a semantic oracle")
+    commands.add_parser("interactive-ids", help="print IDs with a live interactive judge")
     focus = commands.add_parser("focus", help="list one header's regression files or submission IDs")
     focus.add_argument("header")
     focus.add_argument("kind", choices=("tests", "submissions"))
@@ -273,9 +281,10 @@ def main():
         elif args.command == "focus":
             require(args.header in catalog["headers"], f"unknown header: {args.header}")
             print("\n".join(catalog["headers"][args.header][args.kind]))
-        elif args.command == "oracle-ids":
+        elif args.command in {"oracle-ids", "interactive-ids"}:
+            field = "oracle" if args.command == "oracle-ids" else "interactive"
             for name, spec in sorted(catalog["submissions"].items()):
-                if spec.get("oracle"):
+                if spec.get(field):
                     print(name)
         elif args.command in {"upstream", "categories"}:
             problems = sorted(spec["upstream"] for spec in catalog["submissions"].values() if "upstream" in spec)

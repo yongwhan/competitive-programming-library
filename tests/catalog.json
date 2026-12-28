@@ -2600,6 +2600,30 @@
         "largest histogram rectangle in every fixed width window",
         "maximum advertisement area in a sliding window of boards"
       ]
+    },
+    "interactive/protocol_algorithms.hpp": {
+      "tests": {
+        "cses_interactive_algorithms.cpp": [
+          "test_interactive_channel",
+          "test_hidden_searches",
+          "test_scores_and_chairs",
+          "test_inversion_feedback"
+        ]
+      },
+      "submissions": [
+        "cses_colored_chairs",
+        "cses_hidden_integer",
+        "cses_hidden_permutation",
+        "cses_inversion_sorting",
+        "cses_k_th_highest_score",
+        "cses_permuted_binary_strings"
+      ],
+      "intents": [
+        "find a hidden value by comparison or bit probes",
+        "find equal neighbors on an odd colored circle",
+        "sort a hidden permutation with inversion feedback",
+        "select a rank across two sorted score lists"
+      ]
     }
   },
   "submissions": {
@@ -4499,6 +4523,42 @@
       "title": "Sliding Window Xor",
       "url": "https://cses.fi/problemset/task/3426/",
       "oracle": true
+    },
+    "cses_hidden_integer": {
+      "title": "Hidden Integer",
+      "url": "https://cses.fi/problemset/task/3112/",
+      "oracle": true,
+      "interactive": true
+    },
+    "cses_hidden_permutation": {
+      "title": "Hidden Permutation",
+      "url": "https://cses.fi/problemset/task/3139/",
+      "oracle": true,
+      "interactive": true
+    },
+    "cses_k_th_highest_score": {
+      "title": "K-th Highest Score",
+      "url": "https://cses.fi/problemset/task/3305/",
+      "oracle": true,
+      "interactive": true
+    },
+    "cses_permuted_binary_strings": {
+      "title": "Permuted Binary Strings",
+      "url": "https://cses.fi/problemset/task/3228/",
+      "oracle": true,
+      "interactive": true
+    },
+    "cses_colored_chairs": {
+      "title": "Colored Chairs",
+      "url": "https://cses.fi/problemset/task/3273/",
+      "oracle": true,
+      "interactive": true
+    },
+    "cses_inversion_sorting": {
+      "title": "Inversion Sorting",
+      "url": "https://cses.fi/problemset/task/3140/",
+      "oracle": true,
+      "interactive": true
     }
   }
 }

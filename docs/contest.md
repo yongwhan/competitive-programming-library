@@ -45,6 +45,15 @@ python3 tools/contest.py check cses_building_teams --source main.cpp --oracle --
 
 The oracle runs 48 reproducible, locally generated cases and validates the result. This mode replaces the catalog's fixed fixtures. Explicit `--case` pairs still run before the generated cases, with exact or token comparison. On rejection, the tool prints the failing seed, case index, and input and output previews. The standalone file is written after all checks pass.
 
+## Check an interactive submission
+
+```sh
+python3 tools/contest.py check cses_colored_chairs
+python3 tools/contest.py check cses_inversion_sorting --source main.cpp --oracle
+```
+
+The local judge starts a live dialogue with each submission and validates query bounds, budgets, replies, and termination. For these submissions, a fixture `.in` contains hidden judge data and a paired `.out` records the expected result or valid answer set. Only the judge's opening message and replies reach the program. Use `--case` with a submission ID to replay your own pair, or `--oracle` to run the generated dialogues. `--timeout` limits the whole dialogue.
+
 ## Check samples from a new problem
 
 Use a source file and one or more input and expected output pairs. This works offline with problems outside the catalog.

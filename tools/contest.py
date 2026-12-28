@@ -69,12 +69,14 @@ def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False)
     import tempfile
 
     catalog_fixtures = []
+    interactive = False
     if oracle and name is None:
         raise ValueError("--oracle requires a submission ID")
     if name is not None:
         if name not in catalog["submissions"]:
             raise ValueError(f"unknown submission ID: {name}")
         spec = catalog["submissions"][name]
+        interactive = spec.get("interactive", False)
         solution = solution or source(name, spec)
         if oracle and not spec.get("oracle"):
             raise ValueError(f"{name} has no semantic oracle")
@@ -94,7 +96,10 @@ def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False)
     text = bundle([], solution)
     with tempfile.TemporaryDirectory(prefix="cp-contest-") as temp:
         binary = compile_submission(text, Path(temp), "submission")
-        for case, expected_file in fixtures:
+        if interactive and fixtures:
+            fixture_args = [arg for case, expected in fixtures for arg in ("--fixture", str(case), str(expected))]
+            run_oracle(name, binary, timeout, fixture_args)
+        for case, expected_file in ([] if interactive else fixtures):
             expected = expected_file.read_bytes()
             with case.open("rb") as data:
                 try:
@@ -112,17 +117,23 @@ def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False)
                 raise ValueError(f"{case.name}: fixture mismatch\n{''.join(islice(diff, 60))}")
             print(f"PASS {case.name}")
         if oracle:
-            checker = ROOT / "tests/check_adapter_oracle.py"
-            result = subprocess.run(
-                [sys.executable, str(checker), name, str(binary), "--timeout", str(timeout)],
-                capture_output=True, text=True,
-            )
-            if result.returncode:
-                raise ValueError(result.stderr.strip() or f"{name}: semantic oracle failed")
-            print(result.stdout, end="")
+            run_oracle(name, binary, timeout, [])
     if output is not None:
         output.write_text(text, encoding="utf-8")
         print(f"Wrote {output}")
+
+
+def run_oracle(name, binary, timeout, args):
+    import subprocess
+
+    checker = ROOT / "tests/check_adapter_oracle.py"
+    result = subprocess.run(
+        [sys.executable, str(checker), name, str(binary), "--timeout", str(timeout), *args],
+        capture_output=True, text=True,
+    )
+    if result.returncode:
+        raise ValueError(result.stderr.strip() or f"{name}: semantic oracle failed")
+    print(result.stdout, end="")
 
 
 def compile_submission(text, directory, name):

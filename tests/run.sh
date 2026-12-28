@@ -41,6 +41,9 @@ python3 "$root/tools/catalog.py" check
 python3 "$root/tools/catalog.py" oracle-ids | LC_ALL=C sort > "$build_dir/oracles"
 python3 "$root/tests/check_adapter_oracle.py" --list > "$build_dir/implemented-oracles"
 diff -u "$build_dir/oracles" "$build_dir/implemented-oracles"
+python3 "$root/tools/catalog.py" interactive-ids | LC_ALL=C sort > "$build_dir/interactive"
+python3 "$root/tests/check_adapter_oracle.py" --list-interactive > "$build_dir/implemented-interactive"
+diff -u "$build_dir/interactive" "$build_dir/implemented-interactive"
 if [[ -n "$header" ]]; then
   python3 "$root/tools/catalog.py" focus "$header" tests > "$build_dir/tests"
   python3 "$root/tools/catalog.py" focus "$header" submissions > "$build_dir/ids"
@@ -62,6 +65,7 @@ else
   python3 "$root/tests/check_codebook.py"
   python3 "$root/tests/check_editor_snippets.py" "$root/editor/cp.code-snippets"
   python3 "$root/tests/check_contest_cli.py"
+  python3 "$root/tests/check_interactive_judge.py"
   python3 "$root/tests/check_judge_downloads.py"
   if [[ -d "$root/submissions" ]]; then
     python3 "$root/tests/check_release_docs.py" "$root"
@@ -120,12 +124,22 @@ for file in "$build_dir/submissions/"*.cpp; do
   name="${file##*/}"
   name="${name%.cpp}"
   "$compiler" "${submission_flags[@]}" "$file" -o "$build_dir/submission"
-  for input in "$root/tests/fixtures/$name.in" "$root/tests/fixtures/$name".*.in; do
-    if [[ -f "$input" ]]; then
-      "$build_dir/submission" < "$input" > "$build_dir/actual"
-      diff -u "${input%.in}.out" "$build_dir/actual"
-    fi
-  done
+  if grep -Fxq "$name" "$build_dir/interactive"; then
+    fixtures=(--fixture "$root/tests/fixtures/$name.in" "$root/tests/fixtures/$name.out")
+    for input in "$root/tests/fixtures/$name".*.in; do
+      if [[ -f "$input" ]]; then
+        fixtures+=(--fixture "$input" "${input%.in}.out")
+      fi
+    done
+    python3 "$root/tests/check_adapter_oracle.py" "$name" "$build_dir/submission" "${fixtures[@]}"
+  else
+    for input in "$root/tests/fixtures/$name.in" "$root/tests/fixtures/$name".*.in; do
+      if [[ -f "$input" ]]; then
+        "$build_dir/submission" < "$input" > "$build_dir/actual"
+        diff -u "${input%.in}.out" "$build_dir/actual"
+      fi
+    done
+  fi
   if grep -Fxq "$name" "$build_dir/oracles"; then
     python3 "$root/tests/check_adapter_oracle.py" "$name" "$build_dir/submission"
   fi

@@ -90,7 +90,11 @@ SLIDING_WINDOW_TASKS = {
 }
 
 
-def check_section(catalog, section, expected):
+# Interactive Problems section from the same index.
+INTERACTIVE_TASKS = {3112, 3139, 3140, 3228, 3273, 3305}
+
+
+def check_section(catalog, section, expected, *, interactive=False):
     adapters = {}
     for name, row in catalog["submissions"].items():
         match = re.fullmatch(r"https://cses\.fi/problemset/task/(\d+)/?", row.get("url", ""))
@@ -101,6 +105,8 @@ def check_section(catalog, section, expected):
             raise ValueError(f"CSES {section} task {task} has duplicate adapters")
         if not row.get("oracle"):
             raise ValueError(f"CSES {section} adapter {name} needs an independent oracle")
+        if interactive and not row.get("interactive"):
+            raise ValueError(f"CSES {section} adapter {name} needs a live protocol judge")
         adapters[task] = name
     missing = expected - adapters.keys()
     if missing:
@@ -121,6 +127,7 @@ def main():
     check_section(catalog, "Introductory Problems", INTRODUCTORY_TASKS)
     check_section(catalog, "Advanced Techniques", ADVANCED_TASKS)
     check_section(catalog, "Sliding Window Problems", SLIDING_WINDOW_TASKS)
+    check_section(catalog, "Interactive Problems", INTERACTIVE_TASKS, interactive=True)
 
 
 if __name__ == "__main__":
