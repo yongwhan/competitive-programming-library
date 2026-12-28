@@ -6,7 +6,7 @@
 #include <set>
 #include <utility>
 #include <vector>
-#include "data-structures/fenwick_tree.hpp"
+#include "data-structures/dense_fenwick_tree_2d.hpp"
 
 namespace cp {
 using std::int64_t;
@@ -22,37 +22,28 @@ private:
     using I = Coordinate;
     std::set<Point> sites;
     vector<I> xs;
-    vector<vector<I>> ys;
-    vector<FT> tree;
+    DenseFenwick2D tree;
 
     static int rank(const vector<I>& a, I x) {
         return static_cast<int>(std::lower_bound(a.begin(),a.end(),x)-a.begin());
     }
 
 public:
-    explicit FenwickTree2D(vector<Point> points) : sites(points.begin(),points.end()) {
+    explicit FenwickTree2D(vector<Point> points) : sites(points.begin(),points.end()), tree(0,{}) {
         for (auto p : sites) if (xs.empty() || xs.back() != p.first) xs.push_back(p.first);
-        ys.resize(xs.size());
-        std::sort(points.begin(),points.end(),[](Point a, Point b) { return a.second < b.second; });
-        for (auto [x,y] : points)
-            for (int i = rank(xs,x); i < int(xs.size()); i |= i+1) {
-                auto& row = ys[i];
-                if (row.empty() || row.back() != y) row.push_back(y);
-            }
-        for (auto& row : ys) tree.emplace_back(row.size());
+        vector<DenseFenwick2D::Site> rows;
+        for (auto [x,y] : sites) rows.emplace_back(rank(xs,x),y);
+        tree = DenseFenwick2D(int(xs.size()),rows);
     }
 
     bool add(I x, I y, I delta) {
         if (!sites.count({x,y})) return false;
-        for (int i = rank(xs,x); i < int(xs.size()); i |= i+1)
-            tree[i].add(rank(ys[i],y),delta);
+        tree.add(rank(xs,x),y,delta);
         return true;
     }
 
     I prefix_sum(I x, I y) const {
-        I sum = 0;
-        for (int i = rank(xs,x); i; i &= i-1) sum += tree[i-1].sum(rank(ys[i-1],y));
-        return sum;
+        return tree.prefix_sum(rank(xs,x),y);
     }
 
     I rectangle_sum(I a, I b, I c, I d) const {

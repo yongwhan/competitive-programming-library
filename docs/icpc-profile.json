@@ -74,6 +74,11 @@
       "note": "Static kth in O(log sigma). O(n log sigma) stored counts; sizes fit int."
     },
     {
+      "header": "dense_fenwick_tree_2d",
+      "judges": [],
+      "note": "Dense row IDs, sparse columns. Declare update sites before building. O(log X log M) per operation."
+    },
+    {
       "header": "fenwick_tree_2d",
       "judges": [
         "point_add_rectangle_sum"

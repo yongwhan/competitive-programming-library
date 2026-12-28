@@ -71,6 +71,17 @@
         "dynamic rank selection order statistic multiplicity frequency frequencies"
       ]
     },
+    "data-structures/dense_fenwick_tree_2d.hpp": {
+      "tests": {
+        "fenwick_treap_dominators.cpp": [
+          "test_fenwick_tree_2d",
+          "test_fenwick_tree_2d_at_scale"
+        ]
+      },
+      "submissions": [
+        "point_add_rectangle_sum"
+      ]
+    },
     "data-structures/fenwick_tree_2d.hpp": {
       "tests": {
         "fenwick_treap_dominators.cpp": [

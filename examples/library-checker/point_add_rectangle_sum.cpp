@@ -5,6 +5,7 @@
 #include <utility>
 #include <vector>
 
+#include "data-structures/dense_fenwick_tree_2d.hpp"
 #include "data-structures/fenwick_tree_2d.hpp"
 
 struct PointUpdate {

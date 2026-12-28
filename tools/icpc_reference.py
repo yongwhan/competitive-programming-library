@@ -21,7 +21,7 @@ BLOCK_GAP = 2
 CODE_SIZE = 7.6
 CODE_GUTTER = 11
 CONTINUATION_HEIGHT = 11
-INDEX_LINE_HEIGHT = 10
+INDEX_LINE_HEIGHT = 9.6
 PROFILE = ROOT / "docs/icpc-profile.json"
 GEOMETRY_PROFILE = ROOT / "docs/icpc-geometry-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
@@ -472,7 +472,7 @@ def render(output, paper, entries):
                 raise ValueError(f"{entry.path}: title is too wide for the index")
             label(x + 4, y, title, size=8.5)
             pdf.drawRightString(x + index_width - 4, y, str(targets[entry.path]))
-            pdf.linkRect("", entry.path, (x, y - 3, x + index_width, y + 8), relative=0, thickness=0)
+            pdf.linkRect("", entry.path, (x, y - 2, x + index_width, y + 7), relative=0, thickness=0)
             y -= INDEX_LINE_HEIGHT
             last_topic = entry.topic
 
