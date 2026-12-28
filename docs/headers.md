@@ -136,6 +136,11 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Static rectangle sums](reference/geometry/static_rectangle_sum.md) | O((P+Q) log(P+Q+1)) for P points and Q queries |
 | Mathematics | [Bounded prime and divisor queries](reference/mathematics/prime_sieve.md) | O(L) time and space through L, O(1) primality and O(log(n+1)) divisor count |
 | Mathematics | [Binomial coefficients modulo a prime](reference/mathematics/prime_binomial.md) | O(L + log p) build through L, one step per base-p query digit |
+| Introductory problems | [Integer sequences and digit positions](reference/introductory/integer_sequences.md) | Linear scans, O(log(n+1)) factorial or digit queries, O(1) spiral and coin piles |
+| Introductory problems | [Constructive permutations, partitions, and moves](reference/introductory/constructive_sequences.md) | O(n) for permutations and partitions, O(1) Gray lookup, O(2^n) Hanoi enumeration |
+| Introductory problems | [Knight distances and constructive grid entries](reference/introductory/grid_constructions.md) | O(1) pair and mex queries, O(n²) knight BFS, O(RC) recoloring |
+| Introductory problems | [Split, queen, and Hamiltonian grid search](reference/introductory/exhaustive_search.md) | O(n·2^ceil(n/2)) partition search, fixed-board backtracking for queens and grid paths |
+| Strings | [Runs and string reorderings](reference/strings/string_reordering.md) | O(n) run and rearrangement queries, O(n log(n+1) + Pn) enumeration for P distinct words |
 | Sorting and searching | [Greedy algorithms on sorted values](reference/sorting-searching/sorted_greedy.md) | O(n log(n+1)) time for one array, including sorting or tower insertion |
 | Sorting and searching | [Ordered updates and Josephus elimination](reference/sorting-searching/ordered_updates.md) | O(log(n+1)) price and gap updates, O(1) collecting swaps, O(n log(n+1)) Josephus order |
 | Sorting and searching | [Greedy interval and deadline scheduling](reference/sorting-searching/scheduling.md) | O(n log(n+1)) occupancy and scheduling, O(n) two-reader finish time |

@@ -67,6 +67,14 @@ SORTING_SEARCHING_TASKS = {
 }
 
 
+# Introductory Problems section from the same index.
+INTRODUCTORY_TASKS = {
+    1068, 1069, 1070, 1071, 1072, 1083, 1092, 1094, 1617, 1618,
+    1622, 1623, 1624, 1625, 1743, 1754, 1755, 2165, 2205, 2431,
+    3217, 3311, 3399, 3419,
+}
+
+
 def check_section(catalog, section, expected):
     adapters = {}
     for name, row in catalog["submissions"].items():
@@ -95,6 +103,7 @@ def main():
     check_section(catalog, "Mathematics", MATHEMATICS_TASKS)
     check_section(catalog, "Dynamic Programming", DYNAMIC_PROGRAMMING_TASKS)
     check_section(catalog, "Sorting and Searching", SORTING_SEARCHING_TASKS)
+    check_section(catalog, "Introductory Problems", INTRODUCTORY_TASKS)
 
 
 if __name__ == "__main__":
