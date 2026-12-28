@@ -41,7 +41,7 @@ python3 benchmarks/contest_workflow.py
 python3 benchmarks/contest_workflow.py --baseline /path/to/previous/checkout
 ```
 
-The workflow probe starts with ten statement-style search phrases, verifies that each locates the intended header and judge adapter, then exports and fixture-checks a single-file submission. It times lookup separately from bundling, compilation, and fixture execution. The optional baseline checks whether the same phrases locate the intended headers in an earlier tree. Use these measurements for tool latency and discoverability. Human solution-writing time depends on the problem and contestant.
+The workflow probe first reports top-one, top-three, and missed results on 26 queries. It then checks ten statement-style search phrases for the intended header and judge adapter, exports the submissions, and runs their fixtures. It times lookup separately from bundling, compilation, and fixture execution. Use `--search-only` to skip the submission builds. The optional `--baseline` reports the same metrics on an earlier checkout. The fixed prompts are a regression workload and include queries for newly added features. Use these measurements for tool latency and discoverability. Human solution-writing time depends on the problem and contestant.
 
 ## Compare a baseline
 

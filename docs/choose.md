@@ -29,6 +29,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 
 | Operations | Choose | Check before coding |
 | --- | --- | --- |
+| Follow a fixed successor, find first visit time, or count distinct vertices before a repeat | [Functional graph](reference/graphs/functional_graph.md) | Each vertex has exactly one successor. Accepts 64-bit step counts. |
 | Connectivity with edge insertions only | [Disjoint set](reference/data-structures/disjoint_set.md) | Representatives may change after a union. |
 | Connectivity with edge insertions and deletions | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | Collect all edge lifetimes first. For an online dynamic forest, use a link-cut tree. |
 | Connectivity across versions that form a tree | [Rollback disjoint set](reference/data-structures/rollback_disjoint_set.md) | Snapshot on entry to a version and restore on exit. |
@@ -77,7 +78,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Count routes visiting every vertex exactly once | [Hamiltonian path counts](reference/dynamic-programming/hamiltonian_paths.md) | Time and memory grow exponentially with the number of intermediate vertices. |
 | Weighted pairs grouped by bitwise AND, OR, or XOR | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | Use equal power-of-two lengths and an odd modulus for XOR. |
 | Weighted splits of each mask into two disjoint subsets | [Subset convolution](reference/numerical-algorithms/subset_convolution.md) | The rank tables use space proportional to bits times masks. |
-| Invert a generating function modulo 998244353 | [Formal power series inverse](reference/numerical-algorithms/formal_power_series.md) | The constant coefficient must be nonzero modulo the field prime. |
+| Invert, exponentiate, or take powers or logarithms of a generating function | [Formal power series](reference/numerical-algorithms/formal_power_series.md) | Coefficients are modulo 998244353. Check the constant coefficient for inverse, log, and exp. |
 | Evaluate one polynomial at many points modulo 998244353 | [Polynomial multipoint evaluation](reference/numerical-algorithms/multipoint_evaluation.md) | Coefficients are in ascending degree order. Points may repeat. |
 
 ## Sweep lines

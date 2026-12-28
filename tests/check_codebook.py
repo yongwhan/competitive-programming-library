@@ -2,16 +2,18 @@
 """Check that the offline codebook matches the maintained catalog and bundles."""
 
 from html import escape
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
-import re
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
 from catalog import load
 from codebook import render
+from discovery import search_score, words
+from reference_examples import example, reference_pages, standalone_example
 
 
 class Index(HTMLParser):
@@ -43,7 +45,9 @@ def main():
     index.feed(html)
     assert index.anchors and index.anchors <= index.ids
     assert index.cards.keys() == {name[:-4].replace("/", "-") for name in catalog["headers"]}
-    for header in catalog["headers"]:
+    for header, page in reference_pages().items():
+        program, _ = example(header, page)
+        assert escape(standalone_example(header, program)) in html, header
         assert escape(bundle([header], None)) in html, header
         card = index.cards[header[:-4].replace("/", "-")]
         assert card["data-portable"] == str(header not in WIDE_INTEGER_HEADERS).lower()
@@ -52,8 +56,10 @@ def main():
         ("first value at least", "data-structures-segment_tree"),
         ("semantic oracle cyclic rotation", "strings-minimum_rotation"),
     ):
-        search = set(re.findall(r"[^\W_]+", index.cards[card_id]["data-search"].casefold()))
-        assert set(query.split()) <= search, query
+        search = json.loads(index.cards[card_id]["data-search"])
+        assert search_score(search, words(query)) is not None, query
+    assert json.loads(index.cards["strings-minimum_rotation"]["data-upstream"]) is None
+    assert json.loads(index.cards["data-structures-static_range_minimum"]["data-upstream"])
     if (ROOT / "submissions").is_dir():
         assert (ROOT / "codebook.html").read_bytes() == html.encode("utf-8")
     print(f"Offline codebook matches {len(index.cards)} standalone headers.")

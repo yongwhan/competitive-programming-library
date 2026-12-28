@@ -2,7 +2,8 @@
 """Exact cell, pair, and parametric models for integer geometry."""
 
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, product
+from math import isfinite, sqrt
 
 from .common import lines
 
@@ -118,3 +119,25 @@ def cses_segment_intersection(rng, index):
     data = lines(len(pairs), *((coord * scale for point in pair for coord in point)
                                for pair in pairs))
     return data, ["YES" if segment_intersection(*pair) else "NO" for pair in pairs]
+
+
+def aoj_closest_points(rng, case):
+    scale = 10**6
+    bound = 100 * scale
+    points = [(rng.randint(-bound, bound), rng.randint(-bound, bound))
+              for _ in range(rng.randrange(2, 30))]
+    if case % 4 == 0:
+        points[:2] = [(-bound, bound), (-bound + 1, bound - 1)]
+    elif case % 4 == 1:
+        points[0] = points[1]
+    elif case % 4 == 2:
+        points = [(0, y) for _, y in points]
+    squared = min((a - c)**2 + (b - d)**2 for (a, b), (c, d) in combinations(points, 2))
+    expected = sqrt(squared) / scale
+
+    def check(output):
+        value, = map(float, output.split())
+        if not isfinite(value) or value < 0 or abs(value - expected) >= 1e-6:
+            raise ValueError(f"expected a distance within 1e-6 of {expected}")
+
+    return lines(len(points), *((f"{x / scale:.6f}", f"{y / scale:.6f}") for x, y in points)), check

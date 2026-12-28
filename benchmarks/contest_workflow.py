@@ -3,6 +3,7 @@
 """Time statement-style lookup and a checked single-file build."""
 
 import argparse
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -28,6 +29,37 @@ TASKS = (
 )
 
 
+# Exact names, problem IDs, partial terms, statement phrasing, and new coverage.
+LOOKUPS = (
+    ("suffix array", "strings/suffix_array.hpp"),
+    ("segment tree", "data-structures/segment_tree.hpp"),
+    ("sparse table", "data-structures/sparse_table.hpp"),
+    ("shortest paths", "graphs/shortest_paths.hpp"),
+    ("two sat", "graphs/two_sat.hpp"),
+    ("minimum spanning forest", "graphs/minimum_spanning_forest.hpp"),
+    ("disjoint sparse table", "data-structures/disjoint_sparse_table.hpp"),
+    ("binary elimination", "mathematics/binary_elimination.hpp"),
+    ("modular convolution", "numerical-algorithms/modular_convolution.hpp"),
+    ("range affine range sum", "data-structures/lazy_segment_tree.hpp"),
+    ("range minimum", "data-structures/static_range_minimum.hpp"),
+    ("dijkstra", "graphs/shortest_paths.hpp"),
+    ("manacher", "strings/palindrome_radii.hpp"),
+    ("biconnectivity", "graphs/biconnectivity.hpp"),
+    ("staticrmq", "data-structures/static_range_minimum.hpp"),
+    ("min cost flow", "graphs/min_cost_flow.hpp"),
+    ("kmp", "strings/pattern_matching.hpp"),
+    ("closest pair", "geometry/closest_pair.hpp"),
+    ("aho cor", "strings/aho_corasick.hpp"),
+    ("palindromic tre", "strings/palindromic_tree.hpp"),
+    ("minimum enclosing circ", "geometry/minimum_enclosing_circle.hpp"),
+    ("fft poly", "numerical-algorithms/convolution.hpp"),
+    ("how do i find the first value at least", "data-structures/segment_tree.hpp"),
+    ("when edges come and go dynamic connectivity", "graphs/offline_dynamic_connectivity.hpp"),
+    ("kth successor", "graphs/functional_graph.hpp"),
+    ("fps exp", "numerical-algorithms/formal_power_series.hpp"),
+)
+
+
 def timed(tool, *arguments):
     start = perf_counter()
     result = subprocess.run([sys.executable, str(tool), *arguments], capture_output=True, text=True,
@@ -35,15 +67,44 @@ def timed(tool, *arguments):
     return result, (perf_counter() - start) * 1000
 
 
+def lookup_rank(tool, query, expected):
+    result, _ = timed(tool, "find", "--json", query)
+    if result.returncode:
+        raise RuntimeError(result.stderr)
+    for rank, entry in enumerate(json.loads(result.stdout), start=1):
+        if entry["header"] == expected:
+            return rank
+    return None
+
+
+def benchmark_search(tool, baseline):
+    for label, target in (("Baseline", baseline), ("Current", tool)):
+        if target is None:
+            continue
+        ranks = [lookup_rank(target, query, expected) for query, expected in LOOKUPS]
+        first = ranks.count(1)
+        top_three = sum(rank is not None and rank <= 3 for rank in ranks)
+        print(f"{label}: {first}/{len(ranks)} first, {top_three}/{len(ranks)} top three, "
+              f"{ranks.count(None)} misses", flush=True)
+        if target == tool and first != len(ranks):
+            failures = [query for (query, _), rank in zip(LOOKUPS, ranks) if rank != 1]
+            raise RuntimeError(f"expected first-ranked results for {failures}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, help="optional earlier library checkout")
+    parser.add_argument("--search-only", action="store_true", help="only benchmark ranked lookup")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     tool = root / "tools/contest.py"
     baseline = args.baseline / "tools/contest.py" if args.baseline else None
     if baseline and not baseline.is_file():
         parser.error("--baseline must contain tools/contest.py")
+
+    benchmark_search(tool, baseline)
+    if args.search_only:
+        return
 
     with tempfile.TemporaryDirectory(prefix="cp-workflow-") as temp:
         for query, header, submission in TASKS:

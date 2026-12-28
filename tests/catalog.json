@@ -698,7 +698,8 @@
       },
       "submissions": [
         "cses_dynamic_connectivity"
-      ]
+      ],
+      "keywords": ["offline dynamic connectivity edges come and go edge insertion deletion rollback"]
     },
     "graphs/shortest_paths.hpp": {
       "tests": {
@@ -1128,15 +1129,19 @@
       "tests": {
         "geometry_series_palindromes.cpp": [
           "test_series_inverse"
+        ],
+        "formal_power_series.cpp": [
+          "test_formal_series_operations"
         ]
       },
       "submissions": [
-        "inv_of_formal_power_series"
+        "inv_of_formal_power_series",
+        "log_of_formal_power_series",
+        "exp_of_formal_power_series",
+        "pow_of_formal_power_series"
       ],
       "keywords": [
-        "fps inverse",
-        "reciprocal",
-        "generating functions"
+        "FPS polynomial generating function inverse reciprocal logarithm exponential integer power Newton"
       ]
     },
     "strings/palindromic_tree.hpp": {
@@ -1541,6 +1546,21 @@
       "keywords": [
         "polynomial multipoint evaluate many points values remainder tree subproduct tree horner"
       ]
+    },
+    "graphs/functional_graph.hpp": {
+      "tests": {
+        "functional_graph.cpp": [
+          "test_functional_graph"
+        ]
+      },
+      "submissions": [
+        "cses_planets_queries_i",
+        "cses_planets_queries_ii",
+        "cses_planets_cycles"
+      ],
+      "keywords": [
+        "binary lifting doubling kth successor fixed teleporter jumps steps reachable orbit cycle distance first repeat"
+      ]
     }
   },
   "submissions": {
@@ -1590,7 +1610,8 @@
     },
     "cses_school_dance": {
       "title": "CSES School Dance",
-      "url": "https://cses.fi/problemset/task/1696/"
+      "url": "https://cses.fi/problemset/task/1696/",
+      "oracle": true
     },
     "bipartitematching": {
       "title": "Matching on Bipartite Graph",
@@ -1598,7 +1619,8 @@
     },
     "aoj_closest_points": {
       "title": "Closest Pair Distance (CGL_5_A)",
-      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_5_A"
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_5_A",
+      "oracle": true
     },
     "closest_pair": {
       "title": "Closest Pair of Points",
@@ -1750,7 +1772,8 @@
     },
     "cses_mail_delivery": {
       "title": "CSES Mail Delivery",
-      "url": "https://cses.fi/problemset/task/1691/"
+      "url": "https://cses.fi/problemset/task/1691/",
+      "oracle": true
     },
     "eulerian_trail_directed": {
       "title": "Eulerian Trail (Directed)",
@@ -2240,6 +2263,33 @@
     "multipoint_evaluation": {
       "title": "Multipoint Evaluation",
       "upstream": "polynomial/multipoint_evaluation"
+    },
+    "log_of_formal_power_series": {
+      "title": "Log of Formal Power Series",
+      "upstream": "polynomial/log_of_formal_power_series"
+    },
+    "exp_of_formal_power_series": {
+      "title": "Exp of Formal Power Series",
+      "upstream": "polynomial/exp_of_formal_power_series"
+    },
+    "pow_of_formal_power_series": {
+      "title": "Pow of Formal Power Series",
+      "upstream": "polynomial/pow_of_formal_power_series"
+    },
+    "cses_planets_queries_i": {
+      "title": "CSES Planets Queries I",
+      "url": "https://cses.fi/problemset/task/1750",
+      "oracle": true
+    },
+    "cses_planets_queries_ii": {
+      "title": "CSES Planets Queries II",
+      "url": "https://cses.fi/problemset/task/1160",
+      "oracle": true
+    },
+    "cses_planets_cycles": {
+      "title": "CSES Planets Cycles",
+      "url": "https://cses.fi/problemset/task/1751",
+      "oracle": true
     }
   }
 }

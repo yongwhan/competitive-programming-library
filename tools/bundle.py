@@ -36,7 +36,7 @@ def all_headers(portable=False):
                   if not portable or path.relative_to(INCLUDE).as_posix() not in WIDE_INTEGER_HEADERS)
 
 
-def bundle(headers, source, *, portable=False):
+def bundle(headers, source, *, portable=False, source_text=None):
     available = {
         path.relative_to(INCLUDE).as_posix(): path
         for path in INCLUDE.rglob("*.hpp")
@@ -87,7 +87,8 @@ def bundle(headers, source, *, portable=False):
         append_header(name, emitted)
     if source is not None:
         output.append(f"\n// {source.name}\n")
-        append_lines(source.read_text(), source.name, emitted, source_file=True)
+        content = source.read_text(encoding="utf-8") if source_text is None else source_text
+        append_lines(content, source.name, emitted, source_file=True)
     return "".join(output)
 
 

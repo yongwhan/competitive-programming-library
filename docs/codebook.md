@@ -36,8 +36,11 @@ Copy [the profile](icpc-profile.json) and pass `--profile path/to/profile.json` 
 ## Searchable offline codebook
 
 The library ZIP built from a checkout includes `codebook.html`. Open it in a browser to search by
-algorithm name, operation, or judge problem. Each entry includes the API, tested example, and a
-standalone C++ header with its dependencies. Search and copy work offline. To print a subset, filter
+algorithm name, operation, or judge problem. The best matches appear above the topic sections.
+Filter to portable headers or to entries with Library Checker evidence. Each entry includes the API,
+a short example, a standalone copy of that example, and a standalone header. Compile the standalone
+example directly with `c++ -std=c++17 example.cpp` and compare its output to the displayed result.
+Search and copy work offline. To print a subset, filter
 the entries, open the source blocks you want to include, and use your browser’s print dialog.
 
 Generate a fresh copy from a checkout with Python 3.
