@@ -12,6 +12,7 @@
 
 namespace cp {
 using std::int64_t;
+using std::minmax;
 using std::optional;
 using std::size_t;
 using std::vector;
@@ -24,7 +25,7 @@ inline optional<FurthestPair> furthest_pair(const vector<Point>& points) {
     if (hull.size() == 1) return FurthestPair{0,1,0};
     auto [first,second] = hull_diameter(hull);
     auto index = [&](size_t i) { return std::find(CP_ALL(points),hull[i])-points.begin(); };
-    auto [a,b] = std::minmax({size_t(index(first)),size_t(index(second))});
+    auto [a,b] = minmax({size_t(index(first)),size_t(index(second))});
     return FurthestPair{a,b,squared_distance(hull[first],hull[second])};
 }
 } // namespace cp

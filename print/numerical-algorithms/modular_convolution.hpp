@@ -30,14 +30,15 @@ inline Coefficients convolve_mod(Coefficients a,
     if (a.empty() || b.empty()) return {};
     auto count = a.size()+b.size()-1;
     assert(count <= detail::ntt_max_length);
-    size_t n = 1;
-    while (n < count) n *= 2;
-
     auto mul = [](auto x, auto y) { return uint64_t(x)*y % mod; };
-    Coefficients roots(n/2,1);
+    auto n = detail::ntt_max_length;
     // 3^119 is a primitive root of order 2^23. Squaring halves the order.
     uint32_t w = 15311432;
-    for (auto m = n; m < detail::ntt_max_length; m *= 2) w = mul(w,w);
+    while (n/2 >= count) {
+        n /= 2;
+        w = mul(w,w);
+    }
+    Coefficients roots(n/2,1);
     for (size_t i = 1; i < roots.size(); ++i) roots[i] = mul(roots[i-1],w);
     Coefficients work(n);
     auto transform = [&](auto& values) {
@@ -45,7 +46,7 @@ inline Coefficients convolve_mod(Coefficients a,
             auto stride = n/(2*k);
             CP_FOR(i,n/2) {
                 auto j = i&(k-1), dest = 2*i-j;
-                auto u = values[i];
+                auto u = uint64_t(values[i]);
                 auto v = mul(values[i+n/2],roots[j*stride]);
                 work[dest] = (u+v)%mod;
                 work[dest+k] = (u+mod-v)%mod;
@@ -54,7 +55,6 @@ inline Coefficients convolve_mod(Coefficients a,
         }
     };
     for (auto* v : {&a,&b}) {
-        for (auto& x : *v) x %= mod;
         v->resize(n);
         transform(*v);
     }

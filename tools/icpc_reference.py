@@ -29,7 +29,7 @@ STD_IMPORT = re.compile(r"using std::([a-z][a-zA-Z0-9_]*);")
 PRINT_NOTATION = "../notation.hpp"
 SHARED_PRINT_IMPORTS = {
     "vector", "pair", "size_t", "int64_t", "uint64_t", "uint32_t", "string_view", "optional",
-    "min", "max", "swap", "abs", "sort", "reverse",
+    "min", "max", "swap", "abs", "sort", "reverse", "exchange", "minmax",
 }
 # These aliases have the same meaning in every listing that declares them.
 SHARED_TYPE_ALIASES = {

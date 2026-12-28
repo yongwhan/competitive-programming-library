@@ -8,6 +8,7 @@
 
 namespace cp {
 using Ints = std::vector<int>;
+using std::exchange;
 using std::pair;
 using std::swap;
 using std::size_t;
@@ -29,7 +30,7 @@ public:
         if (a == b) return false;
         if (link[a] > link[b]) swap(a, b);
         history.emplace_back(b,link[b]);
-        link[a] += std::exchange(link[b],a);
+        link[a] += exchange(link[b],a);
         return true;
     }
 
