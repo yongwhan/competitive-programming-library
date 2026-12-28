@@ -1,0 +1,33 @@
+{
+  "alternate descriptions": {
+    "which shared parent is deepest for two rooted nodes": ["trees/lowest_common_ancestor.hpp"],
+    "find a minimum cut between two terminals": ["graphs/flow_network.hpp", "graphs/dinic_flow.hpp"],
+    "does repeated use of a fixed successor ever reach the target and how many steps": ["graphs/functional_graph.hpp"],
+    "reconstruct an increasing subsequence of maximum length and give its indices": ["dynamic-programming/longest_increasing_subsequence.hpp"],
+    "find the circumcenter through the triangle corners": ["geometry/circumcircle.hpp"],
+    "gcd of the recent values in a moving window": ["data-structures/aggregate_queue.hpp"],
+    "measure area covered by overlapping rectangles": ["geometry/rectangle_union.hpp"],
+    "smallest enclosing disk that contains all points": ["geometry/minimum_enclosing_circle.hpp"],
+    "match occurrences of many patterns from a dictionary": ["strings/aho_corasick.hpp"],
+    "reverse a composition of formal power series": ["numerical-algorithms/formal_series_composition.hpp"],
+    "calculate the determinant modulo a composite modulus": ["mathematics/modular_elimination.hpp"],
+    "count all routes with exactly k edges": ["mathematics/modular_matrix.hpp", "graphs/advanced_unweighted.hpp"]
+  },
+  "identifiers and partial names": {
+    "cgl 4 a": ["geometry/convex_hull.hpp"],
+    "palindromic tre": ["strings/palindromic_tree.hpp"],
+    "tree isomorph": ["trees/tree_isomorphism.hpp"],
+    "3215": ["mathematics/lattice_motion.hpp"],
+    "2432": ["graphs/grid_assignment.hpp"],
+    "1665": ["dynamic-programming/bounded_selection.hpp"],
+    "3399": ["introductory/constructive_sequences.hpp"]
+  },
+  "negative controls": {
+    "CGL_4_Z": [],
+    "999998": [],
+    "find a shared apartment near the tram terminal": [],
+    "the fastest way to clean a fish tank": [],
+    "book a ferry between two islands": [],
+    "driving directions to the nearest pharmacy": []
+  }
+}

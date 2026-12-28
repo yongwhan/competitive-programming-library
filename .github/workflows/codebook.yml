@@ -66,7 +66,7 @@ jobs:
                           icpc-geometry-a4.pdf icpc-geometry-letter.pdf icpc-geometry-source.hpp; do
             cp "$RUNNER_TEMP/booklets/$filename" "site/downloads/$filename"
           done
-          test -s site/downloads/cp-library.zip
+          python3 tests/check_cses_release.py site/index.html site/downloads/cp-library.zip --commit "$VERIFIED_SHA"
           printf '%s\n%s/%s/actions/runs/%s\n' "$VERIFIED_SHA" "$GITHUB_SERVER_URL" "$GH_REPO" "$RUN_ID" \
             > site/downloads/build.txt
           (cd site/downloads && sha256sum cp-library.zip *.pdf *.hpp > SHA256SUMS)

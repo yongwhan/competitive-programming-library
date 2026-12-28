@@ -109,10 +109,11 @@ function score(index, terms) {
     if (hit === 0) missing.push(term);
     total += hit;
   }
-  if (missing.length === 0) {
-    const namePrefix = phrase && fields[0].some(name => name.startsWith(phrase)) ? 50 : 0;
-    return 3000 + total + namePrefix;
-  }
+  const namePrefix = phrase && fields[0].some(name => name.startsWith(phrase));
+  const last = active[active.length - 1];
+  const partialName = active.length >= 2 && last.length === 2 &&
+    missing.length === 1 && missing[0] === last && namePrefix;
+  if (missing.length === 0 || partialName) return 3000 + total + (namePrefix ? 50 : 0);
 
   let best = 0;
   for (const intent of intents) {

@@ -5,6 +5,7 @@
 import argparse
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from build_identity import COMMIT_FILE, source_commit
 from bundle import ROOT, all_headers, bundle
 from catalog import exported_sources, load
 from codebook import render as render_codebook
@@ -36,10 +37,10 @@ def main():
             "CMakeLists.txt", "LICENSES/MIT.txt", "docs/cmake.md", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
             "docs/verification.md", "docs/choose.md", "docs/editor.md", "docs/contest.md",
             "docs/learning-path.md", "docs/codebook.md", "docs/icpc-profile.json", "docs/icpc-geometry-profile.json", "docs/releases.md", "docs/compare.md",
-            "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
+            "tools/build_identity.py", "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
             "tools/verify_judge.sh", "tools/editor_snippets.py", "tools/contest.py", "tools/codebook.py",
             "tools/discovery.py", "tools/discovery.js", "tools/search_reference.json",
-            "benchmarks/search_fresh_evaluation.json", "benchmarks/search_fresh_holdout.json", "benchmarks/search_queries.json", "benchmarks/search_holdout.json", "benchmarks/search_final_evaluation.json",
+            "benchmarks/search_release_holdout.json", "benchmarks/search_fresh_evaluation.json", "benchmarks/search_fresh_holdout.json", "benchmarks/search_queries.json", "benchmarks/search_holdout.json", "benchmarks/search_final_evaluation.json",
             "tools/icpc_reference.py", "tools/release_bundle.py",
             "tests/run.sh", "tests/cmake_consumer.sh", "tests/portability.cpp.in", "tests/cmake/CMakeLists.txt",
             "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
@@ -52,7 +53,10 @@ def main():
     # VERSION would shadow the C++ <version> header on case-insensitive filesystems.
     members["VERSION.txt"] = version.read_bytes()
     catalog = load()
-    members["codebook.html"] = render_codebook(catalog).encode("utf-8")
+    commit = source_commit()
+    if commit:
+        members[COMMIT_FILE] = (commit + "\n").encode("ascii")
+    members["codebook.html"] = render_codebook(catalog, commit=commit).encode("utf-8")
     members["editor/cp.code-snippets"] = render_snippets().encode("utf-8")
     members["cp.hpp"] = bundle(all_headers(), None).encode("utf-8")
     members["cp-portable.hpp"] = bundle(all_headers(portable=True), None, portable=True).encode("utf-8")

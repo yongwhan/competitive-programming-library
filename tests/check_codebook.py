@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Check that the offline codebook matches the maintained catalog and bundles."""
 
+import argparse
 from html import escape
 import json
 from html.parser import HTMLParser
@@ -11,6 +12,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
+from build_identity import source_commit
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
 from catalog import load
 from codebook import render, search_script
@@ -40,9 +42,9 @@ class Index(HTMLParser):
                     ("src" in attrs or "href" in attrs)), attrs
 
 
-def check_search(index, catalog, html):
+def check_search(index, catalog, html, node):
     queries = {}
-    for filename in ("search_queries.json", "search_fresh_evaluation.json"):
+    for filename in ("search_queries.json", "search_fresh_evaluation.json", "search_fresh_holdout.json"):
         groups = json.loads((ROOT / "benchmarks" / filename).read_text(encoding="utf-8"))
         queries.update((query, expected) for group in groups.values() for query, expected in group.items())
     queries.update({
@@ -75,7 +77,6 @@ def check_search(index, catalog, html):
 
     program = search_script()
     assert program in html
-    node = shutil.which("node")
     if node:
         driver = """
 const [collections, queries] = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
@@ -95,12 +96,90 @@ process.stdout.write(JSON.stringify(output));
         assert json.loads(result.stdout) == [expected_scores, scores(upstream)], "CLI and browser search diverged"
 
 
+def check_release_holdout(index, catalog, html, node):
+    groups = json.loads((ROOT / "benchmarks/search_release_holdout.json").read_text(encoding="utf-8"))
+    prompts = {query: expected for group in groups.values() for query, expected in group.items()}
+    modes = [[], ["--portable"], ["--upstream"], ["--portable", "--upstream"]]
+    headers = sorted(catalog["headers"])
+    cards = [index.cards[header[:-4].replace("/", "-")] for header in headers]
+    header_for_card = {card["id"]: header for header, card in zip(headers, cards)}
+    # Run the inline application script with just the DOM operations it uses.
+    driver = """
+const fs = require("node:fs");
+const vm = require("node:vm");
+const {script, cards, prompts, modes} = JSON.parse(fs.readFileSync(0, "utf8"));
+function element() {
+  return { value: "", checked: false, children: [], addEventListener() {},
+           replaceChildren() { this.children = []; },
+           append(child) { this.children.push(child); } };
+}
+const elements = Object.fromEntries(["search-area", "query", "portable", "upstream", "count", "ranked"]
+  .map(id => [id, element()]));
+const articles = cards.map(card => ({
+  id: card.id,
+  dataset: {search: card["data-search"], portable: card["data-portable"], upstream: card["data-upstream"]},
+  querySelector() { return {textContent: card.id}; },
+}));
+const document = {
+  getElementById(id) { return elements[id]; },
+  querySelectorAll(selector) { return selector === "article" ? articles : []; },
+  createElement: element,
+};
+const context = vm.createContext({document});
+vm.runInContext(script, context);
+const result = modes.map(flags => prompts.map(prompt => {
+  elements.query.value = prompt;
+  elements.portable.checked = flags.includes("--portable");
+  elements.upstream.checked = flags.includes("--upstream");
+  vm.runInContext("filter()", context);
+  return {
+    ranked: elements.ranked.children.map(item => item.children[0].href.slice(1)),
+    visible: articles.filter(card => !card.hidden).map(card => card.id),
+  };
+}));
+process.stdout.write(JSON.stringify(result));
+"""
+    script = html.split("<script>", 1)[1].split("</script>", 1)[0]
+    result = subprocess.run([node, "-e", driver],
+                            input=json.dumps(dict(script=script, cards=cards, prompts=list(prompts), modes=modes)),
+                            text=True, capture_output=True, timeout=20)
+    assert result.returncode == 0, result.stderr
+    relevance = 0
+    for flags, responses in zip(modes, json.loads(result.stdout)):
+        for (query, expected), browser in zip(prompts.items(), responses):
+            cli = subprocess.check_output(
+                [sys.executable, str(ROOT / "tools/contest.py"), "find", "--json", *flags, query],
+                text=True, timeout=10,
+            )
+            ranked = [entry["header"] for entry in json.loads(cli)]
+            visible = [header_for_card[card] for card in browser["visible"]]
+            browser_ranked = [header_for_card[card] for card in browser["ranked"]]
+            assert (browser_ranked, visible) == (ranked[:8], sorted(ranked)), (flags, query, ranked, browser_ranked)
+            if not expected:
+                assert not ranked, (flags, query, ranked)
+            elif not flags:
+                relevance += bool(set(expected) & set(ranked[:3]))
+    positive = sum(bool(expected) for expected in prompts.values())
+    print(f"CLI and offline codebook agree on {len(prompts)} holdout prompts in {len(modes)} filter modes. "
+          f"Top-three relevance is {relevance}/{positive}.")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-node", action="store_true", help="require JavaScript parity tests")
+    args = parser.parse_args()
+    node = shutil.which("node")
+    if args.require_node and node is None:
+        parser.error("Node.js is required for offline search parity")
     catalog = load()
     assert REFERENCE_INDEX.read_text(encoding="utf-8") == render_reference_index(catalog["headers"]), (
         "stale search references; run python3 tools/discovery.py > tools/search_reference.json"
     )
-    html = render(catalog)
+    html = render(catalog, commit=source_commit())
+    if (ROOT / "submissions").is_dir():
+        packaged = (ROOT / "codebook.html").read_text(encoding="utf-8")
+        assert packaged == html
+        html = packaged
     index = Index()
     index.feed(html)
     assert index.anchors and index.anchors <= index.ids
@@ -120,9 +199,9 @@ def main():
         assert search_score(search, words(query)) is not None, query
     assert json.loads(index.cards["strings-minimum_rotation"]["data-upstream"]) is None
     assert json.loads(index.cards["data-structures-static_range_minimum"]["data-upstream"])
-    check_search(index, catalog, html)
-    if (ROOT / "submissions").is_dir():
-        assert (ROOT / "codebook.html").read_bytes() == html.encode("utf-8")
+    check_search(index, catalog, html, node)
+    if node:
+        check_release_holdout(index, catalog, html, node)
     print(f"Offline codebook matches {len(index.cards)} standalone headers.")
 
 

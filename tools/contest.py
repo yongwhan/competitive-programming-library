@@ -29,7 +29,8 @@ def find(catalog, terms, upstream_only, portable, json_output):
         if not submissions:
             continue
         title, context = references.get(header) or reference_title_and_context(header)
-        score = search_score(search_fields(header, title, row, submissions, context), tokens)
+        fields = search_fields(header, title, row, submissions, context, upstream_only=upstream_only)
+        score = search_score(fields, tokens)
         if score is not None:
             ranked.append((score, header, {
                 "header": header,

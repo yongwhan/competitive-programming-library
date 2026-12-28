@@ -50,11 +50,14 @@ CONCEPTS = {
                       "min cut", "cut capacity"],
     "terminal_separation": ["separate endpoints", "separates the endpoints", "disconnect source sink",
                             "disconnect the source from the sink", "separate source and sink",
-                            "disconnect two terminals", "separate two terminals"],
+                            "disconnect two terminals", "separate two terminals", "between two terminals",
+                            "source to sink"],
     "tree_path": ["path", "forest path", "tree route", "between nodes"],
     "successor": ["successor", "next pointer", "teleport", "teleporter", "outgoing pointer", "functional graph"],
-    "jump": ["jump", "k times", "steps", "doubling", "kth", "jump ahead", "move forward"],
-    "ancestor": ["ancestor", "lca", "toward root", "rooted tree", "parent above", "rooted vertices"],
+    "jump": ["jump", "k times", "steps", "doubling", "kth", "jump ahead", "move forward",
+             "first visit", "reach target", "reaches target", "distance to target"],
+    "ancestor": ["ancestor", "lca", "toward root", "rooted tree", "parent above", "rooted vertices",
+                 "deepest common parent", "deepest shared parent"],
     "common_ancestor": ["common ancestor", "shared ancestor", "lca", "shared parent", "common parent"],
     "prefix_sum": ["prefix sum", "cumulative sum", "running total", "prefix count"],
     "threshold_search": ["first index", "threshold", "reaches", "first above", "becomes at least"],
@@ -117,11 +120,13 @@ def public_problem_id(url):
     return ""
 
 
-def search_fields(header, title, row, submissions, context):
+def search_fields(header, title, row, submissions, context, *, upstream_only=False):
     """Return normalized phrases, followed by curated descriptions of use cases."""
     identity = [header.rsplit("/", 1)[-1].removesuffix(".hpp"), title]
     problems = [text for name, spec in submissions
                 for text in (name, spec["title"], public_problem_id(spec.get("url", ""))) if text]
+    if not upstream_only:
+        problems.extend(filter(None, map(public_problem_id, row.get("related_problems", []))))
     metadata = [normalized_text(header), context,
                 *(normalized_text(verification_label(spec)) for _, spec in submissions)]
     return [
@@ -218,9 +223,12 @@ def search_score(fields, terms):
         if hit == 0:
             missing.append(term)
         total += hit
-    if not missing:
-        name_prefix = 50 if phrase and any(name.startswith(phrase) for name in fields[0]) else 0
-        return 3000 + total + name_prefix
+    name_prefix = phrase and any(name.startswith(phrase) for name in fields[0])
+    # Let a two-letter final token complete a recognized multiword algorithm name.
+    partial_name = (len(significant) >= 2 and len(significant[-1]) == 2
+                    and missing == [significant[-1]] and name_prefix)
+    if not missing or partial_name:
+        return 3000 + total + (50 if name_prefix else 0)
 
     best = 0
     for intent in fields[4]:

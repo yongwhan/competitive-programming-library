@@ -458,6 +458,10 @@
       "submissions": [
         "longest_increasing_subsequence",
         "cses_increasing_subsequence"
+      ],
+      "intents": [
+        "reconstruct longest increasing subsequence and output indices",
+        "reconstruct an increasing subsequence of maximum length with positions"
       ]
     },
     "dynamic-programming/min_plus_convolution.hpp": {
@@ -521,6 +525,9 @@
       "submissions": [
         "static_convex_hull",
         "cses_convex_hull"
+      ],
+      "related_problems": [
+        "https://onlinejudge.u-aizu.ac.jp/problems/CGL_4_A"
       ]
     },
     "geometry/integer_point.hpp": {

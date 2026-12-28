@@ -20,6 +20,19 @@ CXX=c++ tests/run.sh --header data-structures/static_range_minimum.hpp
 
 The example prints `true` and then `false`. The focused check compiles one public header on its own, runs its regression translation units and guide example, and verifies its bundled adapters. Run `tests/run.sh` without arguments for the full local suite. See [CMake installation](cmake.md) for version selection and [compiler support](cmake.md#compiler-support) for the portable bundle.
 
+## Verify the CSES distribution
+
+The hosted and offline codebooks show the source commit beside the CSES task count.
+The ZIP carries the same commit in `BUILD_COMMIT.txt`. Before publishing, CI verifies
+that both codebooks link and index all 400 audited IDs, and that the ZIP catalogs and
+ships the corresponding standalone adapters and primary fixtures for the verified commit.
+
+```sh
+python3 tools/codebook.py --downloads /tmp/index.html
+python3 tools/package.py /tmp/cp-library.zip
+python3 tests/check_cses_release.py /tmp/index.html /tmp/cp-library.zip --commit "$(git rev-parse HEAD)"
+```
+
 ## Build version-matched assets
 
 Use a checkout whose `VERSION` agrees with the intended tag. The generated ZIP stores that metadata as `VERSION.txt` to avoid a collision with the C++ standard header `<version>` on case-insensitive filesystems. From that checkout, install ReportLab in a Python environment and stage the artifacts.
