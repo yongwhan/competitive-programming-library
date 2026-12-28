@@ -17,45 +17,45 @@ using std::string_view;
 using std::vector;
 
 inline Indices suffix_array(string_view s) {
-    const auto n = s.size()+1;
-    Indices order(n), shifted(n), rank(n), next_rank(n);
+    auto n = s.size()+1;
+    Indices order(n), shifted(n), rank(n), next(n);
     std::iota(CP_ALL(order),size_t{0});
-    for (size_t i = 0; i+1 < n; ++i) rank[i] = 1+static_cast<unsigned char>(s[i]);
-    size_t classes = 257;
+    CP_FOR(i,n-1) rank[i] = 1+static_cast<unsigned char>(s[i]);
+    size_t groups = 257;
     for (size_t w = 0;; w = w ? 2*w : 1) {
-        Indices end(classes);
+        Indices end(groups);
         for (auto r : rank) ++end[r];
         std::partial_sum(CP_ALL(end),end.begin());
-        for (auto i = n; i-- > 0;) {
+        for (auto i = n; i--;) {
             auto p = order[i]+n-w;
             if (p >= n) p -= n;
             shifted[--end[rank[p]]] = p;
         }
-        order.swap(shifted);
-        classes = 1;
-        next_rank[order[0]] = 0;
+        groups = 0;
         auto key = [&](auto p) { return pair{rank[p],rank[(p+w)%n]}; };
-        for (size_t i = 1; i < n; ++i) {
-            classes += key(order[i-1]) != key(order[i]);
-            next_rank[order[i]] = classes-1;
+        CP_FOR(i,n) {
+            if (i && key(shifted[i-1]) != key(shifted[i])) ++groups;
+            next[shifted[i]] = groups;
         }
-        rank.swap(next_rank);
-        if (classes == n) return {order.begin()+1,order.end()};
+        if (++groups == n) return {shifted.begin()+1,shifted.end()};
+        order.swap(shifted);
+        rank.swap(next);
     }
 }
 
-inline Indices longest_common_prefixes(
-    string_view s, const Indices& order) {
+inline Indices longest_common_prefixes(string_view s, const Indices& order) {
     auto n = s.size();
     if (!n) return {};
     Indices rank(n), lcp(n-1);
     CP_FOR(i,n) rank[order[i]] = i;
     for (size_t i = 0, k = 0; i < n; ++i) {
-        if (!rank[i]) { k = 0; continue; }
-        auto j = order[rank[i]-1];
-        while (k < n-i && k < n-j && s[i+k] == s[j+k]) ++k;
-        lcp[rank[i]-1] = k;
-        if (k) --k;
+        auto r = rank[i];
+        if (r == 0) { k = 0; continue; }
+        auto j = order[r-1];
+        auto bound = n-std::max(i,j);
+        while (k < bound && s[i+k] == s[j+k]) ++k;
+        lcp[r-1] = k;
+        k -= k > 0;
     }
     return lcp;
 }

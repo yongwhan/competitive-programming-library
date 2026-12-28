@@ -31,7 +31,7 @@ struct FlowNetwork {
         edges.push_back({u, 0});
     }
 
-    Ints levels(int s) const {
+    Ints levels(int s, int target = -1) const {
         Ints d(adj.size(), -1), q{s};
         d[s] = 0;
         CP_FOR(i,q.size()) {
@@ -40,6 +40,8 @@ struct FlowNetwork {
                 auto [v, cap] = edges[id];
                 if (cap && d[v] < 0) {
                     d[v] = d[u] + 1;
+                    // Every smaller level is already known.
+                    if (v == target) return d;
                     q.push_back(v);
                 }
             }
@@ -58,34 +60,34 @@ struct FlowNetwork {
         Cap total = 0;
         if (s == t) return total;
         while (total < limit) {
-            auto d = levels(s);
+            auto d = levels(s,t);
             if (d[t] < 0) return total;
-            Ints next(adj.size()), path{s};
-            while (!path.empty() && total < limit) {
-                int u = path.back();
+            Ints next(adj.size()), path;
+            for (int u = s;;) {
                 if (u == t) {
-                    path.pop_back();
-                    Cap pushed = limit - total;
-                    for (int v : path) pushed = min(pushed, edges[adj[v][next[v]]].cap);
-                    for (int v : path) {
-                        int id = adj[v][next[v]];
-                        edges[id].cap -= pushed;
-                        edges[id ^ 1].cap += pushed;
+                    Cap pushed = limit-total;
+                    for (int e : path) pushed = min(pushed,edges[e].cap);
+                    for (int e : path) {
+                        edges[e].cap -= pushed;
+                        edges[e^1].cap += pushed;
                     }
                     total += pushed;
-                    path.resize(1);
-                    continue;
-                }
-                auto& i = next[u];
-                while (i < static_cast<int>(adj[u].size())) {
-                    auto [v, cap] = edges[adj[u][i]];
-                    if (cap && d[v] == d[u] + 1) break;
-                    ++i;
-                }
-                if (i == static_cast<int>(adj[u].size())) {
+                    if (total == limit) return total;
+                    path.clear();
+                    u = s;
+                } else if (next[u] == int(adj[u].size())) {
                     d[u] = -1;
+                    if (path.empty()) break;
+                    u = edges[path.back()^1].to;
                     path.pop_back();
-                } else path.push_back(edges[adj[u][i]].to);
+                } else {
+                    int e = adj[u][next[u]];
+                    auto [v,cap] = edges[e];
+                    if (cap && d[v] == d[u]+1) {
+                        path.push_back(e);
+                        u = v;
+                    } else ++next[u];
+                }
             }
         }
         return total;

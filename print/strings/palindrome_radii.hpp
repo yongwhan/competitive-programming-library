@@ -22,14 +22,14 @@ inline PalindromeRadii palindrome_radii(string_view s) {
     PalindromeRadii out{Indices(n),Indices(n)};
     for (size_t even : {0U,1U}) {
         auto& d = even ? out.even : out.odd;
-        size_t left = 0, right = 0;
+        size_t center = 0, end = 0;
         CP_FOR(i,n) {
-            auto k = i < right ? min(d[left+(right-i)-(1-even)],right-i) : 1-even;
+            auto k = i < end ? min(d[2*center-i],end-i) : 1-even;
             while (k+even <= i && k < n-i && s[i-k-even] == s[i+k]) ++k;
             d[i] = k;
-            if (i+k > right) {
-                left = i+1-even-k;
-                right = i+k;
+            if (i+k > end) {
+                center = i;
+                end = i+k;
             }
         }
     }
