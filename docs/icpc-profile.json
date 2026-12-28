@@ -261,7 +261,11 @@
     "half_plane_intersection",
     "convex_polygon_queries",
     "line_hull_intersection",
-    "furthest_pair",
+    {
+      "header": "furthest_pair",
+      "judges": ["furthest_pair"],
+      "note": "Hull and rotating calipers in O(n log n). Returns original indices. Squared distances fit int64."
+    },
     {
       "header": "minimum_enclosing_circle",
       "judges": [],
@@ -352,7 +356,11 @@
     }
   ],
   "dynamic-programming": [
-    "longest_increasing_subsequence",
+    {
+      "header": "longest_increasing_subsequence",
+      "judges": ["longest_increasing_subsequence"],
+      "note": "O(n log n) time. Reconstructs indices of a strictly increasing subsequence."
+    },
     "knapsack",
     "edit_distance",
     "longest_common_subsequence",

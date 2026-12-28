@@ -3,6 +3,7 @@
 #define CP_PRINT_FENWICK_TREE_2D_HPP
 #include <algorithm>
 #include <cstdint>
+#include <set>
 #include <utility>
 #include <vector>
 #include "data-structures/fenwick_tree.hpp"
@@ -15,7 +16,7 @@ public:
 
 private:
     using I = Coordinate;
-    std::vector<Point> sites;
+    std::set<Point> sites;
     std::vector<I> xs;
     std::vector<std::vector<I>> ys;
     std::vector<FT> tree;
@@ -25,9 +26,7 @@ private:
     }
 
 public:
-    explicit FenwickTree2D(std::vector<Point> points) : sites(std::move(points)) {
-        std::sort(sites.begin(),sites.end());
-        sites.erase(std::unique(sites.begin(),sites.end()),sites.end());
+    explicit FenwickTree2D(const std::vector<Point>& points) : sites(points.begin(),points.end()) {
         for (const auto& p : sites) if (xs.empty() || xs.back() != p.first) xs.push_back(p.first);
         ys.resize(xs.size());
         for (auto [x,y] : sites)
@@ -40,7 +39,7 @@ public:
     }
 
     bool add(I x, I y, I delta) {
-        if (!std::binary_search(sites.begin(),sites.end(),Point{x,y})) return false;
+        if (!sites.count({x,y})) return false;
         for (int i = rank(xs,x); i < static_cast<int>(xs.size()); i |= i+1)
             tree[i].add(rank(ys[i],y),delta);
         return true;

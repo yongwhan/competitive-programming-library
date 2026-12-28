@@ -4,10 +4,9 @@
 #include <algorithm>
 #include <cassert>
 #include <cstdint>
-#include <functional>
 #include <limits>
 #include <optional>
-#include <queue>
+#include <set>
 #include <utility>
 #include <vector>
 
@@ -23,10 +22,9 @@ public:
 
     explicit MinCostMaxFlow(int n) : adj(n) {}
     void add_arc(int u, int v, I cap, I cost) {
-        int id = static_cast<int>(arcs.size());
-        adj[u].push_back(id);
-        adj[v].push_back(id+1);
+        adj[u].push_back(arcs.size());
         arcs.push_back({v,cap,cost});
+        adj[v].push_back(arcs.size());
         arcs.push_back({u,0,-cost});
     }
 
@@ -35,10 +33,10 @@ public:
     std::optional<Result> send(int s, int t, I limit) {
         assert(s != t && limit >= 0);
         const auto inf = std::numeric_limits<I>::max();
-        const int n = static_cast<int>(adj.size());
+        const int n = adj.size();
         std::vector<I> price(n), dist(n);
         std::vector<int> parent(n);
-        for (int pass = 0; pass < n; ++pass) {
+        for (int pass = n;;) {
             bool changed = false;
             for (int u = 0; u < n; ++u) for (int e : adj[u]) {
                 auto [v,cap,c] = arcs[e];
@@ -48,27 +46,24 @@ public:
                 }
             }
             if (!changed) break;
-            if (pass == n-1) return {};
+            if (!--pass) return {};
         }
-        Result out{0,0};
+        Result out{};
         while (out.flow < limit) {
-            using Step = std::pair<I,int>;
-            std::priority_queue<Step,std::vector<Step>,std::greater<Step>> q;
-            std::fill(dist.begin(),dist.end(),inf);
+            std::set<std::pair<I,int>> q{{0,s}};
+            dist.assign(n,inf);
             dist[s] = 0;
-            q.emplace(0,s);
             while (!q.empty()) {
-                auto [d,u] = q.top();
-                q.pop();
-                if (d != dist[u]) continue;
+                auto [d,u] = q.extract(q.begin()).value();
                 for (int e : adj[u]) {
                     auto [v,cap,c] = arcs[e];
                     if (!cap) continue;
                     I next = d + (c + price[u] - price[v]);
                     if (next < dist[v]) {
+                        q.erase({dist[v],v});
+                        q.emplace(next,v);
                         dist[v] = next;
                         parent[v] = e;
-                        q.emplace(next,v);
                     }
                 }
             }
