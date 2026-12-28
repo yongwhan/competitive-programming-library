@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 150 submissions includes 81 pinned Library Checker adapters, 48 adapters with an independent oracle, and 22 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 152 submissions includes 81 pinned Library Checker adapters, 48 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -47,6 +47,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
 | [`geometry/convex_hull_3d.hpp`](../include/geometry/convex_hull_3d.hpp) · [Guide](reference/geometry/convex_hull_3d.md) · **128-bit integers** | [delaunay_and_3d_hull.cpp](../tests/delaunay_and_3d_hull.cpp) (`test_3d_hull`) | [`omnicircumnavigation`](#omnicircumnavigation) |
 | [`geometry/convex_polygon_clipping.hpp`](../include/geometry/convex_polygon_clipping.hpp) · [Guide](reference/geometry/convex_polygon_clipping.md) | [polygon_centroid_and_clipping.cpp](../tests/polygon_centroid_and_clipping.cpp) (`test_convex_polygon_clipping`) | [`aoj_convex_polygon_clipping`](#aoj-convex-polygon-clipping) |
+| [`geometry/convex_polygon_distance.hpp`](../include/geometry/convex_polygon_distance.hpp) · [Guide](reference/geometry/convex_polygon_distance.md) · **128-bit integers** | [minkowski_and_polygon_distance.cpp](../tests/minkowski_and_polygon_distance.cpp) (`test_convex_polygon_distance`) | [`aoj_segment_distance`](#aoj-segment-distance) |
 | [`geometry/convex_polygon_queries.hpp`](../include/geometry/convex_polygon_queries.hpp) · [Guide](reference/geometry/convex_polygon_queries.md) | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_convex_queries`) | [`aoj_convex_polygon_queries`](#aoj-convex-polygon-queries) |
 | [`geometry/delaunay.hpp`](../include/geometry/delaunay.hpp) · [Guide](reference/geometry/delaunay.md) · **128-bit integers** | [delaunay_and_3d_hull.cpp](../tests/delaunay_and_3d_hull.cpp) (`test_delaunay`) | [`euclidean_mst`](#euclidean-mst) |
 | [`geometry/furthest_pair.hpp`](../include/geometry/furthest_pair.hpp) · [Guide](reference/geometry/furthest_pair.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_furthest_pair`) | [`furthest_pair`](#furthest-pair) |
@@ -54,6 +55,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/line_circle_intersection.hpp`](../include/geometry/line_circle_intersection.hpp) · [Guide](reference/geometry/line_circle_intersection.md) | [circle_line_and_circumcircle.cpp](../tests/circle_line_and_circumcircle.cpp) (`test_line_circle_intersection`) | [`aoj_line_circle_intersection`](#aoj-line-circle-intersection) |
 | [`geometry/line_hull_intersection.hpp`](../include/geometry/line_hull_intersection.hpp) · [Guide](reference/geometry/line_hull_intersection.md) | [geometry_intersections.cpp](../tests/geometry_intersections.cpp) (`test_line_hull_intersections`) | [`aoj_line_hull_intersection`](#aoj-line-hull-intersection) |
 | [`geometry/minimum_enclosing_circle.hpp`](../include/geometry/minimum_enclosing_circle.hpp) · [Guide](reference/geometry/minimum_enclosing_circle.md) · **128-bit integers** | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_enclosing_circle`, `test_circle_against_oracle`) | [`minimum_enclosing_circle`](#minimum-enclosing-circle) |
+| [`geometry/minkowski_sum.hpp`](../include/geometry/minkowski_sum.hpp) · [Guide](reference/geometry/minkowski_sum.md) · **128-bit integers** | [minkowski_and_polygon_distance.cpp](../tests/minkowski_and_polygon_distance.cpp) (`test_minkowski_sum`) | [`codeforces_mogohu_rea`](#codeforces-mogohu-rea) |
 | [`geometry/orthogonal_intersections.hpp`](../include/geometry/orthogonal_intersections.hpp) · [Guide](reference/geometry/orthogonal_intersections.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_orthogonal_intersections`) | [`cses_orthogonal_intersections`](#cses-orthogonal-intersections) |
 | [`geometry/polygon.hpp`](../include/geometry/polygon.hpp) · [Guide](reference/geometry/polygon.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_polygon`) | [`cses_point_in_polygon`](#cses-point-in-polygon), [`cses_polygon_area`](#cses-polygon-area) |
 | [`geometry/polygon_centroid.hpp`](../include/geometry/polygon_centroid.hpp) · [Guide](reference/geometry/polygon_centroid.md) | [polygon_centroid_and_clipping.cpp](../tests/polygon_centroid_and_clipping.cpp) (`test_polygon_centroid`) | [`codeforces_polygon_balance`](#codeforces-polygon-balance) |
@@ -169,6 +171,10 @@ Published judge data and local fixtures. [The Most Distant Point from the Sea](h
 
 Published judge data and local fixtures. [Tangent to a Circle](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_F) · [Adapter source](../examples/judges/aoj_point_circle_tangents.cpp)
 
+### aoj-segment-distance
+
+Published judge data and local fixtures. [Distance between Segments](https://onlinejudge.u-aizu.ac.jp/problems/CGL_2_D) · [Adapter source](../examples/judges/aoj_segment_distance.cpp)
+
 ### aoj-spherical-distance
 
 Published judge data and local fixtures. [Surface Distance](https://onlinejudge.u-aizu.ac.jp/problems/0177) · [Adapter source](../examples/judges/aoj_spherical_distance.cpp)
@@ -236,6 +242,10 @@ Published judge data and local fixtures. [Cheese, If You Please](https://qoj.ac/
 ### closest-pair
 
 Upstream Library Checker and local fixtures. [Closest Pair of Points](https://judge.yosupo.jp/problem/closest_pair) · [Adapter source](../examples/library-checker/closest_pair.cpp)
+
+### codeforces-mogohu-rea
+
+Published judge data and local fixtures. [Mogohu-Rea Idol](https://codeforces.com/problemset/problem/87/E) · [Adapter source](../examples/judges/codeforces_mogohu_rea.cpp)
 
 ### codeforces-polygon-balance
 

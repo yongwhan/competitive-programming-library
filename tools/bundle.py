@@ -12,8 +12,9 @@ INCLUDE = ROOT / "include"
 LOCAL_INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"\s*(?://.*)?$')
 
 WIDE_INTEGER_HEADERS = frozenset({
-    "geometry/convex_hull_3d.hpp", "geometry/delaunay.hpp",
+    "geometry/convex_hull_3d.hpp", "geometry/convex_polygon_distance.hpp", "geometry/delaunay.hpp",
     "geometry/minimum_enclosing_circle.hpp", "geometry/polyhedron_volume.hpp",
+    "geometry/minkowski_sum.hpp",
 })
 SOURCE_CONDITIONAL = re.compile(r"^\s*#\s*(if|ifdef|ifndef|endif)\b")
 # Preserve the line count while hiding tokens that can contain fake directives.

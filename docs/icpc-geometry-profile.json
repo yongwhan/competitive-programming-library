@@ -16,6 +16,8 @@
     "convex_polygon_clipping",
     "polygon_union_area",
     "half_plane_intersection",
+    "minkowski_sum",
+    "convex_polygon_distance",
     "convex_polygon_queries",
     "line_hull_intersection",
     "furthest_pair",
