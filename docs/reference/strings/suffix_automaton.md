@@ -8,12 +8,14 @@ Index a fixed lowercase text when patterns arrive one at a time or when the numb
 
 - Construct `cp::SuffixAutomaton(text)` from a string view. The index owns its state and can outlive the input.
 - `count_occurrences(pattern)` counts overlapping matches in `O(pattern length)` time. The empty pattern matches at all `n+1` boundaries.
+- `first_occurrence(pattern)` returns the smallest zero-based starting position, or an empty optional if the pattern is absent. The empty pattern starts at zero.
+- `kth_substring_with_multiplicity(k)` returns the one-based lexicographic selection with each substring counted once per occurrence. Zero and out-of-range ranks return an empty optional. One selection takes linear time and space for the fixed alphabet.
 - `distinct_substrings()` returns the number of distinct nonempty substrings as a 64-bit unsigned integer in `O(1)` time.
 - Construction uses `O(n)` time and space for the fixed alphabet of 26 lowercase letters.
 
 ## Correctness sketch
 
-Each state represents substrings with the same set of ending positions. Its suffix link leads to the class of the longest proper suffix with a strictly larger set of endings. Extending the text registers one new ending at the state for the full prefix. A clone splits a class and registers zero new endings. Propagating counts along suffix links in decreasing order of longest length gives each state the size of its ending set. The lengths represented by a non-root state range from one past its suffix link's length through its own longest length. Summing these interval sizes counts all distinct nonempty substrings.
+Each state represents substrings with the same set of ending positions. Its suffix link leads to the class of the longest proper suffix with a strictly larger set of endings. Extending the text registers one new ending at the state for the full prefix. A clone splits a class and registers zero new endings. Propagating counts along suffix links in decreasing order of longest length gives each state the size of its ending set. The lengths represented by a non-root state range from one past its suffix link's length through its own longest length. Summing these interval sizes counts all distinct nonempty substrings. The first ending stored by a new state is the earliest one, and a clone inherits that ending. For lexicographic selection, count each transition subtree in decreasing state-length order. At a prefix, its own occurrences come before any longer extension, with next letters in alphabet order.
 
 ## Runnable example
 

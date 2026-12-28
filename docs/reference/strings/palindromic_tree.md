@@ -12,6 +12,7 @@ Index every distinct nonempty palindromic substring while appending letters. The
 - `palindromes()` returns a snapshot with one record per palindrome in first-discovery order. Each record gives `first_begin`, `length`, and the total `occurrences`, including overlaps.
 - Appending all `n` letters takes amortized `O(n)` time. A snapshot takes `O(d)` time for `d` distinct palindromes. The stored memory is `O(n + 26d)`.
 - Node indices are 32-bit. The text length is limited by the smaller of `UINT32_MAX - 1` and `PTRDIFF_MAX`. Exceeding the limit throws `std::length_error`.
+- `longest_suffix_length()` gives the length of the longest palindromic suffix of the current text in constant time. For an empty text it returns zero.
 
 ## Correctness sketch
 

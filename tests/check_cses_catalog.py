@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Keep the CSES Graph, Tree and Range Queries sections available offline."""
+"""Keep the audited CSES sections available offline."""
 
 import json
 from pathlib import Path
@@ -27,6 +27,13 @@ RANGE_TASKS = {
 }
 
 
+# String Algorithms section from the same index.
+STRING_TASKS = {
+    1731, 1753, 1732, 1733, 1110, 1111, 3138, 1112, 2420, 2102, 2103,
+    2104, 2105, 1149, 2106, 2107, 3225, 1113, 2108, 2109, 2110,
+}
+
+
 def check_section(catalog, section, expected):
     adapters = {}
     for name, row in catalog["submissions"].items():
@@ -50,6 +57,7 @@ def main():
     check_section(catalog, "Graph Algorithms", GRAPH_TASKS)
     check_section(catalog, "Tree Algorithms", TREE_TASKS)
     check_section(catalog, "Range Queries", RANGE_TASKS)
+    check_section(catalog, "String Algorithms", STRING_TASKS)
 
 
 if __name__ == "__main__":

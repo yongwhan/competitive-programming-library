@@ -310,7 +310,8 @@
         "cses_prefix_sum_queries",
         "cses_pizzeria_queries",
         "cses_subarray_sum_queries",
-        "cses_distinct_values_queries_ii"
+        "cses_distinct_values_queries_ii",
+        "cses_palindrome_queries"
       ],
       "keywords": [
         "first value at least",
@@ -1077,7 +1078,8 @@
         ]
       },
       "submissions": [
-        "aho_corasick"
+        "aho_corasick",
+        "cses_word_combinations"
       ],
       "intents": [
         "count overlapping matches from a dictionary",
@@ -1106,7 +1108,8 @@
         ]
       },
       "submissions": [
-        "enumerate_palindromes"
+        "enumerate_palindromes",
+        "cses_longest_palindrome"
       ]
     },
     "strings/pattern_occurrences.hpp": {
@@ -1129,19 +1132,50 @@
         ]
       },
       "submissions": [
-        "string_matching"
+        "string_matching",
+        "cses_finding_borders",
+        "cses_required_substring",
+        "cses_string_functions"
       ],
       "concepts": [
         "pattern_matching"
       ]
     },
     "strings/z_function.hpp": {
-      "tests": {"contest_algorithms.cpp": ["test_strings_and_lis"]},
-      "submissions": ["zalgorithm"]
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_strings_and_lis"
+        ]
+      },
+      "submissions": [
+        "zalgorithm",
+        "cses_finding_periods",
+        "cses_string_functions"
+      ]
     },
     "strings/suffix_index.hpp": {
       "tests": {"contest_algorithms.cpp": ["test_strings_and_lis"]},
       "submissions": ["suffixarray", "number_of_substrings"]
+    },
+    "strings/distinct_subsequences.hpp": {
+      "tests": {
+        "cses_string_structures.cpp": [
+          "test_distinct_subsequences"
+        ]
+      },
+      "submissions": [
+        "cses_distinct_subsequences"
+      ]
+    },
+    "strings/inverse_burrows_wheeler.hpp": {
+      "tests": {
+        "cses_string_structures.cpp": [
+          "test_inverse_burrows_wheeler"
+        ]
+      },
+      "submissions": [
+        "cses_string_transform"
+      ]
     },
     "strings/suffix_array.hpp": {
       "tests": {
@@ -1151,11 +1185,18 @@
         ],
         "contest_algorithms.cpp": [
           "test_strings_and_lis"
+        ],
+        "cses_string_structures.cpp": [
+          "test_lowercase_string_from_suffix_array"
         ]
       },
       "submissions": [
         "number_of_substrings",
-        "suffixarray"
+        "suffixarray",
+        "cses_repeating_substring",
+        "cses_inverse_suffix_array",
+        "cses_substring_order_i",
+        "cses_substring_distribution"
       ]
     },
     "trees/centroid_decomposition.hpp": {
@@ -1290,10 +1331,17 @@
       "tests": {
         "search_and_transforms.cpp": [
           "test_suffix_automaton"
+        ],
+        "cses_string_structures.cpp": [
+          "test_suffix_automaton_order_and_positions"
         ]
       },
       "submissions": [
-        "cses_counting_patterns"
+        "cses_counting_patterns",
+        "cses_finding_patterns",
+        "cses_pattern_positions",
+        "cses_distinct_substrings",
+        "cses_substring_order_ii"
       ],
       "keywords": [
         "fixed text overlapping occurrences",
@@ -1443,7 +1491,8 @@
       },
       "submissions": [
         "timus_palindromes",
-        "eertree"
+        "eertree",
+        "cses_all_palindromes"
       ],
       "keywords": [
         "eertree",
@@ -2552,6 +2601,96 @@
     "atcoder_segment_tree": {
       "title": "AtCoder Segment Tree",
       "url": "https://atcoder.jp/contests/practice2/tasks/practice2_j",
+      "oracle": true
+    },
+    "cses_all_palindromes": {
+      "title": "All Palindromes",
+      "url": "https://cses.fi/problemset/task/3138/",
+      "oracle": true
+    },
+    "cses_distinct_subsequences": {
+      "title": "Distinct Subsequences",
+      "url": "https://cses.fi/problemset/task/1149/",
+      "oracle": true
+    },
+    "cses_distinct_substrings": {
+      "title": "Distinct Substrings",
+      "url": "https://cses.fi/problemset/task/2105/",
+      "oracle": true
+    },
+    "cses_finding_borders": {
+      "title": "Finding Borders",
+      "url": "https://cses.fi/problemset/task/1732/",
+      "oracle": true
+    },
+    "cses_finding_patterns": {
+      "title": "Finding Patterns",
+      "url": "https://cses.fi/problemset/task/2102/",
+      "oracle": true
+    },
+    "cses_finding_periods": {
+      "title": "Finding Periods",
+      "url": "https://cses.fi/problemset/task/1733/",
+      "oracle": true
+    },
+    "cses_inverse_suffix_array": {
+      "title": "Inverse Suffix Array",
+      "url": "https://cses.fi/problemset/task/3225/",
+      "oracle": true
+    },
+    "cses_longest_palindrome": {
+      "title": "Longest Palindrome",
+      "url": "https://cses.fi/problemset/task/1111/",
+      "oracle": true
+    },
+    "cses_palindrome_queries": {
+      "title": "Palindrome Queries",
+      "url": "https://cses.fi/problemset/task/2420/",
+      "oracle": true
+    },
+    "cses_pattern_positions": {
+      "title": "Pattern Positions",
+      "url": "https://cses.fi/problemset/task/2104/",
+      "oracle": true
+    },
+    "cses_repeating_substring": {
+      "title": "Repeating Substring",
+      "url": "https://cses.fi/problemset/task/2106/",
+      "oracle": true
+    },
+    "cses_required_substring": {
+      "title": "Required Substring",
+      "url": "https://cses.fi/problemset/task/1112/",
+      "oracle": true
+    },
+    "cses_string_functions": {
+      "title": "String Functions",
+      "url": "https://cses.fi/problemset/task/2107/",
+      "oracle": true
+    },
+    "cses_string_transform": {
+      "title": "String Transform",
+      "url": "https://cses.fi/problemset/task/1113/",
+      "oracle": true
+    },
+    "cses_substring_distribution": {
+      "title": "Substring Distribution",
+      "url": "https://cses.fi/problemset/task/2110/",
+      "oracle": true
+    },
+    "cses_substring_order_i": {
+      "title": "Substring Order I",
+      "url": "https://cses.fi/problemset/task/2108/",
+      "oracle": true
+    },
+    "cses_substring_order_ii": {
+      "title": "Substring Order II",
+      "url": "https://cses.fi/problemset/task/2109/",
+      "oracle": true
+    },
+    "cses_word_combinations": {
+      "title": "Word Combinations",
+      "url": "https://cses.fi/problemset/task/1731/",
       "oracle": true
     },
     "cses_counting_patterns": {
