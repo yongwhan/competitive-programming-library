@@ -50,6 +50,11 @@ assert input() == "0"
         with self.assertRaisesRegex(ValueError, "flushed line"):
             self.solver('import sys\nprint("? 7")\nsys.stdin.readline()', timeout=0.4)
 
+    def test_timeout_while_sending_a_reply(self):
+        scenario = judge.Scenario("", (7,), 1, lambda _: "x" * (1 << 20))
+        with self.assertRaisesRegex(ValueError, "timed out sending a judge reply"):
+            self.solver('import time\nprint("? 7", flush=True)\ntime.sleep(30)', scenario, timeout=0.4)
+
     def test_terminal_rules(self):
         with self.assertRaisesRegex(ValueError, "incorrect terminal answer"):
             self.solver('print("! 8", flush=True)')

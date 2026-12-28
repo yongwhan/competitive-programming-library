@@ -6,7 +6,7 @@ from itertools import combinations
 from queue import Empty, Full, Queue
 import subprocess
 from tempfile import TemporaryFile
-from threading import Event, Thread
+from threading import Event, Thread, Timer
 from time import monotonic
 from typing import Callable
 
@@ -27,8 +27,18 @@ class Conversation:
         self.deadline = monotonic() + timeout
         self.lines = Queue(maxsize=4)
         self.stopped = Event()
+        self.expired = Event()
         self.thread = Thread(target=self.read_output, daemon=True)
         self.thread.start()
+        # Killing the solver also unblocks a write when it stops reading replies.
+        self.watchdog = Timer(timeout, self.expire)
+        self.watchdog.daemon = True
+        self.watchdog.start()
+
+    def expire(self):
+        if self.process.poll() is None:
+            self.expired.set()
+            self.process.kill()
 
     def read_output(self):
         while not self.stopped.is_set():
@@ -46,13 +56,20 @@ class Conversation:
         remaining = self.deadline - monotonic()
         require(remaining > 0, "timed out waiting for a flushed line")
         try:
-            return self.lines.get(timeout=remaining)
+            line = self.lines.get(timeout=remaining)
         except Empty as error:
             raise ValueError("timed out waiting for a flushed line") from error
+        require(not self.expired.is_set(), "timed out waiting for a flushed line")
+        return line
 
     def send(self, message):
-        self.process.stdin.write((message + "\n").encode("ascii"))
-        self.process.stdin.flush()
+        try:
+            self.process.stdin.write((message + "\n").encode("ascii"))
+            self.process.stdin.flush()
+        except BrokenPipeError as error:
+            if self.expired.is_set():
+                raise ValueError("timed out sending a judge reply") from error
+            raise
 
     def query(self):
         raw = self.read()
@@ -69,11 +86,16 @@ class Conversation:
 
     def close(self):
         self.stopped.set()
+        self.watchdog.cancel()
         if self.process.poll() is None:
             self.process.kill()
         self.process.wait()
+        self.watchdog.join()
         self.thread.join()
-        self.process.stdin.close()
+        try:
+            self.process.stdin.close()
+        except BrokenPipeError:
+            pass
         self.process.stdout.close()
 
 
