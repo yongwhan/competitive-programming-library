@@ -260,6 +260,14 @@ void test_centroid_decomposition() {
             for (std::size_t k = 0; k <= n; ++k) {
                 assert(cp::count_tree_paths_at_distance(tree, k) == (k == n ? 0 : expected[k]));
             }
+            for (int query = 0; query < 6; ++query) {
+                auto lower = static_cast<std::size_t>(rng() % (n + 2));
+                auto upper = static_cast<std::size_t>(rng() % (n + 2));
+                if (lower > upper) std::swap(lower, upper);
+                std::uint64_t pairs = 0;
+                for (auto k = lower; k <= upper && k < n; ++k) pairs += expected[k];
+                assert(cp::count_tree_paths_in_distance_range(tree, lower, upper) == pairs);
+            }
             const auto parents = cp::centroid_decomposition(tree, [&](std::size_t centroid, const auto& removed) {
                 assert(!removed[centroid]);
                 std::vector<bool> visited = removed;
@@ -290,6 +298,8 @@ void test_centroid_decomposition() {
 
 void test_centroid_decomposition_at_scale() {
     constexpr std::size_t n = 200'000;
+    assert(cp::count_tree_paths_in_distance_range({}, 1, n) == 0);
+    assert(cp::count_tree_paths_in_distance_range({{}}, 2, 1) == 0);
     {
         cp::AdjacencyList path(n);
         for (std::size_t vertex = 1; vertex < n; ++vertex) {
@@ -297,6 +307,8 @@ void test_centroid_decomposition_at_scale() {
             path[vertex].push_back(vertex - 1);
         }
         assert(cp::count_tree_paths_at_distance(path, n / 2) == n / 2);
+        constexpr std::uint64_t half = n / 2;
+        assert(cp::count_tree_paths_in_distance_range(path, half, n) == half * (half + 1) / 2);
     }
     {
         cp::AdjacencyList star(n);
@@ -305,6 +317,7 @@ void test_centroid_decomposition_at_scale() {
             star[vertex].push_back(0);
         }
         assert(cp::count_tree_paths_at_distance(star, 2) == std::uint64_t{n - 1} * (n - 2) / 2);
+        assert(cp::count_tree_paths_in_distance_range(star, 0, n) == std::uint64_t{n} * (n - 1) / 2);
     }
 }
 

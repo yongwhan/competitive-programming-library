@@ -117,6 +117,77 @@ inline std::uint64_t count_tree_paths_at_distance(const AdjacencyList& tree, std
     return answer;
 }
 
+// Counts unordered pairs of distinct vertices with distance in [lower, upper].
+inline std::uint64_t count_tree_paths_in_distance_range(
+    const AdjacencyList& tree, std::size_t lower, std::size_t upper) {
+    if (tree.size() < 2 || upper == 0 || lower > upper || lower >= tree.size()) {
+        return 0;
+    }
+    upper = std::min(upper, tree.size() - 1);
+    if (lower == upper) {
+        return count_tree_paths_at_distance(tree, lower);
+    }
+
+    std::vector<std::size_t> total, group, prefix;
+    const auto count_pairs = [&](const std::vector<std::size_t>& frequency) {
+        prefix.resize(frequency.size() + 1);
+        prefix[0] = 0;
+        for (std::size_t depth = 0; depth < frequency.size(); ++depth) {
+            prefix[depth + 1] = prefix[depth] + frequency[depth];
+        }
+        std::uint64_t result = 0;
+        for (std::size_t depth = 0; depth < frequency.size() && depth <= upper / 2; ++depth) {
+            const auto count = static_cast<std::uint64_t>(frequency[depth]);
+            if (count == 0) continue;
+            const auto first = std::max(depth, lower > depth ? lower - depth : 0);
+            const auto last = std::min(frequency.size() - 1, upper - depth);
+            if (first > last) continue;
+            if (first == depth) {
+                result += count * (count - 1) / 2;
+                result += count * (prefix[last + 1] - prefix[depth + 1]);
+            } else {
+                result += count * (prefix[last + 1] - prefix[first]);
+            }
+        }
+        return result;
+    };
+
+    struct BranchVertex {
+        std::size_t vertex, parent, depth;
+    };
+    std::vector<BranchVertex> branch;
+    std::uint64_t answer = 0;
+    centroid_decomposition(tree, [&](std::size_t centroid, const std::vector<bool>& removed) {
+        total.assign(1, 1);
+        std::uint64_t same_branch = 0;
+        for (const auto to : tree[centroid]) {
+            if (removed[to]) continue;
+            branch.clear();
+            branch.push_back({to, centroid, 1});
+            group.assign(1, 0);
+            for (std::size_t i = 0; i < branch.size(); ++i) {
+                const auto [vertex, parent, depth] = branch[i];
+                if (depth == group.size()) group.push_back(0);
+                ++group[depth];
+                if (depth == upper) continue;
+                for (const auto child : tree[vertex]) {
+                    if (child != parent && !removed[child]) {
+                        branch.push_back({child, vertex, depth + 1});
+                    }
+                }
+            }
+            if (total.size() < group.size()) total.resize(group.size(), 0);
+            for (std::size_t depth = 1; depth < group.size(); ++depth) {
+                total[depth] += group[depth];
+            }
+            same_branch += count_pairs(group);
+        }
+        // Same-branch paths will be counted when that component is processed.
+        answer += count_pairs(total) - same_branch;
+    });
+    return answer;
+}
+
 }  // namespace cp
 
 #endif

@@ -80,7 +80,10 @@
       },
       "submissions": [
         "point_add_range_sum",
-        "cses_list_removals"
+        "cses_list_removals",
+        "cses_subtree_queries",
+        "cses_path_queries",
+        "cses_distinct_colors"
       ],
       "keywords": [
         "dynamic rank selection order statistic multiplicity frequency frequencies"
@@ -258,7 +261,8 @@
       "submissions": [
         "point_set_range_composite",
         "atcoder_segment_tree",
-        "vertex_set_path_composite"
+        "vertex_set_path_composite",
+        "cses_path_queries_ii"
       ],
       "keywords": [
         "first value at least",
@@ -915,9 +919,13 @@
         "cses_labyrinth",
         "cses_round_trip",
         "cses_round_trip_ii",
-        "cses_game_routes"
+        "cses_game_routes",
+        "cses_tree_diameter"
       ],
-      "keywords": ["DAG longest path topological dynamic programming", "multi source shortest path simultaneous grid escape"]
+      "keywords": [
+        "DAG longest path topological dynamic programming",
+        "multi source shortest path simultaneous grid escape"
+      ]
     },
     "graphs/zero_one_bfs.hpp": {
       "tests": {
@@ -1109,7 +1117,8 @@
         ]
       },
       "submissions": [
-        "fixed_length_paths"
+        "fixed_length_paths",
+        "cses_fixed_length_paths_ii"
       ]
     },
     "trees/heavy_light.hpp": {
@@ -1139,7 +1148,15 @@
       "submissions": [
         "vertex_add_path_sum",
         "vertex_add_subtree_sum",
-        "vertex_set_path_composite"
+        "vertex_set_path_composite",
+        "cses_subordinates",
+        "cses_tree_matching",
+        "cses_counting_paths",
+        "cses_subtree_queries",
+        "cses_path_queries",
+        "cses_path_queries_ii",
+        "cses_distinct_colors",
+        "cses_finding_a_centroid"
       ]
     },
     "trees/link_cut_tree.hpp": {
@@ -1191,7 +1208,10 @@
       },
       "submissions": [
         "lca",
-        "jump_on_tree"
+        "jump_on_tree",
+        "cses_company_queries_i",
+        "cses_company_queries_ii",
+        "cses_distance_queries"
       ],
       "intents": [
         "kth ancestor of a node in a rooted tree",
@@ -1213,7 +1233,8 @@
       },
       "submissions": [
         "atcoder_dp_subtree",
-        "cses_tree_distances_ii"
+        "cses_tree_distances_ii",
+        "cses_tree_distances_i"
       ]
     },
     "strings/suffix_automaton.hpp": {
@@ -2148,6 +2169,76 @@
     "cses_subarray_squares": {
       "title": "Subarray Squares",
       "url": "https://cses.fi/problemset/task/2086/",
+      "oracle": true
+    },
+    "cses_company_queries_i": {
+      "title": "Company Queries I",
+      "url": "https://cses.fi/problemset/task/1687/",
+      "oracle": true
+    },
+    "cses_company_queries_ii": {
+      "title": "Company Queries II",
+      "url": "https://cses.fi/problemset/task/1688/",
+      "oracle": true
+    },
+    "cses_counting_paths": {
+      "title": "Counting Paths",
+      "url": "https://cses.fi/problemset/task/1136/",
+      "oracle": true
+    },
+    "cses_distance_queries": {
+      "title": "Distance Queries",
+      "url": "https://cses.fi/problemset/task/1135/",
+      "oracle": true
+    },
+    "cses_distinct_colors": {
+      "title": "Distinct Colors",
+      "url": "https://cses.fi/problemset/task/1139/",
+      "oracle": true
+    },
+    "cses_finding_a_centroid": {
+      "title": "Finding a Centroid",
+      "url": "https://cses.fi/problemset/task/2079/",
+      "oracle": true
+    },
+    "cses_fixed_length_paths_ii": {
+      "title": "Fixed-Length Paths II",
+      "url": "https://cses.fi/problemset/task/2081/",
+      "oracle": true
+    },
+    "cses_path_queries": {
+      "title": "Path Queries",
+      "url": "https://cses.fi/problemset/task/1138/",
+      "oracle": true
+    },
+    "cses_path_queries_ii": {
+      "title": "Path Queries II",
+      "url": "https://cses.fi/problemset/task/2134/",
+      "oracle": true
+    },
+    "cses_subordinates": {
+      "title": "Subordinates",
+      "url": "https://cses.fi/problemset/task/1674/",
+      "oracle": true
+    },
+    "cses_subtree_queries": {
+      "title": "Subtree Queries",
+      "url": "https://cses.fi/problemset/task/1137/",
+      "oracle": true
+    },
+    "cses_tree_diameter": {
+      "title": "Tree Diameter",
+      "url": "https://cses.fi/problemset/task/1131/",
+      "oracle": true
+    },
+    "cses_tree_distances_i": {
+      "title": "Tree Distances I",
+      "url": "https://cses.fi/problemset/task/1132/",
+      "oracle": true
+    },
+    "cses_tree_matching": {
+      "title": "Tree Matching",
+      "url": "https://cses.fi/problemset/task/1130/",
       "oracle": true
     },
     "cses_tree_distances_ii": {

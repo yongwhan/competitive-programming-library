@@ -8,7 +8,7 @@ Number a rooted tree so each subtree is contiguous and each path covers logarith
 
 - Construct `cp::HeavyPathLayout(tree, root)` from a nonempty undirected tree with zero-based vertex IDs.
 - `position(v)` maps a vertex to its array index. `vertex_at(i)` makes the inverse mapping.
-- `subtree(v)` returns its half-open interval.
+- `subtree(v)` returns its half-open interval. `parent(v)` returns one step toward the root. The root is its own parent.
 - `lca(a, b)` finds the lowest common ancestor in O(log n) time after the linear-time layout.
 - `for_each_range(a, b, edges, visit)` sends half-open ranges to `visit(begin, end)` in an unspecified order. Store each edge at its child in edge mode. Use [heavy-light decomposition](heavy_light.md) for ordered, directional path folds.
 

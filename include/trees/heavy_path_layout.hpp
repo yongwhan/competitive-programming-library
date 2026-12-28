@@ -52,6 +52,9 @@ public:
         }
     }
 
+    // The root is its own parent.
+    V parent(V v) const { return parent_[v]; }
+
     V position(V v) const { return position_[v]; }
     V vertex_at(V i) const { return vertex_at_[i]; }
 

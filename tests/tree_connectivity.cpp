@@ -54,6 +54,7 @@ void test_heavy_light() {
         const cp::HeavyPathLayout layout(tree, root);
         for (std::size_t a = 0; a < n; ++a) {
             assert(paths.vertex_at(paths.position(a)) == a);
+            assert(layout.parent(a) == parent[a]);
             const auto [begin, end] = paths.subtree(a);
             for (std::size_t b = 0; b < n; ++b) {
                 auto up = a;
