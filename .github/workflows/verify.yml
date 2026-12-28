@@ -229,6 +229,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/contest-data
+          key: judge-data-booklet-${{ hashFiles('tests/verify_contest_data.py') }}
       - name: Verify exact booklet code on published contest judge data
         run: python3 tests/verify_contest_data.py "$RUNNER_TEMP/contest-data"
 
@@ -239,6 +243,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/bundled-contest-data
+          key: judge-data-bundled-${{ hashFiles('tests/verify_contest_data.py') }}
       - name: Verify bundled submissions on published Aizu Online Judge cases
         run: python3 tests/verify_contest_data.py --bundled-only "$RUNNER_TEMP/bundled-contest-data"
 
