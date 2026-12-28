@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 153 submissions includes 81 pinned Library Checker adapters, 49 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 154 submissions includes 81 pinned Library Checker adapters, 49 adapters with an independent oracle, and 24 adapters with published judge data. 1 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -46,6 +46,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/circle_tangents.hpp`](../include/geometry/circle_tangents.hpp) · [Guide](reference/geometry/circle_tangents.md) | [circle_tangents_and_polygon_area.cpp](../tests/circle_tangents_and_polygon_area.cpp) (`test_circle_tangents`) | [`aoj_common_circle_tangents`](#aoj-common-circle-tangents), [`aoj_point_circle_tangents`](#aoj-point-circle-tangents) |
 | [`geometry/circumcircle.hpp`](../include/geometry/circumcircle.hpp) · [Guide](reference/geometry/circumcircle.md) | [circle_line_and_circumcircle.cpp](../tests/circle_line_and_circumcircle.cpp) (`test_circumcircle`) | [`aoj_circumcircle`](#aoj-circumcircle) |
 | [`geometry/closest_pair.hpp`](../include/geometry/closest_pair.hpp) · [Guide](reference/geometry/closest_pair.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_closest_pair`) | [`closest_pair`](#closest-pair) |
+| [`geometry/closest_points.hpp`](../include/geometry/closest_points.hpp) · [Guide](reference/geometry/closest_points.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_closest_points`) | [`aoj_closest_points`](#aoj-closest-points) |
 | [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
 | [`geometry/convex_hull_3d.hpp`](../include/geometry/convex_hull_3d.hpp) · [Guide](reference/geometry/convex_hull_3d.md) · **128-bit integers** | [delaunay_and_3d_hull.cpp](../tests/delaunay_and_3d_hull.cpp) (`test_3d_hull`) | [`omnicircumnavigation`](#omnicircumnavigation) |
 | [`geometry/convex_polygon_clipping.hpp`](../include/geometry/convex_polygon_clipping.hpp) · [Guide](reference/geometry/convex_polygon_clipping.md) | [polygon_centroid_and_clipping.cpp](../tests/polygon_centroid_and_clipping.cpp) (`test_convex_polygon_clipping`) | [`aoj_convex_polygon_clipping`](#aoj-convex-polygon-clipping) |
@@ -154,6 +155,10 @@ Published judge data and local fixtures. [Intersection of a Circle and a Polygon
 ### aoj-circumcircle
 
 Published judge data and local fixtures. [Circumscribed Circle of a Triangle](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_C) · [Adapter source](../examples/judges/aoj_circumcircle.cpp)
+
+### aoj-closest-points
+
+Local fixtures. [Closest Pair Distance (CGL_5_A)](https://onlinejudge.u-aizu.ac.jp/problems/CGL_5_A) · [Adapter source](../examples/judges/aoj_closest_points.cpp)
 
 ### aoj-common-circle-tangents
 

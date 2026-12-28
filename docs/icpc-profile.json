@@ -195,6 +195,7 @@
     {
       "header": "assignment_matching",
       "judges": [],
+      "test": "assignment_matching",
       "note": "O(R^2 C) batch assignment for R <= C. Returns total cost and one column per row."
     },
     {
@@ -331,9 +332,15 @@
     "circle_tangents",
     "circle_polygon_area",
     {
+      "header": "closest_points",
+      "source": "maintained",
+      "judges": [],
+      "note": "O(n log n) sweep returning point values. At least two points with integer coordinates in [-1e9,1e9]."
+    },
+    {
       "header": "closest_pair",
       "judges": ["closest_pair"],
-      "note": "O(n log n) sweep by x. Original IDs; integer coordinates in [-1e9,1e9]."
+      "note": "Restore original indices of two minimizing points, including duplicates."
     },
     {
       "header": "rectangle_union",

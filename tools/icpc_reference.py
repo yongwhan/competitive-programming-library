@@ -27,9 +27,9 @@ GEOMETRY_PROFILE = ROOT / "docs/icpc-geometry-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
 STD_IMPORT = re.compile(r"using std::([a-z][a-zA-Z0-9_]*);")
 PRINT_NOTATION = "../notation.hpp"
-SHARED_PRINT_IMPORTS = {
+SHARED_STD_IMPORTS = {
     "vector", "pair", "size_t", "int64_t", "uint64_t", "uint32_t", "string_view", "optional",
-    "min", "max", "swap", "abs", "sort", "reverse", "exchange", "minmax",
+    "min", "max", "swap", "abs", "sort", "reverse", "exchange", "minmax", "set", "sqrt",
 }
 # These aliases have the same meaning in every listing that declares them.
 SHARED_TYPE_ALIASES = {
@@ -119,7 +119,7 @@ def read_header(path, topic, title, complexity, judges=(), source="maintained", 
         standard = STD_IMPORT.fullmatch(declaration)
         if declaration in SHARED_TYPE_ALIASES:
             aliases.append(declaration)
-        elif standard and (typing_first or (source == "print" and standard[1] in SHARED_PRINT_IMPORTS)):
+        elif standard and (typing_first or standard[1] in SHARED_STD_IMPORTS):
             imports.append(standard[1])
         else:
             break

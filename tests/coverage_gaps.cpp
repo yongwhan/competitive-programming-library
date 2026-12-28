@@ -14,6 +14,7 @@
 #include "dynamic-programming/hamiltonian_paths.hpp"
 #include "dynamic-programming/knapsack.hpp"
 #include "geometry/closest_pair.hpp"
+#include "geometry/closest_points.hpp"
 #include "geometry/polygon.hpp"
 #include "geometry/segment_intersection.hpp"
 #include "mathematics/prime_binomial.hpp"
@@ -63,6 +64,23 @@ void test_polygon() {
     assert(cp::signed_polygon_area_twice(large) == 8'000'000'000'000'000'000LL);
     std::reverse(large.begin(), large.end());
     assert(cp::signed_polygon_area_twice(large) == -8'000'000'000'000'000'000LL);
+}
+
+void test_closest_points() {
+    std::mt19937 random(817);
+    for (int trial = 0; trial < 400; ++trial) {
+        std::vector<cp::Point> points(2 + random() % 65);
+        auto width = trial % 2 ? 15 : 1'000'000'001;
+        for (auto& p : points) {
+            p = {int(random() % width) - width / 2, int(random() % width) - width / 2};
+        }
+        const auto [a, b] = cp::closest_points(points);
+        const auto exact = cp::closest_pair(points);
+        assert(exact && cp::squared_distance(a, b) == exact->squared_distance);
+        assert(std::find(points.begin(), points.end(), a) != points.end());
+        assert(std::find(points.begin(), points.end(), b) != points.end());
+        if (a == b) assert(std::count(points.begin(), points.end(), a) >= 2);
+    }
 }
 
 void test_closest_pair() {
@@ -291,6 +309,7 @@ int main() {
     test_segment_intersection();
     test_polygon();
     test_closest_pair();
+    test_closest_points();
     test_prime_sieve();
     test_prime_binomial();
     test_edit_distance();

@@ -100,6 +100,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [3D convex hull](reference/geometry/convex_hull_3d.md) | Expected O(n²) outward triangles with exact side tests |
 | Geometry | [Polyhedron volume](reference/geometry/polyhedron_volume.md) | O(F) exact signed six-times-volume. Closed oriented triangles. Coordinates in [-1e9, 1e9]. |
 | Geometry | [Spherical distance](reference/geometry/spherical_distance.md) | O(1) great-circle arc length. Latitude then longitude in radians. |
+| Geometry | [Closest points by sweep](reference/geometry/closest_points.md) | O(n log n) time and O(n) extra space |
 | Geometry | [Closest pair](reference/geometry/closest_pair.md) | O(n log(n+1)) time and O(n) extra space |
 | Geometry | [Furthest pair](reference/geometry/furthest_pair.md) | O(n log(n+1)) for hull construction and calipers, O(n) space |
 | Geometry | [Rectangle union](reference/geometry/rectangle_union.md) | O(n log(n+1)) sweep for area and perimeter |
