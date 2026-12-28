@@ -33,6 +33,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
 | Data structures | [Mo’s algorithm](reference/data-structures/mo_algorithm.md) | O(q log(q+1)) sorting and O(n sqrt(q) + q) window movements for q offline queries |
 | Data structures | [Discrete Li Chao tree](reference/data-structures/li_chao_tree.md) | O(log(M+1)) line insertion and min query, O(log²(M+1)) segment insertion for M query coordinates |
+| Graphs | [Grid covers, recoloring, and row-column quotas](reference/graphs/grid_assignment.md) | Find a smallest line cover, change all grid colors, or optimize a weighted quota selection |
 | Graphs | [Constructing arrays from interval sums](reference/graphs/prefix_sum_constraints.md) | Solve a set of exact subarray-sum constraints and return one array |
 | Graphs | [Adjacent swap, letter pair, and water puzzles](reference/graphs/state_puzzles.md) | Solve small board state searches and construct legal letter or water moves |
 | Graphs | [Unweighted distances, girth, and two-path covers](reference/graphs/advanced_unweighted.md) | Run source-aware BFS, query the girth or exact-length walks, and construct priority orders or two-path covers |
@@ -91,6 +92,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Flow decomposition](reference/graphs/flow_decomposition.md) | O(V + E + L) time and space for paths and cycles with L output arc indices |
 | Graphs | [Dinic maximum flow](reference/graphs/dinic_flow.md) | O(V²E) time and O(V+E) space |
 | Graphs | [Dinic flow network](reference/graphs/flow_network.md) | O(V²E) worst case for general directed graphs |
+| Strings | [Shortest word with a prescribed subsequence count](reference/strings/subsequence_construction.md) | Construct a shortest binary word with a given number of distinct nonempty subsequences |
 | Strings | [Missing subsequences and balanced letter substrings](reference/strings/balanced_substrings.md) | Find a shortest absent subsequence and count substrings balanced across the input alphabet |
 | Strings | [Distinct subsequences](reference/strings/distinct_subsequences.md) | Count distinct nonempty subsequences modulo a positive integer |
 | Strings | [Inverse Burrows–Wheeler transform](reference/strings/inverse_burrows_wheeler.md) | Linear reconstruction of marker-terminated strings |
@@ -105,6 +107,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
 | Strings | [Suffix index with adjacent LCPs](reference/strings/suffix_index.md) | O(n log²(n+1)) build, O(n) extra space |
 | Strings | [Suffix automaton](reference/strings/suffix_automaton.md) | O(n) build for lowercase text, O(pattern length) occurrence count |
+| Mathematics | [Bouncing balls, knight moves, and the mex grid](reference/mathematics/lattice_motion.md) | Compute diagonal reflection states, infinite-board knight distances, and individual mex grid cells |
+| Mathematics | [Minimum decimal digit subtractions](reference/mathematics/decimal_digit_removal.md) | Reach zero by repeatedly subtracting a nonzero decimal digit of the current integer |
 | Mathematics | [Digit budgets and counting with products, averages, and sums](reference/mathematics/additional_counting.md) | Count constrained selections and reconstruct lists from pair sums |
 | Mathematics | [Counting permutations with local constraints](reference/mathematics/permutation_counting.md) | Count permutation inversions, descents, score comparisons, and orderings with forbidden neighbors |
 | Mathematics | [Sparse grid paths, bishop placements, and grid completion](reference/mathematics/grid_counting.md) | Count sparse monotone paths, nonattacking bishops, or two disjoint permutations in a partially filled grid |
@@ -169,6 +173,9 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Introductory problems | [Knight distances and constructive grid entries](reference/introductory/grid_constructions.md) | O(1) pair and mex queries, O(n²) knight BFS, O(RC) recoloring |
 | Introductory problems | [Split, queen, and Hamiltonian grid search](reference/introductory/exhaustive_search.md) | O(n·2^ceil(n/2)) partition and subset-sum search, fixed-board backtracking for queens and grid paths |
 | Strings | [Runs and string reorderings](reference/strings/string_reordering.md) | O(n) run and rearrangement queries, O(n log(n+1) + Pn) enumeration for P distinct words |
+| Sorting and searching | [Ranked subset sums and disjoint equal sums](reference/sorting-searching/subset_sum_enumeration.md) | Enumerate the smallest signed subset sums or construct two disjoint subsets of equal weight |
+| Sorting and searching | [Isotonic adjustment, assignment, pairing, and stick costs](reference/sorting-searching/partition_optimization.md) | Optimize monotone arrays, circular transfers, hiring, one-dimensional pairs, and stick partitions |
+| Sorting and searching | [Permutation sorting witnesses](reference/sorting-searching/permutation_sort_witnesses.md) | Construct an optimal swap-round schedule, bounded reversal sequence, or two-stack assignment |
 | Sorting and searching | [Distinct intervals, circular partitions, and rectangle maxima](reference/sorting-searching/interval_array_counts.md) | Count distinct values and partitions, split a circular array, or compute a largest rectangle |
 | Sorting and searching | [Bubble sort, permutation reconstruction, and sorting costs](reference/sorting-searching/permutation_tools.md) | Predict bubble passes and evaluate permutations, subsequences, and adjacent-swap costs |
 | Sorting and searching | [Maximum suffix and combined prefix averages](reference/sorting-searching/prefix_averages.md) | Find longest maximum-average ending subarrays and pick a prefix from each of two arrays |
@@ -182,6 +189,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Sorting and searching | [Sliding histogram rectangle areas](reference/sorting-searching/sliding_histogram_area.md) | O(n log²(w+1)) time and O(n+w) space for w windows |
 | Sorting and searching | [Monotone feasibility and previous smaller values](reference/sorting-searching/monotone_search.md) | O(n log(U+2)) feasibility search and O(n) previous-smaller queries |
 | Sorting and searching | [Find two-, three-, and four-value sum witnesses](reference/sorting-searching/sum_witnesses.md) | O(n log(n+1)) two-sum, O(n²) three-sum, O(n² log(n+1)) four-sum |
+| Dynamic programming | [Rectangle size distribution and ladder transport](reference/dynamic-programming/grid_histogram_distribution.md) | Count clear rectangles by both dimensions or rebalance coins in two rows |
+| Dynamic programming | [Component sizes, difference witnesses, and bounded selection](reference/dynamic-programming/bounded_selection.md) | Combine graph components, construct difference operations, or count and optimize bounded selections |
 | Dynamic programming | [Letter subgrid counts](reference/dynamic-programming/letter_subgrid_counts.md) | Count filled, border-only, or alphabet-covering squares and rectangles |
 | Dynamic programming | [Adjacent equal-pair removals](reference/dynamic-programming/equal_pair_removals.md) | Count histories that delete a string by removing equal adjacent pairs |
 | Dynamic programming | [Counting with rolling dynamic programs](reference/dynamic-programming/counting_recurrences.md) | O(kT + k log k) coin sums, O(nm) array counts, O(H) tower table |
@@ -198,6 +207,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Dynamic programming | [Divide-and-conquer partition DP](reference/dynamic-programming/divide_conquer_dp.md) | O(k n log(n+1)) time, O(n) space for k nonempty groups and monotone optimal splits |
 | Dynamic programming | [Knuth interval optimization](reference/dynamic-programming/knuth_optimization.md) | O(n²) time and space for interval costs with Knuth split bounds |
 | Dynamic programming | [Convex min-plus convolution](reference/dynamic-programming/min_plus_convolution.md) | O((n+m) log(n+m+1)) for a discrete convex operand |
+| Numerical algorithms | [Exact subset GCD and binary substring distributions](reference/numerical-algorithms/subset_and_substring_distributions.md) | Count subsets by greatest common divisor and binary substrings by their number of ones |
 | Numerical algorithms | [XOR pyramid rows and diagonal](reference/numerical-algorithms/xor_pyramid.md) | O(n) peak and O(n log(n+1)) rows or diagonal |
 | Numerical algorithms | [Bit counts and mask transforms](reference/numerical-algorithms/mask_transforms.md) | O(log(n+1)) prefix counts and O(M log(M+1)) mask transforms |
 | Numerical algorithms | [Packed Hamming and corner counts](reference/numerical-algorithms/packed_counts.md) | O(n²) Hamming search, packed binary intersections, and uppercase pair detection |
