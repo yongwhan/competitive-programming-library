@@ -10,7 +10,7 @@ from pathlib import Path
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_advanced, cses_advanced_graph, cses_bitwise, cses_construction, cses_counting, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
+from adapter_oracles import arrays, cses_additional_i, cses_advanced, cses_advanced_graph, cses_bitwise, cses_construction, cses_counting, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -362,6 +362,36 @@ GENERATORS = {
     "cses_permutation_inversions": partial(cses_counting.oracle, "permutation_inversions"),
     "cses_raab_game_ii": partial(cses_counting.oracle, "raab_game_ii"),
     "cses_tournament_graph_distribution": partial(cses_counting.oracle, "tournament_graph_distribution"),
+    "cses_advertisement": partial(cses_additional_i.oracle, "advertisement"),
+    "cses_beautiful_permutation_ii": partial(cses_additional_i.oracle, "beautiful_permutation_ii"),
+    "cses_bit_inversions": partial(cses_additional_i.oracle, "bit_inversions"),
+    "cses_bubble_sort_rounds_i": partial(cses_additional_i.oracle, "bubble_sort_rounds_i"),
+    "cses_bubble_sort_rounds_ii": partial(cses_additional_i.oracle, "bubble_sort_rounds_ii"),
+    "cses_counting_lcm_arrays": partial(cses_additional_i.oracle, "counting_lcm_arrays"),
+    "cses_cyclic_array": partial(cses_additional_i.oracle, "cyclic_array"),
+    "cses_distinct_values_splits": partial(cses_additional_i.oracle, "distinct_values_splits"),
+    "cses_distinct_values_sum": partial(cses_additional_i.oracle, "distinct_values_sum"),
+    "cses_letter_pair_move_game": partial(cses_additional_i.oracle, "letter_pair_move_game"),
+    "cses_list_of_sums": partial(cses_additional_i.oracle, "list_of_sums"),
+    "cses_maximum_average_subarrays": partial(cses_additional_i.oracle, "maximum_average_subarrays"),
+    "cses_maximum_building_i": partial(cses_additional_i.oracle, "maximum_building_i"),
+    "cses_multiplication_table": partial(cses_additional_i.oracle, "multiplication_table"),
+    "cses_nearest_campsites_i": partial(cses_additional_i.oracle, "nearest_campsites_i"),
+    "cses_nearest_campsites_ii": partial(cses_additional_i.oracle, "nearest_campsites_ii"),
+    "cses_permutation_subsequence": partial(cses_additional_i.oracle, "permutation_subsequence"),
+    "cses_pyramid_array": partial(cses_additional_i.oracle, "pyramid_array"),
+    "cses_shortest_subsequence": partial(cses_additional_i.oracle, "shortest_subsequence"),
+    "cses_sorting_methods": partial(cses_additional_i.oracle, "sorting_methods"),
+    "cses_special_substrings": partial(cses_additional_i.oracle, "special_substrings"),
+    "cses_square_subsets": partial(cses_additional_i.oracle, "square_subsets"),
+    "cses_stack_weights": partial(cses_additional_i.oracle, "stack_weights"),
+    "cses_subarray_sum_constraints": partial(cses_additional_i.oracle, "subarray_sum_constraints"),
+    "cses_subsets_with_fixed_average": partial(cses_additional_i.oracle, "subsets_with_fixed_average"),
+    "cses_swap_game": partial(cses_additional_i.oracle, "swap_game"),
+    "cses_two_array_average": partial(cses_additional_i.oracle, "two_array_average"),
+    "cses_water_containers_moves": partial(cses_additional_i.oracle, "water_containers_moves"),
+    "cses_water_containers_queries": partial(cses_additional_i.oracle, "water_containers_queries"),
+    "cses_writing_numbers": partial(cses_additional_i.oracle, "writing_numbers"),
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
     "cses_building_roads": cses_graphs.building_roads,
