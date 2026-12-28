@@ -22,6 +22,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Persistent lazy segment tree](reference/data-structures/persistent_lazy_segment_tree.md) | O(log(n+1)) versioned update, interval copy, and query for constant-time callbacks |
 | Data structures | [Range add and sum](reference/data-structures/range_add_sum.md) | O(n) build and space, O(log n) update and query |
 | Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
+| Data structures | [Mo’s algorithm](reference/data-structures/mo_algorithm.md) | O(q log(q+1)) sorting and O(n sqrt(q) + q) window movements for q offline queries |
 | Data structures | [Discrete Li Chao tree](reference/data-structures/li_chao_tree.md) | O(log(M+1)) line insertion and min query, O(log²(M+1)) segment insertion for M query coordinates |
 | Graphs | [BFS, topological sort, DAG longest path, SCC](reference/graphs/unweighted_graph.md) | O(V + E) time for each, plus O(S) to scan S BFS source entries. O(V + E) additional space for SCC, O(V) for the rest |
 | Graphs | [Dominator tree](reference/graphs/dominator_tree.md) | O((V + E) log(V+1)) time and O(V + E) space for immediate dominators |
@@ -104,6 +105,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Dynamic programming | [Convex min-plus convolution](reference/dynamic-programming/min_plus_convolution.md) | O((n+m) log(n+m+1)) for a discrete convex operand |
 | Numerical algorithms | [Exact modular convolution](reference/numerical-algorithms/modular_convolution.md) | O(p log p) time and O(p) space, where p is the next power of two at least as long as the output |
 | Numerical algorithms | [Formal power series inverse](reference/numerical-algorithms/formal_power_series.md) | O(n log(n+1)) for n coefficients modulo 998244353 |
+| Numerical algorithms | [Polynomial multipoint evaluation](reference/numerical-algorithms/multipoint_evaluation.md) | O(n log(n+1) + m log²(m+1)) for n coefficients and m points modulo 998244353 |
 | Numerical algorithms | [Linear recurrences](reference/numerical-algorithms/linear_recurrence.md) | O(N²) inference and O(d log(d+1) log(k+1)) term evaluation modulo 998244353 |
 | Numerical algorithms | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | O(n log(n+1)) time over n masks for AND, OR, or XOR |
 | Numerical algorithms | [Subset convolution](reference/numerical-algorithms/subset_convolution.md) | O(2^d (d+1)²) time and O(2^d (d+1)) space for d-bit masks |
