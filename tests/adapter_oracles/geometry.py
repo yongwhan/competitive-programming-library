@@ -286,8 +286,12 @@ def cses_robot_path(rng, index):
     position = (0, 0)
     visited = {position}
     traveled = 0
+    previous = None
     for direction, length in moves:
         dx, dy = directions[direction]
+        if previous == (-dx, -dy):
+            return lines(len(moves), *moves), [traveled]
+        previous = dx, dy
         for _ in range(length):
             position = (position[0] + dx, position[1] + dy)
             traveled += 1

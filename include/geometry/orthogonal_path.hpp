@@ -110,7 +110,7 @@ inline std::size_t first_perpendicular_repeat(const std::vector<PathVisit>& para
 
 }  // namespace detail
 
-// Length traveled by an integer orthogonal walk, including its first repeated point.
+// Length of an orthogonal walk up to its first repeated point.
 // Adjacent vertices must differ on exactly one axis. Differences and total length
 // must fit in signed 64 bits.
 inline std::int64_t orthogonal_path_before_repeat(const std::vector<Point>& vertices) {
@@ -118,16 +118,29 @@ inline std::int64_t orthogonal_path_before_repeat(const std::vector<Point>& vert
     std::vector<detail::PathVisit> horizontal, vertical;
     const auto origin = vertices.front();
     horizontal.push_back({origin.y, origin.x, origin.x, 0});
+    auto end = vertices.size();
     for (std::size_t i = 1; i < vertices.size(); ++i) {
         const auto a = vertices[i - 1], b = vertices[i];
         assert((a.x == b.x) != (a.y == b.y));
+        if (i > 1) {
+            const auto previous = vertices[i - 2];
+            const bool horizontal_reverse = a.y == b.y && a.y == previous.y &&
+                                            ((a.x < b.x) != (previous.x < a.x));
+            const bool vertical_reverse = a.x == b.x && a.x == previous.x &&
+                                          ((a.y < b.y) != (previous.y < a.y));
+            // An immediate reversal retraces a continuous interval from the turn.
+            if (horizontal_reverse || vertical_reverse) {
+                end = i;
+                break;
+            }
+        }
         if (a.y == b.y) {
             horizontal.push_back(detail::path_visit(a.x, b.x, a.y, i));
         } else {
             vertical.push_back(detail::path_visit(a.y, b.y, a.x, i));
         }
     }
-    auto best = detail::first_parallel_repeat(horizontal, vertices.size());
+    auto best = detail::first_parallel_repeat(horizontal, end);
     best = detail::first_parallel_repeat(vertical, best);
     best = detail::first_perpendicular_repeat(horizontal, vertical, best);
     best = detail::first_perpendicular_repeat(vertical, horizontal, best);
@@ -137,7 +150,7 @@ inline std::int64_t orthogonal_path_before_repeat(const std::vector<Point>& vert
         const auto a = vertices[i - 1], b = vertices[i];
         total += std::abs(b.x - a.x) + std::abs(b.y - a.y);
     }
-    if (best == vertices.size()) return total;
+    if (best == end) return total;
 
     const auto a = vertices[best - 1], b = vertices[best];
     const bool across = a.y == b.y;

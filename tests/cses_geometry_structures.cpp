@@ -43,8 +43,9 @@ void test_manhattan_distance() {
 void test_orthogonal_path() {
     assert(cp::orthogonal_path_before_repeat({}) == 0);
     assert(cp::orthogonal_path_before_repeat({{7, 5}}) == 0);
-    assert(cp::orthogonal_path_before_repeat({{0, 0}, {9, 0}, {0, 0}}) == 10);
-    assert(cp::orthogonal_path_before_repeat({{0, 0}, {6, 0}, {6, 4}, {3, 4}, {3, -2}}) == 17);
+    assert(cp::orthogonal_path_before_repeat({{0, 0}, {9, 0}, {0, 0}}) == 9);
+    assert(cp::orthogonal_path_before_repeat({{0, 0}, {0, -6}, {0, -3}}) == 6);
+    assert(cp::orthogonal_path_before_repeat({{0, 0}, {6, 0}, {6, 4}, {3, 4}, {3, -2}, {3, 0}}) == 17);
     assert(cp::orthogonal_path_before_repeat({{0, 0}, {4, 0}, {4, 2}, {0, 2}, {0, 0}}) == 12);
     assert(cp::orthogonal_path_before_repeat({{0, 0}, {6, 0}, {6, 4}, {8, 4}, {8, 0}, {3, 0}}) == 18);
 
@@ -56,8 +57,11 @@ void test_orthogonal_path() {
         std::set<cp::Point> seen{point};
         std::int64_t expected = 0;
         bool repeat = false;
+        cp::Point previous{0, 0};
         for (int move = 0; move < 35; ++move) {
             const auto direction = directions[rng() % 4];
+            if (direction.x == -previous.x && direction.y == -previous.y) repeat = true;
+            previous = direction;
             const auto length = 1 + static_cast<int>(rng() % 8);
             for (int step = 0; step < length; ++step) {
                 point.x += direction.x;

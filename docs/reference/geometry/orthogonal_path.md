@@ -2,17 +2,17 @@
 
 [Header source](../../../include/geometry/orthogonal_path.hpp) · [All reference guides](../../headers.md)
 
-Find how far an integer walk moves before visiting a point twice.
+Find how far a continuous orthogonal walk with integer endpoints moves before revisiting its path.
 
 ## API
 
 - `cp::orthogonal_path_before_repeat(vertices)` takes the visited segment endpoints in travel order. Adjacent vertices must differ on exactly one axis.
-- The result includes the distance traveled to the first repeated point. If the walk never repeats a point, it returns the full length.
+- The result includes the distance to the first repeated point. An immediate reversal stops at the turn. If the walk never repeats a point, it returns the full length.
 - Coordinate differences and total path length must fit in signed 64 bits.
 
 ## Correctness sketch
 
-Represent each traversed segment by the integer points it newly steps onto, excluding its start and including its end. Record the initial point separately. Collinear intervals are swept in coordinate order. For perpendicular intersections, two sweeps find the earliest command that crosses a lower-numbered command. Once that command is known, scan the earlier segments to locate its nearest intersection in travel order.
+Truncate the walk at its first reversal, since that turn immediately starts retracing the preceding segment. For earlier moves, every first intersection has integer coordinates. Represent each segment by the integer points it steps onto, excluding its start and including its end. Record the initial point separately. Collinear intervals are swept in coordinate order. For perpendicular intersections, two sweeps find the earliest command that crosses a lower-numbered command. Once that command is known, scan the earlier segments to locate its nearest intersection in travel order.
 
 ## Runnable example
 
