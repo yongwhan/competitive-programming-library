@@ -165,6 +165,7 @@
       ],
       "note": "Iterative Lengauer-Tarjan. O((V+E) log(V+1)). Unreachable entries are empty."
     },
+    "vertex_biconnected_blocks",
     {
       "header": "biconnectivity",
       "judges": [
@@ -199,6 +200,7 @@
       "typing_first": true,
       "title": "Lowest common ancestor"
     },
+    "heavy_path_layout",
     {
       "header": "heavy_light",
       "judges": [

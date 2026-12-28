@@ -5,6 +5,7 @@
 
 #include "data-structures/fenwick_tree.hpp"
 #include "trees/heavy_light.hpp"
+#include "trees/heavy_path_layout.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);

@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <utility>
 #include <vector>
+#include "trees/heavy_path_layout.hpp"
 
 namespace cp {
 using std::pair;
@@ -13,62 +14,32 @@ using std::vector;
 
 using AdjacencyList = vector<vector<size_t>>;
 
-class HeavyLight {
+class HeavyLight : private HeavyPathLayout {
     using Vertex = size_t;
-    vector<Vertex> parent, size, head, pos, vertex_at_pos;
 
 public:
     struct Segment { Vertex begin, end; bool reversed; };
 
-    HeavyLight(const AdjacencyList& tree, Vertex root)
-        : parent(tree.size(), root), size(tree.size(), 1),
-          head(tree.size()), pos(tree.size()), vertex_at_pos(tree.size()) {
-        Vertex n = tree.size(), timer = 0;
-        vector<Vertex> order{root}, heavy(n, n);
-        for (Vertex i = 0; i < order.size(); ++i) {
-            auto v = order[i];
-            for (auto u : tree[v]) if (u != parent[v]) {
-                parent[u] = v;
-                order.push_back(u);
-            }
-        }
-        for (auto i = order.size(); i-- > 1;) {
-            auto v = order[i], p = parent[v];
-            size[p] += size[v];
-            if (heavy[p] == n || size[v] > size[heavy[p]]) heavy[p] = v;
-        }
-        vector<Vertex> pending{root};
-        while (!pending.empty()) {
-            auto first = pending.back();
-            pending.pop_back();
-            for (auto v = first; v != n; v = heavy[v]) {
-                head[v] = first;
-                vertex_at_pos[timer] = v;
-                pos[v] = timer++;
-                for (auto u : tree[v]) if (u != parent[v] && u != heavy[v]) pending.push_back(u);
-            }
-        }
-    }
-
-    Vertex position(Vertex v) const { return pos[v]; }
-    Vertex vertex_at(Vertex i) const { return vertex_at_pos[i]; }
-    pair<Vertex, Vertex> subtree(Vertex v) const { return {pos[v], pos[v]+size[v]}; }
+    using HeavyPathLayout::HeavyPathLayout;
+    using HeavyPathLayout::position;
+    using HeavyPathLayout::vertex_at;
+    using HeavyPathLayout::subtree;
 
     template<class Visit>
     void for_each_path_segment(Vertex a, Vertex b, bool edges, Visit visit) const {
         vector<Segment> suffix;
-        while (head[a] != head[b]) {
+        while (head_[a] != head_[b]) {
             // The later head cannot be an ancestor of the earlier head.
-            if (pos[head[a]] > pos[head[b]]) {
-                visit(Segment{pos[head[a]], pos[a]+1, true});
-                a = parent[head[a]];
+            if (position_[head_[a]] > position_[head_[b]]) {
+                visit(Segment{position_[head_[a]], position_[a]+1, true});
+                a = parent_[head_[a]];
             } else {
-                suffix.push_back({pos[head[b]], pos[b]+1, false});
-                b = parent[head[b]];
+                suffix.push_back({position_[head_[b]], position_[b]+1, false});
+                b = parent_[head_[b]];
             }
         }
-        auto [lo, hi] = std::minmax(pos[a],pos[b]);
-        if (lo+edges <= hi) visit(Segment{lo+edges,hi+1,pos[a] > pos[b]});
+        auto [lo, hi] = std::minmax(position_[a],position_[b]);
+        if (lo+edges <= hi) visit(Segment{lo+edges,hi+1,position_[a] > position_[b]});
         for (auto i = suffix.size(); i-- > 0;) visit(suffix[i]);
     }
 };

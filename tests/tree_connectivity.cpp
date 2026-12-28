@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 
 #include "graphs/biconnectivity.hpp"
+#include "graphs/vertex_biconnected_blocks.hpp"
 #include "trees/heavy_light.hpp"
+#include "trees/heavy_path_layout.hpp"
 
 #include <algorithm>
 #include <cassert>
@@ -48,6 +50,7 @@ void test_heavy_light() {
             }
         }
         const cp::HeavyLight paths(tree, root);
+        const cp::HeavyPathLayout layout(tree, root);
         for (std::size_t a = 0; a < n; ++a) {
             assert(paths.vertex_at(paths.position(a)) == a);
             const auto [begin, end] = paths.subtree(a);
@@ -74,6 +77,16 @@ void test_heavy_light() {
                 prefix.push_back(up);
                 prefix.insert(prefix.end(), suffix.rbegin(), suffix.rend());
                 assert(expand(paths, paths.path(a, b)) == prefix);
+                for (const bool edge_mode : {false,true}) {
+                    std::vector<std::size_t> ranges;
+                    layout.for_each_range(a,b,edge_mode,[&](auto l, auto r) {
+                        for (auto i = l; i < r; ++i) ranges.push_back(layout.vertex_at(i));
+                    });
+                    auto expected = edge_mode ? edges : prefix;
+                    std::sort(ranges.begin(),ranges.end());
+                    std::sort(expected.begin(),expected.end());
+                    assert(ranges == expected);
+                }
             }
         }
     }
