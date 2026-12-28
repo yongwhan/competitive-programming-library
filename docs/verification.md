@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 162 submissions includes 84 pinned Library Checker adapters, 55 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 167 submissions includes 89 pinned Library Checker adapters, 55 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -116,10 +116,12 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`numerical-algorithms/bitwise_convolution.hpp`](../include/numerical-algorithms/bitwise_convolution.hpp) · [Guide](reference/numerical-algorithms/bitwise_convolution.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_bitwise_convolution`) | [`bitwise_and_convolution`](#bitwise-and-convolution), [`bitwise_xor_convolution`](#bitwise-xor-convolution) |
 | [`numerical-algorithms/convolution.hpp`](../include/numerical-algorithms/convolution.hpp) · [Guide](reference/numerical-algorithms/convolution.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convolution`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_fft_judge_scale`) | [`fft_polynomial_product`](#fft-polynomial-product) |
 | [`numerical-algorithms/convolution_998244353.hpp`](../include/numerical-algorithms/convolution_998244353.hpp) · [Guide](reference/numerical-algorithms/convolution_998244353.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_convolution_998244353`) | [`convolution_mod`](#convolution-mod) |
-| [`numerical-algorithms/formal_power_series.hpp`](../include/numerical-algorithms/formal_power_series.hpp) · [Guide](reference/numerical-algorithms/formal_power_series.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_series_inverse`)<br>[formal_power_series.cpp](../tests/formal_power_series.cpp) (`test_formal_series_operations`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`log_of_formal_power_series`](#log-of-formal-power-series), [`exp_of_formal_power_series`](#exp-of-formal-power-series), [`pow_of_formal_power_series`](#pow-of-formal-power-series) |
+| [`numerical-algorithms/formal_power_series.hpp`](../include/numerical-algorithms/formal_power_series.hpp) · [Guide](reference/numerical-algorithms/formal_power_series.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_series_inverse`)<br>[formal_power_series.cpp](../tests/formal_power_series.cpp) (`test_formal_series_operations`)<br>[advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_series_square_root`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`log_of_formal_power_series`](#log-of-formal-power-series), [`exp_of_formal_power_series`](#exp-of-formal-power-series), [`pow_of_formal_power_series`](#pow-of-formal-power-series), [`sqrt_of_formal_power_series`](#sqrt-of-formal-power-series) |
+| [`numerical-algorithms/formal_series_composition.hpp`](../include/numerical-algorithms/formal_series_composition.hpp) · [Guide](reference/numerical-algorithms/formal_series_composition.md) | [advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_series_composition`) | [`composition_of_formal_power_series_large`](#composition-of-formal-power-series-large), [`compositional_inverse_of_formal_power_series_large`](#compositional-inverse-of-formal-power-series-large) |
 | [`numerical-algorithms/linear_recurrence.hpp`](../include/numerical-algorithms/linear_recurrence.hpp) · [Guide](reference/numerical-algorithms/linear_recurrence.md) | [linear_recurrence.cpp](../tests/linear_recurrence.cpp) (`test_linear_recurrence`, `test_linear_recurrence_against_dp`) | [`find_linear_recurrence`](#find-linear-recurrence), [`kth_term_of_linearly_recurrent_sequence`](#kth-term-of-linearly-recurrent-sequence) |
 | [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007) |
 | [`numerical-algorithms/multipoint_evaluation.hpp`](../include/numerical-algorithms/multipoint_evaluation.hpp) · [Guide](reference/numerical-algorithms/multipoint_evaluation.md) | [multipoint_evaluation.cpp](../tests/multipoint_evaluation.cpp) (`test_multipoint_against_horner`, `test_multipoint_sparse_at_scale`) | [`multipoint_evaluation`](#multipoint-evaluation) |
+| [`numerical-algorithms/polynomial_arithmetic.hpp`](../include/numerical-algorithms/polynomial_arithmetic.hpp) · [Guide](reference/numerical-algorithms/polynomial_arithmetic.md) | [advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_polynomial_arithmetic`) | [`polynomial_taylor_shift`](#polynomial-taylor-shift), [`division_of_polynomials`](#division-of-polynomials) |
 | [`numerical-algorithms/subset_convolution.hpp`](../include/numerical-algorithms/subset_convolution.hpp) · [Guide](reference/numerical-algorithms/subset_convolution.md) | [range_clamps_and_subset_convolution.cpp](../tests/range_clamps_and_subset_convolution.cpp) (`test_subset_convolution`) | [`subset_convolution`](#subset-convolution) |
 | [`strings/aho_corasick.hpp`](../include/strings/aho_corasick.hpp) · [Guide](reference/strings/aho_corasick.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_aho_corasick`, `test_aho_corasick_at_scale`) | [`aho_corasick`](#aho-corasick) |
 | [`strings/minimum_rotation.hpp`](../include/strings/minimum_rotation.hpp) · [Guide](reference/strings/minimum_rotation.md) | [compact_sequence_algorithms.cpp](../tests/compact_sequence_algorithms.cpp) (`test_minimum_rotation`) | [`cses_minimal_rotation`](#cses-minimal-rotation) |
@@ -284,6 +286,14 @@ Published judge data and local fixtures. [Hag's Khashba](https://codeforces.com/
 
 Semantic oracle and local fixtures. [UVa 369 Combinations](https://onlinejudge.org/external/3/369.pdf) · [Adapter source](../examples/judges/combinations.cpp)
 
+### composition-of-formal-power-series-large
+
+Upstream Library Checker and local fixtures. [Composition of Formal Power Series (Large)](https://judge.yosupo.jp/problem/composition_of_formal_power_series_large) · [Adapter source](../examples/library-checker/composition_of_formal_power_series_large.cpp)
+
+### compositional-inverse-of-formal-power-series-large
+
+Upstream Library Checker and local fixtures. [Compositional Inverse of Formal Power Series (Large)](https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series_large) · [Adapter source](../examples/library-checker/compositional_inverse_of_formal_power_series_large.cpp)
+
 ### convolution-mod
 
 Upstream Library Checker and local fixtures. [Convolution mod 998244353](https://judge.yosupo.jp/problem/convolution_mod) · [Adapter source](../examples/library-checker/convolution_mod.cpp) · [Booklet adapter](../print/adapters/convolution_mod.cpp)
@@ -423,6 +433,10 @@ Upstream Library Checker and local fixtures. [Directed Minimum Spanning Arboresc
 ### distinct-routes
 
 Semantic oracle and local fixtures. [CSES Distinct Routes](https://cses.fi/problemset/task/1711/) · [Adapter source](../examples/judges/distinct_routes.cpp)
+
+### division-of-polynomials
+
+Upstream Library Checker and local fixtures. [Division of Polynomials](https://judge.yosupo.jp/problem/division_of_polynomials) · [Adapter source](../examples/library-checker/division_of_polynomials.cpp)
 
 ### dominatortree
 
@@ -636,6 +650,10 @@ Published judge data and local fixtures. [Polycut (total volume across pieces)](
 
 Semantic oracle and local fixtures. [CSES Polynomial Queries](https://cses.fi/problemset/task/1736/) · [Adapter source](../examples/judges/polynomial_queries.cpp)
 
+### polynomial-taylor-shift
+
+Upstream Library Checker and local fixtures. [Polynomial Taylor Shift](https://judge.yosupo.jp/problem/polynomial_taylor_shift) · [Adapter source](../examples/library-checker/polynomial_taylor_shift.cpp)
+
 ### pow-of-formal-power-series
 
 Upstream Library Checker and local fixtures. [Pow of Formal Power Series](https://judge.yosupo.jp/problem/pow_of_formal_power_series) · [Adapter source](../examples/library-checker/pow_of_formal_power_series.cpp)
@@ -707,6 +725,10 @@ Upstream Library Checker and local fixtures. [Shortest Path](https://judge.yosup
 ### shortest-path-negative-edges
 
 Published judge data and local fixtures. [AOJ Single Source Shortest Path (Negative Edges)](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_1_B) · [Adapter source](../examples/judges/shortest_path_negative_edges.cpp)
+
+### sqrt-of-formal-power-series
+
+Upstream Library Checker and local fixtures. [Sqrt of Formal Power Series](https://judge.yosupo.jp/problem/sqrt_of_formal_power_series) · [Adapter source](../examples/library-checker/sqrt_of_formal_power_series.cpp)
 
 ### static-convex-hull
 

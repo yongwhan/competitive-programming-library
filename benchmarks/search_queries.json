@@ -1,0 +1,48 @@
+{
+  "prior evaluation": {
+    "longest increasing subsequence": ["dynamic-programming/longest_increasing_subsequence.hpp"],
+    "shortest route with negative edges": ["graphs/bellman_ford.hpp"],
+    "remove an edge and count connected components": ["graphs/offline_dynamic_connectivity.hpp"],
+    "static range count distinct": ["data-structures/mo_algorithm.hpp", "data-structures/wavelet_matrix.hpp"],
+    "find every occurrence of a pattern": ["strings/pattern_matching.hpp", "strings/pattern_occurrences.hpp"],
+    "add line and get minimum": ["data-structures/li_chao_tree.hpp"],
+    "circle through three points": ["geometry/circumcircle.hpp"],
+    "tree path add and sum": ["trees/heavy_light.hpp", "trees/link_cut_tree.hpp"],
+    "which vertex is k steps after this one": ["graphs/functional_graph.hpp"],
+    "power of a generating function": ["numerical-algorithms/formal_power_series.hpp"]
+  },
+  "contest descriptions": {
+    "count overlapping matches from a dictionary": ["strings/aho_corasick.hpp"],
+    "edges appear and disappear connectivity": ["graphs/offline_dynamic_connectivity.hpp"],
+    "walk along every undirected edge exactly once": ["graphs/eulerian_trail.hpp", "graphs/eulerian_walk.hpp", "graphs/undirected_euler_vertices.hpp"],
+    "area covered by several overlapping rectangles": ["geometry/rectangle_union.hpp"],
+    "roll back the last union": ["data-structures/rollback_disjoint_set.hpp", "data-structures/rollback_union_find.hpp"],
+    "find a negative cycle reachable from the source": ["graphs/bellman_ford.hpp"],
+    "maximum of a changing sliding window": ["data-structures/aggregate_queue.hpp"],
+    "pick kth smallest in a subarray without updates": ["data-structures/wavelet_matrix.hpp"],
+    "matrix determinant for a composite modulus": ["mathematics/modular_elimination.hpp"],
+    "kth ancestor of a node in a rooted tree": ["trees/lowest_common_ancestor.hpp"],
+    "circle through 3 points": ["geometry/circumcircle.hpp"],
+    "how many teleports until the first repeat": ["graphs/functional_graph.hpp"],
+    "build a graph on the marked nodes and their lcas": ["trees/virtual_tree.hpp"],
+    "sum costs on a path while linking and cutting edges": ["trees/link_cut_tree.hpp"]
+  },
+  "names and typos": {
+    "segment tree": ["data-structures/segment_tree.hpp"],
+    "sparse tab": ["data-structures/sparse_table.hpp"],
+    "dijsktra": ["graphs/shortest_paths.hpp"],
+    "fenwik": ["data-structures/fenwick_tree.hpp"],
+    "suffix arry": ["strings/suffix_array.hpp"],
+    "polynomial convoltion": ["numerical-algorithms/modular_convolution.hpp", "numerical-algorithms/convolution.hpp"],
+    "range_affine_range_sum": ["data-structures/lazy_segment_tree.hpp"],
+    "minimum enclosng circle": ["geometry/minimum_enclosing_circle.hpp"]
+  },
+  "no real match": {
+    "donut nutrition tracker": [],
+    "distributed consensus raft protocol": [],
+    "turn a photograph into a painting": [],
+    "make a password from my name": [],
+    "sort my meeting calendar by time zone": [],
+    "segment tea recipes": []
+  }
+}

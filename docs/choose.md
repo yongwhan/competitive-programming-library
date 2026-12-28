@@ -78,7 +78,9 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Count routes visiting every vertex exactly once | [Hamiltonian path counts](reference/dynamic-programming/hamiltonian_paths.md) | Time and memory grow exponentially with the number of intermediate vertices. |
 | Weighted pairs grouped by bitwise AND, OR, or XOR | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | Use equal power-of-two lengths and an odd modulus for XOR. |
 | Weighted splits of each mask into two disjoint subsets | [Subset convolution](reference/numerical-algorithms/subset_convolution.md) | The rank tables use space proportional to bits times masks. |
-| Invert, exponentiate, or take powers or logarithms of a generating function | [Formal power series](reference/numerical-algorithms/formal_power_series.md) | Coefficients are modulo 998244353. Check the constant coefficient for inverse, log, and exp. |
+| Invert, exponentiate, or take powers, square roots, or logarithms of a generating function | [Formal power series](reference/numerical-algorithms/formal_power_series.md) | Coefficients are modulo 998244353. Check the constant coefficient for inverse, log, and exp. |
+| Substitute one generating function into another, or undo substitution | [Formal series composition and reversion](reference/numerical-algorithms/formal_series_composition.md) | A zero inner constant makes truncation valid. A nonzero linear term permits reversion. |
+| Translate a finite polynomial or divide with remainder | [Polynomial shift and division](reference/numerical-algorithms/polynomial_arithmetic.md) | Shift preserves the coefficient count. Division trims both outputs. |
 | Evaluate one polynomial at many points modulo 998244353 | [Polynomial multipoint evaluation](reference/numerical-algorithms/multipoint_evaluation.md) | Coefficients are in ascending degree order. Points may repeat. |
 
 ## Sweep lines

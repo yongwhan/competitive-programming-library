@@ -1,0 +1,26 @@
+{
+  "descriptions written after search tuning": {
+    "fewest steps between cities with some negative road costs": ["graphs/bellman_ford.hpp"],
+    "query component counts after deleting roads": ["graphs/offline_dynamic_connectivity.hpp"],
+    "does any dictionary pattern occur in the text": ["strings/aho_corasick.hpp"],
+    "union area of overlapping axis aligned boxes": ["geometry/rectangle_union.hpp"],
+    "draw a circle through all triangle vertices": ["geometry/circumcircle.hpp"],
+    "maximum over the last w entries as the stream advances": ["data-structures/aggregate_queue.hpp"],
+    "link and cut while summing costs along forest paths": ["trees/link_cut_tree.hpp"],
+    "follow a next pointer k times": ["graphs/functional_graph.hpp"],
+    "find my two vertices' deepest common ancestor": ["trees/lowest_common_ancestor.hpp"],
+    "find the first index where the prefix sum reaches k": ["data-structures/fenwick_tree.hpp", "data-structures/segment_tree.hpp"]
+  },
+  "algorithm names and new operations": {
+    "fenwck tree": ["data-structures/fenwick_tree.hpp"],
+    "manchar": ["strings/palindrome_radii.hpp"],
+    "compositional inverse of formal power series": ["numerical-algorithms/formal_series_composition.hpp"],
+    "polynomial Taylor shift": ["numerical-algorithms/polynomial_arithmetic.hpp"],
+    "sqrt of formal power series": ["numerical-algorithms/formal_power_series.hpp"]
+  },
+  "unrelated requests": {
+    "find parking in the city center": [],
+    "calculate salary after payroll taxes": [],
+    "choose what to cook for dinner": []
+  }
+}
