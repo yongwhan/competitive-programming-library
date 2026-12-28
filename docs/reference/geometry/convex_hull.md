@@ -8,6 +8,7 @@ Use to find the extreme vertices enclosing a set of integer points.
 
 - `cp::Point{x, y}` stores signed 64-bit coordinates. `orientation(a, b, c)` is positive for a counterclockwise turn, zero for collinearity, and negative for a clockwise turn.
 - `cp::convex_hull(points)` returns the extreme vertices counterclockwise from the lexicographically smallest point. Each hull vertex occurs once.
+- `cp::convex_hull_boundary(points)` also retains every distinct point on a hull edge. If all points are collinear, it returns the distinct points in lexicographic order.
 
 ## Correctness sketch
 

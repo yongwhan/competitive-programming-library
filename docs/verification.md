@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 242 submissions includes 89 pinned Library Checker adapters, 130 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 253 submissions includes 89 pinned Library Checker adapters, 141 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -21,7 +21,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/implicit_treap.hpp`](../include/data-structures/implicit_treap.hpp) · [Guide](reference/data-structures/implicit_treap.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_implicit_treap`, `test_implicit_treap_at_scale`)<br>[treap_and_incremental_assignment.cpp](../tests/treap_and_incremental_assignment.cpp) (`test_treap_split_merge`, `test_treap_split_merge_at_scale`)<br>[treap_navigation_and_assignment_duals.cpp](../tests/treap_navigation_and_assignment_duals.cpp) (`test_treap_navigation`, `test_treap_navigation_at_scale`)<br>[lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_treap`, `test_lazy_treap_at_scale`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_treap`, `test_position_dependent_treap_at_scale`) | [`cut_and_paste`](#cut-and-paste), [`dynamic_sequence_range_affine_range_sum`](#dynamic-sequence-range-affine-range-sum), [`polynomial_queries`](#polynomial-queries), [`range_reverse_range_sum`](#range-reverse-range-sum), [`robotic_sort`](#robotic-sort) |
 | [`data-structures/lazy_action.hpp`](../include/data-structures/lazy_action.hpp) · [Guide](reference/data-structures/lazy_action.md) | [lazy_treap_and_link_cut.cpp](../tests/lazy_treap_and_link_cut.cpp) (`test_lazy_treap`, `test_lazy_link_cut`)<br>[position_dependent_lazy.cpp](../tests/position_dependent_lazy.cpp) (`test_position_dependent_treap`, `test_position_dependent_link_cut`) | [`dynamic_sequence_range_affine_range_sum`](#dynamic-sequence-range-affine-range-sum), [`heavy_snowfall`](#heavy-snowfall), [`polynomial_queries`](#polynomial-queries), [`tree_path_affine_sum`](#tree-path-affine-sum) |
 | [`data-structures/lazy_segment_tree.hpp`](../include/data-structures/lazy_segment_tree.hpp) · [Guide](reference/data-structures/lazy_segment_tree.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_lazy_small`, `test_lazy_constraint_scale`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`range_affine_range_sum`](#range-affine-range-sum), [`range_add_range_min`](#range-add-range-min), [`range_affine_point_get`](#range-affine-point-get), [`cses_increasing_array_queries`](#cses-increasing-array-queries), [`cses_range_updates_and_sums`](#cses-range-updates-and-sums) |
-| [`data-structures/li_chao_tree.hpp`](../include/data-structures/li_chao_tree.hpp) · [Guide](reference/data-structures/li_chao_tree.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_li_chao_tree`) | [`line_add_get_min`](#line-add-get-min), [`segment_add_get_min`](#segment-add-get-min), [`cses_monster_game_ii`](#cses-monster-game-ii) |
+| [`data-structures/li_chao_tree.hpp`](../include/data-structures/li_chao_tree.hpp) · [Guide](reference/data-structures/li_chao_tree.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_li_chao_tree`) | [`line_add_get_min`](#line-add-get-min), [`segment_add_get_min`](#segment-add-get-min), [`cses_monster_game_ii`](#cses-monster-game-ii), [`cses_line_segments_trace_i`](#cses-line-segments-trace-i), [`cses_line_segments_trace_ii`](#cses-line-segments-trace-ii), [`cses_lines_and_queries_i`](#cses-lines-and-queries-i), [`cses_lines_and_queries_ii`](#cses-lines-and-queries-ii) |
 | [`data-structures/max_subarray_fold.hpp`](../include/data-structures/max_subarray_fold.hpp) · [Guide](reference/data-structures/max_subarray_fold.md) | [range_query_structures.cpp](../tests/range_query_structures.cpp) (`test_max_subarray_fold`) | [`cses_subarray_sum_queries`](#cses-subarray-sum-queries), [`cses_subarray_sum_queries_ii`](#cses-subarray-sum-queries-ii) |
 | [`data-structures/mo_algorithm.hpp`](../include/data-structures/mo_algorithm.hpp) · [Guide](reference/data-structures/mo_algorithm.md) | [mo_algorithm.cpp](../tests/mo_algorithm.cpp) (`test_mo_callbacks`, `test_mo_movement`) | [`static_range_count_distinct`](#static-range-count-distinct), [`static_range_inversions_query`](#static-range-inversions-query) |
 | [`data-structures/persistent_lazy_segment_tree.hpp`](../include/data-structures/persistent_lazy_segment_tree.hpp) · [Guide](reference/data-structures/persistent_lazy_segment_tree.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_persistent_versions`) | [`persistent_range_affine_range_sum`](#persistent-range-affine-range-sum), [`cses_range_queries_and_copies`](#cses-range-queries-and-copies) |
@@ -49,9 +49,9 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/circle_polygon_area.hpp`](../include/geometry/circle_polygon_area.hpp) · [Guide](reference/geometry/circle_polygon_area.md) | [circle_tangents_and_polygon_area.cpp](../tests/circle_tangents_and_polygon_area.cpp) (`test_circle_polygon_area`) | [`aoj_circle_polygon_area`](#aoj-circle-polygon-area) |
 | [`geometry/circle_tangents.hpp`](../include/geometry/circle_tangents.hpp) · [Guide](reference/geometry/circle_tangents.md) | [circle_tangents_and_polygon_area.cpp](../tests/circle_tangents_and_polygon_area.cpp) (`test_circle_tangents`) | [`aoj_common_circle_tangents`](#aoj-common-circle-tangents), [`aoj_point_circle_tangents`](#aoj-point-circle-tangents) |
 | [`geometry/circumcircle.hpp`](../include/geometry/circumcircle.hpp) · [Guide](reference/geometry/circumcircle.md) | [circle_line_and_circumcircle.cpp](../tests/circle_line_and_circumcircle.cpp) (`test_circumcircle`) | [`aoj_circumcircle`](#aoj-circumcircle) |
-| [`geometry/closest_pair.hpp`](../include/geometry/closest_pair.hpp) · [Guide](reference/geometry/closest_pair.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_closest_pair`) | [`closest_pair`](#closest-pair) |
+| [`geometry/closest_pair.hpp`](../include/geometry/closest_pair.hpp) · [Guide](reference/geometry/closest_pair.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_closest_pair`) | [`closest_pair`](#closest-pair), [`cses_minimum_euclidean_distance`](#cses-minimum-euclidean-distance) |
 | [`geometry/closest_points.hpp`](../include/geometry/closest_points.hpp) · [Guide](reference/geometry/closest_points.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_closest_points`) | [`aoj_closest_points`](#aoj-closest-points) |
-| [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
+| [`geometry/convex_hull.hpp`](../include/geometry/convex_hull.hpp) · [Guide](reference/geometry/convex_hull.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull), [`cses_convex_hull`](#cses-convex-hull) |
 | [`geometry/convex_hull_3d.hpp`](../include/geometry/convex_hull_3d.hpp) · [Guide](reference/geometry/convex_hull_3d.md) · **128-bit integers** | [delaunay_and_3d_hull.cpp](../tests/delaunay_and_3d_hull.cpp) (`test_3d_hull`) | [`omnicircumnavigation`](#omnicircumnavigation) |
 | [`geometry/convex_polygon_clipping.hpp`](../include/geometry/convex_polygon_clipping.hpp) · [Guide](reference/geometry/convex_polygon_clipping.md) | [polygon_centroid_and_clipping.cpp](../tests/polygon_centroid_and_clipping.cpp) (`test_convex_polygon_clipping`) | [`aoj_convex_polygon_clipping`](#aoj-convex-polygon-clipping) |
 | [`geometry/convex_polygon_distance.hpp`](../include/geometry/convex_polygon_distance.hpp) · [Guide](reference/geometry/convex_polygon_distance.md) · **128-bit integers** | [minkowski_and_polygon_distance.cpp](../tests/minkowski_and_polygon_distance.cpp) (`test_convex_polygon_distance`) | [`aoj_segment_distance`](#aoj-segment-distance) |
@@ -60,13 +60,15 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/furthest_pair.hpp`](../include/geometry/furthest_pair.hpp) · [Guide](reference/geometry/furthest_pair.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_furthest_pair`) | [`furthest_pair`](#furthest-pair) |
 | [`geometry/half_plane_intersection.hpp`](../include/geometry/half_plane_intersection.hpp) · [Guide](reference/geometry/half_plane_intersection.md) | [polygon_union_and_half_plane.cpp](../tests/polygon_union_and_half_plane.cpp) (`test_half_plane_intersection`) | [`aoj_most_distant_point`](#aoj-most-distant-point) |
 | [`geometry/hull_diameter.hpp`](../include/geometry/hull_diameter.hpp) · [Guide](reference/geometry/hull_diameter.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_furthest_pair`) | [`furthest_pair`](#furthest-pair) |
-| [`geometry/integer_point.hpp`](../include/geometry/integer_point.hpp) · [Guide](reference/geometry/integer_point.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull) |
+| [`geometry/integer_point.hpp`](../include/geometry/integer_point.hpp) · [Guide](reference/geometry/integer_point.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convex_hull`) | [`static_convex_hull`](#static-convex-hull), [`cses_point_location_test`](#cses-point-location-test) |
 | [`geometry/line_circle_intersection.hpp`](../include/geometry/line_circle_intersection.hpp) · [Guide](reference/geometry/line_circle_intersection.md) | [circle_line_and_circumcircle.cpp](../tests/circle_line_and_circumcircle.cpp) (`test_line_circle_intersection`) | [`aoj_line_circle_intersection`](#aoj-line-circle-intersection) |
 | [`geometry/line_hull_intersection.hpp`](../include/geometry/line_hull_intersection.hpp) · [Guide](reference/geometry/line_hull_intersection.md) | [geometry_intersections.cpp](../tests/geometry_intersections.cpp) (`test_line_hull_intersections`) | [`aoj_line_hull_intersection`](#aoj-line-hull-intersection) |
+| [`geometry/manhattan_distance.hpp`](../include/geometry/manhattan_distance.hpp) · [Guide](reference/geometry/manhattan_distance.md) | [cses_geometry_structures.cpp](../tests/cses_geometry_structures.cpp) (`test_manhattan_distance`) | [`cses_maximum_manhattan_distances`](#cses-maximum-manhattan-distances), [`cses_all_manhattan_distances`](#cses-all-manhattan-distances) |
 | [`geometry/minimum_enclosing_circle.hpp`](../include/geometry/minimum_enclosing_circle.hpp) · [Guide](reference/geometry/minimum_enclosing_circle.md) · **128-bit integers** | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_enclosing_circle`, `test_circle_against_oracle`) | [`minimum_enclosing_circle`](#minimum-enclosing-circle) |
 | [`geometry/minkowski_sum.hpp`](../include/geometry/minkowski_sum.hpp) · [Guide](reference/geometry/minkowski_sum.md) · **128-bit integers** | [minkowski_and_polygon_distance.cpp](../tests/minkowski_and_polygon_distance.cpp) (`test_minkowski_sum`) | [`codeforces_mogohu_rea`](#codeforces-mogohu-rea) |
 | [`geometry/orthogonal_intersections.hpp`](../include/geometry/orthogonal_intersections.hpp) · [Guide](reference/geometry/orthogonal_intersections.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_orthogonal_intersections`) | [`cses_orthogonal_intersections`](#cses-orthogonal-intersections) |
-| [`geometry/polygon.hpp`](../include/geometry/polygon.hpp) · [Guide](reference/geometry/polygon.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_polygon`) | [`cses_point_in_polygon`](#cses-point-in-polygon), [`cses_polygon_area`](#cses-polygon-area) |
+| [`geometry/orthogonal_path.hpp`](../include/geometry/orthogonal_path.hpp) · [Guide](reference/geometry/orthogonal_path.md) | [cses_geometry_structures.cpp](../tests/cses_geometry_structures.cpp) (`test_orthogonal_path`) | [`cses_robot_path`](#cses-robot-path) |
+| [`geometry/polygon.hpp`](../include/geometry/polygon.hpp) · [Guide](reference/geometry/polygon.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_polygon`) | [`cses_point_in_polygon`](#cses-point-in-polygon), [`cses_polygon_area`](#cses-polygon-area), [`cses_polygon_lattice_points`](#cses-polygon-lattice-points) |
 | [`geometry/polygon_centroid.hpp`](../include/geometry/polygon_centroid.hpp) · [Guide](reference/geometry/polygon_centroid.md) | [polygon_centroid_and_clipping.cpp](../tests/polygon_centroid_and_clipping.cpp) (`test_polygon_centroid`) | [`codeforces_polygon_balance`](#codeforces-polygon-balance) |
 | [`geometry/polygon_union_area.hpp`](../include/geometry/polygon_union_area.hpp) · [Guide](reference/geometry/polygon_union_area.md) | [polygon_union_and_half_plane.cpp](../tests/polygon_union_and_half_plane.cpp) (`test_polygon_union_area`) | [`abstract_art`](#abstract-art) |
 | [`geometry/polyhedron_volume.hpp`](../include/geometry/polyhedron_volume.hpp) · [Guide](reference/geometry/polyhedron_volume.md) · **128-bit integers** | [geometry_3d_measurements.cpp](../tests/geometry_3d_measurements.cpp) (`test_polyhedron_volume`) | [`polycut_total_volume`](#polycut-total-volume) |
@@ -314,6 +316,10 @@ Upstream Library Checker and local fixtures. [Convolution mod 1,000,000,007](htt
 
 Semantic oracle and local fixtures. [CSES Course Schedule](https://cses.fi/problemset/task/1679/) · [Adapter source](../examples/judges/course_schedule.cpp)
 
+### cses-all-manhattan-distances
+
+Semantic oracle and local fixtures. [All Manhattan Distances](https://cses.fi/problemset/task/3411/) · [Adapter source](../examples/judges/cses_all_manhattan_distances.cpp)
+
 ### cses-all-palindromes
 
 Semantic oracle and local fixtures. [All Palindromes](https://cses.fi/problemset/task/3138/) · [Adapter source](../examples/judges/cses_all_palindromes.cpp)
@@ -345,6 +351,10 @@ Semantic oracle and local fixtures. [Company Queries I](https://cses.fi/problems
 ### cses-company-queries-ii
 
 Semantic oracle and local fixtures. [Company Queries II](https://cses.fi/problemset/task/1688/) · [Adapter source](../examples/judges/cses_company_queries_ii.cpp)
+
+### cses-convex-hull
+
+Semantic oracle and local fixtures. [Convex Hull](https://cses.fi/problemset/task/2195/) · [Adapter source](../examples/judges/cses_convex_hull.cpp)
 
 ### cses-counting-divisors
 
@@ -494,6 +504,22 @@ Semantic oracle and local fixtures. [Knuth Division](https://cses.fi/problemset/
 
 Semantic oracle and local fixtures. [Labyrinth](https://cses.fi/problemset/task/1193/) · [Adapter source](../examples/judges/cses_labyrinth.cpp)
 
+### cses-line-segments-trace-i
+
+Semantic oracle and local fixtures. [Line Segments Trace I](https://cses.fi/problemset/task/3427/) · [Adapter source](../examples/judges/cses_line_segments_trace_i.cpp)
+
+### cses-line-segments-trace-ii
+
+Semantic oracle and local fixtures. [Line Segments Trace II](https://cses.fi/problemset/task/3428/) · [Adapter source](../examples/judges/cses_line_segments_trace_ii.cpp)
+
+### cses-lines-and-queries-i
+
+Semantic oracle and local fixtures. [Lines and Queries I](https://cses.fi/problemset/task/3429/) · [Adapter source](../examples/judges/cses_lines_and_queries_i.cpp)
+
+### cses-lines-and-queries-ii
+
+Semantic oracle and local fixtures. [Lines and Queries II](https://cses.fi/problemset/task/3430/) · [Adapter source](../examples/judges/cses_lines_and_queries_ii.cpp)
+
 ### cses-list-removals
 
 Semantic oracle and local fixtures. [List Removals](https://cses.fi/problemset/task/1749/) · [Adapter source](../examples/judges/cses_list_removals.cpp)
@@ -510,6 +536,10 @@ Semantic oracle and local fixtures. [Longest Palindrome](https://cses.fi/problem
 
 Semantic oracle and local fixtures. [CSES Mail Delivery](https://cses.fi/problemset/task/1691/) · [Adapter source](../examples/judges/cses_mail_delivery.cpp)
 
+### cses-maximum-manhattan-distances
+
+Semantic oracle and local fixtures. [Maximum Manhattan Distances](https://cses.fi/problemset/task/3410/) · [Adapter source](../examples/judges/cses_maximum_manhattan_distances.cpp)
+
 ### cses-minimal-rotation
 
 Semantic oracle and local fixtures. [Minimal Rotation](https://cses.fi/problemset/task/1110/) · [Adapter source](../examples/judges/cses_minimal_rotation.cpp)
@@ -517,6 +547,10 @@ Semantic oracle and local fixtures. [Minimal Rotation](https://cses.fi/problemse
 ### cses-minimizing-coins
 
 Semantic oracle and local fixtures. [Minimizing Coins](https://cses.fi/problemset/task/1634/) · [Adapter source](../examples/judges/cses_minimizing_coins.cpp)
+
+### cses-minimum-euclidean-distance
+
+Semantic oracle and local fixtures. [Minimum Euclidean Distance](https://cses.fi/problemset/task/2194/) · [Adapter source](../examples/judges/cses_minimum_euclidean_distance.cpp)
 
 ### cses-missing-coin-sum-queries
 
@@ -582,9 +616,17 @@ Semantic oracle and local fixtures. [CSES Planets Queries II](https://cses.fi/pr
 
 Semantic oracle and local fixtures. [Point in Polygon](https://cses.fi/problemset/task/2192/) · [Adapter source](../examples/judges/cses_point_in_polygon.cpp)
 
+### cses-point-location-test
+
+Semantic oracle and local fixtures. [Point Location Test](https://cses.fi/problemset/task/2189/) · [Adapter source](../examples/judges/cses_point_location_test.cpp)
+
 ### cses-polygon-area
 
 Semantic oracle and local fixtures. [Polygon Area](https://cses.fi/problemset/task/2191/) · [Adapter source](../examples/judges/cses_polygon_area.cpp)
+
+### cses-polygon-lattice-points
+
+Semantic oracle and local fixtures. [Polygon Lattice Points](https://cses.fi/problemset/task/2193/) · [Adapter source](../examples/judges/cses_polygon_lattice_points.cpp)
 
 ### cses-prefix-sum-queries
 
@@ -621,6 +663,10 @@ Semantic oracle and local fixtures. [Required Substring](https://cses.fi/problem
 ### cses-road-construction
 
 Semantic oracle and local fixtures. [Road Construction](https://cses.fi/problemset/task/1676/) · [Adapter source](../examples/judges/cses_road_construction.cpp)
+
+### cses-robot-path
+
+Semantic oracle and local fixtures. [Robot Path](https://cses.fi/problemset/task/1742/) · [Adapter source](../examples/judges/cses_robot_path.cpp)
 
 ### cses-round-trip
 
