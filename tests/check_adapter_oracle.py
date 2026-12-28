@@ -9,7 +9,7 @@ from itertools import combinations
 import random
 import subprocess
 
-from adapter_oracles import arrays, geometry, graphs, strings, trees
+from adapter_oracles import arrays, cses_graphs, geometry, graphs, strings, trees
 
 
 def make_graph(rng, directed):
@@ -152,13 +152,26 @@ GENERATORS = {
     "course_schedule": graphs.course_schedule,
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
+    "cses_building_roads": cses_graphs.building_roads,
     "cses_building_teams": graphs.building_teams,
+    "cses_coin_collector": cses_graphs.coin_collector,
     "cses_counting_divisors": arrays.cses_counting_divisors,
     "cses_counting_patterns": strings.cses_counting_patterns,
+    "cses_counting_rooms": cses_graphs.counting_rooms,
+    "cses_cycle_finding": cses_graphs.cycle_finding,
+    "cses_de_bruijn_sequence": cses_graphs.de_bruijn_sequence,
     "cses_dynamic_connectivity": graphs.cses_dynamic_connectivity,
     "cses_edit_distance": strings.edit_distance,
+    "cses_flight_discount": cses_graphs.flight_discount,
+    "cses_flight_routes": cses_graphs.flight_routes,
+    "cses_flight_routes_check": cses_graphs.flight_routes_check,
+    "cses_game_routes": cses_graphs.game_routes,
+    "cses_giant_pizza": cses_graphs.giant_pizza,
     "cses_graph_paths_i": graphs.cses_graph_paths_i,
     "cses_hamiltonian_flights": graphs.cses_hamiltonian_flights,
+    "cses_high_score": cses_graphs.high_score,
+    "cses_knights_tour": cses_graphs.knights_tour,
+    "cses_labyrinth": cses_graphs.labyrinth,
     "cses_list_removals": arrays.cses_list_removals,
     "cses_longest_flight_route": graphs.longest_flight_route,
     "cses_mail_delivery": graphs.mail_delivery,
@@ -166,6 +179,7 @@ GENERATORS = {
     "cses_minimizing_coins": arrays.cses_minimizing_coins,
     "cses_monsters": graphs.monsters,
     "cses_parcel_delivery": graphs.parcel_delivery,
+    "cses_planets_and_kingdoms": cses_graphs.planets_and_kingdoms,
     "cses_planets_queries_i": lambda rng, _: graphs.planets_case(rng, "jump"),
     "cses_planets_queries_ii": lambda rng, _: graphs.planets_case(rng, "distance"),
     "cses_planets_cycles": lambda rng, _: graphs.planets_case(rng, "cycles"),
@@ -173,10 +187,15 @@ GENERATORS = {
     "cses_orthogonal_intersections": geometry.cses_orthogonal_intersections,
     "cses_point_in_polygon": geometry.cses_point_in_polygon,
     "cses_polygon_area": geometry.cses_polygon_area,
+    "cses_road_construction": cses_graphs.road_construction,
+    "cses_round_trip": lambda rng, index: cses_graphs.round_trip(rng, index, False),
+    "cses_round_trip_ii": lambda rng, index: cses_graphs.round_trip(rng, index, True),
     "cses_school_dance": graphs.school_dance,
+    "cses_shortest_routes_i": cses_graphs.shortest_routes_i,
     "cses_shortest_routes_ii": graphs.shortest_routes_ii,
     "cses_segment_intersection": geometry.cses_segment_intersection,
     "cses_static_range_minimum": arrays.cses_static_range_minimum,
+    "cses_teleporters_path": cses_graphs.teleporters_path,
     "cses_tree_distances_ii": trees.cses_tree_distances_ii,
     "cut_and_paste": arrays.cut_and_paste,
     "download_speed": graphs.download_speed,

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
+#include <array>
 #include <cassert>
+#include <cstdlib>
 #include <cstdint>
 #include <limits>
 #include <random>
@@ -11,6 +13,7 @@
 #include "graphs/bipartite_coloring.hpp"
 #include "graphs/dag_shortest_paths.hpp"
 #include "graphs/floyd_warshall.hpp"
+#include "graphs/knight_tour.hpp"
 #include "graphs/unweighted_graph.hpp"
 
 void test_multi_source_distances() {
@@ -139,10 +142,45 @@ void test_bipartite_coloring() {
     }
 }
 
+void test_graph_cycle() {
+    assert(cp::find_graph_cycle({{1}, {0, 2}, {1}}, false).empty());
+    assert(cp::find_graph_cycle({{1, 2}, {2}, {}}, true).empty());
+    assert(cp::find_graph_cycle({{}, {2}, {1}}, true) == (std::vector<std::size_t>{1, 2, 1}));
+    assert(cp::find_graph_cycle({{0}}, true) == (std::vector<std::size_t>{0, 0}));
+}
+
+void test_knight_tour() {
+    assert(!cp::knight_tour(8, 0));
+    assert(!cp::knight_tour(0, 8));
+    for (std::size_t row = 0; row < 8; ++row) {
+        for (std::size_t column = 0; column < 8; ++column) {
+            const auto tour = cp::knight_tour(row, column);
+            assert(tour && (*tour)[row][column] == 1);
+            std::array<std::pair<int, int>, 64> position{};
+            std::array<bool, 64> seen{};
+            for (int r = 0; r < 8; ++r) {
+                for (int c = 0; c < 8; ++c) {
+                    const auto step = (*tour)[r][c];
+                    assert(step >= 1 && step <= 64 && !seen[step - 1]);
+                    seen[step - 1] = true;
+                    position[step - 1] = {r, c};
+                }
+            }
+            for (std::size_t i = 1; i < position.size(); ++i) {
+                const auto [row1, col1] = position[i - 1];
+                const auto [row2, col2] = position[i];
+                assert(std::abs(row1 - row2) * std::abs(col1 - col2) == 2);
+            }
+        }
+    }
+}
+
 int main() {
     test_multi_source_distances();
     test_dag_shortest_paths();
     test_difference_constraints();
     test_floyd_warshall();
     test_bipartite_coloring();
+    test_graph_cycle();
+    test_knight_tour();
 }
