@@ -9,6 +9,8 @@ Find distances from one source when edge weights can be negative, and identify v
 - Supply directed edges as `cp::BellmanFordEdge{from, to, weight}` using signed 64-bit weights.
 - `cp::bellman_ford(vertices, edges, source)` returns `distance` as optional signed 64-bit values and `negative_infinite` as a flag per vertex. An absent distance with a false flag means the vertex is unreachable. A true flag means no finite shortest distance exists.
 
+- `cp::difference_constraints(vertices, edges)` treats an edge from `u` to `v` of weight `w` as `x[v] - x[u] <= w`. It returns one feasible assignment or `std::nullopt` for contradictory inequalities. Every variable starts at zero, as if reached by a zero-cost edge from a virtual source. This detects cycles in disconnected components. See the [complete adapter](../../../examples/judges/luogu_difference_constraints.cpp).
+
 ## Correctness sketch
 
 After `p` full passes, every walk of at most `p` edges has had a chance to improve its destination. Any finite shortest distance has a simple shortest path, so `V-1` passes suffice for those vertices. If a reachable negative cycle had no relaxable edge afterward, summing the non-improving edge inequalities around it would contradict its negative total weight. An endpoint that can still improve is downstream of a reachable negative cycle. Reachability from all such endpoints marks exactly the vertices whose distance has no lower bound.

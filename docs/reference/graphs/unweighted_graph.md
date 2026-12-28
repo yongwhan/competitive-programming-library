@@ -8,6 +8,7 @@ Use an adjacency list for unweighted distances, topological ordering, longest pa
 
 - `cp::AdjacencyList` is a vector of outgoing neighbor lists. Insert both directions for undirected edges.
 - `breadth_first_distances(graph, source)` returns optional edge counts. Unreachable vertices have empty entries.
+- `multi_source_breadth_first_distances(graph, sources)` finds the fewest edges from any listed source. Duplicate sources are harmless and an empty source list leaves every vertex unreachable. The callback overload `(vertex_count, sources, visit_edges)` accepts a visitor that calls `emit(to)` for each outgoing neighbor. See the [Monsters adapter](../../../examples/judges/cses_monsters.cpp) for generating grid neighbors on demand.
 - `topological_order(graph)` returns an ordering of all vertices, or `std::nullopt` on a cycle.
 - `dag_longest_path(graph, source, target)` returns the vertices of a maximum-length directed path, including both endpoints. A cycle anywhere returns `std::nullopt`. A valid DAG with no route returns an engaged optional holding an empty vector. It takes O(V + E) time and O(V) additional space.
 - `strongly_connected_components(graph)` returns a component count and an ID per vertex. IDs increase along edges between different components.

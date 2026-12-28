@@ -14,26 +14,46 @@ namespace cp {
 
 using AdjacencyList = std::vector<std::vector<std::size_t>>;
 
-// A disengaged distance marks an unreachable vertex.
-inline std::vector<std::optional<std::size_t>> breadth_first_distances(
-    const AdjacencyList& graph, std::size_t source) {
-    assert(source < graph.size());
-    std::vector<std::optional<std::size_t>> distance(graph.size());
+// visit_edges(u, emit) calls emit(v) for each outgoing edge.
+template<class VisitEdges>
+std::vector<std::optional<std::size_t>> multi_source_breadth_first_distances(
+    std::size_t vertices, const std::vector<std::size_t>& sources, VisitEdges visit_edges) {
+    std::vector<std::optional<std::size_t>> distance(vertices);
     std::queue<std::size_t> ready;
-    distance[source] = 0;
-    ready.push(source);
+    for (const auto source : sources) {
+        assert(source < vertices);
+        if (!distance[source]) {
+            distance[source] = 0;
+            ready.push(source);
+        }
+    }
     while (!ready.empty()) {
         const auto vertex = ready.front();
         ready.pop();
-        for (const auto to : graph[vertex]) {
-            assert(to < graph.size());
+        visit_edges(vertex, [&](std::size_t to) {
+            assert(to < vertices);
             if (!distance[to]) {
                 distance[to] = *distance[vertex] + 1;
                 ready.push(to);
             }
-        }
+        });
     }
     return distance;
+}
+
+inline std::vector<std::optional<std::size_t>> multi_source_breadth_first_distances(
+    const AdjacencyList& graph, const std::vector<std::size_t>& sources) {
+    return multi_source_breadth_first_distances(graph.size(), sources, [&](auto vertex, auto emit) {
+        for (const auto to : graph[vertex]) {
+            emit(to);
+        }
+    });
+}
+
+// A disengaged distance marks an unreachable vertex.
+inline std::vector<std::optional<std::size_t>> breadth_first_distances(
+    const AdjacencyList& graph, std::size_t source) {
+    return multi_source_breadth_first_distances(graph, {source});
 }
 
 // Returns an empty optional when the directed graph contains a cycle.
