@@ -171,5 +171,29 @@ inline std::vector<std::uint32_t> convolve_mod(
     return result;
 }
 
+// Exact nonnegative convolution. Every coefficient must be below
+// 998244353 * 469762049, and the usual output-length bound applies.
+inline std::vector<std::uint64_t> convolve_bounded_nonnegative(
+    const std::vector<std::uint32_t>& first, const std::vector<std::uint32_t>& second) {
+    if (first.empty() || second.empty()) return {};
+    constexpr auto a = detail::ntt_prime_a, b = detail::ntt_prime_b;
+    const auto first_residues = convolve_mod(first, second, a);
+    const auto maximum_first = *std::max_element(first.begin(), first.end());
+    const auto maximum_second = *std::max_element(second.begin(), second.end());
+    const auto product = std::uint64_t{maximum_first} * maximum_second;
+    if (product == 0 || product <= (a - 1) / std::min(first.size(), second.size())) {
+        return {first_residues.begin(), first_residues.end()};
+    }
+    const auto second_residues = convolve_mod(first, second, b);
+    constexpr auto inverse_a = modular_power<b>(a % b, b - 2);
+    std::vector<std::uint64_t> exact(first_residues.size());
+    for (std::size_t i = 0; i < exact.size(); ++i) {
+        const auto digit = detail::ntt_multiply<b>(
+            (second_residues[i] + b - first_residues[i] % b) % b, inverse_a);
+        exact[i] = first_residues[i] + std::uint64_t{a} * digit;
+    }
+    return exact;
+}
+
 }  // namespace cp
 #endif

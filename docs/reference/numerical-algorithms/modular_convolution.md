@@ -1,17 +1,18 @@
-# Exact modular convolution
+# Exact modular and bounded integer convolution
 
 [Header source](../../../include/numerical-algorithms/modular_convolution.hpp) · [All reference guides](../../headers.md)
 
-Use for polynomial multiplication with exact residues modulo a positive 32-bit integer.
+Use for polynomial multiplication with exact residues modulo a positive 32-bit modulus or exact nonnegative coefficients up to a known bound.
 
 ## API
 
 - `cp::convolve_mod(first, second, modulus)` takes two `std::vector<std::uint32_t>` inputs. The default modulus is 998244353.
 - Inputs are reduced modulo the target. The output contains canonical residues and has length `n + m - 1` for nonempty inputs.
+- `cp::convolve_bounded_nonnegative(first, second)` returns exact `std::uint64_t` coefficients. Require every integer coefficient to be below `998244353 * 469762049`.
 
 ## Correctness sketch
 
-Short inputs use direct multiplication. For longer inputs the number-theoretic transform computes the product under a suitable prime using modular arithmetic. For a general target, three transform primes give residues of each integer coefficient. The product of those primes exceeds the largest possible coefficient under the length and input bounds, so mixed-radix reconstruction determines its residue exactly.
+Short inputs use direct multiplication. For longer inputs the number-theoretic transform computes the product under a suitable prime using modular arithmetic. For a general target, three transform primes give residues of each integer coefficient. The product of those primes exceeds the largest possible coefficient under the length and input bounds, so mixed-radix reconstruction determines its residue exactly. Bounded integer coefficients need at most two transform primes. If the maximum possible coefficient is smaller than the first prime, its residue is already the exact answer.
 
 ## Runnable example
 
@@ -40,3 +41,4 @@ int main() {
 - Empty input returns an empty vector. Modulus 1 gives zero coefficients. Modulus zero throws `std::invalid_argument`.
 - The output can have at most 2²³ coefficients. Larger products throw `std::length_error`.
 - Convert signed coefficients to nonnegative residues before calling, such as `modulus - 1` for −1.
+- A single transform residue is too small for high multiplicities in frequency tables. [CSES Apples and Bananas](https://cses.fi/problemset/task/2111/)

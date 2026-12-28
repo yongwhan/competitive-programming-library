@@ -9,7 +9,7 @@ from itertools import combinations
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_dp, cses_graphs, cses_intro, cses_ranges, cses_sorting, geometry, graphs, mathematics, strings, trees
+from adapter_oracles import arrays, cses_advanced, cses_dp, cses_graphs, cses_intro, cses_ranges, cses_sorting, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -266,6 +266,25 @@ GENERATORS = {
     "cses_two_knights": cses_intro.two_knights,
     "cses_two_sets": cses_intro.two_sets,
     "cses_weird_algorithm": cses_intro.weird_algorithm,
+    "cses_apples_and_bananas": cses_advanced.apples_and_bananas,
+    "cses_corner_subgrid_check": cses_advanced.corner_subgrid_check,
+    "cses_corner_subgrid_count": cses_advanced.corner_subgrid_count,
+    "cses_distinct_routes_ii": cses_advanced.distinct_routes_ii,
+    "cses_eulerian_subgraphs": cses_advanced.eulerian_subgraphs,
+    "cses_hamming_distance": cses_advanced.hamming_distance,
+    "cses_houses_and_schools": cses_advanced.houses_and_schools,
+    "cses_meet_in_the_middle": cses_advanced.meet_in_the_middle,
+    "cses_monster_game_i": cses_advanced.monster_game_i,
+    "cses_necessary_cities": cses_advanced.necessary_cities,
+    "cses_necessary_roads": cses_advanced.necessary_roads,
+    "cses_new_roads_queries": cses_advanced.new_roads_queries,
+    "cses_one_bit_positions": cses_advanced.one_bit_positions,
+    "cses_reachability_queries": cses_advanced.reachability_queries,
+    "cses_reachable_nodes": cses_advanced.reachable_nodes,
+    "cses_reversals_and_sums": cses_advanced.reversals_and_sums,
+    "cses_signal_processing": cses_advanced.signal_processing,
+    "cses_substring_reversals": cses_advanced.substring_reversals,
+    "cses_task_assignment": cses_advanced.task_assignment,
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
     "cses_building_roads": cses_graphs.building_roads,
