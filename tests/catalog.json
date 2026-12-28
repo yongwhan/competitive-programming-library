@@ -714,6 +714,10 @@
         "shortest_path"
       ]
     },
+    "graphs/solve_two_sat.hpp": {
+      "tests": {"constraint_algorithms.cpp": ["test_two_sat"]},
+      "submissions": ["two_sat"]
+    },
     "graphs/two_sat.hpp": {
       "tests": {
         "constraint_algorithms.cpp": [
@@ -897,6 +901,10 @@
     "strings/z_function.hpp": {
       "tests": {"contest_algorithms.cpp": ["test_strings_and_lis"]},
       "submissions": ["zalgorithm"]
+    },
+    "strings/suffix_index.hpp": {
+      "tests": {"contest_algorithms.cpp": ["test_strings_and_lis"]},
+      "submissions": ["suffixarray", "number_of_substrings"]
     },
     "strings/suffix_array.hpp": {
       "tests": {

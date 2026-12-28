@@ -12,7 +12,7 @@ Find the vertex sequence of a trail that uses every edge of an undirected graph 
 
 ## Correctness sketch
 
-A valid start is an odd-degree vertex when there are two odd vertices. Otherwise all degrees must be even. Hierholzer's algorithm builds a walk and adds vertices to the result as their unused incident edges run out. Reversing that result yields the trail. The length check detects edges in components unreachable from the start.
+A valid start is an odd-degree vertex when there are two odd vertices. Otherwise all degrees must be even. Hierholzer's algorithm builds a walk and fills the result from the end as vertices run out of unused incident edges. Unfilled slots reveal edges that the walk could not reach.
 
 ## Runnable example
 

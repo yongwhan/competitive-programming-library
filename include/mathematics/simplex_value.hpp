@@ -30,7 +30,11 @@ inline Real simplex_value(const RealMatrix& a, const RealVector& b,
         basic[i] = n+i;
         t[i][n] = b[i];
     }
-    for (int j = 0; j < n; ++j) nonbasic[j] = j;
+    auto& objective = t[m];
+    for (int j = 0; j < n; ++j) {
+        nonbasic[j] = j;
+        objective[j] = -c[j];
+    }
 
     auto pivot = [&](int r, int s) {
         auto& row = t[r];
@@ -44,7 +48,7 @@ inline Real simplex_value(const RealMatrix& a, const RealVector& b,
         return best;
     };
 
-    // Dual simplex with an all-zero objective finds a feasible basis.
+    // Feasibility pivots ignore costs, but also keep the real objective canonical.
     for (;;) {
         int r = first(basic,[&](int i) { return t[i][n] < -eps; });
         if (r < 0) break;
@@ -52,11 +56,6 @@ inline Real simplex_value(const RealMatrix& a, const RealVector& b,
         if (s < 0) return -HUGE_VALL;
         pivot(r,s);
     }
-    auto& objective = t[m];
-    auto cost = [&](int id) { return id < n ? c[id] : 0; };
-    for (int j = 0; j < n; ++j) objective[j] = -cost(nonbasic[j]);
-    for (int i = 0; i < m; ++i) objective += t[i]*cost(basic[i]);
-
     for (;;) {
         int s = first(nonbasic,[&](int j) { return objective[j] < -eps; });
         if (s < 0) break;

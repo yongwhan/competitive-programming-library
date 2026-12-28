@@ -53,6 +53,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [0–1 BFS](reference/graphs/zero_one_bfs.md) | O(V + E) time for zero-one edge weights, O(V) auxiliary space |
 | Graphs | [Dijkstra shortest paths](reference/graphs/shortest_paths.md) | O(V + E log(E + 1)) with a binary heap |
 | Graphs | [2-SAT](reference/graphs/two_sat.md) | O(V + C) time and space, where V is the number of variables and C is the number of clauses |
+| Graphs | [Batch 2-SAT](reference/graphs/solve_two_sat.md) | O(V+E) time and space |
 | Graphs | [Minimum-cost flow](reference/graphs/min_cost_flow.md) | O(V²(V + E) log(VC + 2)) worst-case time and O(V + E) space, where C bounds the absolute arc cost |
 | Graphs | [Successive shortest paths](reference/graphs/min_cost_max_flow.md) | O(VE + F(V + E log(E+1))) for F path augmentations, with no negative-cost residual cycle |
 | Graphs | [Minimum-cost assignment](reference/graphs/assignment_matching.md) | O(R² C) complete rectangular assignment and total cost |
@@ -74,6 +75,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Strings | [Palindrome radii](reference/strings/palindrome_radii.md) | O(n) time and space for every center |
 | Strings | [Palindromic tree](reference/strings/palindromic_tree.md) | Amortized O(n) total appends, O(d) snapshot for d distinct palindromes |
 | Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
+| Strings | [Suffix index with adjacent LCPs](reference/strings/suffix_index.md) | O(n log²(n+1)) build, O(n) extra space |
 | Strings | [Suffix automaton](reference/strings/suffix_automaton.md) | O(n) build for lowercase text, O(pattern length) occurrence count |
 | Mathematics | [Modular square matrices](reference/mathematics/modular_matrix.md) | O(n³) multiplication, O(n³ log(k+1) + n²) power |
 | Mathematics | [Gaussian elimination and determinants](reference/mathematics/modular_elimination.md) | O(RC min(R,C)) field elimination, O(n³ log(m+1)) determinant modulo m |

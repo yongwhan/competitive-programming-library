@@ -2,7 +2,6 @@
 #ifndef CP_PRINT_AHO_CORASICK_HPP
 #define CP_PRINT_AHO_CORASICK_HPP
 #include "../notation.hpp"
-#include <array>
 #include <cstddef>
 #include <string_view>
 #include <vector>
@@ -19,10 +18,10 @@ public:
 
 private:
     struct Node {
-        std::array<State, 26> next{};
+        State next[26]{};
         State parent = 0, failure = 0;
     };
-    vector<Node> nodes{Node{}};
+    vector<Node> nodes{1};
     vector<State> order{0};
 
 public:
@@ -31,8 +30,8 @@ public:
         for (char letter : pattern) {
             int c = letter - 'a';
             if (!nodes[v].next[c]) {
-                nodes.push_back(Node{{}, v, 0});
-                nodes[v].next[c] = static_cast<State>(nodes.size() - 1);
+                nodes[v].next[c] = nodes.size();
+                nodes.push_back(Node{{},v});
             }
             v = nodes[v].next[c];
         }
@@ -41,15 +40,16 @@ public:
 
     // Insert all patterns before this single build.
     void build() {
-        CP_FOR(i,order.size()) {
-            State v = order[i];
+        for (auto u : nodes[0].next) if (u) order.push_back(u);
+        for (size_t i = 1; i < order.size(); ++i) {
+            auto v = order[i];
             CP_FOR(c,26) {
                 State fallback = nodes[nodes[v].failure].next[c];
                 auto& to = nodes[v].next[c];
                 if (to) {
-                    nodes[to].failure = v ? fallback : 0;
+                    nodes[to].failure = fallback;
                     order.push_back(to);
-                } else if (v) to = fallback;
+                } else to = fallback;
             }
         }
     }

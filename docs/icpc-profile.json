@@ -124,10 +124,14 @@
     },
     {
       "header": "two_sat",
-      "judges": [
-        "two_sat"
-      ],
+      "judges": [],
       "note": "Linear 2-SAT via SCC. A literal is true when its variable equals its value."
+    },
+    {
+      "header": "solve_two_sat",
+      "source": "maintained",
+      "judges": ["two_sat"],
+      "note": "O(V+E) batch clauses. Encode x[v] as 2*v and its negation as 2*v+1."
     },
     {
       "header": "dinic_flow",
@@ -308,11 +312,17 @@
     },
     {
       "header": "suffix_array",
+      "judges": [],
+      "note": "O(n log n) suffix array on bytes. O(n) adjacent LCP."
+    },
+    {
+      "header": "suffix_index",
+      "source": "maintained",
       "judges": [
         "suffixarray",
         "number_of_substrings"
       ],
-      "note": "O(n log n) suffix array on bytes. O(n) adjacent LCP. Length below INT_MAX."
+      "note": "O(n log^2 n) comparison doubling. Returns the suffix array and adjacent LCPs together."
     },
     {
       "header": "palindromic_tree",

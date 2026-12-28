@@ -94,6 +94,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/minimum_spanning_forest.hpp`](../include/graphs/minimum_spanning_forest.hpp) · [Guide](reference/graphs/minimum_spanning_forest.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_forest_prim`) | [`road_reparation`](#road-reparation), [`minimum_spanning_tree`](#minimum-spanning-tree) |
 | [`graphs/offline_dynamic_connectivity.hpp`](../include/graphs/offline_dynamic_connectivity.hpp) · [Guide](reference/graphs/offline_dynamic_connectivity.md) | [static_order_and_dynamic_connectivity.cpp](../tests/static_order_and_dynamic_connectivity.cpp) (`test_offline_dynamic_connectivity`, `test_offline_dynamic_connectivity_at_scale`) | [`cses_dynamic_connectivity`](#cses-dynamic-connectivity) |
 | [`graphs/shortest_paths.hpp`](../include/graphs/shortest_paths.hpp) · [Guide](reference/graphs/shortest_paths.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_shortest_paths`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_dijkstra_floyd_warshall`) | [`investigation`](#investigation), [`shortest_path`](#shortest-path) |
+| [`graphs/solve_two_sat.hpp`](../include/graphs/solve_two_sat.hpp) · [Guide](reference/graphs/solve_two_sat.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_two_sat`) | [`two_sat`](#two-sat) |
 | [`graphs/strongly_connected_components.hpp`](../include/graphs/strongly_connected_components.hpp) · [Guide](reference/graphs/strongly_connected_components.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`) | [`scc`](#scc) |
 | [`graphs/two_sat.hpp`](../include/graphs/two_sat.hpp) · [Guide](reference/graphs/two_sat.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_two_sat`, `test_deep_implications`) | [`two_sat`](#two-sat) |
 | [`graphs/undirected_euler_vertices.hpp`](../include/graphs/undirected_euler_vertices.hpp) · [Guide](reference/graphs/undirected_euler_vertices.md) | [eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_eulerian_trail`) | [`cses_mail_delivery`](#cses-mail-delivery) |
@@ -128,6 +129,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`strings/pattern_occurrences.hpp`](../include/strings/pattern_occurrences.hpp) · [Guide](reference/strings/pattern_occurrences.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`string_matching`](#string-matching) |
 | [`strings/suffix_array.hpp`](../include/strings/suffix_array.hpp) · [Guide](reference/strings/suffix_array.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_suffix_array`, `test_suffix_array_random_bytes`)<br>[contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`number_of_substrings`](#number-of-substrings), [`suffixarray`](#suffixarray) |
 | [`strings/suffix_automaton.hpp`](../include/strings/suffix_automaton.hpp) · [Guide](reference/strings/suffix_automaton.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_suffix_automaton`) | [`cses_counting_patterns`](#cses-counting-patterns) |
+| [`strings/suffix_index.hpp`](../include/strings/suffix_index.hpp) · [Guide](reference/strings/suffix_index.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`suffixarray`](#suffixarray), [`number_of_substrings`](#number-of-substrings) |
 | [`strings/z_function.hpp`](../include/strings/z_function.hpp) · [Guide](reference/strings/z_function.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`zalgorithm`](#zalgorithm) |
 | [`trees/cartesian_tree.hpp`](../include/trees/cartesian_tree.hpp) · [Guide](reference/trees/cartesian_tree.md) | [compact_sequence_algorithms.cpp](../tests/compact_sequence_algorithms.cpp) (`test_cartesian_tree`) | [`cartesian_tree`](#cartesian-tree) |
 | [`trees/centroid_decomposition.hpp`](../include/trees/centroid_decomposition.hpp) · [Guide](reference/trees/centroid_decomposition.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_centroid_decomposition`, `test_centroid_decomposition_at_scale`) | [`fixed_length_paths`](#fixed-length-paths) |
@@ -283,7 +285,7 @@ Semantic oracle and local fixtures. [UVa 369 Combinations](https://onlinejudge.o
 
 ### convolution-mod
 
-Upstream Library Checker and local fixtures. [Convolution mod 998244353](https://judge.yosupo.jp/problem/convolution_mod) · [Adapter source](../examples/library-checker/convolution_mod.cpp)
+Upstream Library Checker and local fixtures. [Convolution mod 998244353](https://judge.yosupo.jp/problem/convolution_mod) · [Adapter source](../examples/library-checker/convolution_mod.cpp) · [Booklet adapter](../print/adapters/convolution_mod.cpp)
 
 ### convolution-mod-1000000007
 
@@ -383,7 +385,7 @@ Semantic oracle and local fixtures. [Line Segment Intersection](https://cses.fi/
 
 ### cses-static-range-minimum
 
-Semantic oracle and local fixtures. [Static Range Minimum Queries](https://cses.fi/problemset/task/1647/) · [Adapter source](../examples/judges/cses_static_range_minimum.cpp)
+Semantic oracle and local fixtures. [Static Range Minimum Queries](https://cses.fi/problemset/task/1647/) · [Adapter source](../examples/judges/cses_static_range_minimum.cpp) · [Booklet adapter](../print/adapters/cses_static_range_minimum.cpp)
 
 ### cses-subarray-squares
 
@@ -439,7 +441,7 @@ Upstream Library Checker and local fixtures. [Eertree](https://judge.yosupo.jp/p
 
 ### enumerate-palindromes
 
-Upstream Library Checker and local fixtures. [Enumerate Palindromes](https://judge.yosupo.jp/problem/enumerate_palindromes) · [Adapter source](../examples/library-checker/enumerate_palindromes.cpp)
+Upstream Library Checker and local fixtures. [Enumerate Palindromes](https://judge.yosupo.jp/problem/enumerate_palindromes) · [Adapter source](../examples/library-checker/enumerate_palindromes.cpp) · [Booklet adapter](../print/adapters/enumerate_palindromes.cpp)
 
 ### euclidean-mst
 
@@ -511,7 +513,7 @@ Upstream Library Checker and local fixtures. [Kth Term of Linearly Recurrent Seq
 
 ### lca
 
-Upstream Library Checker and local fixtures. [Lowest Common Ancestor](https://judge.yosupo.jp/problem/lca) · [Adapter source](../examples/library-checker/lca.cpp)
+Upstream Library Checker and local fixtures. [Lowest Common Ancestor](https://judge.yosupo.jp/problem/lca) · [Adapter source](../examples/library-checker/lca.cpp) · [Booklet adapter](../print/adapters/lca.cpp)
 
 ### line-add-get-min
 
@@ -571,7 +573,7 @@ Upstream Library Checker and local fixtures. [Multipoint Evaluation](https://jud
 
 ### number-of-substrings
 
-Upstream Library Checker and local fixtures. [Number of Substrings](https://judge.yosupo.jp/problem/number_of_substrings) · [Adapter source](../examples/library-checker/number_of_substrings.cpp)
+Upstream Library Checker and local fixtures. [Number of Substrings](https://judge.yosupo.jp/problem/number_of_substrings) · [Adapter source](../examples/library-checker/number_of_substrings.cpp) · [Booklet adapter](../print/adapters/number_of_substrings.cpp)
 
 ### omnicircumnavigation
 
@@ -591,7 +593,7 @@ Upstream Library Checker and local fixtures. [Persistent Unionfind](https://judg
 
 ### point-add-range-sum
 
-Upstream Library Checker and local fixtures. [Point Add Range Sum](https://judge.yosupo.jp/problem/point_add_range_sum) · [Adapter source](../examples/library-checker/point_add_range_sum.cpp)
+Upstream Library Checker and local fixtures. [Point Add Range Sum](https://judge.yosupo.jp/problem/point_add_range_sum) · [Adapter source](../examples/library-checker/point_add_range_sum.cpp) · [Booklet adapter](../print/adapters/point_add_range_sum.cpp)
 
 ### point-add-rectangle-sum
 
@@ -675,7 +677,7 @@ Upstream Library Checker and local fixtures. [Segment Add Get Min](https://judge
 
 ### shortest-path
 
-Upstream Library Checker and local fixtures. [Shortest Path](https://judge.yosupo.jp/problem/shortest_path) · [Adapter source](../examples/library-checker/shortest_path.cpp)
+Upstream Library Checker and local fixtures. [Shortest Path](https://judge.yosupo.jp/problem/shortest_path) · [Adapter source](../examples/library-checker/shortest_path.cpp) · [Booklet adapter](../print/adapters/shortest_path.cpp)
 
 ### shortest-path-negative-edges
 
@@ -703,7 +705,7 @@ Upstream Library Checker and local fixtures. [Static Range Sum](https://judge.yo
 
 ### staticrmq
 
-Upstream Library Checker and local fixtures. [Static RMQ](https://judge.yosupo.jp/problem/staticrmq) · [Adapter source](../examples/library-checker/staticrmq.cpp)
+Upstream Library Checker and local fixtures. [Static RMQ](https://judge.yosupo.jp/problem/staticrmq) · [Adapter source](../examples/library-checker/staticrmq.cpp) · [Booklet adapter](../print/adapters/staticrmq.cpp)
 
 ### string-matching
 
@@ -715,7 +717,7 @@ Upstream Library Checker and local fixtures. [Subset Convolution](https://judge.
 
 ### suffixarray
 
-Upstream Library Checker and local fixtures. [Suffix Array](https://judge.yosupo.jp/problem/suffixarray) · [Adapter source](../examples/library-checker/suffixarray.cpp)
+Upstream Library Checker and local fixtures. [Suffix Array](https://judge.yosupo.jp/problem/suffixarray) · [Adapter source](../examples/library-checker/suffixarray.cpp) · [Booklet adapter](../print/adapters/suffixarray.cpp)
 
 ### system-of-linear-equations
 
@@ -739,7 +741,7 @@ Upstream Library Checker and local fixtures. [Two-Edge-Connected Components](htt
 
 ### two-sat
 
-Upstream Library Checker and local fixtures. [2-SAT](https://judge.yosupo.jp/problem/two_sat) · [Adapter source](../examples/library-checker/two_sat.cpp)
+Upstream Library Checker and local fixtures. [2-SAT](https://judge.yosupo.jp/problem/two_sat) · [Adapter source](../examples/library-checker/two_sat.cpp) · [Booklet adapter](../print/adapters/two_sat.cpp)
 
 ### unionfind
 
@@ -755,7 +757,7 @@ Upstream Library Checker and local fixtures. [Vertex Add Range Contour Sum on Tr
 
 ### vertex-add-subtree-sum
 
-Upstream Library Checker and local fixtures. [Vertex Add Subtree Sum](https://judge.yosupo.jp/problem/vertex_add_subtree_sum) · [Adapter source](../examples/library-checker/vertex_add_subtree_sum.cpp)
+Upstream Library Checker and local fixtures. [Vertex Add Subtree Sum](https://judge.yosupo.jp/problem/vertex_add_subtree_sum) · [Adapter source](../examples/library-checker/vertex_add_subtree_sum.cpp) · [Booklet adapter](../print/adapters/vertex_add_subtree_sum.cpp)
 
 ### vertex-set-path-composite
 

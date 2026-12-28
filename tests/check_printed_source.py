@@ -14,7 +14,7 @@ from xml.etree import ElementTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from bundle import INCLUDE, LOCAL_INCLUDE, ROOT
-from catalog import FIXTURES, load, local_includes, source
+from catalog import FIXTURES, booklet_source, load, local_includes, source
 from icpc_reference import MARGIN, MAX_PAGES, PROFILE, read_profile, render_source
 
 
@@ -88,16 +88,14 @@ def main():
     entries = read_profile(args.profile)
     manifest = load()
     headers = {entry.path for entry in entries}
-    printed = {entry.path for entry in entries if entry.source == "print"}
     submissions = manifest["submissions"]
-    eligible = {}
-    for name, spec in submissions.items():
-        adapter = source(name, spec)
-        override = ROOT / "print/adapters" / (name + ".cpp")
-        if override.is_file() and local_includes(override) <= printed:
-            adapter = override
-        if local_includes(adapter) <= headers:
-            eligible[name] = adapter
+    defaults = {name: source(name, spec) for name, spec in submissions.items()}
+    available = {name: adapter for name, adapter in defaults.items() if local_includes(adapter) <= headers}
+    eligible = available.copy()
+    for name in submissions:
+        override = booklet_source(name)
+        if override.is_file() and local_includes(override) <= headers:
+            eligible[name] = override
 
     problems = compact_problems(entries, manifest, eligible)
     if args.judge_categories:
@@ -117,7 +115,7 @@ def main():
     if args.printed_header is None:
         parser.error("specify the generated header or an upstream export command")
 
-    selected = {}
+    selected = set()
     model_tests = []
     for entry in entries:
         if entry.test:
@@ -135,8 +133,13 @@ def main():
         checks = entry.judges or (min(
             names, key=lambda item: ("upstream" not in submissions[item], item)),)
         for name in checks:
-            selected[name] = eligible[name]
-    upstream_count = sum("upstream" in submissions[name] for name in selected)
+            adapter = eligible[name]
+            fallback = available.get(name)
+            if not entry.judges and fallback is not None and entry.path in local_includes(fallback):
+                if entry.path not in local_includes(adapter):
+                    adapter = fallback
+            selected.add((name, adapter))
+    upstream_count = len({name for name, _ in selected if "upstream" in submissions[name]})
 
     header = args.printed_header.resolve()
     if header.read_bytes() != render_source(entries).encode("utf-8"):
@@ -148,9 +151,9 @@ def main():
         driver = Path(temp) / "adapter.cpp"
         binary = Path(temp) / "submission"
         compiler = os.environ.get("CXX", "c++")
-        for name, adapter in sorted(selected.items()):
+        for name, adapter in sorted(selected):
             driver.write_text(adapter_lines(adapter), encoding="utf-8")
-            print(f"Checking printed code with {name}", flush=True)
+            print(f"Checking printed code with {name} ({adapter.parent.name})", flush=True)
             subprocess.run([compiler, "-std=c++17", "-O2", "-DNDEBUG", "-include", str(header),
                             str(driver), "-o", str(binary)], check=True)
             fixtures = [FIXTURES / (name + ".in"), *sorted(FIXTURES.glob(name + ".*.in"))]

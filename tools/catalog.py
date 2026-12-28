@@ -32,6 +32,10 @@ def exported_sources(catalog):
     }
 
 
+def booklet_source(name):
+    return ROOT / "print" / "adapters" / (name + ".cpp")
+
+
 def judge_link(name, submission):
     if "upstream" in submission:
         return f"https://judge.yosupo.jp/problem/{name}"
@@ -99,10 +103,14 @@ def render(catalog):
         relative = source(name, submission).relative_to(ROOT).as_posix()
         judge = judge_link(name, submission)
         coverage = verification_label(submission)
+        alternate = booklet_source(name)
+        booklet_link = ""
+        if alternate.is_file():
+            booklet_link = f" · [Booklet adapter](../{alternate.relative_to(ROOT).as_posix()})"
         lines.extend([
             f"### {name.replace('_', '-')}",
             "",
-            f"{coverage}. [{submission['title']}]({judge}) · [Adapter source](../{relative})",
+            f"{coverage}. [{submission['title']}]({judge}) · [Adapter source](../{relative}){booklet_link}",
             "",
         ])
     lines.extend([
@@ -224,8 +232,11 @@ def check(catalog):
         require(row["submissions"], f"{header}: missing submission coverage")
         for name in row["submissions"]:
             require(name in submissions, f"{header}: unknown submission {name}")
-            require(header in local_includes(source(name, submissions[name])),
-                    f"{name}: does not directly include {header}")
+            maintained = source(name, submissions[name])
+            printed = booklet_source(name)
+            require(header in local_includes(maintained)
+                    or (printed.is_file() and header in local_includes(printed)),
+                    f"{name}: no adapter directly includes {header}")
             used.add(name)
 
     require(used == submissions.keys(), f"submissions missing from matrix: {sorted(submissions.keys() - used)}")
