@@ -152,6 +152,7 @@ GENERATORS = {
     "course_schedule": graphs.course_schedule,
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
+    "cses_building_teams": graphs.building_teams,
     "cses_counting_divisors": arrays.cses_counting_divisors,
     "cses_counting_patterns": strings.cses_counting_patterns,
     "cses_dynamic_connectivity": graphs.cses_dynamic_connectivity,
@@ -173,6 +174,7 @@ GENERATORS = {
     "cses_point_in_polygon": geometry.cses_point_in_polygon,
     "cses_polygon_area": geometry.cses_polygon_area,
     "cses_school_dance": graphs.school_dance,
+    "cses_shortest_routes_ii": graphs.shortest_routes_ii,
     "cses_segment_intersection": geometry.cses_segment_intersection,
     "cses_static_range_minimum": arrays.cses_static_range_minimum,
     "cses_tree_distances_ii": trees.cses_tree_distances_ii,
@@ -205,7 +207,7 @@ def preview(text, limit=8000):
     return text[:limit] + f"\n… ({len(text) - limit} more characters)\n"
 
 
-def run(name, binary, repeats, seed):
+def run(name, binary, repeats, seed, timeout=5):
     rng = random.Random(seed)
     graph_check = GRAPH_CHECKS.get(name)
     for case in range(repeats):
@@ -232,7 +234,7 @@ def run(name, binary, repeats, seed):
         output = ""
         try:
             output = subprocess.run([binary], text=True, input=data, stdout=subprocess.PIPE,
-                                    check=True, timeout=5).stdout
+                                    check=True, timeout=timeout).stdout
             if graph_check:
                 graph_check(count, edges, output)
             elif callable(expected):
@@ -256,13 +258,19 @@ def main():
     parser.add_argument("--list", action="store_true", help="print IDs implemented by the oracle runner")
     parser.add_argument("--cases", type=int, default=48)
     parser.add_argument("--seed", type=int, default=80881)
+    parser.add_argument("--timeout", type=float, default=5)
     args = parser.parse_args()
     if args.list:
         print("\n".join(NAMES))
     else:
         if args.name is None or args.binary is None or args.cases < 1:
             parser.error("a submission ID, binary, and positive case count are required")
-        run(args.name, args.binary, args.cases, args.seed)
+        if not 0 < args.timeout < float("inf"):
+            parser.error("--timeout must be positive and finite")
+        try:
+            run(args.name, args.binary, args.cases, args.seed, args.timeout)
+        except ValueError as error:
+            parser.exit(1, f"{error}\n")
 
 
 if __name__ == "__main__":

@@ -21,7 +21,17 @@ python3 tools/contest.py check static_range_frequency --output /tmp/submit.cpp
 
 The tool bundles the chosen adapter, builds it with C++17 and release flags, runs its checked-in fixtures, and writes the standalone source once every fixture passes. Use `--source main.cpp` to check your own solution against the same fixtures. Use `--timeout 20` to change the time allowance per fixture from the default of ten seconds.
 
-Fixture comparison is exact by default. Add `--tokens` to ignore differences in whitespace. For problems with multiple valid outputs, use a semantic checker. CI runs pinned Library Checker cases for the submissions marked **Upstream**. [Verification and submission catalog](verification.md)
+Fixture comparison is exact by default. Add `--tokens` to ignore differences in whitespace. For problems with multiple valid outputs, use the catalog oracle when available. CI runs pinned Library Checker cases for the submissions marked **Upstream**. [Verification and submission catalog](verification.md)
+
+## Validate a submission with the catalog oracle
+
+For a submission marked **Semantic oracle**, use its built-in check on your own candidate. Building Teams, for example, can accept a different assignment from the sample answer.
+
+```sh
+python3 tools/contest.py check cses_building_teams --source main.cpp --oracle --output /tmp/submit.cpp
+```
+
+The oracle runs 48 reproducible, locally generated cases and validates the result. This mode replaces the catalog's fixed fixtures. Explicit `--case` pairs still run before the generated cases, with exact or token comparison. On rejection, the tool prints the failing seed, case index, and input and output previews. The standalone file is written after all checks pass.
 
 ## Check samples from a new problem
 

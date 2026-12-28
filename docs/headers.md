@@ -49,6 +49,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Trees | [Tree distance sums](reference/trees/tree_distance_sums.md) | O(n log(n+1)) build and O(log²(n+1)) point additions and distance-interval sums |
 | Trees | [Tree rerooting](reference/trees/rerooting.md) | O(n) time and space with constant-time callbacks and fixed-size state |
 | Trees | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | O(n log(n + 1)) build and space, O(log(n + 1)) ancestor, LCA and distance queries |
+| Graphs | [Floyd–Warshall all-pairs shortest paths](reference/graphs/floyd_warshall.md) | O(V³ + E) time, constant-time pair queries, and negative-cycle flags |
+| Graphs | [Bipartite two-coloring](reference/graphs/bipartite_coloring.md) | O(V + E) time for disconnected undirected graphs |
 | Graphs | [Bellman–Ford and difference constraints](reference/graphs/bellman_ford.md) | O(VE + V) time, signed distances, negative cycles, and feasible potentials |
 | Graphs | [Weighted DAG shortest paths](reference/graphs/dag_shortest_paths.md) | O(V + E) time with signed edge weights |
 | Graphs | [0–1 BFS](reference/graphs/zero_one_bfs.md) | O(V + E) time for zero-one edge weights, O(V) auxiliary space |
