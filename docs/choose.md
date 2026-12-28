@@ -2,18 +2,25 @@
 
 Use the operations and constraints in the statement to choose a header. Follow the reference for index conventions, overflow requirements, examples, and judge coverage.
 
+[Compare algorithms with overlapping uses](compare.md) for constraint thresholds and counterexamples.
+
 ## Array and sequence queries
 
 | Operations | Choose | Check before coding |
 | --- | --- | --- |
+| Static minimum or its leftmost index under a tight space bound | [Linear-space RMQ](reference/data-structures/static_range_minimum.md) | Queries are nonempty. Equal minima choose the earlier index. |
 | Static minimum, maximum, or GCD | [Sparse table](reference/data-structures/sparse_table.md) | Overlapping blocks need an idempotent operation. |
 | Static associative fold, including a noncommutative operation | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) | Budget `O(n log n)` memory. For sums alone, a prefix sum takes linear space. |
 | Static kth smallest, frequency, or count below a value | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | Selection counts duplicates and uses a zero-based rank. |
 | Point add and range sum | [Fenwick tree](reference/data-structures/fenwick_tree.md) | Convert inclusive input ranges to half-open ranges. |
+| Dynamic rank selection from frequencies on fixed keys | [Fenwick tree](reference/data-structures/fenwick_tree.md) | Keep every point frequency nonnegative. |
+| Whole-window minimum, GCD, or function composition with FIFO updates | [Aggregate queue](reference/data-structures/aggregate_queue.md) | Supply an associative combine in front-to-back order. |
+| Aggregate across a window with updates at either end | [Aggregate deque](reference/data-structures/aggregate_deque.md) | A pop can rebuild both stacks. |
 | Point replacement and ordered associative range fold | [Segment tree](reference/data-structures/segment_tree.md) | Supply the identity and preserve operand order. |
 | First failure of a monotone predicate on a growing range | [Segment tree](reference/data-structures/segment_tree.md) or [lazy segment tree](reference/data-structures/lazy_segment_tree.md) | The predicate must accept the identity and stay false after extending a failing range. |
 | Range add and range sum | [Range add and sum](reference/data-structures/range_add_sum.md) | Choose a numeric type that can hold the full range sum. |
 | Range affine or other composable updates | [Lazy segment tree](reference/data-structures/lazy_segment_tree.md) | Confirm the order of tag composition using two noncommuting updates. |
+| Cap or floor each value, add a constant, and take a range sum | [Segment tree beats](reference/data-structures/segment_tree_beats.md) | Clamp updates have an amortized bound. Check 64-bit intermediate sums. |
 | Branching versions with range updates, copies, or folds | [Persistent lazy segment tree](reference/data-structures/persistent_lazy_segment_tree.md) | Keep each root handle and budget memory for all edited versions. |
 | Sequence insertion, deletion, or reversal with aggregates | [Implicit treap](reference/data-structures/implicit_treap.md) | Indices refer to the current sequence order. |
 
@@ -29,8 +36,10 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Shortest path when moving is free or costs one | [0–1 BFS](reference/graphs/zero_one_bfs.md) | Generate grid moves on demand. |
 | Shortest path with nonnegative weights | [Dijkstra](reference/graphs/shortest_paths.md) | Check the distance type, sentinel, and upper bound on path sums. |
 | Shortest path with negative edges | [Bellman–Ford](reference/graphs/bellman_ford.md) | Check the reachable negative-cycle result and the `O(VE + V)` bound. |
+| Inorder tree where each subtree root is its array minimum | [Cartesian tree](reference/trees/cartesian_tree.md) | A sorted array creates a chain. |
 | Ancestor, LCA, or unweighted distance in a fixed tree | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | Choose a root consistent with the query. |
 | Path or subtree aggregates in a fixed tree | [Heavy-light decomposition](reference/trees/heavy_light.md) | For noncommutative folds, preserve the direction of each path segment. |
+| Compress the subtree joining a few marked vertices | [Virtual tree](reference/trees/virtual_tree.md) | Preprocess once. Include the original root if the query requires it. |
 | Compute a tree DP answer for every root | [Tree rerooting](reference/trees/rerooting.md) | Identify what passes across an edge and how to exclude one neighbor. |
 | Point updates and sums over a distance band on a fixed tree | [Tree distance sums](reference/trees/tree_distance_sums.md) | Use half-open bounds and include distance zero to count the query vertex. |
 | Online links and cuts in a forest | [Link-cut tree](reference/trees/link_cut_tree.md) | A link must preserve the forest invariant. |
@@ -45,6 +54,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Query many patterns against one indexed text | [Suffix automaton](reference/strings/suffix_automaton.md) | Counts overlaps. Check the lowercase alphabet and per-state memory. |
 | Longest palindrome around each center | [Palindrome radii](reference/strings/palindrome_radii.md) | Odd centers sit on bytes. Even centers sit immediately before bytes. |
 | Distinct palindromes in a growing string, or total occurrences by palindrome | [Palindromic tree](reference/strings/palindromic_tree.md) | Use the append result for per-prefix counts and one final snapshot for frequencies. |
+| Canonical start of a cyclic string | [Minimum cyclic rotation](reference/strings/minimum_rotation.md) | Equivalent rotations choose the first offset. |
 | Sorted suffixes or number of distinct substrings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | For distinct substrings, subtract the sum of adjacent LCPs from `n(n+1)/2` using a wide integer. |
 
 ## Geometry, arithmetic, and dynamic programming
@@ -62,6 +72,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Maximize value with single-use items or minimize coins of an exact sum | [Knapsack and minimum coins](reference/dynamic-programming/knapsack.md) | Single-use updates go down the capacities. Reusable coin updates go up the sums. |
 | Count routes visiting every vertex exactly once | [Hamiltonian path counts](reference/dynamic-programming/hamiltonian_paths.md) | Time and memory grow exponentially with the number of intermediate vertices. |
 | Weighted pairs grouped by bitwise AND, OR, or XOR | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | Use equal power-of-two lengths and an odd modulus for XOR. |
+| Weighted splits of each mask into two disjoint subsets | [Subset convolution](reference/numerical-algorithms/subset_convolution.md) | The rank tables use space proportional to bits times masks. |
 | Invert a generating function modulo 998244353 | [Formal power series inverse](reference/numerical-algorithms/formal_power_series.md) | The constant coefficient must be nonzero modulo the field prime. |
 
 ## Sweep lines

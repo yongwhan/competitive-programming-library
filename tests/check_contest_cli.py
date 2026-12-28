@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -16,6 +17,15 @@ def main():
     assert lookup.returncode == 0, lookup.stderr
     assert "data-structures/wavelet_matrix.hpp" in lookup.stdout
     assert "static_range_frequency" in lookup.stdout
+    assert "Upstream Library Checker and local fixtures" in lookup.stdout
+    virtual = run("find", "steiner")
+    assert virtual.returncode == 0 and "Semantic oracle and local fixtures" in virtual.stdout
+    range_sum = run("find", "range_add_range_sum")
+    assert range_sum.returncode == 0, range_sum.stderr
+    assert "Semantic oracle, published judge data, and local fixtures" in range_sum.stdout
+    assert run("find", "--upstream", "steiner").returncode != 0
+    subset = run("find", "--upstream", "partition bitmask")
+    assert subset.returncode == 0 and "subset_convolution" in subset.stdout
     for query, expected in (("Manacher", "strings/palindrome_radii.hpp"),
                             ("0-1 BFS", "graphs/zero_one_bfs.hpp"),
                             ("first value at least", "data-structures/segment_tree.hpp"),
@@ -25,6 +35,15 @@ def main():
         alias = run("find", query)
         assert alias.returncode == 0 and expected in alias.stdout, alias.stderr
     assert run("find", "no--such--algorithm").returncode != 0
+    lookup = run("find", "--json", "--upstream", "minimum enclosing circle")
+    assert lookup.returncode == 0, lookup.stderr
+    circle, = json.loads(lookup.stdout)
+    assert circle["header"] == "geometry/minimum_enclosing_circle.hpp" and circle["requires_int128"]
+    assert circle["submissions"][0]["id"] == "minimum_enclosing_circle"
+    lookup = run("find", "--json", "--portable", "minimum enclosing circle")
+    assert lookup.returncode == 0 and json.loads(lookup.stdout) == []
+    lookup = run("find", "--json", "--portable", "wavelet")
+    assert lookup.returncode == 0 and not json.loads(lookup.stdout)[0]["requires_int128"]
     with tempfile.TemporaryDirectory(prefix="cp-cli-test-") as temporary:
         scratch = Path(temporary)
         standalone = scratch / "standalone.cpp"
@@ -42,13 +61,117 @@ def main():
         assert check.returncode != 0 and "fixture mismatch" in check.stderr
         assert standalone.read_bytes() == previous
         assert run("check", "unionfind", "--timeout", "nan").returncode != 0
+        first_input = scratch / "sample 1.in"
+        second_input = scratch / "sample 2.in"
+        first_expected = scratch / "answer 1.txt"
+        second_expected = scratch / "answer 2.txt"
+        original = scratch / "main.cpp"
+        original.write_text(
+            '#include <iostream>\n'
+            '/* A directive in a comment is ordinary text.\n'
+            '#include "missing-comment.hpp"\n'
+            '#if 0\n'
+            '*/\n'
+            'constexpr char example[] = R"example(\n'
+            '#include "missing-raw.hpp"\n'
+            ')example";\n'
+            '// A continued comment also hides the following line. \\\n'
+            '#include "missing-continued-comment.hpp"\n'
+            '#if 0\n'
+            '#include "data-structures/fenwick_tree.hpp"\n'
+            '#elif 1\n'
+            '#ifdef ENABLE_OPTIONAL_HEADER\n'
+            '#include "data-structures/fenwick_tree.hpp"\n'
+            '#endif\n'
+            '#endif\n'
+            '#include "data-structures/fenwick_tree.hpp"\n'
+            'int main() { int n; std::cin >> n; cp::FenwickTree values(1);\n'
+            'values.add(0, n); std::cout << 2 * values.prefix_sum(1) << "\\n"; }\n'
+        )
+        first_input.write_text("5\n")
+        second_input.write_text("-3\n")
+        first_expected.write_text("10\n")
+        second_expected.write_text("-6\n")
+        cases = ("--source", str(original), "--case", str(first_input), str(first_expected),
+                 "--case", str(second_input), str(second_expected))
+        check = run("check", *cases, "--output", str(standalone))
+        assert check.returncode == 0, check.stderr
+        assert "PASS sample 1.in" in check.stdout and "PASS sample 2.in" in check.stdout
+        previous = standalone.read_bytes()
+        assert b'#include "missing-raw.hpp"' in previous
+        assert previous.count(b"// data-structures/fenwick_tree.hpp") == 3
+        second_expected.write_text("  -6\t\n")
+        check = run("check", *cases, "--tokens")
+        assert check.returncode == 0, check.stderr
+        second_expected.write_text("incorrect\n")
+        check = run("check", *cases, "--output", str(standalone))
+        assert check.returncode != 0 and "sample 2.in: fixture mismatch" in check.stderr
+        assert standalone.read_bytes() == previous
+        check = run("check", *cases, "--output", str(first_expected))
+        assert check.returncode != 0 and "source and fixture paths" in check.stderr
+        assert first_expected.read_text() == "10\n"
+        assert run("check", "--source", str(original)).returncode != 0
+
         check = run("judge", "missing", "--upstream", str(scratch))
         assert check.returncode != 0 and "unknown submission ID" in check.stderr
         check = run("judge", "atcoder_segment_tree", "--upstream", str(scratch))
         assert check.returncode != 0 and "no upstream Library Checker problem" in check.stderr
         check = run("judge", "bipartitematching", "--upstream", str(scratch))
         assert check.returncode != 0 and "missing Library Checker generators" in check.stderr
-    print("Contest CLI search, export and mismatch reporting passed.")
+        reference = scratch / "brute.cpp"
+        reference.write_text(
+            '#include <iostream>\nint main() { int n; std::cin >> n; std::cout << 2 * n << " \\n"; }\n'
+        )
+        generator = scratch / "case generator.py"
+        generator.write_text('import sys\nprint(int(sys.argv[1]))\n')
+        evidence = scratch / "stress evidence"
+        stress = ("stress", "--source", str(original), "--reference", str(reference),
+                  "--generator", str(generator), "--seed", "-5", "--cases", "3",
+                  "--failure-dir", str(evidence))
+        check = run(*stress, "--tokens")
+        assert check.returncode == 0 and "PASS 3 seeds (-5 to -3)" in check.stdout, check.stderr
+        assert not evidence.exists()
+
+        check = run(*stress)
+        assert check.returncode != 0 and "seed -5: output mismatch" in check.stderr
+        assert (evidence / "input.in").read_bytes() == b"-5\n"
+        assert (evidence / "expected.out").read_bytes() == b"-10 \n"
+        assert (evidence / "actual.out").read_bytes() == b"-10\n"
+        assert (evidence / "failure.txt").read_text() == "seed -5\noutput mismatch\n"
+        check = run(*stress)
+        assert check.returncode != 0 and "already exists" in check.stderr
+
+        checker = scratch / "check answer.py"
+        checker.write_text(
+            "from pathlib import Path\n"
+            "import sys\n"
+            "case, actual, expected = map(Path, sys.argv[1:])\n"
+            "assert int(actual.read_text()) == int(expected.read_text()) == 2 * int(case.read_text())\n"
+        )
+        witness = scratch / "witness failure"
+        check = run(*stress, "--checker", str(checker), "--failure-dir", str(witness))
+        assert check.returncode == 0, check.stderr
+        assert not witness.exists()
+        checker.write_text("import sys\nprint('invalid witness', file=sys.stderr)\nsys.exit(1)\n")
+        check = run(*stress, "--checker", str(checker), "--failure-dir", str(witness))
+        assert check.returncode != 0 and "seed -5: checker exited with status 1" in check.stderr
+        assert (witness / "checker.err").read_text() == "invalid witness\n"
+        assert (witness / "actual.out").read_bytes() == b"-10\n"
+
+        crash = scratch / "crash"
+        original.write_text("int main() { return 7; }\n")
+        check = run(*stress, "--failure-dir", str(crash))
+        assert check.returncode != 0 and "candidate exited with status 7" in check.stderr
+        assert (crash / "expected.out").is_file()
+
+        timeout = scratch / "timeout"
+        generator.write_text("import time\ntime.sleep(10)\n")
+        check = run(*stress, "--timeout", "0.2", "--failure-dir", str(timeout))
+        assert check.returncode != 0 and "generator timed out" in check.stderr
+        assert (timeout / "generator.err").is_file() and not (timeout / "expected.out").exists()
+        check = run(*stress, "--cases", "0")
+        assert check.returncode != 0 and "--cases must be positive" in check.stderr
+    print("Contest CLI search, export, stress and failure reporting passed.")
 
 
 if __name__ == "__main__":

@@ -11,8 +11,31 @@ ROOT = Path(__file__).resolve().parents[1]
 INCLUDE = ROOT / "include"
 LOCAL_INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"\s*(?://.*)?$')
 
+WIDE_INTEGER_HEADERS = frozenset({
+    "geometry/convex_hull_3d.hpp", "geometry/delaunay.hpp",
+    "geometry/minimum_enclosing_circle.hpp", "geometry/polyhedron_volume.hpp",
+})
+SOURCE_CONDITIONAL = re.compile(r"^\s*#\s*(if|ifdef|ifndef|endif)\b")
+# Preserve the line count while hiding tokens that can contain fake directives.
+CPP_TEXT = re.compile(
+    r'//(?:\\\n|[^\n])*|/\*[\s\S]*?\*/'
+    r'|R"(?P<delimiter>[^ ()\\\s]{0,16})\([\s\S]*?\)(?P=delimiter)"'
+    r'|"(?:\\[\s\S]|[^"\\\n])*"'
+    r"|(?<![\w'])'(?:\\[\s\S]|[^'\\\n])*'"
+)
 
-def bundle(headers, source):
+
+def directive_lines(content):
+    masked = CPP_TEXT.sub(lambda match: re.sub(r"[^\n]", " ", match[0]), content)
+    return (line.lstrip().startswith("#") for line in masked.split("\n"))
+
+
+def all_headers(portable=False):
+    return sorted(path.relative_to(INCLUDE).as_posix() for path in INCLUDE.rglob("*.hpp")
+                  if not portable or path.relative_to(INCLUDE).as_posix() not in WIDE_INTEGER_HEADERS)
+
+
+def bundle(headers, source, *, portable=False):
     available = {
         path.relative_to(INCLUDE).as_posix(): path
         for path in INCLUDE.rglob("*.hpp")
@@ -22,54 +45,69 @@ def bundle(headers, source):
     license_text = (ROOT / "LICENSES/MIT.txt").read_text().strip()
     output = ["/*\n" + license_text + "\n*/\n"]
 
-    def append_header(name):
+    def append_header(name, seen):
+        if portable and name in WIDE_INTEGER_HEADERS:
+            raise ValueError(f"{name} requires a compiler with 128-bit integers")
         if name in active:
             raise ValueError(f"cyclic header dependency at {name}")
-        if name in emitted:
+        if name in emitted or name in seen:
             return
         if name not in available:
             raise ValueError(f"unknown maintained header: {name}")
         active.add(name)
         output.append(f"\n// {name}\n")
-        append_lines(available[name].read_text(), name)
+        append_lines(available[name].read_text(), name, seen)
         active.remove(name)
-        emitted.add(name)
+        seen.add(name)
 
-    def append_lines(content, origin):
-        for line in content.splitlines():
+    def append_lines(content, origin, seen, source_file=False):
+        depth = 0
+        lines = content.split("\n")
+        if lines[-1] == "":
+            lines.pop()
+        directives = directive_lines(content) if source_file else iter((True,) * len(lines))
+        for line, is_directive in zip(lines, directives):
+            if not is_directive:
+                output.append(line + "\n")
+                continue
+            if source_file and (directive := SOURCE_CONDITIONAL.match(line)):
+                depth += -1 if directive[1] == "endif" else 1
             match = LOCAL_INCLUDE.fullmatch(line)
             if match:
                 dependency = match.group(1)
                 if dependency not in available:
                     raise ValueError(f"{origin}: unsupported local include {dependency!r}")
-                append_header(dependency)
+                # A source include in an inactive branch must not suppress a later include.
+                append_header(dependency, set() if depth else seen)
             else:
                 output.append(line + "\n")
 
     for name in headers:
-        append_header(name)
+        append_header(name, emitted)
     if source is not None:
         output.append(f"\n// {source.name}\n")
-        append_lines(source.read_text(), source.name)
+        append_lines(source.read_text(), source.name, emitted, source_file=True)
     return "".join(output)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("headers", nargs="*", help="paths relative to include/")
-    parser.add_argument("--all", action="store_true", help="include every maintained header")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--all", action="store_true", help="include every maintained header")
+    mode.add_argument("--portable", action="store_true", help="include headers without wide-integer extensions")
     parser.add_argument("--source", type=Path, help="inline the local includes of a C++ source")
     parser.add_argument("-o", "--output", type=Path, help="write to this file instead of stdout")
     args = parser.parse_args()
-    if args.all and args.headers:
-        parser.error("--all and explicit headers are mutually exclusive")
-    if not (args.all or args.headers or args.source):
-        parser.error("specify --all, a header, or --source")
+    if (args.all or args.portable) and args.headers:
+        parser.error("--all and --portable cannot be combined with explicit headers")
+    if not (args.all or args.portable or args.headers or args.source):
+        parser.error("specify --all, --portable, a header, or --source")
     headers = args.headers
-    if args.all:
-        headers = sorted(path.relative_to(INCLUDE).as_posix() for path in INCLUDE.rglob("*.hpp"))
+    if args.all or args.portable:
+        headers = all_headers(portable=args.portable)
     try:
-        result = bundle(headers, args.source)
+        result = bundle(headers, args.source, portable=args.portable)
         if args.output is None:
             sys.stdout.write(result)
         else:

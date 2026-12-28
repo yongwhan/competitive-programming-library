@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from bundle import LOCAL_INCLUDE
+from bundle import INCLUDE, LOCAL_INCLUDE, ROOT
 from catalog import FIXTURES, load, local_includes, source
 from icpc_reference import MARGIN, MAX_PAGES, PROFILE, read_profile, render_source
 
@@ -51,7 +51,10 @@ def compact_problems(entries, manifest, eligible):
     for entry in entries:
         row = manifest["headers"][entry.path]
         for name in entry.judges:
-            if (name not in eligible or name not in row["submissions"]
+            adapter = eligible.get(name)
+            override = (adapter is not None and adapter.parent == ROOT / "print/adapters"
+                        and entry.path in local_includes(adapter))
+            if (adapter is None or (name not in row["submissions"] and not override)
                     or "upstream" not in manifest["submissions"][name]):
                 raise ValueError(f"{entry.path}: {name} is not an eligible upstream adapter")
             problems[name] = manifest["submissions"][name]["upstream"]
@@ -61,19 +64,24 @@ def compact_problems(entries, manifest, eligible):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("printed_header", type=Path, nargs="?")
+    parser.add_argument("--profile", type=Path, default=PROFILE)
     parser.add_argument("--pdf", action="append", type=Path, default=[])
     parser.add_argument("--judge-categories", action="store_true")
     parser.add_argument("--export-judges", type=Path)
     parser.add_argument("--category")
     args = parser.parse_args()
 
-    entries = read_profile(PROFILE)
+    entries = read_profile(args.profile)
     manifest = load()
     headers = {entry.path for entry in entries}
+    printed = {entry.path for entry in entries if entry.source == "print"}
     submissions = manifest["submissions"]
     eligible = {}
     for name, spec in submissions.items():
         adapter = source(name, spec)
+        override = ROOT / "print/adapters" / (name + ".cpp")
+        if override.is_file() and local_includes(override) <= printed:
+            adapter = override
         if local_includes(adapter) <= headers:
             eligible[name] = adapter
 
@@ -97,7 +105,11 @@ def main():
 
     selected = {}
     upstream_count = 0
+    model_tests = []
     for entry in entries:
+        if entry.test:
+            model_tests.append(ROOT / "tests/print" / (entry.test + ".cpp"))
+            continue
         names = [name for name in manifest["headers"][entry.path]["submissions"] if name in eligible]
         if not names:
             parser.exit(1, f"{entry.path}: no submission can be checked with the printed preamble and code\n")
@@ -128,8 +140,13 @@ def main():
                                             check=True, timeout=10).stdout
                 if output != fixture.with_suffix(".out").read_bytes():
                     parser.exit(1, f"{name}: printed source failed {fixture.name}\n")
-    print(f"Printed code passed {len(selected)} adapters for {len(headers)} headers "
-          f"({upstream_count} headers have a selected upstream problem).")
+        for test in model_tests:
+            print(f"Checking printed code with {test.name} model", flush=True)
+            subprocess.run([compiler, "-std=c++17", "-O2", "-include", str(header),
+                            "-I", str(INCLUDE), str(test), "-o", str(binary)], check=True)
+            subprocess.run([str(binary)], check=True, timeout=20)
+    print(f"Printed code passed {len(selected)} adapters and {len(model_tests)} model tests "
+          f"for {len(headers)} headers ({upstream_count} selected upstream problems).")
 
 
 if __name__ == "__main__":

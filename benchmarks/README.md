@@ -5,6 +5,7 @@ Run `BENCH_REPETITIONS=3 CXX=c++ bash benchmarks/run.sh`. The runner compiles wi
 | Workload | What the timer covers | Result check |
 | --- | --- | --- |
 | Disjoint set | Balanced unions and connectivity queries for 1,000,000 vertices | Every vertex is connected to vertex zero |
+| Fenwick tree | Build 200,000 frequencies by linear construction and point updates, then run 200,000 seeded rank queries by tree descent and binary search over prefix sums | Both methods return the same positions and frequency total |
 | Biconnectivity | 100,000 triangles linked by bridges | Expected articulation, bridge, block, and edge-component counts |
 | Heavy-light decomposition | Build a 262,143-vertex complete binary tree's decomposition, then enumerate 250,000 seeded paths | Path lengths agree with a parent-walk reference |
 | Lazy range-add/range-sum | 250,000 seeded update/query pairs over 200,000 elements | Final total and query checksum agree with a difference-array sweep |
@@ -40,4 +41,34 @@ python3 benchmarks/contest_workflow.py
 python3 benchmarks/contest_workflow.py --baseline /path/to/previous/checkout
 ```
 
-The workflow probe starts with five statement-style search phrases, verifies that each locates the intended header and judge adapter, then exports and fixture-checks a single-file submission. It times lookup separately from bundling, compilation, and fixture execution. The optional baseline checks whether the same phrases locate the intended headers in an earlier tree. Use these measurements for tool latency and discoverability. Human solution-writing time depends on the problem and contestant.
+The workflow probe starts with eight statement-style search phrases, verifies that each locates the intended header and judge adapter, then exports and fixture-checks a single-file submission. It times lookup separately from bundling, compilation, and fixture execution. The optional baseline checks whether the same phrases locate the intended headers in an earlier tree. Use these measurements for tool latency and discoverability. Human solution-writing time depends on the problem and contestant.
+
+## Compare a baseline
+
+```sh
+CXX=clang++ python3 benchmarks/measure.py --repetitions 5 --json /tmp/baseline.json
+CXX=clang++ python3 benchmarks/measure.py --repetitions 5 --baseline /tmp/baseline.json --max-ratio 2
+```
+
+Use an idle host with matching OS, CPU, compiler and flags. The comparison checks both median process elapsed time and peak RSS. Run the baseline command on the reference revision and keep that JSON. The CI workload checks results and records observations. A baseline gate belongs on matching hardware. The measured workloads also include the following inputs.
+
+| Workload | Input | Result check |
+| --- | --- | --- |
+| `wide-bfs` | 400,000 vertices in a broad binary tree plus an isolated vertex | Every recorded BFS layer has its expected depth |
+| `collinear-hull` | 300,000 shuffled collinear points with duplicates | Exactly the two endpoints survive |
+| `periodic-suffixes` | 400,000 alternating bytes | Suffix offsets and all LCPs follow the known periodic formula |
+| `equal-rmq` | 500,000 equal entries, one million queries | Every suffix reports its first index and every prefix reports the common value |
+
+## Booklet lookup and transcription estimate
+
+Use matching A4 or Letter copies and the exact generated source for each profile.
+
+```sh
+python3 benchmarks/booklet_workflow.py \
+  --before /tmp/old.pdf /tmp/old.hpp --after /tmp/new.pdf /tmp/new.hpp \
+  --before-v140 --kactl /path/to/kactl
+```
+
+Use `--before-v140` when the baseline is the published v1.40.0 general booklet. Current printed source records each listing's dependencies in comments. The KACTL option follows local includes from the provided checkout.
+
+The script searches the general booklet's index and KACTL's body listing headings. For the tasks found in every edition, it reports distinct start pages and two character counts. The body count covers the named routines. The working-set count adds the full required listings and counts each shared dependency once. The typing time is a fixed-rate estimate. Both counts exclude standard-library preambles, comments, whitespace, and time spent choosing routines or correcting typos. Use the same tasks for a human timing trial.

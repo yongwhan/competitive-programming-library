@@ -1,28 +1,27 @@
 // SPDX-License-Identifier: MIT
 #ifndef CP_PRINT_FENWICK_TREE_HPP
 #define CP_PRINT_FENWICK_TREE_HPP
-#include <cstddef>
 #include <cstdint>
 #include <vector>
 
 namespace cp {
-class FenwickTree {
-    std::vector<std::int64_t> bit;
+struct FenwickTree {
+    using Sum = std::int64_t;
+    std::vector<Sum> bit;
 
-public:
-    explicit FenwickTree(std::size_t n) : bit(n + 1) {}
+    explicit FenwickTree(int n) : bit(n) {}
 
-    void add(std::size_t i, std::int64_t delta) {
-        for (++i; i < bit.size(); i += i & -i) bit[i] += delta;
+    void add(int i, Sum delta) {
+        for (; i < int(bit.size()); i |= i + 1) bit[i] += delta;
     }
 
-    std::int64_t prefix_sum(std::size_t end) const {
-        std::int64_t sum = 0;
-        for (; end; end &= end - 1) sum += bit[end];
+    Sum prefix_sum(int end) const {
+        Sum sum = 0;
+        for (; end; end &= end - 1) sum += bit[end - 1];
         return sum;
     }
 
-    std::int64_t range_sum(std::size_t l, std::size_t r) const {
+    Sum range_sum(int l, int r) const {
         return prefix_sum(r) - prefix_sum(l);
     }
 };

@@ -10,9 +10,10 @@ Use zero-based indices in library calls. Convert one-based judge input at the bo
 | Temporarily merge components and undo merges | [RollbackDisjointSet](../include/data-structures/rollback_disjoint_set.hpp) and the [persistent union-find adapter](../examples/library-checker/persistent_unionfind.cpp). Save a snapshot on entry to each branch and roll back when leaving it. | [Library Checker Persistent Unionfind](https://judge.yosupo.jp/problem/persistent_unionfind) can be solved offline by traversing the version tree |
 | Apply affine updates and query range aggregates | [LazySegmentTree](../include/data-structures/lazy_segment_tree.hpp), the [worked example](#affine-updates-and-range-sums), and [affine-sum adapter](../examples/library-checker/range_affine_range_sum.cpp) | [Library Checker Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) |
 | Multiply polynomials modulo an integer | [convolve_mod](../include/numerical-algorithms/modular_convolution.hpp), the [dice example](#exact-modular-convolution), and adapters for [998244353](../examples/library-checker/convolution_mod.cpp) and [1000000007](../examples/library-checker/convolution_mod_1000000007.cpp) | [Library Checker Convolution](https://judge.yosupo.jp/problem/convolution_mod), [Convolution mod 1,000,000,007](https://judge.yosupo.jp/problem/convolution_mod_1000000007) |
-| Query an immutable range minimum | [SparseTable](../include/data-structures/sparse_table.hpp) with minimum as the combiner, as in the [Static RMQ adapter](../examples/library-checker/staticrmq.cpp) | [Library Checker Static RMQ](https://judge.yosupo.jp/problem/staticrmq) |
+| Query an immutable range minimum | [StaticRangeMinimum](../include/data-structures/static_range_minimum.hpp) with linear storage, as in the [Static RMQ adapter](../examples/library-checker/staticrmq.cpp) | [Library Checker Static RMQ](https://judge.yosupo.jp/problem/staticrmq) |
 | Add to an interval and query its sum | [RangeAddSum](../include/data-structures/range_add_sum.hpp) and the [AOJ adapter](../examples/judges/range_add_range_sum.cpp). Convert the judge's one-based inclusive range to a zero-based half-open interval. | [AOJ RSQ and RAQ](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_G) |
 | Find the best order for prerequisites | [Topological order](../include/graphs/unweighted_graph.hpp) and the [Course Schedule adapter](../examples/judges/course_schedule.cpp) | [CSES Course Schedule](https://cses.fi/problemset/task/1679/) |
+| Return a maximum-length route in a DAG | [DAG longest path](reference/graphs/unweighted_graph.md) and the [Longest Flight Route adapter](../examples/judges/cses_longest_flight_route.cpp) | [CSES Longest Flight Route](https://cses.fi/problemset/task/1680/) |
 | Find groups of mutually reachable vertices | [Strongly connected components](../include/graphs/unweighted_graph.hpp) and the [SCC adapter](../examples/library-checker/scc.cpp) | [Library Checker SCC](https://judge.yosupo.jp/problem/scc) |
 | Connect as cheaply as possible | [Minimum spanning forest](../include/graphs/minimum_spanning_forest.hpp) and the [Road Reparation adapter](../examples/judges/road_reparation.cpp). Check the component count when a single tree is required. | [CSES Road Reparation](https://cses.fi/problemset/task/1675/) |
 | Query ancestors or distances on a tree | [LowestCommonAncestor](../include/trees/lowest_common_ancestor.hpp) and the [LCA adapter](../examples/library-checker/lca.cpp) | [Library Checker LCA](https://judge.yosupo.jp/problem/lca) |
@@ -151,3 +152,21 @@ To verify your own source for one problem, use the [contest CLI judge command](c
 
 - Derivations and variants for data structures, graphs, and strings. [CP-Algorithms](https://cp-algorithms.com/)
 - Curated explanations, difficulty levels, and practice progression. [USACO Guide](https://usaco.guide/)
+
+## Replay independent adapters and published AOJ cases
+
+For submissions labeled **Semantic oracle**, compile the standalone adapter and run the corresponding small independent model. The suite uses deterministic seeds and compares exact answer tokens or validates a witness, such as any valid prerequisite order. A failure reports the seed, case number, input, and output.
+
+```sh
+python3 tools/catalog.py export /tmp/cp-submissions cses_dynamic_connectivity
+c++ -std=c++17 -O2 /tmp/cp-submissions/cses_dynamic_connectivity.cpp -o /tmp/cp-dynamic
+python3 tests/check_adapter_oracle.py cses_dynamic_connectivity /tmp/cp-dynamic --seed 80881 --cases 48
+```
+
+The command below downloads the checksum-pinned Aizu Online Judge cases for LCS, range add and sum, and shortest paths with negative edges. It runs the same bundled C++17 adapters shipped in the ZIP. Aizu publishes ten complete range-update cases and twelve truncated previews. The independent model also covers 100,000 operations with 64-bit answers.
+
+```sh
+python3 tests/verify_contest_data.py --bundled-only /tmp/cp-aoj-data
+```
+
+[AOJ Longest Common Subsequence](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_10_C) · [AOJ RSQ and RAQ](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_G) · [AOJ Single Source Shortest Path](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_1_B)

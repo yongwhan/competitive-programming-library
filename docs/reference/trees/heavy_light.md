@@ -8,6 +8,7 @@ Use to translate subtree and path queries on a rooted tree into ranges for a seg
 
 - Construct `cp::HeavyLight(tree, root)` from a nonempty connected undirected tree using `cp::AdjacencyList`.
 - `position(v)` maps a vertex onto the linear layout, `vertex_at(i)` reverses that mapping, and `subtree(v)` returns the half-open interval including `v`.
+- `depth(v)` returns the number of edges from the preprocessing root to `v` in constant time.
 - `path(a, b, edges)` returns half-open `Segment` objects in traversal order. Reverse traversal within a segment when its `reversed` flag is set. `for_each_path_segment(a, b, edges, visit)` streams the same segments, and `lca(a, b)` returns their lowest common ancestor.
 
 ## Correctness sketch

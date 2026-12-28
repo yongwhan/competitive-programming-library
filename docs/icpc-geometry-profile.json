@@ -1,0 +1,94 @@
+{
+  "data-structures": [
+    {
+      "header": "disjoint_set",
+      "judges": [
+        "unionfind"
+      ],
+      "note": "Union by size, path compression. O(alpha(n)) amortized. Sizes fit int."
+    }
+  ],
+  "geometry": [
+    "convex_hull",
+    "segment_intersection",
+    "polygon",
+    "polygon_centroid",
+    "convex_polygon_clipping",
+    "polygon_union_area",
+    "half_plane_intersection",
+    "minkowski_sum",
+    "convex_polygon_distance",
+    "convex_polygon_queries",
+    "line_hull_intersection",
+    "furthest_pair",
+    {
+      "header": "minimum_enclosing_circle",
+      "source": "maintained",
+      "judges": [
+        "minimum_enclosing_circle"
+      ],
+      "note": "Expected O(n); exact integer inside/on/outside, approximate center and radius."
+    },
+    "circle_intersection",
+    "line_circle_intersection",
+    "circumcircle",
+    "triangle_incircle",
+    "circle_overlap_area",
+    "circle_tangents",
+    "circle_polygon_area",
+    "closest_pair",
+    {
+      "header": "rectangle_union",
+      "judges": [
+        "area_of_union_of_rectangles"
+      ],
+      "note": "O(n log n) sweep for area only. Ordered bounds and final area fit int64."
+    },
+    {
+      "header": "delaunay",
+      "source": "maintained",
+      "judges": [
+        "euclidean_mst"
+      ],
+      "note": "O(n log n) exact Delaunay triangles and edges. Keeps first duplicate index."
+    },
+    "convex_hull_3d",
+    "polyhedron_volume",
+    "spherical_distance"
+  ],
+  "mathematics": [
+    "prime_binomial",
+    "prime_sieve",
+    {
+      "header": "modular_matrix",
+      "judges": [
+        "pow_of_matrix"
+      ],
+      "note": "Square matrices with normalized residues, modulus <= 1000000007. O(n^3) multiplication."
+    },
+    {
+      "header": "modular_elimination",
+      "source": "maintained",
+      "judges": [
+        "system_of_linear_equations",
+        "matrix_rank",
+        "matrix_det",
+        "matrix_det_arbitrary_mod",
+        "inverse_matrix"
+      ],
+      "note": "Prime-field solve, rank and inverse. Determinant for any positive uint32 modulus. Normalized residues."
+    },
+    {
+      "header": "binary_elimination",
+      "source": "maintained",
+      "judges": [
+        "inverse_matrix_mod_2",
+        "matrix_rank_mod_2",
+        "system_of_linear_equations_mod_2"
+      ],
+      "note": "Packed GF(2) elimination, rank, solve and inverse. Set bits in BinaryMatrix; reduce by XOR."
+    },
+    "real_linear_system",
+    "simplex"
+  ]
+}

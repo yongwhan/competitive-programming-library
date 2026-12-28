@@ -2,55 +2,41 @@
 
 C++ reference implementations and contest snippets for data structures, graphs, strings, geometry, and dynamic programming. Start with the C++17 release for runnable examples, or use the historical index to find the older standalone programs.
 
-## Quickstart
+## Use it in a contest
 
-[Download the latest tagged release](https://github.com/yongwhan/competitive-programming-library/releases/latest).
-For the current branch, [download the ZIP from a successful verification run](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) while signed in to GitHub, or build a ZIP from your checkout.
+1. Find a header from the [selection guide](docs/choose.md), [API reference](docs/headers.md), or CLI. For a single-file submission, run these commands from a checkout or extracted release ZIP.
 
-Use the [selection guide](docs/choose.md) to pick an algorithm from its operations. Check complexity and input contracts in the [header guide](docs/headers.md). Follow the [structured practice tracks](docs/practice-tracks.md) for worked problems in increasing difficulty or use the [practice guide](docs/practice.md) to look up individual algorithms.
+   ```sh
+   python3 tools/contest.py find palindrome
+   python3 tools/contest.py check enumerate_palindromes --output /tmp/submit.cpp
+   ```
 
-The [verification and submission catalog](docs/verification.md) maps every public header to named regression tests and complete judge solutions. Export all standalone submissions with `python3 tools/catalog.py export /tmp/cp-submissions`.
+2. Check your own solution against samples, then [stress-test it against a slow reference](docs/contest.md#stress-test-against-a-slow-solution) or [run the upstream judge checker](docs/contest.md#verify-with-a-judge-checker).
 
-Use the [contest CLI](docs/contest.md) to find matching headers and check a standalone submission against its fixture. Open the [offline contest reference](docs/codebook.md) to search APIs, copy complete C++ headers, and print selected entries.
+   ```sh
+   python3 tools/contest.py check --source main.cpp --case sample.in sample.out --output /tmp/submit.cpp
+   python3 tools/contest.py stress --source main.cpp --reference brute.cpp --generator gen.py
+   ```
 
-Use the [compact ICPC booklet](docs/codebook.md#compact-icpc-booklet) for a 25-page print reference with complete selected headers, an index, and A4 or US Letter sizing.
+3. [Download the tagged ZIP and PDFs](https://github.com/yongwhan/competitive-programming-library/releases/latest) for offline use. The ZIP includes searchable `codebook.html`, full and portable single-header builds, and prebundled judge solutions. The [print guide](docs/codebook.md#compact-icpc-booklet) covers the 25-page A4 and US Letter references.
 
-```sh
-python3 tools/contest.py find palindrome
-python3 tools/contest.py check enumerate_palindromes --output /tmp/submit.cpp
-```
+## Use it in a C++17 project
 
-Follow the [learning paths and self-checks](docs/learning-path.md) to see which track to try next.
-
-Compile the [connectivity example](examples/dynamic_connectivity.cpp) with any supported C++17 compiler.
+Compile with `-Iinclude` and include only the headers you need. This [connectivity example](examples/dynamic_connectivity.cpp) prints `true` and `false` on separate lines.
 
 ```sh
 c++ -std=c++17 -Iinclude examples/dynamic_connectivity.cpp -o /tmp/cp-connectivity
 /tmp/cp-connectivity
 ```
 
-The output is `true` then `false`. To create a single-file submission from this checkout, use Python 3.
+For other workflows, see the [CMake target](docs/cmake.md), [VS Code snippets](docs/editor.md), and [release guide](docs/releases.md). Bundle a solution directly with `python3 tools/bundle.py --source main.cpp -o /tmp/submit.cpp`.
 
-```sh
-python3 tools/bundle.py --source examples/library-checker/lca.cpp -o /tmp/submit.cpp
-c++ -std=c++17 -O2 /tmp/submit.cpp -o /tmp/submit
-```
+## Learn and verify
 
-Install the [VS Code snippets](docs/editor.md) to insert a header and its dependencies with a prefix such as `cp-wavelet-matrix`.
-
-Use `python3 tools/bundle.py --all -o /tmp/cp.hpp` for one header containing the whole library, or `python3 tools/package.py /tmp/cp-library.zip` for the maintained source distribution. CI also [builds the ZIP](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) on each run.
-
-For CMake projects, use the [CMake target and installation guide](docs/cmake.md).
-
-Run all maintained checks with `CXX=c++ tests/run.sh`. See [Contributing](CONTRIBUTING.md) to report a failing case.
-
-Run the [benchmarks](benchmarks/README.md) for disjoint sets, heavy-light paths, biconnectivity, lazy ranges, and suffix arrays.
-
-```sh
-BENCH_REPETITIONS=3 bash benchmarks/run.sh
-```
-
-The [practice guide](docs/practice.md) also includes instructions for reproducing CI's upstream Library Checker runs.
+- Follow the [learning paths and self-checks](docs/learning-path.md), work through the [practice tracks](docs/practice-tracks.md), or look up problems by algorithm in the [practice guide](docs/practice.md).
+- See which regression tests and judges cover each header in the [verification catalog](docs/verification.md). Run `CXX=c++ tests/run.sh` for all maintained checks or add `--header data-structures/static_range_minimum.hpp` for one header.
+- Use the [benchmarks](benchmarks/README.md) to reproduce time and memory measurements. Use the [verification workflow](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) to find CI results and branch ZIPs.
+- Build a local ZIP with `python3 tools/package.py /tmp/cp-library.zip` or export the standalone sample submissions with `python3 tools/catalog.py export /tmp/cp-submissions`.
 
 ## Directory layout
 

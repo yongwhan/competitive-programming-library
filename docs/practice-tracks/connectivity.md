@@ -2,6 +2,8 @@
 
 Start with incremental components, then use them to make greedy edge choices and to traverse a history of versions.
 
+**Prerequisite check.** Explain what same-component means before the first edge and after adding a redundant edge.
+
 ## 1. Apply — Unionfind
 
 **Submission** [`unionfind`](../verification.md#unionfind)
@@ -25,3 +27,14 @@ Sorting takes `O(m log m)`, plus `O(n + m α(n))` for disjoint sets. If multiple
 **Worked solution.** Treat each version-creating union as a child of the version it names. Attach queries to the versions they read. Traverse the version tree with a [rollback DSU](../reference/data-structures/rollback_disjoint_set.md), taking a snapshot on entry and restoring it on exit. If two children of the empty version add edges `0–1` and `1–2` respectively, the second child sees 1 connected to 2 while 0 is still separate. At any node the active merges are exactly the edges on the root-to-node version path.
 
 With `q` operations the traversal takes `O(n + q log n)` time and `O(n + q)` space. Use an explicit stack for deep version histories and keep answers in input order.
+
+### Transfer exercise
+
+**Attempt.** A road shuts down and later reopens. At each event, report whether two cities are connected. You know the event list in advance. Bound the number of times each road is inserted.
+
+<details>
+<summary>Model solution</summary>
+
+Record each active interval in a segment tree over time. Traverse it with a rollback DSU, undoing each node's changes on exit. Each interval is stored in O(log q) nodes. Ordinary path compression makes rollback more involved. Process every query in the leaf's current state.
+
+</details>

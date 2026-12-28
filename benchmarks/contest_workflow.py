@@ -18,6 +18,9 @@ TASKS = (
      "persistent_range_affine_range_sum"),
     ("weights within a distance band", "trees/tree_distance_sums.hpp",
      "vertex_add_range_contour_sum_on_tree"),
+    ("range clamp floor sum", "data-structures/segment_tree_beats.hpp", "range_chmin_chmax_add_range_sum"),
+    ("disjoint union partition bitmask", "numerical-algorithms/subset_convolution.hpp", "subset_convolution"),
+    ("compress marked vertices", "trees/virtual_tree.hpp", "atcoder_minimum_steiner_tree"),
 )
 
 

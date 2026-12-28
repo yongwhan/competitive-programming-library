@@ -2,6 +2,8 @@
 
 Start with one combinatorial count, then compute a whole sequence of counts indexed by a sum.
 
+**Prerequisite check.** Multiply (1 + 2x) and (1 + 3x) and interpret the coefficient of x as two choices.
+
 ## 1. Apply — Combinations
 
 **Submission** [`combinations`](../verification.md#combinations)
@@ -25,3 +27,14 @@ Time is `O(L log L)` and space is `O(L)` for padded length `L`. Use coefficient 
 **Worked solution.** Use the same coefficient-product identity with [exact modular convolution](../reference/numerical-algorithms/modular_convolution.md). For `[1000000006, 2]` times `[3, 4]`, the coefficients reduce to `[1000000004, 2, 8]`. For large inputs the helper transforms under three NTT-friendly primes, multiplies pointwise, and combines each coefficient’s residues by the Chinese remainder theorem. The coefficient bound is below the product of those primes, so the recovered integer has a unique requested residue.
 
 For large inputs time is `O(L log L)` and space is `O(L)` for padded length `L`. Check the supported transform length. Normalize input coefficients when adapting the solution to problems with negative values.
+
+### Transfer exercise
+
+**Attempt.** Two independent groups contribute nonnegative scores at most 100,000 each. Given counts for individual scores, report the number of combined outcomes for every total modulo 998244353.
+
+<details>
+<summary>Model solution</summary>
+
+Treat the two count arrays as coefficient vectors and convolve them with an NTT. Each coefficient sums all score splits. The result has length up to 200,001, and a transform of length 262,144 suffices. The identity pair at score zero is handled by the constant coefficient.
+
+</details>

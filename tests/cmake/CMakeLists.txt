@@ -5,7 +5,7 @@ project(cp_consumer LANGUAGES CXX)
 if(DEFINED CP_SOURCE_DIR)
     add_subdirectory("${CP_SOURCE_DIR}" cp-library)
 else()
-    find_package(competitive_programming_library CONFIG REQUIRED)
+    find_package(competitive_programming_library "${CP_EXPECTED_VERSION}" EXACT CONFIG REQUIRED)
 endif()
 
 enable_testing()
