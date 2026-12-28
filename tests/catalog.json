@@ -183,6 +183,16 @@
         "range_add_range_sum"
       ]
     },
+    "data-structures/rollback_union_find.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_rollback_union_find"
+        ]
+      },
+      "submissions": [
+        "persistent_unionfind"
+      ]
+    },
     "data-structures/rollback_disjoint_set.hpp": {
       "tests": {
         "contest_algorithms.cpp": [
@@ -538,6 +548,16 @@
         "distinct_routes"
       ]
     },
+    "graphs/dinic_flow.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_dinic_flow"
+        ]
+      },
+      "submissions": [
+        "download_speed"
+      ]
+    },
     "graphs/flow_network.hpp": {
       "tests": {
         "algorithms.cpp": [
@@ -567,6 +587,16 @@
       },
       "submissions": [
         "gomory_hu_min_cut"
+      ]
+    },
+    "graphs/bipartite_right_matching.hpp": {
+      "tests": {
+        "advanced_algorithms.cpp": [
+          "test_bipartite_right_matching"
+        ]
+      },
+      "submissions": [
+        "cses_school_dance"
       ]
     },
     "graphs/hopcroft_karp.hpp": {
@@ -1519,6 +1549,10 @@
     "binomial_coefficient_prime_mod": {
       "title": "Binomial Coefficient (Prime Mod)",
       "upstream": "enumerative_combinatorics/binomial_coefficient_prime_mod"
+    },
+    "cses_school_dance": {
+      "title": "CSES School Dance",
+      "url": "https://cses.fi/problemset/task/1696/"
     },
     "bipartitematching": {
       "title": "Matching on Bipartite Graph",

@@ -12,6 +12,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [2D Fenwick tree](reference/data-structures/fenwick_tree_2d.md) | O(log²(P+1)) point additions and rectangle sums over P declared sites |
 | Data structures | [Point update and range fold](reference/data-structures/point_range_fold.md) | O(n) build, O(log n) point update and ordered range fold |
 | Data structures | [Segment tree](reference/data-structures/segment_tree.md) | O(n) build, O(log n) update, ordered fold, and boundary search, assuming constant-time combination |
+| Data structures | [Rollback union-find](reference/data-structures/rollback_union_find.md) | O(log n) find and union, O(1) snapshot and undo per union |
 | Data structures | [Rollback disjoint set](reference/data-structures/rollback_disjoint_set.md) | O(log n) find and union, O(1) snapshot, O(k) undo of k successful unions |
 | Data structures | [Implicit treap](reference/data-structures/implicit_treap.md) | Expected O(log(n+1)) edits, reversal, ordered folds, lazy updates, predicate splits, and node-position lookup |
 | Data structures | [Lazy action](reference/data-structures/lazy_action.md) | Shared mapping and composition policy for treap and link-cut tree updates |
@@ -57,9 +58,11 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Hungarian assignment](reference/graphs/hungarian_assignment.md) | O(R²C) minimum-cost assignment of R rows to distinct columns, with incremental insertion and dual potentials |
 | Graphs | [General weighted matching](reference/graphs/general_weighted_matching.md) | O(V³) maximum-weight matching in an undirected graph, with optional unmatched vertices |
 | Graphs | [Blossom matching](reference/graphs/blossom_matching.md) | O(V³ + VE) maximum-cardinality matching in an undirected graph |
+| Graphs | [Bipartite matching and right mates](reference/graphs/bipartite_right_matching.md) | O((V+E)√V) unit-network flow |
 | Graphs | [Hopcroft–Karp](reference/graphs/hopcroft_karp.md) | O((V + E) sqrt(V)) time for maximum bipartite matching |
 | Graphs | [Gomory–Hu tree](reference/graphs/gomory_hu_tree.md) | V−1 max-flow runs, O(log V) pairwise minimum cut queries |
 | Graphs | [Flow decomposition](reference/graphs/flow_decomposition.md) | O(V + E + L) time and space for paths and cycles with L output arc indices |
+| Graphs | [Dinic maximum flow](reference/graphs/dinic_flow.md) | O(V²E) time and O(V+E) space |
 | Graphs | [Dinic flow network](reference/graphs/flow_network.md) | O(V²E) worst case for general directed graphs |
 | Strings | [Minimum cyclic rotation](reference/strings/minimum_rotation.md) | O(n) time, O(1) auxiliary space |
 | Strings | [Find occurrences of a pattern](reference/strings/pattern_occurrences.md) | O(n + m) time and O(m) auxiliary space |

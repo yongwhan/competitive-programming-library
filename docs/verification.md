@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 155 submissions includes 81 pinned Library Checker adapters, 49 adapters with an independent oracle, and 24 adapters with published judge data. 2 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 156 submissions includes 81 pinned Library Checker adapters, 49 adapters with an independent oracle, and 24 adapters with published judge data. 3 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -26,6 +26,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/point_range_fold.hpp`](../include/data-structures/point_range_fold.hpp) · [Guide](reference/data-structures/point_range_fold.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_point_range_fold`) | [`point_set_range_composite`](#point-set-range-composite) |
 | [`data-structures/range_add_sum.hpp`](../include/data-structures/range_add_sum.hpp) · [Guide](reference/data-structures/range_add_sum.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`range_add_range_sum`](#range-add-range-sum) |
 | [`data-structures/rollback_disjoint_set.hpp`](../include/data-structures/rollback_disjoint_set.hpp) · [Guide](reference/data-structures/rollback_disjoint_set.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_rollback`) | [`persistent_unionfind`](#persistent-unionfind) |
+| [`data-structures/rollback_union_find.hpp`](../include/data-structures/rollback_union_find.hpp) · [Guide](reference/data-structures/rollback_union_find.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_rollback_union_find`) | [`persistent_unionfind`](#persistent-unionfind) |
 | [`data-structures/segment_tree.hpp`](../include/data-structures/segment_tree.hpp) · [Guide](reference/data-structures/segment_tree.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_segment_tree`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`point_set_range_composite`](#point-set-range-composite), [`atcoder_segment_tree`](#atcoder-segment-tree), [`vertex_set_path_composite`](#vertex-set-path-composite) |
 | [`data-structures/segment_tree_beats.hpp`](../include/data-structures/segment_tree_beats.hpp) · [Guide](reference/data-structures/segment_tree_beats.md) | [range_clamps_and_subset_convolution.cpp](../tests/range_clamps_and_subset_convolution.cpp) (`test_segment_tree_beats`, `test_segment_tree_beats_at_scale`) | [`range_chmin_chmax_add_range_sum`](#range-chmin-chmax-add-range-sum) |
 | [`data-structures/sparse_table.hpp`](../include/data-structures/sparse_table.hpp) · [Guide](reference/data-structures/sparse_table.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`cses_static_range_minimum`](#cses-static-range-minimum) |
@@ -74,8 +75,10 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/assignment_matching.hpp`](../include/graphs/assignment_matching.hpp) · [Guide](reference/graphs/assignment_matching.md) | [assignment_and_decomposition.cpp](../tests/assignment_and_decomposition.cpp) (`test_hungarian_assignment`) | [`assignment`](#assignment) |
 | [`graphs/bellman_ford.hpp`](../include/graphs/bellman_ford.hpp) · [Guide](reference/graphs/bellman_ford.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bellman_ford`, `test_bellman_ford_at_scale`)<br>[routing_recipes.cpp](../tests/routing_recipes.cpp) (`test_difference_constraints`) | [`shortest_path_negative_edges`](#shortest-path-negative-edges), [`luogu_difference_constraints`](#luogu-difference-constraints) |
 | [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) · [Guide](reference/graphs/biconnectivity.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
+| [`graphs/bipartite_right_matching.hpp`](../include/graphs/bipartite_right_matching.hpp) · [Guide](reference/graphs/bipartite_right_matching.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bipartite_right_matching`) | [`cses_school_dance`](#cses-school-dance) |
 | [`graphs/blossom_matching.hpp`](../include/graphs/blossom_matching.hpp) · [Guide](reference/graphs/blossom_matching.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_blossom_matching`, `test_blossom_matching_at_scale`) | [`general_matching`](#general-matching) |
 | [`graphs/dag_shortest_paths.hpp`](../include/graphs/dag_shortest_paths.hpp) · [Guide](reference/graphs/dag_shortest_paths.md) | [routing_recipes.cpp](../tests/routing_recipes.cpp) (`test_dag_shortest_paths`) | [`atcoder_peddler`](#atcoder-peddler) |
+| [`graphs/dinic_flow.hpp`](../include/graphs/dinic_flow.hpp) · [Guide](reference/graphs/dinic_flow.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_dinic_flow`) | [`download_speed`](#download-speed) |
 | [`graphs/directed_arborescence.hpp`](../include/graphs/directed_arborescence.hpp) · [Guide](reference/graphs/directed_arborescence.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_directed_arborescence`) | [`directedmst`](#directedmst) |
 | [`graphs/dominator_tree.hpp`](../include/graphs/dominator_tree.hpp) · [Guide](reference/graphs/dominator_tree.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_dominator_tree`, `test_dominator_tree_at_scale`) | [`dominatortree`](#dominatortree) |
 | [`graphs/eulerian_trail.hpp`](../include/graphs/eulerian_trail.hpp) · [Guide](reference/graphs/eulerian_trail.md) | [eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_eulerian_trail`, `test_eulerian_trail_at_scale`) | [`eulerian_trail_directed`](#eulerian-trail-directed), [`eulerian_trail_undirected`](#eulerian-trail-undirected) |
@@ -366,6 +369,10 @@ Semantic oracle and local fixtures. [Point in Polygon](https://cses.fi/problemse
 ### cses-polygon-area
 
 Semantic oracle and local fixtures. [Polygon Area](https://cses.fi/problemset/task/2191/) · [Adapter source](../examples/judges/cses_polygon_area.cpp)
+
+### cses-school-dance
+
+Local fixtures. [CSES School Dance](https://cses.fi/problemset/task/1696/) · [Adapter source](../examples/judges/cses_school_dance.cpp)
 
 ### cses-segment-intersection
 

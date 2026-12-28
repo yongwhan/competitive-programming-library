@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <iostream>
 
+#include "graphs/dinic_flow.hpp"
 #include "graphs/flow_network.hpp"
 
 int main() {
@@ -13,7 +14,7 @@ int main() {
     if (!(std::cin >> vertices >> edges)) {
         return 0;
     }
-    cp::FlowNetwork network(vertices);
+    cp::DinicFlow network(vertices);
     for (std::size_t i = 0; i < edges; ++i) {
         std::size_t from, to;
         std::uint64_t capacity;

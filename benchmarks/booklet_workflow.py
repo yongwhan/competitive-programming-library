@@ -16,8 +16,8 @@ ORIGINAL_TASKS = (
     ("0/1 knapsack and minimum coins", ("0/1 knapsack and minimum coins",), "dynamic-programming/knapsack.hpp", ""),
     ("Sparse table", ("Sparse table",), "data-structures/sparse_table.hpp", "data-structures/RMQ.h"),
     ("Fenwick tree", ("Fenwick tree",), "data-structures/fenwick_tree.hpp", "data-structures/FenwickTree.h"),
-    ("Lowest common ancestor", ("Lowest common ancestor", "Binary-lifting LCA"),
-     "trees/lowest_common_ancestor.hpp", "graph/LCA.h"),
+    ("Lowest common ancestor", ("Heavy-path layout and LCA", "Lowest common ancestor", "Binary-lifting LCA"),
+     (("trees/heavy_path_layout.hpp", "Heavy-path layout and LCA"), "trees/lowest_common_ancestor.hpp"), "graph/LCA.h"),
     ("Minimum enclosing circle", ("Minimum enclosing circle",), "geometry/minimum_enclosing_circle.hpp",
      "geometry/MinimumEnclosingCircle.h"),
     ("Delaunay triangulation", ("Delaunay triangulation",), "geometry/delaunay.hpp", "geometry/FastDelaunay.h"),
@@ -25,18 +25,20 @@ ORIGINAL_TASKS = (
 EXPANDED_TASKS = ORIGINAL_TASKS + (
     ("Point update and range fold", ("Point update and range fold", "Segment tree"),
      ("data-structures/point_range_fold.hpp", "data-structures/segment_tree.hpp"), "data-structures/SegmentTree.h"),
-    ("Rollback connectivity", ("Rollback disjoint set",), "data-structures/rollback_disjoint_set.hpp",
+    ("Rollback connectivity", ("Rollback union-find", "Rollback disjoint set"),
+     ("data-structures/rollback_union_find.hpp", "data-structures/rollback_disjoint_set.hpp"),
      "data-structures/UnionFindRollback.h"),
     ("Offline 2D point updates and rectangle sum", ("2D Fenwick over indexed rows", "2D Fenwick tree"),
      ("data-structures/dense_fenwick_tree_2d.hpp", "data-structures/fenwick_tree_2d.hpp"),
      "data-structures/FenwickTree2d.h"),
-    ("Maximum flow", ("Dinic flow network", "Maximum flow and cut"), "graphs/flow_network.hpp",
-     "graph/PushRelabel.h"),
+    ("Maximum flow", ("Dinic maximum flow", "Dinic flow network", "Maximum flow and cut"),
+     ("graphs/dinic_flow.hpp", "graphs/flow_network.hpp"), "graph/PushRelabel.h"),
     ("Strongly connected components", ("Strongly connected components", "BFS, topological sort, DAG longest path, SCC",
                                        "BFS, topological sort, SCC"),
      ("graphs/strongly_connected_components.hpp", "graphs/unweighted_graph.hpp"), "graph/SCC.h"),
     ("2-SAT", ("2-SAT",), "graphs/two_sat.hpp", "graph/2sat.h"),
-    ("Bipartite matching", ("Hopcroft–Karp",), "graphs/hopcroft_karp.hpp", "graph/HopcroftKarp.h"),
+    ("Bipartite matching", ("Bipartite matching and right mates", "Hopcroft–Karp"),
+     ("graphs/bipartite_right_matching.hpp", "graphs/hopcroft_karp.hpp"), "graph/HopcroftKarp.h"),
     ("Vertex-biconnected blocks", ("Vertex blocks", "Biconnectivity"),
      ("graphs/vertex_biconnected_blocks.hpp", "graphs/biconnectivity.hpp"),
      "graph/BiconnectedComponents.h"),
@@ -49,7 +51,7 @@ EXPANDED_TASKS = ORIGINAL_TASKS + (
     ("Bipartite minimum-cost assignment", ("Minimum-cost assignment", "Hungarian assignment"),
      ("graphs/assignment_matching.hpp", "graphs/hungarian_assignment.hpp"),
      "graph/WeightedMatching.h"),
-    ("Tree path decomposition", ("Heavy-path layout", "Heavy-light decomposition"),
+    ("Tree path decomposition", ("Heavy-path layout and LCA", "Heavy-path layout", "Heavy-light decomposition"),
      ("trees/heavy_path_layout.hpp", "trees/heavy_light.hpp"), "graph/HLD.h"),
     ("Find occurrences of a pattern", ("Find occurrences of a pattern", "KMP and prefix function", "KMP, prefix function and Z-function"),
      ("strings/pattern_occurrences.hpp", "strings/pattern_matching.hpp"), "strings/KMP.h"),
@@ -148,7 +150,18 @@ def probe(pdf, source, kactl, rate, tasks, legacy=False):
                 if not 2 <= page <= len(pages):
                     raise ValueError(f"{pdf}: invalid index page {page} for {title}")
                 if not kactl and isinstance(header, tuple):
-                    header = next((path for path in header if path in entries), None)
+                    for candidate in header:
+                        if isinstance(candidate, tuple):
+                            path, label = candidate
+                            if index_page(pages[0], (label,)) is None:
+                                continue
+                        else:
+                            path = candidate
+                        if path in entries:
+                            header = path
+                            break
+                    else:
+                        header = None
                     if header is None:
                         raise ValueError(f"{source}: no source listing for {title}")
                 found[title] = (peer if kactl else header, page)

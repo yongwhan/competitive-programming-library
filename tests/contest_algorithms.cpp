@@ -2,6 +2,7 @@
 
 #include "data-structures/range_add_sum.hpp"
 #include "data-structures/rollback_disjoint_set.hpp"
+#include "data-structures/rollback_union_find.hpp"
 #include "data-structures/sparse_table.hpp"
 #include "dynamic-programming/longest_increasing_subsequence.hpp"
 #include "graphs/minimum_spanning_forest.hpp"
@@ -21,6 +22,25 @@
 #include <random>
 #include <string>
 #include <vector>
+
+void test_rollback_union_find() {
+    cp::RollbackUnionFind sets(5);
+    const auto empty = sets.snapshot();
+    assert(sets.unite(0, 1));
+    assert(sets.unite(3, 4));
+    const auto pairs = sets.snapshot();
+    assert(!sets.unite(0, 1));
+    assert(sets.snapshot() == pairs);
+    assert(sets.unite(1, 4));
+    assert(sets.component_size(3) == 4);
+    sets.rollback(pairs);
+    assert(sets.find(0) != sets.find(4));
+    assert(sets.component_size(3) == 2);
+    sets.rollback(empty);
+    for (int i = 0; i < 5; ++i) {
+        assert(sets.find(i) == i && sets.component_size(i) == 1);
+    }
+}
 
 void test_rollback(std::mt19937& rng) {
     constexpr std::size_t count = 10;
@@ -288,6 +308,7 @@ void test_strings_and_lis(std::mt19937& rng) {
 int main() {
     std::mt19937 rng(2026);
     test_rollback(rng);
+    test_rollback_union_find();
     test_ranges(rng);
     test_graphs(rng);
     test_dag_longest_path();

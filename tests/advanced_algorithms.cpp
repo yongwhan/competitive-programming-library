@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "graphs/bellman_ford.hpp"
+#include "graphs/bipartite_right_matching.hpp"
 #include "graphs/hopcroft_karp.hpp"
 #include "strings/aho_corasick.hpp"
 #include "trees/centroid_decomposition.hpp"
@@ -157,6 +158,14 @@ void test_bellman_ford_at_scale() {
     }
 }
 
+void test_bipartite_right_matching() {
+    const cp::AdjacencyList g{{0,1},{0},{}};
+    const auto [count,right] = cp::bipartite_right_matching(g,3);
+    assert(count == 2 && (right == cp::Indices{1,0,3}));
+    const auto [empty,unmatched] = cp::bipartite_right_matching({},1);
+    assert(empty == 0 && (unmatched == cp::Indices{0}));
+}
+
 void test_hopcroft_karp() {
     std::mt19937 rng(883);
     for (std::size_t left_count = 0; left_count <= 7; ++left_count) {
@@ -304,6 +313,7 @@ int main() {
     test_aho_corasick_at_scale();
     test_bellman_ford();
     test_bellman_ford_at_scale();
+    test_bipartite_right_matching();
     test_hopcroft_karp();
     test_hopcroft_karp_at_scale();
     test_centroid_decomposition();
