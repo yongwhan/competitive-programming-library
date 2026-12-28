@@ -2,12 +2,13 @@
 
 [Header source](../../../include/trees/tree_isomorphism.hpp) · [All reference guides](../../headers.md)
 
-Compare tree shapes with or without an assigned root.
+Compare tree shapes or classify every rooted subtree by its exact shape.
 
 ## API
 
 - `rooted_tree_isomorphic(a, root_a, b, root_b)` compares two rooted shapes.
 - `tree_isomorphic(a, b)` compares two unrooted shapes.
+- `classify_rooted_subtrees(tree, root)` returns a `count` and a dense zero-based `class_id` per vertex for the subtrees oriented away from `root`. Labels apply within that call. An empty tree produces zero classes.
 
 ## Correctness sketch
 

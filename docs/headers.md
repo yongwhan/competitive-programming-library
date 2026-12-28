@@ -49,6 +49,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Knight’s tour](reference/graphs/knight_tour.md) | Number an eight-by-eight board with legal knight moves from a given square |
 | Graphs | [Functional graph](reference/graphs/functional_graph.md) | O(n (1 + log(D+1))) build for maximum tail depth D, O(log(D+1)) worst-case jump and distance |
 | Graphs | [BFS, topological sort, DAG longest path](reference/graphs/unweighted_graph.md) | O(V + E) time for each, plus O(S) to scan S BFS source entries. O(V) additional space |
+| Graphs | [Cycle witnesses with edge IDs](reference/graphs/edge_indexed_cycle.md) | O(V + E) directed and undirected multigraph cycles by input edge ID |
 | Graphs | [Strongly connected components](reference/graphs/strongly_connected_components.md) | O(V + E) time and auxiliary space, with component IDs in topological order |
 | Graphs | [Dominator tree](reference/graphs/dominator_tree.md) | O((V + E) log(V+1)) time and O(V + E) space for immediate dominators |
 | Graphs | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | O(V + Q + I log(Q+1) log(V+1)) for I edge lifetimes over Q times, plus callback work |
@@ -61,7 +62,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Vertex blocks](reference/graphs/vertex_biconnected_blocks.md) | O(V + E) stack-based vertex block decomposition on indexed adjacency |
 | Graphs | [Biconnectivity](reference/graphs/biconnectivity.md) | O(V + E) time and space for vertex blocks, articulation points, bridges, and bridge-free components |
 | Trees | [Marked walks and separated vertices in trees](reference/trees/marked_tree_queries.md) | Connect endpoints while visiting selected vertices, or choose a maximum separated subset of a tree |
-| Trees | [Exact rooted and unrooted tree isomorphism](reference/trees/tree_isomorphism.md) | Compare tree shapes with or without an assigned root |
+| Trees | [Exact rooted and unrooted tree isomorphism](reference/trees/tree_isomorphism.md) | Compare tree shapes and classify every rooted subtree |
+| Trees | [Weighted tree diameter and path](reference/trees/weighted_tree_diameter.md) | O(n) maximum weighted distance with a vertex path |
 | Trees | [Reconstruct trees from codes and traversals](reference/trees/tree_reconstruction.md) | Decode a Prüfer code or reconstruct postorder from preorder and inorder |
 | Trees | [Cartesian tree](reference/trees/cartesian_tree.md) | O(n) heap-ordered tree with inorder indices |
 | Trees | [Heavy-path layout](reference/trees/heavy_path_layout.md) | O(V) layout and O(log V) unordered path ranges |

@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally. **Interactive judge** means fixtures and seeded tests use a live local protocol judge to check messages, query limits, and the final result.
 
-Coverage across 528 submissions includes 89 pinned Library Checker adapters, 416 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 532 submissions includes 93 pinned Library Checker adapters, 416 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -106,6 +106,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/dinic_flow.hpp`](../include/graphs/dinic_flow.hpp) · [Guide](reference/graphs/dinic_flow.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_dinic_flow`) | [`download_speed`](#download-speed) |
 | [`graphs/directed_arborescence.hpp`](../include/graphs/directed_arborescence.hpp) · [Guide](reference/graphs/directed_arborescence.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_directed_arborescence`) | [`directedmst`](#directedmst) |
 | [`graphs/dominator_tree.hpp`](../include/graphs/dominator_tree.hpp) · [Guide](reference/graphs/dominator_tree.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_dominator_tree`, `test_dominator_tree_at_scale`) | [`dominatortree`](#dominatortree) |
+| [`graphs/edge_indexed_cycle.hpp`](../include/graphs/edge_indexed_cycle.hpp) · [Guide](reference/graphs/edge_indexed_cycle.md) | [library_checker_cycle_tree.cpp](../tests/library_checker_cycle_tree.cpp) (`test_edge_indexed_cycle`) | [`cycle_detection`](#cycle-detection), [`cycle_detection_undirected`](#cycle-detection-undirected) |
 | [`graphs/edge_orientation.hpp`](../include/graphs/edge_orientation.hpp) · [Guide](reference/graphs/edge_orientation.md) | [cses_advanced_graph.cpp](../tests/cses_advanced_graph.cpp) (`test_edge_orientation`) | [`cses_acyclic_graph_edges`](#cses-acyclic-graph-edges), [`cses_strongly_connected_edges`](#cses-strongly-connected-edges), [`cses_even_outdegree_edges`](#cses-even-outdegree-edges) |
 | [`graphs/eulerian_trail.hpp`](../include/graphs/eulerian_trail.hpp) · [Guide](reference/graphs/eulerian_trail.md) | [eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_eulerian_trail`, `test_eulerian_trail_at_scale`) | [`eulerian_trail_directed`](#eulerian-trail-directed), [`eulerian_trail_undirected`](#eulerian-trail-undirected), [`cses_teleporters_path`](#cses-teleporters-path) |
 | [`graphs/eulerian_walk.hpp`](../include/graphs/eulerian_walk.hpp) · [Guide](reference/graphs/eulerian_walk.md) | [eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_eulerian_trail`, `test_eulerian_trail_at_scale`) | [`eulerian_trail_directed`](#eulerian-trail-directed), [`eulerian_trail_undirected`](#eulerian-trail-undirected), [`cses_de_bruijn_sequence`](#cses-de-bruijn-sequence) |
@@ -224,9 +225,10 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`trees/marked_tree_queries.hpp`](../include/trees/marked_tree_queries.hpp) · [Guide](reference/trees/marked_tree_queries.md) | [cses_advanced_graph.cpp](../tests/cses_advanced_graph.cpp) (`test_marked_tree_queries`) | [`cses_tree_coin_collecting_i`](#cses-tree-coin-collecting-i), [`cses_tree_coin_collecting_ii`](#cses-tree-coin-collecting-ii), [`cses_creating_offices`](#cses-creating-offices) |
 | [`trees/rerooting.hpp`](../include/trees/rerooting.hpp) · [Guide](reference/trees/rerooting.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_rerooting`) | [`atcoder_dp_subtree`](#atcoder-dp-subtree), [`cses_tree_distances_ii`](#cses-tree-distances-ii), [`cses_tree_distances_i`](#cses-tree-distances-i) |
 | [`trees/tree_distance_sums.hpp`](../include/trees/tree_distance_sums.hpp) · [Guide](reference/trees/tree_distance_sums.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_distance_sums`) | [`vertex_add_range_contour_sum_on_tree`](#vertex-add-range-contour-sum-on-tree) |
-| [`trees/tree_isomorphism.hpp`](../include/trees/tree_isomorphism.hpp) · [Guide](reference/trees/tree_isomorphism.md) | [cses_advanced_graph.cpp](../tests/cses_advanced_graph.cpp) (`test_tree_isomorphism`) | [`cses_tree_isomorphism_i`](#cses-tree-isomorphism-i), [`cses_tree_isomorphism_ii`](#cses-tree-isomorphism-ii) |
+| [`trees/tree_isomorphism.hpp`](../include/trees/tree_isomorphism.hpp) · [Guide](reference/trees/tree_isomorphism.md) | [cses_advanced_graph.cpp](../tests/cses_advanced_graph.cpp) (`test_tree_isomorphism`)<br>[library_checker_cycle_tree.cpp](../tests/library_checker_cycle_tree.cpp) (`test_rooted_subtree_classification`) | [`cses_tree_isomorphism_i`](#cses-tree-isomorphism-i), [`cses_tree_isomorphism_ii`](#cses-tree-isomorphism-ii), [`rooted_tree_isomorphism_classification`](#rooted-tree-isomorphism-classification) |
 | [`trees/tree_reconstruction.hpp`](../include/trees/tree_reconstruction.hpp) · [Guide](reference/trees/tree_reconstruction.md) | [cses_advanced_graph.cpp](../tests/cses_advanced_graph.cpp) (`test_tree_reconstruction`) | [`cses_prufer_code`](#cses-prufer-code), [`cses_tree_traversals`](#cses-tree-traversals) |
 | [`trees/virtual_tree.hpp`](../include/trees/virtual_tree.hpp) · [Guide](reference/trees/virtual_tree.md) | [virtual_tree.cpp](../tests/virtual_tree.cpp) (`test_virtual_tree`, `test_virtual_tree_at_scale`) | [`atcoder_minimum_steiner_tree`](#atcoder-minimum-steiner-tree) |
+| [`trees/weighted_tree_diameter.hpp`](../include/trees/weighted_tree_diameter.hpp) · [Guide](reference/trees/weighted_tree_diameter.md) | [library_checker_cycle_tree.cpp](../tests/library_checker_cycle_tree.cpp) (`test_weighted_tree_diameter`) | [`tree_diameter`](#tree-diameter) |
 
 ## Submissions
 
@@ -1950,6 +1952,14 @@ Semantic oracle and local fixtures. [Xor Pyramid Row](https://cses.fi/problemset
 
 Semantic oracle and local fixtures. [CSES Cut and Paste](https://cses.fi/problemset/task/2072/) · [Adapter source](../examples/judges/cut_and_paste.cpp)
 
+### cycle-detection
+
+Upstream Library Checker and local fixtures. [Cycle Detection (Directed)](https://judge.yosupo.jp/problem/cycle_detection) · [Adapter source](../examples/library-checker/cycle_detection.cpp)
+
+### cycle-detection-undirected
+
+Upstream Library Checker and local fixtures. [Cycle Detection (Undirected)](https://judge.yosupo.jp/problem/cycle_detection_undirected) · [Adapter source](../examples/library-checker/cycle_detection_undirected.cpp)
+
 ### deque-operate-all-composite
 
 Upstream Library Checker and local fixtures. [Deque Operate All Composite](https://judge.yosupo.jp/problem/deque_operate_all_composite) · [Adapter source](../examples/library-checker/deque_operate_all_composite.cpp)
@@ -2238,6 +2248,10 @@ Published judge data and local fixtures. [Road Times](https://icpcarchive.github
 
 Semantic oracle and local fixtures. [SPOJ CERC07S Robotic Sort](https://www.spoj.com/problems/CERC07S/) · [Adapter source](../examples/judges/robotic_sort.cpp)
 
+### rooted-tree-isomorphism-classification
+
+Upstream Library Checker and local fixtures. [Rooted Tree Isomorphism Classification](https://judge.yosupo.jp/problem/rooted_tree_isomorphism_classification) · [Adapter source](../examples/library-checker/rooted_tree_isomorphism_classification.cpp)
+
 ### scc
 
 Upstream Library Checker and local fixtures. [Strongly Connected Components](https://judge.yosupo.jp/problem/scc) · [Adapter source](../examples/library-checker/scc.cpp)
@@ -2305,6 +2319,10 @@ Upstream Library Checker and local fixtures. [System of Linear Equations (Mod 2)
 ### timus-palindromes
 
 Semantic oracle and local fixtures. [Timus 1960 Palindromes and Super Abilities](https://acm.timus.ru/problem.aspx?num=1960&space=1) · [Adapter source](../examples/judges/timus_palindromes.cpp)
+
+### tree-diameter
+
+Upstream Library Checker and local fixtures. [Tree Diameter](https://judge.yosupo.jp/problem/tree_diameter) · [Adapter source](../examples/library-checker/tree_diameter.cpp)
 
 ### tree-path-affine-sum
 
