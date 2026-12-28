@@ -17,6 +17,7 @@
 #include "data-structures/static_range_minimum.hpp"
 #include "geometry/convex_hull.hpp"
 #include "geometry/delaunay.hpp"
+#include "graphs/floyd_warshall.hpp"
 #include "graphs/unweighted_graph.hpp"
 #include "strings/suffix_array.hpp"
 #include "graphs/flow_network.hpp"
@@ -237,6 +238,30 @@ bool equal_rmq() {
     return true;
 }
 
+bool dense_apsp() {
+    constexpr std::size_t count = 500;
+    std::vector<cp::BellmanFordEdge> edges;
+    edges.reserve(count * (count - 1));
+    for (std::size_t from = 0; from < count; ++from) {
+        for (std::size_t to = from + 1; to < count; ++to) {
+            const std::int64_t weight = to - from == 1 ? 1 : 1'000'000'000;
+            edges.push_back({from, to, weight});
+            edges.push_back({to, from, weight});
+        }
+    }
+
+    const auto result = cp::floyd_warshall(count, edges);
+    for (std::size_t from = 0; from < count; ++from) {
+        for (std::size_t to = 0; to < count; ++to) {
+            const auto expected = static_cast<std::int64_t>(std::max(from, to) - std::min(from, to));
+            if (result.distance[from][to] != expected || result.negative_infinite[from][to]) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 struct Workload {
     std::string_view name;
     bool (*check)();
@@ -250,7 +275,7 @@ int main(int argc, char** argv) {
                                {"wide-bfs", wide_bfs}, {"collinear-hull", collinear_hull},
                                {"periodic-suffixes", periodic_suffixes}, {"equal-rmq", equal_rmq},
                                {"deep-flow", deep_flow}, {"long-shared-prefixes", long_shared_prefixes},
-                               {"cocircular-grid", cocircular_grid}};
+                               {"cocircular-grid", cocircular_grid}, {"dense-apsp", dense_apsp}};
     if (argc > 2) {
         return 2;
     }

@@ -3,9 +3,65 @@
 
 from collections import deque
 from functools import lru_cache
+from heapq import heappop, heappush
 from itertools import combinations, permutations, product
 
 from .common import MOD, adjacency, lines, one_based, parents_from
+
+
+def shortest_routes_ii(rng, index):
+    count = rng.randint(2, 9)
+    connected_part = count - index % 2
+    edges = [(rng.randrange(connected_part), rng.randrange(connected_part),
+              rng.randint(1, 10**9)) for _ in range(rng.randint(1, count ** 2))]
+    graph = [[] for _ in range(count)]
+    for a, b, weight in edges:
+        graph[a].append((b, weight))
+        graph[b].append((a, weight))
+
+    queries = list(product(range(count), repeat=2))
+    expected = []
+    for source in range(count):
+        distance = [None] * count
+        distance[source] = 0
+        ready = [(0, source)]
+        while ready:
+            cost, vertex = heappop(ready)
+            if cost != distance[vertex]:
+                continue
+            for to, weight in graph[vertex]:
+                candidate = cost + weight
+                if distance[to] is None or candidate < distance[to]:
+                    distance[to] = candidate
+                    heappush(ready, (candidate, to))
+        expected.extend(-1 if value is None else value for value in distance)
+    roads = [(a + 1, b + 1, weight) for a, b, weight in edges]
+    return lines((count, len(edges), len(queries)), *roads, *one_based(queries)), expected
+
+
+def building_teams(rng, index):
+    count = rng.randint(3, 9)
+    partition = [rng.randrange(2) for _ in range(count)]
+    edges = {(a, b) for a, b in combinations(range(count), 2)
+             if partition[a] != partition[b] and rng.randrange(2) == 0}
+    if index % 2:
+        edges.update(((0, 1), (0, 2), (1, 2)))
+    feasible = any(all(colors[a] != colors[b] for a, b in edges)
+                   for colors in product((1, 2), repeat=count))
+
+    def check(output):
+        tokens = output.split()
+        if tokens == ["IMPOSSIBLE"]:
+            if feasible:
+                raise ValueError("reported IMPOSSIBLE for a bipartite graph")
+            return
+        teams = list(map(int, tokens))
+        if len(teams) != count or any(team not in (1, 2) for team in teams):
+            raise ValueError("expected exactly one valid team per pupil")
+        if any(teams[a] == teams[b] for a, b in edges):
+            raise ValueError("friends assigned to the same team")
+
+    return lines((count, len(edges)), *one_based(sorted(edges))), check
 
 
 def course_schedule(rng, index):

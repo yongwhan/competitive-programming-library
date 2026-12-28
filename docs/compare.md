@@ -9,6 +9,7 @@ Start with the operations and bounds from the problem. For runnable examples and
 | All edges have the same cost | [BFS](reference/graphs/unweighted_graph.md) | O(V+E) time and O(V) working space. A direct edge with weight 9 loses to two edges of weight 1 if weights differ. |
 | Every cost is zero or one | [0–1 BFS](reference/graphs/zero_one_bfs.md) | O(V+E). Emit neighbors on demand on a grid. Treat the unreachable sentinel as a separate result. |
 | Nonnegative arbitrary costs | [Dijkstra](reference/graphs/shortest_paths.md) | Heap work is O(E log(E+1)). Distances and all shortest-path sums must fit the unsigned result type. |
+| Many arbitrary source and target pairs on a small graph | [Floyd–Warshall](reference/graphs/floyd_warshall.md) | O(V³ + E) preprocessing, O(V²) space and O(1) queries. Check for pair-specific negative cycles. |
 | Negative costs or reachable negative cycles | [Bellman–Ford](reference/graphs/bellman_ford.md) | O(VE+V). A graph with 200,000 vertices and edges can make full relaxation too slow. Check if the graph is a DAG before choosing. |
 
 ## Static ranges

@@ -13,6 +13,9 @@ int main() {
     cp::mo_algorithm(2, {{0, 2}}, add, add, remove, remove,
                      [&](std::size_t) { answer = active; });
     const auto values = cp::multipoint_evaluation({2, 1}, {0, 2});
+    const auto colors = cp::bipartite_coloring({{1}, {0}});
+    const auto routes = cp::floyd_warshall(2, {{0, 1, -4}});
     return !(sets.unite(0, 1) && table.argmin(0, 4) == 1 && cp::minimum_rotation("ba") == 1 &&
-             answer == 2 && values == std::vector<std::uint32_t>{2, 4});
+             answer == 2 && values == std::vector<std::uint32_t>{2, 4} &&
+             colors && (*colors)[0] != (*colors)[1] && routes.distance[0][1] == -4);
 }
