@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 
-#include "strings/pattern_matching.hpp"
+#include "strings/z_function.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);

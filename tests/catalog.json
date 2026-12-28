@@ -535,6 +535,10 @@
         "general_weighted_matching"
       ]
     },
+    "graphs/min_cost_max_flow.hpp": {
+      "tests": {"min_cost_max_flow.cpp": ["test_cost_flow"]},
+      "submissions": ["cses_parcel_delivery"]
+    },
     "graphs/min_cost_flow.hpp": {
       "tests": {
         "constraint_algorithms.cpp": [
@@ -732,9 +736,12 @@
         ]
       },
       "submissions": [
-        "string_matching",
-        "zalgorithm"
+        "string_matching"
       ]
+    },
+    "strings/z_function.hpp": {
+      "tests": {"contest_algorithms.cpp": ["test_strings_and_lis"]},
+      "submissions": ["zalgorithm"]
     },
     "strings/suffix_array.hpp": {
       "tests": {
@@ -1439,6 +1446,11 @@
     "cses_minimizing_coins": {
       "title": "Minimizing Coins",
       "url": "https://cses.fi/problemset/task/1634/",
+      "oracle": true
+    },
+    "cses_parcel_delivery": {
+      "title": "Parcel Delivery",
+      "url": "https://cses.fi/problemset/task/2121/",
       "oracle": true
     },
     "cses_monsters": {

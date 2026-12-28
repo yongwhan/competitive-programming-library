@@ -5,9 +5,10 @@
 #include <cstddef>
 #include <numeric>
 #include <vector>
-#include "graphs/unweighted_graph.hpp"
 
 namespace cp {
+using AdjacencyList = std::vector<std::vector<std::size_t>>;
+
 // Edges appear in both directions. An unmatched vertex has mate n.
 inline std::vector<std::size_t> blossom_matching(const AdjacencyList& graph) {
     int n = static_cast<int>(graph.size());

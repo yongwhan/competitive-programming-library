@@ -126,14 +126,15 @@
       "judges": [
         "min_cost_b_flow"
       ],
-      "note": "Cost scaling with lower and upper bounds, supplies, and dual prices. Scaled costs and balances fit int64."
+      "note": "Cost scaling with lower and upper bounds, supplies, and dual prices. Vertex and paired arc counts fit int; scaled costs and balances fit int64."
     },
+    "min_cost_max_flow",
     {
       "header": "hopcroft_karp",
       "judges": [
         "bipartitematching"
       ],
-      "note": "Stack-safe O(E sqrt(V)+V) maximum bipartite matching. Unmatched mate equals opposite partition size."
+      "note": "Stack-safe matching by unit-network Dinic. Unmatched mate equals opposite partition size."
     },
     {
       "header": "blossom_matching",
@@ -211,8 +212,22 @@
     }
   ],
   "strings": [
-    "pattern_matching",
-    "palindrome_radii",
+    {
+      "header": "pattern_matching",
+      "judges": [],
+      "note": "Linear KMP and prefix function. Empty patterns match all boundaries."
+    },
+    {
+      "header": "z_function",
+      "source": "maintained",
+      "judges": ["zalgorithm"],
+      "note": "Linear Z-values; the first value is zero."
+    },
+    {
+      "header": "palindrome_radii",
+      "judges": ["enumerate_palindromes"],
+      "note": "Linear Manacher. Even radius is centered just before the index."
+    },
     {
       "header": "suffix_array",
       "judges": [
@@ -246,7 +261,11 @@
     "half_plane_intersection",
     "convex_polygon_queries",
     "line_hull_intersection",
-    "furthest_pair",
+    {
+      "header": "furthest_pair",
+      "judges": ["furthest_pair"],
+      "note": "Hull and rotating calipers in O(n log n). Returns original indices. Squared distances fit int64."
+    },
     {
       "header": "minimum_enclosing_circle",
       "judges": [],
@@ -337,7 +356,11 @@
     }
   ],
   "dynamic-programming": [
-    "longest_increasing_subsequence",
+    {
+      "header": "longest_increasing_subsequence",
+      "judges": ["longest_increasing_subsequence"],
+      "note": "O(n log n) time. Reconstructs indices of a strictly increasing subsequence."
+    },
     "knapsack",
     "edit_distance",
     "longest_common_subsequence",

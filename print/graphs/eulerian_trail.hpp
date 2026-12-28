@@ -12,51 +12,53 @@ enum class EulerianKind { directed, undirected };
 struct EulerianTrail { std::vector<std::size_t> vertices, edges; };
 
 inline std::optional<EulerianTrail> eulerian_trail(
-    std::size_t n, const std::vector<std::pair<std::size_t, std::size_t>>& edges,
+    std::size_t n, const std::vector<std::pair<std::size_t,std::size_t>>& edges,
     EulerianKind kind) {
-    using Step = std::pair<std::size_t, std::size_t>;
-    if (n == 0) return std::nullopt;
-    if (edges.empty()) return EulerianTrail{{0}, {}};
-    bool directed = kind == EulerianKind::directed;
-    std::vector<std::vector<Step>> graph(n);
-    std::vector<int> balance(n);
-    for (std::size_t i = 0; i < edges.size(); ++i) {
-        auto [u, v] = edges[i];
-        graph[u].emplace_back(v, i);
-        if (directed) { ++balance[u]; --balance[v]; }
-        else graph[v].emplace_back(u, i);
+    using Id = std::size_t;
+    using Step = std::pair<Id,Id>;
+    if (!n) return {};
+    if (edges.empty()) return EulerianTrail{{0},{}};
+    const bool directed = kind == EulerianKind::directed;
+    std::vector<std::vector<Step>> adj(n);
+    std::vector<int> degree(n);
+    for (Id i = edges.size(); i-- > 0;) {
+        auto [u,v] = edges[i];
+        adj[u].emplace_back(v,i);
+        ++degree[u];
+        degree[v] += directed ? -1 : 1;
+        if (!directed) adj[v].emplace_back(u,i);
     }
-    std::size_t start = n, first = n, last = n;
-    for (std::size_t v = 0; v < n; ++v) {
-        if (start == n && !graph[v].empty()) start = v;
-        if (!directed && graph[v].size() % 2) balance[v] = first == n ? 1 : -1;
-        if (balance[v] == 1 && first == n) first = v;
-        else if (balance[v] == -1 && last == n) last = v;
-        else if (balance[v]) return std::nullopt;
+    Id start = n, first = n, last = n;
+    for (Id u = 0; u < n; ++u) {
+        if (start == n && !adj[u].empty()) start = u;
+        int diff = directed ? degree[u] : degree[u]%2 ? (first == n ? 1 : -1) : 0;
+        if (diff == 1 && first == n) first = u;
+        else if (diff == -1 && last == n) last = u;
+        else if (diff) return {};
     }
-    if ((first == n) != (last == n)) return std::nullopt;
+    if ((first == n) != (last == n)) return {};
     std::vector<Step> stack{{first == n ? start : first, edges.size()}};
     std::vector<bool> used(edges.size());
-    std::vector<std::size_t> cursor(n);
-    EulerianTrail trail;
+    EulerianTrail out;
     while (!stack.empty()) {
-        auto [v, incoming] = stack.back();
-        auto& i = cursor[v];
-        while (i < graph[v].size() && used[graph[v][i].second]) ++i;
-        if (i < graph[v].size()) {
-            auto step = graph[v][i++];
-            used[step.second] = true;
-            stack.push_back(step);
-        } else {
-            trail.vertices.push_back(v);
-            if (incoming != edges.size()) trail.edges.push_back(incoming);
+        auto [u,in] = stack.back();
+        auto& row = adj[u];
+        while (!row.empty() && used[row.back().second]) row.pop_back();
+        if (row.empty()) {
+            out.vertices.push_back(u);
+            out.edges.push_back(in);
             stack.pop_back();
+        } else {
+            used[row.back().second] = true;
+            stack.push_back(row.back());
+            row.pop_back();
         }
     }
-    if (trail.edges.size() != edges.size()) return std::nullopt;
-    std::reverse(trail.vertices.begin(), trail.vertices.end());
-    std::reverse(trail.edges.begin(), trail.edges.end());
-    return trail;
+    out.edges.pop_back(); // The start vertex has no incoming edge.
+    if (out.edges.size() != edges.size()) return {};
+    std::reverse(out.vertices.begin(),out.vertices.end());
+    std::reverse(out.edges.begin(),out.edges.end());
+    return out;
 }
 } // namespace cp
 #endif

@@ -6,9 +6,9 @@
 #include <utility>
 #include <vector>
 
-#include "mathematics/real_linear_system.hpp"
-
 namespace cp {
+using RealMatrix = std::vector<std::vector<long double>>;
+
 enum class LinearProgramStatus { optimal, infeasible, unbounded };
 struct LinearProgramResult {
     LinearProgramStatus status;
