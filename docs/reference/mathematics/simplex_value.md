@@ -13,7 +13,7 @@ Maximize a linear objective with nonnegative variables and upper-bound linear co
 
 ## Correctness sketch
 
-A zero-objective dual simplex pass finds a feasible basis. Rebuilding the original objective in that basis gives a feasible start for primal simplex. Both passes use Bland's rule to choose among eligible variables.
+A zero-objective dual simplex pass finds a feasible basis. The same pivots update the original objective row, so it is ready when primal simplex starts. Both passes use Bland's rule to choose among eligible variables.
 
 ## Runnable example
 

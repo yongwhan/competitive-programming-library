@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "graphs/min_cost_flow.hpp"
 #include "graphs/two_sat.hpp"
+#include "graphs/solve_two_sat.hpp"
 
 #include <algorithm>
 #include <cassert>
@@ -15,6 +16,7 @@
 
 void test_two_sat() {
     const cp::TwoSat empty(0);
+    assert(cp::solve_two_sat(0, {})->empty());
     assert(empty.solve() && empty.solve()->empty());
 
     std::mt19937 rng(578);
@@ -22,6 +24,7 @@ void test_two_sat() {
         for (int trial = 0; trial < 100; ++trial) {
             cp::TwoSat solver(count);
             std::vector<std::pair<cp::TwoSat::Literal, cp::TwoSat::Literal>> clauses;
+            std::vector<std::pair<std::size_t,std::size_t>> encoded;
             const auto clause_count = rng() % 24;
             const auto literal = [&] { return cp::TwoSat::Literal{rng() % count, rng() % 2 != 0}; };
             for (std::size_t i = 0; i < clause_count; ++i) {
@@ -29,6 +32,7 @@ void test_two_sat() {
                 const auto second = literal();
                 solver.add_clause(first, second);
                 clauses.emplace_back(first, second);
+                encoded.emplace_back(2*first.variable+!first.value, 2*second.variable+!second.value);
             }
 
             const auto satisfies = [&](const auto& assignment) {
@@ -51,6 +55,9 @@ void test_two_sat() {
                     break;
                 }
             }
+            const auto batch = cp::solve_two_sat(count, encoded);
+            assert(batch.has_value() == possible);
+            if (batch) assert(satisfies(*batch));
             const auto answer = solver.solve();
             assert(answer.has_value() == possible);
             if (answer) {

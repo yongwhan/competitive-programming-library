@@ -18,14 +18,13 @@ vector<Indices> vertex_blocks(const Graph& g) {
     Indices tin(n), low(n), via(n,size_t(-1)), next(n), parent(n,n), pending;
     size_t timer = 0;
     for (size_t s = 0; s < n; ++s) if (!tin[s]) {
-        tin[s] = low[s] = ++timer;
         for (auto u = s; u < n;) {
+            if (!tin[u]) tin[u] = low[u] = ++timer;
             if (next[u] < g[u].size()) {
                 auto [v,e] = g[u][next[u]++];
                 if (size_t(e) == via[u]) continue;
                 if (tin[v]) low[u] = min(low[u],tin[v]);
                 else {
-                    tin[v] = low[v] = ++timer;
                     parent[v] = u;
                     via[v] = e;
                     pending.push_back(v);
@@ -38,10 +37,10 @@ vector<Indices> vertex_blocks(const Graph& g) {
                 low[p] = min(low[p],low[u]);
                 if (low[u] >= tin[p]) {
                     auto& block = blocks.emplace_back(1,p);
-                    while (block.back() != u) {
+                    do {
                         block.push_back(pending.back());
                         pending.pop_back();
-                    }
+                    } while (block.back() != u);
                 }
             }
             u = p;

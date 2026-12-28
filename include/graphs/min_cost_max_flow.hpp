@@ -39,7 +39,7 @@ public:
         const I inf = INT64_MAX;
         const int n = adj.size();
         vector<I> price(n), dist(n);
-        Ints parent(n), path;
+        Ints parent(n);
         for (int pass = n;;) {
             bool changed = false;
             for (int u = 0; u < n; ++u) for (int e : adj[u]) {
@@ -74,16 +74,13 @@ public:
             if (dist[t] == inf) break;
             for (int u = 0; u < n; ++u) if (dist[u] != inf) price[u] += dist[u];
             I sent = limit-out.flow;
-            path.clear();
+            for (int v = t; v != s; v = arcs[parent[v]^1].to)
+                sent = min(sent,arcs[parent[v]].cap);
             for (int v = t; v != s;) {
                 int e = parent[v];
-                path.push_back(e);
-                sent = min(sent,arcs[e].cap);
-                v = arcs[e^1].to;
-            }
-            for (int e : path) {
                 arcs[e].cap -= sent;
                 arcs[e^1].cap += sent;
+                v = arcs[e^1].to;
             }
             out.flow += sent;
             out.cost += sent*(price[t]-price[s]);

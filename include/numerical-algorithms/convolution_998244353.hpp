@@ -17,12 +17,11 @@ using std::vector;
 
 inline Coefficients convolution_998244353(Coefficients a, Coefficients b) {
     constexpr uint32_t mod = 998244353;
-    constexpr size_t limit = size_t{1} << 23;
     if (a.empty() || b.empty()) return {};
     auto count = a.size()+b.size()-1;
-    assert(count <= limit);
+    size_t n = 1 << 23;
+    assert(count <= n);
     auto mul = [](auto x, auto y) { return uint64_t(x)*y % mod; };
-    auto n = limit;
     // 3^119 is a primitive root of order 2^23. Squaring halves the order.
     uint32_t w = 15311432;
     while (n/2 >= count) {
@@ -31,7 +30,7 @@ inline Coefficients convolution_998244353(Coefficients a, Coefficients b) {
     }
     auto half = n/2;
     Coefficients roots(half,1);
-    for (size_t i = 1; i < roots.size(); ++i) roots[i] = mul(roots[i-1],w);
+    for (size_t i = 1; i < half; ++i) roots[i] = mul(roots[i-1],w);
     Coefficients work(n);
     auto transform = [&](auto& values) {
         for (size_t k = 1; k < n; k *= 2) {
@@ -46,10 +45,10 @@ inline Coefficients convolution_998244353(Coefficients a, Coefficients b) {
             values.swap(work);
         }
     };
-    for (auto* v : {&a,&b}) {
-        v->resize(n);
-        transform(*v);
-    }
+    a.resize(n);
+    b.resize(n);
+    transform(a);
+    transform(b);
     for (size_t i = 0; i < n; ++i) a[i] = mul(a[i],b[i]);
     reverse(a.begin()+1,a.end());
     transform(a);

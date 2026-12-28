@@ -4,7 +4,6 @@
 #include "../notation.hpp"
 #include <algorithm>
 #include <cstddef>
-#include <numeric>
 #include <utility>
 #include <vector>
 
@@ -27,8 +26,10 @@ pair<T,Indices> assignment_matching(const vector<vector<T>>& a) {
     T total{};
     for (auto i = n; i--;) {
         dist = a[i];
-        std::iota(CP_ALL(cols),size_t{0});
-        std::fill(CP_ALL(prev),i);
+        CP_FOR(j,m) {
+            cols[j] = j;
+            prev[j] = i;
+        }
         size_t used = 0, c;
         T delta{};
         for (;;) {

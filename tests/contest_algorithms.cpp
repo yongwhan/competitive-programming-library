@@ -12,6 +12,7 @@
 #include "strings/pattern_matching.hpp"
 #include "strings/z_function.hpp"
 #include "strings/suffix_array.hpp"
+#include "strings/suffix_index.hpp"
 #include "trees/lowest_common_ancestor.hpp"
 
 #include <algorithm>
@@ -239,6 +240,8 @@ void test_graphs(std::mt19937& rng) {
 }
 
 void test_strings_and_lis(std::mt19937& rng) {
+    assert(cp::suffix_index("").first.empty());
+    assert((cp::suffix_index(std::string(1, '\0')).first == std::vector<std::size_t>{0}));
     for (unsigned bits = 0; bits < 256; ++bits) {
         std::string text(8, '\0');
         for (unsigned i = 0; i < text.size(); ++i) {
@@ -258,6 +261,7 @@ void test_strings_and_lis(std::mt19937& rng) {
 
         const auto order = cp::suffix_array(text);
         const auto lcp = cp::longest_common_prefixes(text, order);
+        assert(cp::suffix_index(text) == std::make_pair(order, lcp));
         assert(lcp.size() + 1 == order.size());
         for (std::size_t i = 0; i < lcp.size(); ++i) {
             const auto first = text.substr(order[i]);

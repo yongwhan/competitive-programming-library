@@ -9,7 +9,6 @@
 
 namespace cp {
 using std::lower_bound;
-using std::reverse;
 using Indices = std::vector<std::size_t>;
 using std::size_t;
 using std::vector;
@@ -17,7 +16,7 @@ using std::vector;
 template<class T, class Less = std::less<T>>
 Indices longest_increasing_subsequence(const vector<T>& a, Less less = {}) {
     auto n = a.size();
-    Indices prev(n), tails{n}, out;
+    Indices prev(n), tails{n};
     CP_FOR(i,n) {
         auto p = lower_bound(tails.begin()+1,tails.end(),i,
             [&](auto j, auto k) { return less(a[j],a[k]); });
@@ -25,8 +24,8 @@ Indices longest_increasing_subsequence(const vector<T>& a, Less less = {}) {
         if (p == tails.end()) tails.push_back(i);
         else *p = i;
     }
-    for (auto i = tails.back(); i != n; i = prev[i]) out.push_back(i);
-    reverse(CP_ALL(out));
+    Indices out(tails.size()-1);
+    for (auto i = tails.back(), j = out.size(); j; i = prev[i]) out[--j] = i;
     return out;
 }
 } // namespace cp
