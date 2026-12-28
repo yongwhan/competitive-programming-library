@@ -68,6 +68,17 @@ void test_functional_graph() {
     }
 }
 
+void test_tail_steps_while() {
+    const cp::FunctionalGraph graph({1, 2, 3, 4, 2, 5});
+    assert(graph.tail_steps_while(0, [](int v) { return v <= 1; }) == 1);
+    assert(graph.tail_steps_while(0, [](int v) { return v <= 2; }) == 2);
+    assert(graph.tail_steps_while(1, [](int) { return true; }) == 1);
+    assert(graph.tail_steps_while(0, [](int) { return false; }) == 0);
+    assert(graph.tail_steps_while(2, [](int) { return true; }) == 0);
+    assert(graph.tail_steps_while(5, [](int) { return true; }) == 0);
+}
+
 int main() {
     test_functional_graph();
+    test_tail_steps_while();
 }

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Keep the CSES Graph and Tree Algorithms sections available offline."""
+"""Keep the CSES Graph, Tree and Range Queries sections available offline."""
 
 import json
 from pathlib import Path
@@ -20,6 +20,13 @@ TREE_TASKS = {
 }
 
 
+# Range Queries section from the same index.
+RANGE_TASKS = {
+    1646, 1647, 1648, 1649, 1650, 1651, 1652, 1143, 1749, 1144, 2166, 2206,
+    3304, 3163, 1190, 3226, 1734, 3356, 2416, 1664, 1739, 1735, 1736, 1737, 2184,
+}
+
+
 def check_section(catalog, section, expected):
     adapters = {}
     for name, row in catalog["submissions"].items():
@@ -35,13 +42,14 @@ def check_section(catalog, section, expected):
     missing = expected - adapters.keys()
     if missing:
         raise ValueError(f"missing CSES {section} adapters: {sorted(missing)}")
-    print(f"CSES {section} Algorithms: {len(adapters)}/{len(expected)} fixture-backed adapters with oracles.")
+    print(f"CSES {section}: {len(adapters)}/{len(expected)} fixture-backed adapters with oracles.")
 
 
 def main():
     catalog = json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf-8"))
-    check_section(catalog, "Graph", GRAPH_TASKS)
-    check_section(catalog, "Tree", TREE_TASKS)
+    check_section(catalog, "Graph Algorithms", GRAPH_TASKS)
+    check_section(catalog, "Tree Algorithms", TREE_TASKS)
+    check_section(catalog, "Range Queries", RANGE_TASKS)
 
 
 if __name__ == "__main__":
