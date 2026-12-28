@@ -85,6 +85,24 @@ void test_ranges(std::mt19937& rng) {
     }
 }
 
+void test_dag_longest_path() {
+    const cp::AdjacencyList graph{{1, 3, 3}, {2}, {}, {4}, {1}, {}};
+    const auto path = cp::dag_longest_path(graph, 0, 2);
+    assert(path && (*path == std::vector<std::size_t>{0, 3, 4, 1, 2}));
+    const auto unreachable = cp::dag_longest_path(graph, 0, 5);
+    assert(unreachable && unreachable->empty());
+    assert((cp::dag_longest_path(graph, 5, 5) == std::vector<std::size_t>{5}));
+    assert(!cp::dag_longest_path({{1}, {}, {2}}, 0, 1));
+
+    cp::AdjacencyList chain(100'000);
+    for (std::size_t vertex = 1; vertex < chain.size(); ++vertex) {
+        chain[vertex].push_back(vertex - 1);
+    }
+    const auto full = cp::dag_longest_path(chain, chain.size() - 1, 0);
+    assert(full && full->size() == chain.size());
+    assert(full->front() == chain.size() - 1 && full->back() == 0);
+}
+
 void test_graphs(std::mt19937& rng) {
     assert(cp::topological_order({})->empty());
     assert(cp::strongly_connected_components({}).count == 0);
@@ -268,5 +286,6 @@ int main() {
     test_rollback(rng);
     test_ranges(rng);
     test_graphs(rng);
+    test_dag_longest_path();
     test_strings_and_lis(rng);
 }

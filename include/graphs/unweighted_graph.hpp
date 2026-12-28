@@ -2,6 +2,7 @@
 #ifndef CP_UNWEIGHTED_GRAPH_HPP
 #define CP_UNWEIGHTED_GRAPH_HPP
 
+#include <algorithm>
 #include <cassert>
 #include <cstddef>
 #include <optional>
@@ -63,6 +64,40 @@ inline std::optional<std::vector<std::size_t>> topological_order(const Adjacency
         return std::nullopt;
     }
     return order;
+}
+
+// A cycle anywhere returns nullopt; an unreachable target returns an empty path.
+inline std::optional<std::vector<std::size_t>> dag_longest_path(
+    const AdjacencyList& graph, std::size_t source, std::size_t target) {
+    assert(source < graph.size() && target < graph.size());
+    const auto order = topological_order(graph);
+    if (!order) {
+        return std::nullopt;
+    }
+    std::vector<std::size_t> length(graph.size());
+    std::vector<std::size_t> predecessor(graph.size());
+    length[source] = 1;
+    for (const auto from : *order) {
+        if (length[from] == 0) {
+            continue;
+        }
+        for (const auto to : graph[from]) {
+            if (length[to] < length[from] + 1) {
+                length[to] = length[from] + 1;
+                predecessor[to] = from;
+            }
+        }
+    }
+    std::vector<std::size_t> path;
+    if (length[target] != 0) {
+        path.reserve(length[target]);
+        for (auto vertex = target; vertex != source; vertex = predecessor[vertex]) {
+            path.push_back(vertex);
+        }
+        path.push_back(source);
+        std::reverse(path.begin(), path.end());
+    }
+    return path;
 }
 
 struct StrongComponents {
