@@ -1,0 +1,33 @@
+{
+  "new contest descriptions": {
+    "given three distinct points find their circumcenter": ["geometry/circumcircle.hpp"],
+    "maintain gcd inside a changing queue": ["data-structures/aggregate_queue.hpp"],
+    "find the deepest common parent of two vertices": ["trees/lowest_common_ancestor.hpp"],
+    "fewest edges to remove to separate source and sink": ["graphs/flow_network.hpp", "graphs/dinic_flow.hpp"],
+    "minimum edge cut between two terminals": ["graphs/flow_network.hpp", "graphs/dinic_flow.hpp"],
+    "perimeter of the union of overlapping rectangles": ["geometry/rectangle_union.hpp"],
+    "smallest disk enclosing all points": ["geometry/minimum_enclosing_circle.hpp"],
+    "how far until the first visit to the target with fixed teleporters": ["graphs/functional_graph.hpp"],
+    "negative cycle reachable with weighted directed edges": ["graphs/bellman_ford.hpp"],
+    "binary lifting kth ancestor": ["trees/lowest_common_ancestor.hpp"],
+    "build the longest increasing subsequence and output indices": ["dynamic-programming/longest_increasing_subsequence.hpp"],
+    "count pattern occurrences using many words from a dictionary": ["strings/aho_corasick.hpp"],
+    "reverse a substitution of generating functions": ["numerical-algorithms/formal_series_composition.hpp"],
+    "polynomial quotient with a remainder modulo a prime": ["numerical-algorithms/polynomial_arithmetic.hpp"]
+  },
+  "unseen problem IDs and names": {
+    "CGL_4_A": ["geometry/convex_hull.hpp"],
+    "P4897": ["graphs/gomory_hu_tree.hpp"],
+    "1696": ["graphs/bipartite_right_matching.hpp", "graphs/hopcroft_karp.hpp"],
+    "cpbellman_fake_task": [],
+    "palindromic tr": ["strings/palindromic_tree.hpp"],
+    "min cost flwo": ["graphs/min_cost_flow.hpp", "graphs/min_cost_max_flow.hpp"]
+  },
+  "unrelated inputs": {
+    "delete a bogus social media account": [],
+    "moving to a city with fewer roads": [],
+    "best way to cut the minimum monthly bill": [],
+    "draw a parent and child for a postcard": [],
+    "cgl_99_z": []
+  }
+}

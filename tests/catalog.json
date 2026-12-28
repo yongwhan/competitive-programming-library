@@ -637,6 +637,10 @@
       },
       "submissions": [
         "download_speed"
+      ],
+      "concepts": [
+        "cut_objective",
+        "terminal_separation"
       ]
     },
     "graphs/flow_network.hpp": {
@@ -657,6 +661,10 @@
       ],
       "keywords": [
         "maximum flow minimum cut capacity network"
+      ],
+      "concepts": [
+        "cut_objective",
+        "terminal_separation"
       ]
     },
     "graphs/gomory_hu_tree.hpp": {
@@ -1418,6 +1426,10 @@
       },
       "submissions": [
         "minimum_enclosing_circle"
+      ],
+      "concepts": [
+        "circle",
+        "enclosure"
       ]
     },
     "geometry/line_hull_intersection.hpp": {
@@ -1611,8 +1623,7 @@
         "aggregate deque sliding window both ends monoid"
       ],
       "concepts": [
-        "aggregate",
-        "moving_window"
+        "aggregate"
       ]
     },
     "data-structures/static_range_minimum.hpp": {

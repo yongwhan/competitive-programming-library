@@ -86,7 +86,7 @@ python3 benchmarks/search_relevance.py --baseline /path/to/earlier-checkout \
   --queries benchmarks/search_holdout.json
 ```
 
-The main set contains the prior evaluation queries, contest descriptions, incomplete names and typos, and unrelated searches. It can be used when tuning the catalog. The holdout was written after the first ranking pass. It exposed misses that led to the concept-matching fallback. The final evaluation was written after that fallback was frozen. Read its per-query results with `--verbose`. Empty expected lists are negative controls and should return no matches. The reported median includes starting the Python process and loading the index. This measures lookup behavior. A timed trial would need contestants.
+The main set contains the prior evaluation queries, contest descriptions, incomplete names and typos, and unrelated searches. It can be used when tuning the catalog. The holdout was written after the first ranking pass. It exposed misses that led to the concept-matching fallback. The final evaluation was written after that fallback was frozen. Read its per-query results with `--verbose`. Empty expected lists are negative controls and should return no matches. The median and p95 include starting the Python process and loading the index. Use `--repetitions 5` for paired latency samples. The benchmark alternates which edition runs first. This measures lookup behavior. A timed trial would need contestants.
 
 ## Advanced polynomial operations
 
@@ -96,3 +96,7 @@ c++ -std=c++17 -O3 -Iinclude benchmarks/advanced_polynomials.cpp -o /tmp/cp-poly
 ```
 
 Composition is compared with convolution-based Horner evaluation using the same modular convolution at two smaller sizes. The baseline checkout has no public composition API. The scale test times dense composition, reversion, square root, Taylor shift, and quotient/remainder. It checks composition in both orders, squares the returned root, negates the Taylor shift, and reconstructs the dividend. Input construction and validation are outside the timing. The default workload in `benchmarks/run.sh` uses 16,384 coefficients for the scale test.
+
+To reproduce the faster lookup comparison against the merged PR #75 checkout, pass
+`--queries benchmarks/search_fresh_evaluation.json --repetitions 5`. Use
+`--queries benchmarks/search_fresh_holdout.json` for the untuned follow-up set.

@@ -13,6 +13,18 @@ The results show matching headers, reference guides, submission IDs, judge links
 
 Add `--portable` to limit results to headers in the portable bundle. Add `--json` for scripts and editor integrations. JSON searches return an empty array when a query has no matches.
 
+### Describe the operation when you do not know its name
+
+| What you would type | Guide | Constraint to confirm |
+| --- | --- | --- |
+| `circumcenter coordinates of three given points` | [Circumcircle](reference/geometry/circumcircle.md) | The three points must be noncollinear to determine a unique circle. |
+| `sliding gcd of the most recent entries` | [Queue with ordered aggregation](reference/data-structures/aggregate_queue.md) | Entries leave only from the front, and the fold operation is associative. |
+| `first shared parent above two rooted vertices` | [Lowest common ancestor](reference/trees/lowest_common_ancestor.md) | Choose the root before building the structure. A query endpoint can be the answer. |
+| `fewest edges to remove to separate source and sink` | [Flow network](reference/graphs/flow_network.md) | Use unit capacities for the edge count and recover the cut from source-side residual reachability. |
+
+You can also look up a known judge problem ID directly. For example, `find CGL_7_C` opens the circumcircle entry. Recognized judge-ID formats require an exact catalog match. If the problem specifies a compiler constraint, add `--portable` before choosing a result. The [algorithm comparison guide](compare.md) has more examples of constraints that change the choice.
+
+
 ## Build and check a standalone submission
 
 ```sh

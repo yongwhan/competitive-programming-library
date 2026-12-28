@@ -3,24 +3,21 @@
 """Find maintained algorithms and verify standalone contest submissions."""
 
 import argparse
-from difflib import unified_diff
-from itertools import islice
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
-import tempfile
 
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
 from catalog import FIXTURES, judge_link, load, source, verification_label
-from discovery import reference_title_and_context, search_fields, search_score, words
+from discovery import REFERENCE_INDEX, guide_path, reference_title_and_context, search_fields, search_score, words
 
 
 def find(catalog, terms, upstream_only, portable, json_output):
     tokens = words(" ".join(terms))
     if not tokens:
         raise ValueError("enter at least one search term")
+    references = json.loads(REFERENCE_INDEX.read_text(encoding="utf-8"))
     ranked = []
     for header, row in catalog["headers"].items():
         requires_int128 = header in WIDE_INTEGER_HEADERS
@@ -31,12 +28,12 @@ def find(catalog, terms, upstream_only, portable, json_output):
             submissions = [(name, spec) for name, spec in submissions if "upstream" in spec]
         if not submissions:
             continue
-        guide, title, context = reference_title_and_context(header)
+        title, context = references.get(header) or reference_title_and_context(header)
         score = search_score(search_fields(header, title, row, submissions, context), tokens)
         if score is not None:
             ranked.append((score, header, {
                 "header": header,
-                "guide": guide,
+                "guide": guide_path(header),
                 "title": title,
                 "requires_int128": requires_int128,
                 "submissions": [
@@ -66,6 +63,11 @@ def find(catalog, terms, upstream_only, portable, json_output):
 
 
 def check(catalog, name, solution, output, timeout, cases, tokens):
+    from difflib import unified_diff
+    from itertools import islice
+    import subprocess
+    import tempfile
+
     fixtures = []
     if name is not None:
         if name not in catalog["submissions"]:
@@ -110,6 +112,8 @@ def check(catalog, name, solution, output, timeout, cases, tokens):
 
 
 def compile_submission(text, directory, name):
+    import subprocess
+
     source_file = directory / (name + ".cpp")
     binary = directory / name
     source_file.write_text(text, encoding="utf-8")
@@ -122,6 +126,8 @@ def compile_submission(text, directory, name):
 
 
 def stress_process(command, data, timeout):
+    import subprocess
+
     try:
         result = subprocess.run(command, input=data, capture_output=True, timeout=timeout)
     except subprocess.TimeoutExpired as error:
@@ -142,6 +148,8 @@ def stress_check(checker, directory, files, timeout):
 
 
 def stress(args):
+    import tempfile
+
     if args.failure_dir.exists() or args.failure_dir.is_symlink():
         raise ValueError(f"--failure-dir already exists: {args.failure_dir}")
     if not args.failure_dir.parent.is_dir():
@@ -187,6 +195,8 @@ def stress(args):
 
 
 def judge(catalog, name, upstream, solution):
+    import subprocess
+
     if name not in catalog["submissions"]:
         raise ValueError(f"unknown submission ID: {name}")
     problem = catalog["submissions"][name].get("upstream")
@@ -236,6 +246,10 @@ def main():
     fuzz.add_argument("--failure-dir", type=Path, default=Path("stress-failure"),
                      help="new directory for the first failure (default: stress-failure)")
     args = parser.parse_args()
+    errors = (OSError, ValueError)
+    if args.command != "find":
+        from subprocess import CalledProcessError
+        errors += (CalledProcessError,)
 
     try:
         if args.command in {"check", "stress"} and not 0 < args.timeout < float("inf"):
@@ -250,7 +264,7 @@ def main():
             judge(load(), args.name, args.upstream, args.source)
         else:
             check(load(), args.name, args.source, args.output, args.timeout, args.case, args.tokens)
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except errors as error:
         parser.exit(1, f"contest: {error}\n")
 
 

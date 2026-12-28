@@ -11,3 +11,5 @@ For a new public header, add a row in `tests/catalog.json` with regression funct
 Add a guide under `docs/reference/` with the same topic and stem as the header, and link it in `docs/headers.md`. Include the API, a correctness sketch, a standalone C++ example with its expected output, and contest edge cases. CI compiles the example from the Markdown and checks that every public header has a guide.
 
 Add an `intents` entry in the catalog when contestants are likely to describe an operation without naming the algorithm. Include the constraint or action that distinguishes it, such as “matrix determinant for a composite modulus.” Keep conventional names and acronyms in `keywords`. For broadly reusable concept aliases, use a matching `concepts` tag from `tools/discovery.py`. Include only concepts that describe the header’s operations or supported constraints.
+
+When you add a guide or edit its title or API section, regenerate the CLI lookup index with `python3 tools/discovery.py > tools/search_reference.json`. CI checks that the index matches the guides and that the CLI and offline codebook scores agree. The index ships in the release ZIP.

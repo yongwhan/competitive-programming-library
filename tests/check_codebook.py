@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
 from catalog import load
 from codebook import render, search_script
-from discovery import PATTERNS, search_score, words
+from discovery import PATTERNS, REFERENCE_INDEX, render_reference_index, search_score, words
 from reference_examples import example, reference_pages, standalone_example
 
 
@@ -41,8 +41,17 @@ class Index(HTMLParser):
 
 
 def check_search(index, catalog, html):
-    groups = json.loads((ROOT / "benchmarks/search_queries.json").read_text(encoding="utf-8"))
-    queries = {query: expected for group in groups.values() for query, expected in group.items()}
+    queries = {}
+    for filename in ("search_queries.json", "search_fresh_evaluation.json"):
+        groups = json.loads((ROOT / "benchmarks" / filename).read_text(encoding="utf-8"))
+        queries.update((query, expected) for group in groups.values() for query, expected in group.items())
+    queries.update({
+        "circumcenter coordinates of three given points": ["geometry/circumcircle.hpp"],
+        "sliding gcd of the most recent entries": ["data-structures/aggregate_queue.hpp"],
+        "first shared parent above two rooted vertices": ["trees/lowest_common_ancestor.hpp"],
+        "count the minimum edges whose removal separates the endpoints": ["graphs/flow_network.hpp"],
+    })
+    phrases = [words(query) for query in queries]
     headers = sorted(catalog["headers"])
     cards = [index.cards[header[:-4].replace("/", "-")] for header in headers]
     fields = [json.loads(card["data-search"]) for card in cards]
@@ -51,8 +60,8 @@ def check_search(index, catalog, html):
 
     def scores(selected):
         return [
-            [search_score(field, words(query)) if field is not None else None for field in selected]
-            for query in queries
+            [search_score(field, phrase) if field is not None else None for field in selected]
+            for phrase in phrases
         ]
 
     expected_scores = scores(fields)
@@ -72,7 +81,10 @@ def check_search(index, catalog, html):
 const [collections, queries] = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
 const output = collections.map(fields => {
   const indexes = fields.map(searchIndex);
-  return queries.map(query => indexes.map(index => index === null ? null : score(index, words(query))));
+  return queries.map(query => {
+    const terms = words(query);
+    return indexes.map(index => index === null ? null : score(index, terms));
+  });
 });
 process.stdout.write(JSON.stringify(output));
 """
@@ -85,6 +97,9 @@ process.stdout.write(JSON.stringify(output));
 
 def main():
     catalog = load()
+    assert REFERENCE_INDEX.read_text(encoding="utf-8") == render_reference_index(catalog["headers"]), (
+        "stale search references; run python3 tools/discovery.py > tools/search_reference.json"
+    )
     html = render(catalog)
     index = Index()
     index.feed(html)

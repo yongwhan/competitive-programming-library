@@ -10,7 +10,7 @@ import re
 
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
 from catalog import judge_link, load, verification_label
-from discovery import FILLER, NUMBERS, PATTERNS, WEIGHTS, search_fields
+from discovery import CONCEPT_GAPS, FILLER, JUDGE_ID, NUMBERS, PATTERNS, WEIGHTS, normalized_text, search_fields
 from reference_examples import example, reference_pages, standalone_example
 
 TOPICS = {
@@ -92,24 +92,38 @@ const upstream = document.getElementById("upstream");
 const count = document.getElementById("count");
 const ranked = document.getElementById("ranked");
 const cards = Array.from(document.querySelectorAll("article"));
-const sections = Array.from(document.querySelectorAll("main > section"));
+const sections = Array.from(document.querySelectorAll("main > section"), section => ({
+  section,
+  nav: document.getElementById("nav-" + section.id),
+}));
 SEARCH_IMPLEMENTATION
 const indexes = cards.map(card => searchIndex(JSON.parse(card.dataset.search)));
-const upstreamIndexes = cards.map(card => searchIndex(JSON.parse(card.dataset.upstream)));
+const cardSections = cards.map(card => card.parentElement);
+let upstreamIndexes;
 
 function filter() {
   const terms = words(query.value);
   const matches = [];
+  const visibleSections = new Set();
+  if (upstream.checked && !upstreamIndexes) {
+    upstreamIndexes = cards.map(card => searchIndex(JSON.parse(card.dataset.upstream)));
+  }
+  const selected = upstream.checked ? upstreamIndexes : indexes;
   cards.forEach((card, index) => {
-    const fields = upstream.checked ? upstreamIndexes[index] : indexes[index];
+    const fields = selected[index];
     const rank = fields && (!portable.checked || card.dataset.portable === "true")
-      ? score(fields, terms) : null;
-    card.hidden = rank === null;
-    if (!card.hidden) matches.push({card, rank});
+      ? (terms.length ? score(fields, terms) : 0) : null;
+    const hidden = rank === null;
+    if (card.hidden !== hidden) card.hidden = hidden;
+    if (!hidden) {
+      matches.push({card, rank});
+      visibleSections.add(cardSections[index]);
+    }
   });
-  sections.forEach(section => {
-    section.hidden = !section.querySelector("article:not([hidden])");
-    document.getElementById("nav-" + section.id).hidden = section.hidden;
+  sections.forEach(({section, nav}) => {
+    const hidden = !visibleSections.has(section);
+    if (section.hidden !== hidden) section.hidden = hidden;
+    if (nav.hidden !== hidden) nav.hidden = hidden;
   });
   count.textContent = matches.length === 0 ? "No matching headers" : `${matches.length} of ${cards.length} headers`;
   ranked.replaceChildren();
@@ -165,6 +179,8 @@ def search_script():
         .replace("SEARCH_WEIGHTS", json.dumps(WEIGHTS))
         .replace("SEARCH_NUMBERS", json.dumps(NUMBERS))
         .replace("SEARCH_CONCEPTS", json.dumps(PATTERNS))
+        .replace("SEARCH_CONCEPT_GAPS", json.dumps(sorted(CONCEPT_GAPS)))
+        .replace("SEARCH_JUDGE_ID", json.dumps(JUDGE_ID))
     )
 
 
@@ -218,9 +234,10 @@ def render(catalog, *, downloads=False):
             portable = header not in WIDE_INTEGER_HEADERS
             requirement = "Portable C++17" if portable else "Requires 128-bit integers"
             submissions = [(name, catalog["submissions"][name]) for name in row["submissions"]]
-            search = search_fields(header, title, row, submissions, api)
+            context = normalized_text(api)
+            search = search_fields(header, title, row, submissions, context)
             judge_submissions = [(name, spec) for name, spec in submissions if "upstream" in spec]
-            upstream = search_fields(header, title, row, judge_submissions, api) if judge_submissions else None
+            upstream = search_fields(header, title, row, judge_submissions, context) if judge_submissions else None
             links = []
             for name, spec in submissions:
                 label = verification_label(spec)

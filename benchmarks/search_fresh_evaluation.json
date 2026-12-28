@@ -1,0 +1,47 @@
+{
+  "operation descriptions": {
+    "center of the circle determined by 3 distinct points": ["geometry/circumcircle.hpp"],
+    "gcd over the most recent values of a stream": ["data-structures/aggregate_queue.hpp", "data-structures/aggregate_deque.hpp"],
+    "shared parent above a pair of nodes in a rooted tree": ["trees/lowest_common_ancestor.hpp"],
+    "fewest roads to delete to disconnect the source from the sink": ["graphs/flow_network.hpp", "graphs/dinic_flow.hpp"],
+    "number of components after we remove some roads": ["graphs/offline_dynamic_connectivity.hpp"],
+    "find the shortest path with signed weights": ["graphs/bellman_ford.hpp"],
+    "substrings that match any word in a dictionary": ["strings/aho_corasick.hpp"],
+    "covered area of many axis aligned boxes": ["geometry/rectangle_union.hpp"],
+    "follow a successor k times on a functional graph": ["graphs/functional_graph.hpp"],
+    "find a threshold in the prefix sums": ["data-structures/fenwick_tree.hpp", "data-structures/segment_tree.hpp"],
+    "smallest path cost while linking and cutting a dynamic forest": ["trees/link_cut_tree.hpp"],
+    "find the kth smallest value in a fixed array range": ["data-structures/wavelet_matrix.hpp"],
+    "shift a polynomial by replacing x with x plus 8": ["numerical-algorithms/polynomial_arithmetic.hpp"],
+    "substitute one power series into another": ["numerical-algorithms/formal_series_composition.hpp"],
+    "compute the determinant when the modulus is composite": ["mathematics/modular_elimination.hpp"],
+    "find a minimum enclosing disk": ["geometry/minimum_enclosing_circle.hpp"]
+  },
+  "contest identifiers": {
+    "CSES Police Chase": ["graphs/flow_network.hpp", "graphs/dinic_flow.hpp"],
+    "CSES Planets Queries II": ["graphs/functional_graph.hpp"],
+    "CGL_7_C": ["geometry/circumcircle.hpp"],
+    "dynamic_sequence_range_affine_range_sum": ["data-structures/implicit_treap.hpp"],
+    "aplusb_fake_problem": [],
+    "compositional_inverse_of_formal_power_series_large": ["numerical-algorithms/formal_series_composition.hpp"]
+  },
+  "names and typing errors": {
+    "fenwick tree": ["data-structures/fenwick_tree.hpp"],
+    "hopcroft karp": ["graphs/hopcroft_karp.hpp"],
+    "rectangl union": ["geometry/rectangle_union.hpp"],
+    "circumcirle": ["geometry/circumcircle.hpp"],
+    "biconnected compon": ["graphs/biconnectivity.hpp", "graphs/vertex_biconnected_blocks.hpp"],
+    "poly taylor shft": ["numerical-algorithms/polynomial_arithmetic.hpp"],
+    "bellamn ford": ["graphs/bellman_ford.hpp"],
+    "manacher": ["strings/palindrome_radii.hpp"]
+  },
+  "unrelated and ambiguous inputs": {
+    "find the greatest movie about a moving company": [],
+    "delete my shared parent calendar": [],
+    "what is the minimum wage in my city": [],
+    "where are the best circular picture frames": [],
+    "i want to cut the cost of my home internet": [],
+    "three points about an election": [],
+    "last week i bought a sliding window": []
+  }
+}

@@ -1,9 +1,12 @@
 # SPDX-License-Identifier: MIT
 """Shared catalog fields and ranking rules for CLI search and the offline codebook."""
 
+from bisect import bisect_left
 from functools import lru_cache
+import json
 from pathlib import Path
 import re
+from urllib.parse import parse_qs, urlsplit
 
 from bundle import ROOT
 from catalog import verification_label
@@ -15,6 +18,12 @@ FILLER = frozenset(
 )
 WEIGHTS = (20, 16, 12, 9)
 NUMBERS = {"three": "3", "four": "4"}
+CONCEPT_GAPS = frozenset(("distinct", "given", "specified"))
+REFERENCE_INDEX = ROOT / "tools/search_reference.json"
+WORD = re.compile(r"[^\W_]+")
+JUDGE_ID = (r"^(?:(?:cgl|alds|dsl|grl|dpl|itp|ntl)\d* \d+ [a-z]|"
+            r"(?:abc|arc|agc)\d+ [a-z][0-9]*|p\d+|[0-9]{3,6}|cf [0-9]+ [a-z][0-9]*)$")
+EXACT_JUDGE_ID = re.compile(JUDGE_ID)
 
 # Names describe operation or constraint concepts that can appear across topics.
 CONCEPTS = {
@@ -28,19 +37,25 @@ CONCEPTS = {
     "pattern_matching": ["pattern", "substring matches", "match", "occur", "occurrences"],
     "multiple_patterns": ["dictionary", "many patterns", "list of patterns", "set of words", "multiple words"],
     "circle": ["circle", "circumcircle", "circumcenter", "disk"],
+    "enclosure": ["enclosing", "enclose", "containing all points", "contains all points", "covers all points"],
     "three_points": ["three points", "3 points", "triangle vertices", "triangle corners", "through vertices"],
     "union": ["union", "covered", "coverage", "combined", "overlapping"],
     "rectangles": ["rectangle", "grid boxes", "axis aligned box", "axis aligned boxes"],
     "area": ["area", "perimeter", "measure of region"],
     "aggregate": ["sum", "summing", "total", "minimum", "maximum", "aggregate", "fold", "gcd"],
     "moving_window": ["sliding window", "moving window", "last k", "last w", "last n", "last values",
-                      "stream advances", "queue", "fifo"],
-    "dynamic_forest": ["link", "cut", "dynamic forest", "change tree edges", "dynamic tree"],
+                      "stream advances", "queue", "fifo", "sliding", "recent entries", "recent values", "rolling window"],
+    "dynamic_forest": ["link", "link cut", "dynamic forest", "change tree edges", "dynamic tree"],
+    "cut_objective": ["minimum edges", "fewest roads", "fewest edges", "minimum edge cut", "minimum cut",
+                      "min cut", "cut capacity"],
+    "terminal_separation": ["separate endpoints", "separates the endpoints", "disconnect source sink",
+                            "disconnect the source from the sink", "separate source and sink",
+                            "disconnect two terminals", "separate two terminals"],
     "tree_path": ["path", "forest path", "tree route", "between nodes"],
     "successor": ["successor", "next pointer", "teleport", "teleporter", "outgoing pointer", "functional graph"],
     "jump": ["jump", "k times", "steps", "doubling", "kth", "jump ahead", "move forward"],
-    "ancestor": ["ancestor", "lca", "toward root", "rooted tree"],
-    "common_ancestor": ["common ancestor", "shared ancestor", "lca", "first shared parent"],
+    "ancestor": ["ancestor", "lca", "toward root", "rooted tree", "parent above", "rooted vertices"],
+    "common_ancestor": ["common ancestor", "shared ancestor", "lca", "shared parent", "common parent"],
     "prefix_sum": ["prefix sum", "cumulative sum", "running total", "prefix count"],
     "threshold_search": ["first index", "threshold", "reaches", "first above", "becomes at least"],
     "static_range": ["static", "immutable", "without updates", "fixed array"],
@@ -58,9 +73,10 @@ CONCEPTS = {
 
 
 def words(text):
-    return re.findall(r"[^\W_]+", text.lower())
+    return WORD.findall(text.lower())
 
 
+@lru_cache(maxsize=2048)
 def stem(term):
     """Normalize common English plurals without stripping arbitrary suffixes."""
     if term in NUMBERS:
@@ -74,24 +90,60 @@ def stem(term):
     return term
 
 
+@lru_cache(maxsize=1024)
+def normalized_text(text):
+    return " ".join(words(text))
+
+
+@lru_cache(maxsize=256)
+def public_problem_id(url):
+    """Extract only judge identifiers from supported URL layouts."""
+    parsed = urlsplit(url)
+    host = parsed.hostname
+    path = parsed.path.rstrip("/")
+    slug = path.rsplit("/", 1)[-1]
+    if host in {"onlinejudge.u-aizu.ac.jp", "www.spoj.com", "open.kattis.com"} and path.startswith("/problems/"):
+        return slug
+    if host in {"www.luogu.com.cn", "qoj.ac"} and path.startswith("/problem/"):
+        return slug
+    if host == "atcoder.jp" and "/tasks/" in path:
+        return slug
+    if host == "cses.fi" and path.startswith("/problemset/task/"):
+        return slug
+    if host == "codeforces.com" and path.startswith("/problemset/problem/"):
+        return "cf " + " ".join(path.split("/")[-2:])
+    if host == "judge.u-aizu.ac.jp" and path == "/onlinejudge/description.jsp":
+        return parse_qs(parsed.query).get("id", [""])[0]
+    return ""
+
+
 def search_fields(header, title, row, submissions, context):
     """Return normalized phrases, followed by curated descriptions of use cases."""
-    identity = [Path(header).stem, title]
-    problems = [text for name, spec in submissions for text in (name, spec["title"])]
-    metadata = [header, context, *(verification_label(spec) for _, spec in submissions)]
-    phrases = (identity, row.get("keywords", []), problems, metadata, row.get("intents", []))
-    return [[" ".join(words(phrase)) for phrase in field] for field in phrases] + [row.get("concepts", [])]
+    identity = [header.rsplit("/", 1)[-1].removesuffix(".hpp"), title]
+    problems = [text for name, spec in submissions
+                for text in (name, spec["title"], public_problem_id(spec.get("url", ""))) if text]
+    metadata = [normalized_text(header), context,
+                *(normalized_text(verification_label(spec)) for _, spec in submissions)]
+    return [
+        list(map(normalized_text, identity)),
+        list(map(normalized_text, row.get("keywords", []))),
+        list(map(normalized_text, problems)),
+        metadata,
+        list(map(normalized_text, row.get("intents", []))),
+        row.get("concepts", []),
+    ]
+
 
 
 PATTERNS = {
-    concept: [" ".join(stem(word) for word in words(alias)) for alias in aliases]
+    concept: [" ".join(stem(word) for word in words(alias) if word not in CONCEPT_GAPS) for alias in aliases]
     for concept, aliases in CONCEPTS.items()
 }
 
 
 @lru_cache(maxsize=16)
 def query_concepts(terms):
-    query = " " + " ".join(stem(term) for term in terms) + " "
+    query = " " + " ".join(stem(term) for term in terms if term not in CONCEPT_GAPS) + " "
     matches = {}
     for concept, aliases in PATTERNS.items():
         support = {word for alias in aliases if f" {alias} " in query for word in alias.split()}
@@ -117,29 +169,52 @@ def typo_distance_one(a, b):
     )
 
 
-def search_score(fields, terms):
+@lru_cache(maxsize=32)
+def prepare_query(terms):
+    active = tuple(term for term in terms if term not in FILLER) or terms
+    normalized = tuple(stem(term) for term in active)
     phrase = " ".join(terms)
+    return phrase, active, normalized, frozenset(normalized), bool(EXACT_JUDGE_ID.fullmatch(phrase))
+
+
+def has_prefix(ordered, term):
+    index = bisect_left(ordered, term)
+    return index < len(ordered) and ordered[index].startswith(term)
+
+
+def search_score(fields, terms):
+    terms = tuple(terms)
+    phrase, significant, normalized, query_set, judge_id = prepare_query(terms)
     if phrase and phrase in fields[0]:
         return 6000
-    if phrase and phrase in fields[2]:
-        return 5000 + sum(
-            max((weight for weight, field in zip(WEIGHTS, fields) if term in " ".join(field).split()),
-                default=0) for term in terms
-        )
+
+    exact_problem = phrase and phrase in fields[2]
+    if judge_id and not exact_problem:
+        return None
 
     vocabulary = [set(" ".join(field).split()) for field in fields[:4]]
+    if exact_problem:
+        return 5000 + sum(
+            max(weight if term in field else 0 for weight, field in zip(WEIGHTS, vocabulary))
+            for term in terms
+        )
+
     inflected = [{stem(term) for term in field} for field in vocabulary]
-    significant = [term for term in terms if term not in FILLER] or terms
+    ordered = [sorted(field) for field in vocabulary]
     total = 0
     missing = []
-    for term in significant:
-        canonical = stem(term)
-        hit = max(
-            weight if term in field else
-            weight - 3 if canonical in normalized else
-            weight - 8 if len(term) >= 3 and any(word.startswith(term) for word in field) else 0
-            for weight, field, normalized in zip(WEIGHTS, vocabulary, inflected)
-        )
+    for term, canonical in zip(significant, normalized):
+        hit = 0
+        for weight, field, stems, prefixes in zip(WEIGHTS, vocabulary, inflected, ordered):
+            if weight <= hit:
+                break
+            if term in field:
+                hit = weight
+                break
+            if canonical in stems:
+                hit = max(hit, weight - 3)
+            elif len(term) >= 3 and has_prefix(prefixes, term):
+                hit = max(hit, weight - 8)
         if hit == 0:
             missing.append(term)
         total += hit
@@ -147,7 +222,6 @@ def search_score(fields, terms):
         name_prefix = 50 if phrase and any(name.startswith(phrase) for name in fields[0]) else 0
         return 3000 + total + name_prefix
 
-    query_set = {stem(term) for term in significant}
     best = 0
     for intent in fields[4]:
         intent_set = {stem(term) for term in intent.split() if term not in FILLER}
@@ -157,7 +231,7 @@ def search_score(fields, terms):
     if best:
         return 2000 + best + total
 
-    concepts = query_concepts(tuple(terms))
+    concepts = query_concepts(terms)
     common = [concepts[name] for name in fields[5] if name in concepts]
     if len(common) >= 2 and 3 * len(common) >= 2 * len(concepts) and len(set().union(*common)) >= 2:
         return 1500 + min(250, 50 * len(common) + total)
@@ -175,9 +249,26 @@ def search_score(fields, terms):
     return None
 
 
+def guide_path(header):
+    return "docs/reference/" + header.removesuffix(".hpp") + ".md"
+
+
 def reference_title_and_context(header):
-    guide = Path("docs/reference") / Path(header).with_suffix(".md")
-    lines = (ROOT / guide).read_text(encoding="utf-8").splitlines()
+    lines = (ROOT / guide_path(header)).read_text(encoding="utf-8").splitlines()
     start = lines.index("## API")
     end = lines.index("## Correctness sketch")
-    return guide.as_posix(), lines[0][2:], " ".join(lines[start + 1:end])
+    return lines[0][2:], normalized_text(" ".join(lines[start + 1:end]))
+
+
+def render_reference_index(headers):
+    rows = {}
+    for header in sorted(headers):
+        rows[header] = reference_title_and_context(header)
+    entries = (f"  {json.dumps(header)}: {json.dumps(value, ensure_ascii=False)}"
+               for header, value in rows.items())
+    return "{\n" + ",\n".join(entries) + "\n}\n"
+
+
+if __name__ == "__main__":
+    from catalog import load
+    print(render_reference_index(load()["headers"]), end="")
