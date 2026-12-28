@@ -123,7 +123,8 @@
         "cses_range_update_queries",
         "cses_salary_queries",
         "cses_visible_buildings_queries",
-        "cses_distinct_values_queries"
+        "cses_distinct_values_queries",
+        "cses_increasing_subsequence_ii"
       ],
       "keywords": [
         "dynamic rank selection order statistic multiplicity frequency frequencies"
@@ -315,7 +316,8 @@
         "cses_pizzeria_queries",
         "cses_subarray_sum_queries",
         "cses_distinct_values_queries_ii",
-        "cses_palindrome_queries"
+        "cses_palindrome_queries",
+        "cses_mountain_range"
       ],
       "keywords": [
         "first value at least",
@@ -428,10 +430,17 @@
         ],
         "catalog_references.cpp": [
           "test_lcs_subsets"
+        ],
+        "cses_dp_structures.cpp": [
+          "test_lcs_reconstruction"
         ]
       },
       "submissions": [
-        "longest_common_subsequence"
+        "longest_common_subsequence",
+        "cses_longest_common_subsequence"
+      ],
+      "intents": [
+        "reconstruct a longest common subsequence of two integer arrays"
       ]
     },
     "dynamic-programming/longest_increasing_subsequence.hpp": {
@@ -441,7 +450,8 @@
         ]
       },
       "submissions": [
-        "longest_increasing_subsequence"
+        "longest_increasing_subsequence",
+        "cses_increasing_subsequence"
       ]
     },
     "dynamic-programming/min_plus_convolution.hpp": {
@@ -2156,6 +2166,102 @@
       "intents": [
         "expected empty vertices after independent random walks"
       ]
+    },
+    "dynamic-programming/counting_recurrences.hpp": {
+      "tests": {
+        "cses_dp_structures.cpp": [
+          "test_counting_recurrences"
+        ]
+      },
+      "submissions": [
+        "cses_array_description",
+        "cses_coin_combinations_i",
+        "cses_coin_combinations_ii",
+        "cses_counting_towers",
+        "cses_dice_combinations"
+      ],
+      "intents": [
+        "count ordered coin sums and unordered coin combinations",
+        "count arrays with adjacent differences at most one",
+        "count two-column towers"
+      ]
+    },
+    "dynamic-programming/digit_dp.hpp": {
+      "tests": {
+        "cses_dp_structures.cpp": [
+          "test_digit_dp"
+        ]
+      },
+      "submissions": [
+        "cses_counting_numbers",
+        "cses_removing_digits"
+      ],
+      "intents": [
+        "count numbers with distinct consecutive digits",
+        "minimum moves subtracting decimal digits"
+      ]
+    },
+    "dynamic-programming/domino_tilings.hpp": {
+      "tests": {
+        "cses_dp_structures.cpp": [
+          "test_domino_tilings"
+        ]
+      },
+      "submissions": [
+        "cses_counting_tilings"
+      ],
+      "intents": [
+        "count grid tilings with domino profile masks"
+      ]
+    },
+    "dynamic-programming/grid_path_dp.hpp": {
+      "tests": {
+        "cses_dp_structures.cpp": [
+          "test_grid_path_dp"
+        ]
+      },
+      "submissions": [
+        "cses_grid_paths_i",
+        "cses_minimal_grid_path"
+      ],
+      "intents": [
+        "count grid paths with obstacles",
+        "lexicographically smallest right down grid path"
+      ]
+    },
+    "dynamic-programming/interval_dp.hpp": {
+      "tests": {
+        "cses_dp_structures.cpp": [
+          "test_interval_dp"
+        ]
+      },
+      "submissions": [
+        "cses_projects",
+        "cses_rectangle_cutting",
+        "cses_removal_game"
+      ],
+      "intents": [
+        "minimum rectangle cuts into squares",
+        "optimal score when removing either end",
+        "maximum reward for disjoint closed intervals"
+      ]
+    },
+    "dynamic-programming/subset_dp.hpp": {
+      "tests": {
+        "cses_dp_structures.cpp": [
+          "test_subset_dp"
+        ]
+      },
+      "submissions": [
+        "cses_elevator_rides",
+        "cses_money_sums",
+        "cses_two_sets_ii"
+      ],
+      "intents": [
+        "find every reachable subset sum",
+        "count subsets of a target weight",
+        "minimum elevator trips with subset packing"
+      ]
     }
   },
   "submissions": {
@@ -3509,6 +3615,106 @@
     "cses_triangle_number_sums": {
       "title": "Triangle Number Sums",
       "url": "https://cses.fi/problemset/task/3406/",
+      "oracle": true
+    },
+    "cses_array_description": {
+      "title": "Array Description",
+      "url": "https://cses.fi/problemset/task/1746/",
+      "oracle": true
+    },
+    "cses_coin_combinations_i": {
+      "title": "Coin Combinations I",
+      "url": "https://cses.fi/problemset/task/1635/",
+      "oracle": true
+    },
+    "cses_coin_combinations_ii": {
+      "title": "Coin Combinations II",
+      "url": "https://cses.fi/problemset/task/1636/",
+      "oracle": true
+    },
+    "cses_counting_numbers": {
+      "title": "Counting Numbers",
+      "url": "https://cses.fi/problemset/task/2220/",
+      "oracle": true
+    },
+    "cses_counting_tilings": {
+      "title": "Counting Tilings",
+      "url": "https://cses.fi/problemset/task/2181/",
+      "oracle": true
+    },
+    "cses_counting_towers": {
+      "title": "Counting Towers",
+      "url": "https://cses.fi/problemset/task/2413/",
+      "oracle": true
+    },
+    "cses_dice_combinations": {
+      "title": "Dice Combinations",
+      "url": "https://cses.fi/problemset/task/1633/",
+      "oracle": true
+    },
+    "cses_elevator_rides": {
+      "title": "Elevator Rides",
+      "url": "https://cses.fi/problemset/task/1653/",
+      "oracle": true
+    },
+    "cses_grid_paths_i": {
+      "title": "Grid Paths I",
+      "url": "https://cses.fi/problemset/task/1638/",
+      "oracle": true
+    },
+    "cses_increasing_subsequence": {
+      "title": "Increasing Subsequence",
+      "url": "https://cses.fi/problemset/task/1145/",
+      "oracle": true
+    },
+    "cses_increasing_subsequence_ii": {
+      "title": "Increasing Subsequence II",
+      "url": "https://cses.fi/problemset/task/1748/",
+      "oracle": true
+    },
+    "cses_longest_common_subsequence": {
+      "title": "Longest Common Subsequence",
+      "url": "https://cses.fi/problemset/task/3403/",
+      "oracle": true
+    },
+    "cses_minimal_grid_path": {
+      "title": "Minimal Grid Path",
+      "url": "https://cses.fi/problemset/task/3359/",
+      "oracle": true
+    },
+    "cses_money_sums": {
+      "title": "Money Sums",
+      "url": "https://cses.fi/problemset/task/1745/",
+      "oracle": true
+    },
+    "cses_mountain_range": {
+      "title": "Mountain Range",
+      "url": "https://cses.fi/problemset/task/3314/",
+      "oracle": true
+    },
+    "cses_projects": {
+      "title": "Projects",
+      "url": "https://cses.fi/problemset/task/1140/",
+      "oracle": true
+    },
+    "cses_rectangle_cutting": {
+      "title": "Rectangle Cutting",
+      "url": "https://cses.fi/problemset/task/1744/",
+      "oracle": true
+    },
+    "cses_removal_game": {
+      "title": "Removal Game",
+      "url": "https://cses.fi/problemset/task/1097/",
+      "oracle": true
+    },
+    "cses_removing_digits": {
+      "title": "Removing Digits",
+      "url": "https://cses.fi/problemset/task/1637/",
+      "oracle": true
+    },
+    "cses_two_sets_ii": {
+      "title": "Two Sets II",
+      "url": "https://cses.fi/problemset/task/1093/",
       "oracle": true
     }
   }
