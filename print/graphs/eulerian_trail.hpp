@@ -8,19 +8,24 @@
 #include <vector>
 
 namespace cp {
-enum class EulerianKind { directed, undirected };
-struct EulerianTrail { std::vector<std::size_t> vertices, edges; };
+using std::optional;
+using std::pair;
+using std::size_t;
+using std::vector;
 
-inline std::optional<EulerianTrail> eulerian_trail(
-    std::size_t n, const std::vector<std::pair<std::size_t,std::size_t>>& edges,
+enum class EulerianKind { directed, undirected };
+struct EulerianTrail { vector<size_t> vertices, edges; };
+
+inline optional<EulerianTrail> eulerian_trail(
+    size_t n, const vector<pair<size_t,size_t>>& edges,
     EulerianKind kind) {
-    using Id = std::size_t;
-    using Step = std::pair<Id,Id>;
+    using Id = size_t;
+    using Step = pair<Id,Id>;
     if (!n) return {};
     if (edges.empty()) return EulerianTrail{{0},{}};
     const bool directed = kind == EulerianKind::directed;
-    std::vector<std::vector<Step>> adj(n);
-    std::vector<int> degree(n);
+    vector<vector<Step>> adj(n);
+    vector<int> degree(n);
     for (Id i = edges.size(); i-- > 0;) {
         auto [u,v] = edges[i];
         adj[u].emplace_back(v,i);
@@ -37,8 +42,8 @@ inline std::optional<EulerianTrail> eulerian_trail(
         else if (diff) return {};
     }
     if ((first == n) != (last == n)) return {};
-    std::vector<Step> stack{{first == n ? start : first, edges.size()}};
-    std::vector<bool> used(edges.size());
+    vector<Step> stack{{first == n ? start : first, edges.size()}};
+    vector<bool> used(edges.size());
     EulerianTrail out;
     while (!stack.empty()) {
         auto [u,in] = stack.back();

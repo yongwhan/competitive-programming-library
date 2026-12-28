@@ -2,69 +2,61 @@
 #ifndef CP_PRINT_HUNGARIAN_ASSIGNMENT_HPP
 #define CP_PRINT_HUNGARIAN_ASSIGNMENT_HPP
 #include <cstddef>
-#include <limits>
 #include <utility>
 #include <vector>
 
 namespace cp {
-// Complete rectangular minimum-cost assignment, rows <= columns.
+using std::size_t;
+using std::vector;
+
 template<class Cost>
 class BasicIncrementalHungarianAssignment {
-    using Index = std::size_t;
-    std::vector<std::vector<Cost>> costs;
-    std::vector<Cost> row_dual{0}, column_dual;
-    std::vector<Index> row_at;
+    using Row = vector<Cost>;
+    using Id = size_t;
+    using Ids = vector<Id>;
+    vector<Row> costs;
+    Row price;
+    Ids owner, match;
+
 public:
-    struct Result {
-        std::vector<Cost> row_potential, column_potential;
-        std::vector<Index> column_for_row;
-    };
+    struct Result { Row row_potential,column_potential; Ids column_for_row; };
 
-    explicit BasicIncrementalHungarianAssignment(Index columns)
-        : column_dual(columns+1), row_at(columns+1) {}
+    explicit BasicIncrementalHungarianAssignment(Id columns)
+        : price(columns), owner(columns,columns) {}
 
-    void add_row(std::vector<Cost> row) {
+    void add_row(Row row) {
+        Id n = price.size(), source = costs.size(), c;
         costs.push_back(std::move(row));
-        row_dual.push_back(0);
-        row_at[0] = costs.size();
-        Index width = row_at.size(), column = 0;
-        std::vector<Cost> slack(width, std::numeric_limits<Cost>::max());
-        std::vector<Index> predecessor(width);
-        std::vector<bool> used(width);
-        do {
-            used[column] = true;
-            Index active = row_at[column], next = 0;
-            for (Index j = 1; j < width; ++j) if (!used[j]) {
-                auto reduced = costs[active-1][j-1]-row_dual[active]-column_dual[j];
-                if (reduced < slack[j]) {
-                    slack[j] = reduced;
-                    predecessor[j] = column;
-                }
-                if (!next || slack[j] < slack[next]) next = j;
+        match.push_back(n);
+        Row d = costs.back();
+        Ids from(n,source);
+        vector<bool> used(n);
+        for (Id j = 0; j < n; ++j) d[j] -= price[j];
+        for (;;) {
+            c = n;
+            for (Id j = 0; j < n; ++j)
+                if (!used[j] && (c == n || d[j] < d[c])) c = j;
+            Id r = owner[c];
+            if (r == n) break;
+            used[c] = true;
+            // A matched edge has zero reduced cost. Eliminate its row potential.
+            auto base = d[c]+price[c]-costs[r][c];
+            for (Id j = 0; j < n; ++j) if (!used[j]) {
+                auto next = base+costs[r][j]-price[j];
+                if (next < d[j]) { d[j] = next; from[j] = r; }
             }
-            Cost delta = slack[next];
-            for (Index j = 0; j < width; ++j) {
-                if (used[j]) { row_dual[row_at[j]] += delta; column_dual[j] -= delta; }
-                else slack[j] -= delta;
-            }
-            column = next;
-        } while (row_at[column]);
-        // Flip the alternating path back to the new row at column zero.
-        while (column) {
-            auto previous = predecessor[column];
-            row_at[column] = row_at[previous];
-            column = previous;
+        }
+        for (Id j = 0; j < n; ++j) if (used[j]) price[j] += d[j]-d[c];
+        while (c != n) {
+            Id r = owner[c] = from[c];
+            c = std::exchange(match[r],c);
         }
     }
 
     Result result() const {
-        Result out{{row_dual.begin()+1, row_dual.end()},
-                   {column_dual.begin()+1, column_dual.end()},
-                   std::vector<Index>(costs.size())};
-        for (Index j = 1; j < row_at.size(); ++j) {
-            if (row_at[j]) out.column_for_row[row_at[j]-1] = j-1;
-        }
-        return out;
+        Row dual;
+        for (Id r = 0; r < match.size(); ++r) dual.push_back(costs[r][match[r]]-price[match[r]]);
+        return {std::move(dual),price,match};
     }
 };
 } // namespace cp

@@ -14,27 +14,29 @@
 #include "geometry/convex_hull.hpp"
 
 namespace cp {
+using std::int64_t;
+using std::optional;
+using std::pair;
+using std::size_t;
+using std::vector;
+
 struct ClosestPair {
-    std::size_t first, second;
-    std::int64_t squared_distance;
+    size_t first, second;
+    int64_t squared_distance;
 };
 
-inline std::optional<ClosestPair> closest_pair(const std::vector<Point>& p) {
+inline optional<ClosestPair> closest_pair(const vector<Point>& p) {
     if (p.size() < 2) return std::nullopt;
-    auto distance = [&](std::size_t a, std::size_t b) {
-        auto x = p[a].x - p[b].x, y = p[a].y - p[b].y;
-        return x*x + y*y;
-    };
-    ClosestPair best{0, 1, distance(0, 1)};
+    ClosestPair best{0,1,squared_distance(p[0],p[1])};
     if (!best.squared_distance) return best;
-    std::vector<std::size_t> order(p.size());
-    std::iota(order.begin(), order.end(), std::size_t{0});
+    vector<size_t> order(p.size());
+    std::iota(order.begin(), order.end(), size_t{0});
     std::sort(order.begin(), order.end(), [&](auto a, auto b) { return p[a] < p[b]; });
-    std::set<std::pair<std::int64_t, std::size_t>> strip;
-    std::size_t left = 0;
+    std::set<pair<int64_t, size_t>> strip;
+    size_t left = 0;
     for (auto id : order) {
         auto [x,y] = p[id];
-        auto radius = static_cast<std::int64_t>(std::sqrt(static_cast<long double>(best.squared_distance)));
+        auto radius = static_cast<int64_t>(std::sqrt(static_cast<long double>(best.squared_distance)));
         if (radius*radius < best.squared_distance) ++radius;
         while (left < p.size() && x-p[order[left]].x > radius) {
             auto old = order[left++];
@@ -43,7 +45,7 @@ inline std::optional<ClosestPair> closest_pair(const std::vector<Point>& p) {
         auto it = strip.lower_bound({y-radius,0});
         for (; it != strip.end() && it->first <= y+radius; ++it) {
             auto j = it->second;
-            auto squared = distance(id,j);
+            auto squared = squared_distance(p[id],p[j]);
             if (squared < best.squared_distance) {
                 best = {std::min(id,j),std::max(id,j),squared};
                 if (!squared) return best;

@@ -2,7 +2,6 @@
 #ifndef CP_SIMPLEX_HPP
 #define CP_SIMPLEX_HPP
 #include <cmath>
-#include <numeric>
 #include <utility>
 #include <vector>
 
@@ -21,30 +20,30 @@ inline LinearProgramResult simplex(const RealMatrix& a,
     const std::vector<long double>& b, const std::vector<long double>& c,
     long double eps = 1e-12L) {
     using Status = LinearProgramStatus;
+    using Row = RealMatrix::value_type;
     const int m = int(b.size()), n = int(c.size()), rhs = n+1;
-    RealMatrix t(m+2, std::vector<long double>(n+2));
+    RealMatrix t(m+2,Row(n+2));
     std::vector<int> basic(m), nonbasic(n+1);
-    std::iota(basic.begin(), basic.end(), n);
-    std::iota(nonbasic.begin(), nonbasic.end(), 0);
     nonbasic[n] = -1;
     for (int i = 0; i < m; ++i) {
+        basic[i] = n+i;
         for (int j = 0; j < n; ++j) t[i][j] = a[i][j];
         t[i][n] = -1;
         t[i][rhs] = b[i];
     }
-    for (int j = 0; j < n; ++j) t[m][j] = -c[j];
+    for (int j = 0; j < n; ++j) { nonbasic[j] = j; t[m][j] = -c[j]; }
     t[m+1][n] = 1;
 
     auto pivot = [&](int r, int s) {
-        const auto inverse = 1 / t[r][s];
-        for (int i = 0; i < m+2; ++i) if (i != r && t[i][s]) {
-            const auto factor = t[i][s] * inverse;
-            for (int j = 0; j <= rhs; ++j)
-                if (j != s) t[i][j] -= t[r][j] * factor;
-            t[i][s] = -factor;
+        auto& row = t[r];
+        const auto inverse = 1/row[s];
+        for (auto& other : t) if (&other != &row && other[s]) {
+            const auto factor = other[s]*inverse;
+            for (int j = 0; j <= rhs; ++j) if (j != s) other[j] -= row[j]*factor;
+            other[s] = -factor;
         }
-        for (int j = 0; j <= rhs; ++j) if (j != s) t[r][j] *= inverse;
-        t[r][s] = inverse;
+        for (int j = 0; j <= rhs; ++j) if (j != s) row[j] *= inverse;
+        row[s] = inverse;
         std::swap(basic[r], nonbasic[s]);
     };
     auto optimize = [&](int objective) {
@@ -85,7 +84,7 @@ inline LinearProgramResult simplex(const RealMatrix& a,
         }
     }
     if (!optimize(m)) return {Status::unbounded, 0, {}};
-    LinearProgramResult result{Status::optimal, t[m][rhs], std::vector<long double>(n)};
+    LinearProgramResult result{Status::optimal, t[m][rhs], Row(n)};
     for (int i = 0; i < m; ++i)
         if (0 <= basic[i] && basic[i] < n) result.x[basic[i]] = t[i][rhs];
     return result;

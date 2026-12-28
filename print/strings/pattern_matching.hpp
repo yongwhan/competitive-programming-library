@@ -7,24 +7,28 @@
 #include <vector>
 
 namespace cp {
-inline std::vector<std::size_t> prefix_function(std::string_view s) {
-    std::vector<std::size_t> pi(s.size());
-    for (std::size_t i = 1, k = 0; i < s.size(); ++i) {
+using std::size_t;
+using std::string_view;
+using std::vector;
+
+inline vector<size_t> prefix_function(string_view s) {
+    vector<size_t> pi(s.size());
+    for (size_t i = 1, k = 0; i < s.size(); ++i) {
         while (k && s[i] != s[k]) k = pi[k-1];
         pi[i] = k += s[i] == s[k];
     }
     return pi;
 }
 
-inline std::vector<std::size_t> kmp_matches(std::string_view text, std::string_view pattern) {
-    std::vector<std::size_t> matches;
+inline vector<size_t> kmp_matches(string_view text, string_view pattern) {
+    vector<size_t> matches;
     if (pattern.empty()) {
         matches.resize(text.size()+1);
-        std::iota(matches.begin(),matches.end(),std::size_t{0});
+        std::iota(matches.begin(),matches.end(),size_t{0});
         return matches;
     }
     auto pi = prefix_function(pattern);
-    for (std::size_t i = 0, k = 0; i < text.size(); ++i) {
+    for (size_t i = 0, k = 0; i < text.size(); ++i) {
         while (k && text[i] != pattern[k]) k = pi[k-1];
         k += text[i] == pattern[k];
         if (k == pattern.size()) {

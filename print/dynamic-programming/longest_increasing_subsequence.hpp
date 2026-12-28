@@ -7,13 +7,16 @@
 #include <vector>
 
 namespace cp {
+using std::size_t;
+using std::vector;
+
 template<class T, class Less = std::less<T>>
-std::vector<std::size_t> longest_increasing_subsequence(const std::vector<T>& a, Less less = {}) {
+vector<size_t> longest_increasing_subsequence(const vector<T>& a, Less less = {}) {
     auto n = a.size();
-    std::vector<std::size_t> prev(n), tails{n}, out;
-    for (std::size_t i = 0; i < n; ++i) {
+    vector<size_t> prev(n), tails{n}, out;
+    for (size_t i = 0; i < n; ++i) {
         auto p = std::lower_bound(tails.begin()+1,tails.end(),a[i],
-            [&](std::size_t j, const T& x) { return less(a[j],x); });
+            [&](size_t j, const T& x) { return less(a[j],x); });
         prev[i] = p[-1];
         if (p == tails.end()) tails.push_back(i);
         else *p = i;

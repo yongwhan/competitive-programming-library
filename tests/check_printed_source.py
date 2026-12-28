@@ -41,6 +41,20 @@ def check_pdf(path, article_count):
     print(f"{path.name}: {len(pages)} pages and text within print margins.")
 
 
+def vertex_blocks(data):
+    """Validate the output shape and compare vertex blocks in any order."""
+    count, *rows = data.splitlines()
+    blocks = []
+    for row in rows:
+        size, *vertices = map(int, row.split())
+        if size != len(vertices):
+            raise ValueError("invalid biconnected block size")
+        blocks.append(sorted(vertices))
+    if int(count) != len(blocks):
+        raise ValueError("invalid biconnected block count")
+    return sorted(blocks)
+
+
 def adapter_lines(adapter):
     return "\n".join(line for line in adapter.read_text(encoding="utf-8").splitlines()
                      if not LOCAL_INCLUDE.fullmatch(line)) + "\n"
@@ -138,7 +152,11 @@ def main():
                 with fixture.open("rb") as data:
                     output = subprocess.run([str(binary)], stdin=data, stdout=subprocess.PIPE,
                                             check=True, timeout=10).stdout
-                if output != fixture.with_suffix(".out").read_bytes():
+                expected = fixture.with_suffix(".out").read_bytes()
+                matches = output == expected
+                if name == "biconnected_components":
+                    matches = vertex_blocks(output) == vertex_blocks(expected)
+                if not matches:
                     parser.exit(1, f"{name}: printed source failed {fixture.name}\n")
         for test in model_tests:
             print(f"Checking printed code with {test.name} model", flush=True)
