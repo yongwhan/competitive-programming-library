@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Check the exact booklet source against published ICPC, AOJ, and Code Jam judge data."""
+"""Check booklet and bundled adapters against published judge data."""
 
 import argparse
 from decimal import Decimal
@@ -13,10 +13,16 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+import time
+from http.client import IncompleteRead
+from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 from zipfile import ZipFile
 
+# The existing booklet harness adds the repository tools directory to sys.path.
 from check_printed_source import adapter_lines
+from bundle import bundle
+from catalog import load
 from icpc_reference import GEOMETRY_PROFILE, ROOT, read_profile, render_source
 
 
@@ -38,21 +44,60 @@ ABSTRACT_ART = (
 )
 
 
+BUNDLED_AOJ = {
+    "longest_common_subsequence": (
+        "ALDS1_10_C", 5, "2d6f7900be7b71b84464d3353f0433032eb0902762fb84b4e956f81dbd058c29",
+    ),
+    # AOJ publishes later DSL_2_G records as truncated previews.
+    "range_add_range_sum": (
+        "DSL_2_G", 10, "36a82520103131136428385cc145e1a26b46f4c3ea416219c2cb7345f71fe9d0",
+    ),
+    "shortest_path_negative_edges": (
+        "GRL_1_B", 40, "b2e1dcd926838d9b7d345ceef27f1e6fcb7e92b3903e6a79a5cab2a7474a87f2",
+    ),
+}
+
+
+def download(path, url, *, sha256=None):
+    def verify_digest(file):
+        if sha256 is None:
+            return
+        digest = hashlib.sha256()
+        with file.open("rb") as data:
+            for chunk in iter(lambda: data.read(1024 * 1024), b""):
+                digest.update(chunk)
+        if digest.hexdigest() != sha256:
+            raise ValueError(f"{file}: unexpected archive SHA-256 for {url}")
+
+    if path.exists():
+        verify_digest(path)
+        return path
+
+    for attempt in range(3):
+        try:
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as dest:
+                temporary = Path(dest.name)
+                try:
+                    with urlopen(url, timeout=20) as source:
+                        shutil.copyfileobj(source, dest)
+                    dest.close()
+                    verify_digest(temporary)
+                    temporary.replace(path)
+                finally:
+                    temporary.unlink(missing_ok=True)
+            return path
+        except (URLError, TimeoutError, IncompleteRead, ConnectionError) as error:
+            retryable = not isinstance(error, HTTPError) or error.code in (408, 429, 500, 502, 503, 504)
+            if not retryable or attempt == 2:
+                raise RuntimeError(f"{url}: download failed: {error}") from error
+            delay = 2 ** attempt
+            print(f"{url}: {error}; retrying in {delay}s", flush=True)
+            time.sleep(delay)
+
+
 def archive(cache, spec):
     name, url, expected = spec
-    path = cache / name
-    if not path.exists():
-        tmp = path.with_suffix(".partial")
-        with urlopen(url, timeout=120) as source, tmp.open("wb") as dest:
-            shutil.copyfileobj(source, dest)
-        tmp.replace(path)
-    digest = hashlib.sha256()
-    with path.open("rb") as data:
-        for chunk in iter(lambda: data.read(1024 * 1024), b""):
-            digest.update(chunk)
-    if digest.hexdigest() != expected:
-        raise ValueError(f"{path}: unexpected archive SHA-256")
-    return path
+    return download(cache / name, url, sha256=expected)
 
 
 def road_files(path):
@@ -78,10 +123,7 @@ def aoj_files(cache, problem, count, expected):
     digest = hashlib.sha256()
     files = {}
     for serial in range(1, count + 1):
-        path = cache / f"{problem}-{serial:02}.json"
-        if not path.exists():
-            with urlopen(f"{root}/{serial}", timeout=30) as source:
-                path.write_bytes(source.read())
+        path = download(cache / f"{problem}-{serial:02}.json", f"{root}/{serial}")
         record = json.loads(path.read_bytes())
         if record["problemId"] != problem or record["serial"] != serial:
             raise ValueError(f"{path}: unexpected AOJ judge case")
@@ -127,10 +169,7 @@ def polycut_total_volume_files(cache):
         inputs = {}
         for extension in ("in", "out"):
             name = f"{case}.{extension}"
-            path = cache / f"polycut-{name}"
-            if not path.exists():
-                with urlopen(f"{url}/{name}", timeout=30) as source:
-                    path.write_bytes(source.read())
+            path = download(cache / f"polycut-{name}", f"{url}/{name}")
             content = path.read_bytes()
             digest.update(len(content).to_bytes(8, "big"))
             digest.update(content)
@@ -163,16 +202,23 @@ def polygon_balance_files():
     return files
 
 
-def verify(name, files, expected_count, temporary, tolerance=0, relative=0, label="published contest cases"):
+def verify(name, files, expected_count, temporary, tolerance=0, relative=0,
+           label="published contest cases", *, bundled=False):
     inputs = {path: content for path, content in files.items() if path.suffix == ".in"}
     if len(inputs) != expected_count:
         raise ValueError(f"{name}: expected {expected_count} inputs, found {len(inputs)}")
     driver = temporary / f"{name}.cpp"
-    driver.write_text(adapter_lines(ROOT / "examples/judges" / f"{name}.cpp"), encoding="utf-8")
+    adapter = ROOT / "examples/judges" / f"{name}.cpp"
+    flags = []
+    if bundled:
+        driver.write_text(bundle([], adapter), encoding="utf-8")
+    else:
+        driver.write_text(adapter_lines(adapter), encoding="utf-8")
+        flags = ["-include", str(temporary / "printed.hpp")]
     binary = temporary / name
     subprocess.run([
         os.environ.get("CXX", "c++"), "-std=c++17", "-O2", "-DNDEBUG",
-        "-include", str(temporary / "printed.hpp"), str(driver), "-o", str(binary),
+        *flags, str(driver), "-o", str(binary),
     ], check=True)
     for path, data in sorted(inputs.items()):
         actual = subprocess.run([str(binary)], input=data, capture_output=True,
@@ -198,10 +244,19 @@ def verify(name, files, expected_count, temporary, tolerance=0, relative=0, labe
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path, help="directory for checksum-pinned judge archives")
+    parser.add_argument("--bundled-only", action="store_true", help="run published cases on bundled AOJ adapters")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="cp-contest-judge-") as build:
         temporary = Path(build)
+        if args.bundled_only:
+            submissions = load()["submissions"]
+            for name, (problem, count, digest) in BUNDLED_AOJ.items():
+                if not submissions[name].get("contest_data"):
+                    raise ValueError(f"{name}: missing contest-data evidence in the catalog")
+                verify(name, aoj_files(args.cache, problem, count, digest), count, temporary,
+                       label="official AOJ cases", bundled=True)
+            return
         (temporary / "printed.hpp").write_text(render_source(read_profile(GEOMETRY_PROFILE)), encoding="utf-8")
         verify("omnicircumnavigation", omnicircumnavigation_files(args.cache), 2, temporary)
         verify("road_times", dict(road_files(archive(args.cache, ROAD))), 54, temporary, 1e-6, 1e-6)

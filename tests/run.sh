@@ -36,7 +36,9 @@ check_example() {
 }
 
 python3 "$root/tools/catalog.py" check
-python3 "$root/tools/catalog.py" oracle-ids > "$build_dir/oracles"
+python3 "$root/tools/catalog.py" oracle-ids | LC_ALL=C sort > "$build_dir/oracles"
+python3 "$root/tests/check_adapter_oracle.py" --list > "$build_dir/implemented-oracles"
+diff -u "$build_dir/oracles" "$build_dir/implemented-oracles"
 if [[ -n "$header" ]]; then
   python3 "$root/tools/catalog.py" focus "$header" tests > "$build_dir/tests"
   python3 "$root/tools/catalog.py" focus "$header" submissions > "$build_dir/ids"
@@ -57,6 +59,7 @@ else
   python3 "$root/tests/check_codebook.py"
   python3 "$root/tests/check_editor_snippets.py" "$root/editor/cp.code-snippets"
   python3 "$root/tests/check_contest_cli.py"
+  python3 "$root/tests/check_judge_downloads.py"
   if [[ -d "$root/submissions" ]]; then
     python3 "$root/tests/check_release_docs.py" "$root"
   fi

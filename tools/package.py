@@ -31,6 +31,7 @@ def main():
         *sorted((ROOT / "tests/fixtures").glob("*.*")),
         *sorted((ROOT / "tests").glob("*.cpp")),
         *sorted((ROOT / "tests").glob("*.py")),
+        *sorted((ROOT / "tests/adapter_oracles").glob("*.py")),
         *(ROOT / path for path in (
             "CMakeLists.txt", "VERSION", "LICENSES/MIT.txt", "docs/cmake.md", "docs/headers.md", "docs/practice.md", "docs/practice-tracks.md",
             "docs/verification.md", "docs/choose.md", "docs/editor.md", "docs/contest.md",

@@ -20,6 +20,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | First failure of a monotone predicate on a growing range | [Segment tree](reference/data-structures/segment_tree.md) or [lazy segment tree](reference/data-structures/lazy_segment_tree.md) | The predicate must accept the identity and stay false after extending a failing range. |
 | Range add and range sum | [Range add and sum](reference/data-structures/range_add_sum.md) | Choose a numeric type that can hold the full range sum. |
 | Range affine or other composable updates | [Lazy segment tree](reference/data-structures/lazy_segment_tree.md) | Confirm the order of tag composition using two noncommuting updates. |
+| Cap or floor each value, add a constant, and take a range sum | [Segment tree beats](reference/data-structures/segment_tree_beats.md) | Clamp updates have an amortized bound. Check 64-bit intermediate sums. |
 | Branching versions with range updates, copies, or folds | [Persistent lazy segment tree](reference/data-structures/persistent_lazy_segment_tree.md) | Keep each root handle and budget memory for all edited versions. |
 | Sequence insertion, deletion, or reversal with aggregates | [Implicit treap](reference/data-structures/implicit_treap.md) | Indices refer to the current sequence order. |
 
@@ -38,6 +39,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Inorder tree where each subtree root is its array minimum | [Cartesian tree](reference/trees/cartesian_tree.md) | A sorted array creates a chain. |
 | Ancestor, LCA, or unweighted distance in a fixed tree | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | Choose a root consistent with the query. |
 | Path or subtree aggregates in a fixed tree | [Heavy-light decomposition](reference/trees/heavy_light.md) | For noncommutative folds, preserve the direction of each path segment. |
+| Compress the subtree joining a few marked vertices | [Virtual tree](reference/trees/virtual_tree.md) | Preprocess once. Include the original root if the query requires it. |
 | Compute a tree DP answer for every root | [Tree rerooting](reference/trees/rerooting.md) | Identify what passes across an edge and how to exclude one neighbor. |
 | Point updates and sums over a distance band on a fixed tree | [Tree distance sums](reference/trees/tree_distance_sums.md) | Use half-open bounds and include distance zero to count the query vertex. |
 | Online links and cuts in a forest | [Link-cut tree](reference/trees/link_cut_tree.md) | A link must preserve the forest invariant. |
@@ -70,6 +72,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Maximize value with single-use items or minimize coins of an exact sum | [Knapsack and minimum coins](reference/dynamic-programming/knapsack.md) | Single-use updates go down the capacities. Reusable coin updates go up the sums. |
 | Count routes visiting every vertex exactly once | [Hamiltonian path counts](reference/dynamic-programming/hamiltonian_paths.md) | Time and memory grow exponentially with the number of intermediate vertices. |
 | Weighted pairs grouped by bitwise AND, OR, or XOR | [Bitwise convolution](reference/numerical-algorithms/bitwise_convolution.md) | Use equal power-of-two lengths and an odd modulus for XOR. |
+| Weighted splits of each mask into two disjoint subsets | [Subset convolution](reference/numerical-algorithms/subset_convolution.md) | The rank tables use space proportional to bits times masks. |
 | Invert a generating function modulo 998244353 | [Formal power series inverse](reference/numerical-algorithms/formal_power_series.md) | The constant coefficient must be nonzero modulo the field prime. |
 
 ## Sweep lines

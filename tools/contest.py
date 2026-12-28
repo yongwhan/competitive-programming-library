@@ -5,27 +5,36 @@
 import argparse
 from difflib import unified_diff
 from itertools import islice
+import json
 import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
-from bundle import ROOT, bundle
-from catalog import FIXTURES, judge_link, load, source
+from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
+from catalog import FIXTURES, judge_link, load, source, verification_label
 
 
 def words(text):
     return re.findall(r"[^\W_]+", text.casefold())
 
 
-def find(catalog, terms):
+def find(catalog, terms, upstream_only, portable, json_output):
     tokens = words(" ".join(terms))
     if not tokens:
         raise ValueError("enter at least one search term")
     matches = []
     for header, row in sorted(catalog["headers"].items()):
+        requires_int128 = header in WIDE_INTEGER_HEADERS
+        if portable and requires_int128:
+            continue
         submissions = row["submissions"]
+        if upstream_only:
+            submissions = [name for name in submissions if "upstream" in catalog["submissions"][name]]
+        if not submissions:
+            continue
         guide = Path(header).with_suffix(".md")
         with (ROOT / "docs/reference" / guide).open(encoding="utf-8") as file:
             title = file.readline().lstrip("# ").strip()
@@ -33,18 +42,37 @@ def find(catalog, terms):
         descriptions.extend(catalog["submissions"][name]["title"] for name in submissions)
         haystack = set(words(" ".join(descriptions)))
         if all(token in haystack for token in tokens):
-            matches.append((header, guide.as_posix(), title, submissions))
+            matches.append({
+                "header": header,
+                "guide": f"docs/reference/{guide.as_posix()}",
+                "title": title,
+                "requires_int128": requires_int128,
+                "submissions": [
+                    {
+                        "id": name,
+                        "title": catalog["submissions"][name]["title"],
+                        "url": judge_link(name, catalog["submissions"][name]),
+                        "verification": verification_label(catalog["submissions"][name]),
+                    }
+                    for name in submissions
+                ],
+            })
+    if json_output:
+        print(json.dumps(matches, indent=2))
+        return
     if not matches:
         raise ValueError(f"no matching header for {' '.join(terms)!r}")
-    for header, guide, title, submissions in matches:
-        print(f"{title} ({header})")
-        print(f"  Guide: docs/reference/{guide}")
-        for name in submissions:
-            spec = catalog["submissions"][name]
-            print(f"  {name}: {spec['title']} ({judge_link(name, spec)})")
+    for match in matches:
+        print(f"{match['title']} ({match['header']})")
+        print(f"  Guide: {match['guide']}")
+        if match["requires_int128"]:
+            print("  Requires compiler support for 128-bit integers.")
+        for submission in match["submissions"]:
+            print(f"  {submission['id']}: {submission['title']} ({submission['url']})")
+            print(f"    {submission['verification']}")
 
 
-def check(catalog, name, solution, output, timeout, cases):
+def check(catalog, name, solution, output, timeout, cases, tokens):
     fixtures = []
     if name is not None:
         if name not in catalog["submissions"]:
@@ -64,15 +92,8 @@ def check(catalog, name, solution, output, timeout, cases):
             raise ValueError("--output must differ from the source and fixture paths")
 
     text = bundle([], solution)
-    compiler = os.environ.get("CXX", "c++")
     with tempfile.TemporaryDirectory(prefix="cp-contest-") as temp:
-        compiled_source = Path(temp) / "submission.cpp"
-        binary = Path(temp) / "submission"
-        compiled_source.write_text(text, encoding="utf-8")
-        subprocess.run(
-            [compiler, "-std=c++17", "-O2", "-DNDEBUG", str(compiled_source), "-o", str(binary)],
-            check=True,
-        )
+        binary = compile_submission(text, Path(temp), "submission")
         for case, expected_file in fixtures:
             expected = expected_file.read_bytes()
             with case.open("rb") as data:
@@ -84,7 +105,7 @@ def check(catalog, name, solution, output, timeout, cases):
                     raise ValueError(f"{case.name}: timed out after {timeout:g}s") from error
                 except subprocess.CalledProcessError as error:
                     raise ValueError(f"{case.name}: program exited with status {error.returncode}") from error
-            if actual != expected:
+            if actual != expected and (not tokens or actual.split() != expected.split()):
                 expected_lines = expected.decode("utf-8", errors="replace").splitlines(keepends=True)
                 actual_lines = actual.decode("utf-8", errors="replace").splitlines(keepends=True)
                 diff = unified_diff(expected_lines, actual_lines, expected_file.name, "actual")
@@ -93,6 +114,83 @@ def check(catalog, name, solution, output, timeout, cases):
     if output is not None:
         output.write_text(text, encoding="utf-8")
         print(f"Wrote {output}")
+
+
+def compile_submission(text, directory, name):
+    source_file = directory / (name + ".cpp")
+    binary = directory / name
+    source_file.write_text(text, encoding="utf-8")
+    subprocess.run(
+        [os.environ.get("CXX", "c++"), "-std=c++17", "-O2", "-DNDEBUG",
+         str(source_file), "-o", str(binary)],
+        check=True,
+    )
+    return binary
+
+
+def stress_process(command, data, timeout):
+    try:
+        result = subprocess.run(command, input=data, capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired as error:
+        return error.stdout or b"", error.stderr or b"", f"timed out after {timeout:g}s"
+    failure = f"exited with status {result.returncode}" if result.returncode else None
+    return result.stdout, result.stderr, failure
+
+
+def stress_check(checker, directory, files, timeout):
+    paths = [directory / name for name in ("input.in", "actual.out", "expected.out")]
+    for path in paths:
+        path.write_bytes(files[path.name])
+    stdout, stderr, error = stress_process(
+        [sys.executable, str(checker), *(str(path) for path in paths)], b"", timeout,
+    )
+    files.update({"checker.out": stdout, "checker.err": stderr})
+    return f"checker {error}" if error else None
+
+
+def stress(args):
+    if args.failure_dir.exists() or args.failure_dir.is_symlink():
+        raise ValueError(f"--failure-dir already exists: {args.failure_dir}")
+    if not args.failure_dir.parent.is_dir():
+        raise ValueError(f"--failure-dir parent does not exist: {args.failure_dir.parent}")
+    if not args.generator.is_file():
+        raise ValueError(f"generator file does not exist: {args.generator}")
+    checker = args.checker.resolve() if args.checker is not None else None
+    if checker is not None and not checker.is_file():
+        raise ValueError(f"checker file does not exist: {checker}")
+    compare = bytes.split if args.tokens else bytes
+    with tempfile.TemporaryDirectory(prefix="cp-stress-") as temp:
+        path = Path(temp)
+        candidate = compile_submission(bundle([], args.source), path, "candidate")
+        reference = compile_submission(bundle([], args.reference), path, "reference")
+        for seed in range(args.seed, args.seed + args.cases):
+            data, generator_err, error = stress_process(
+                [sys.executable, str(args.generator.resolve()), str(seed)], b"", args.timeout,
+            )
+            files = {"input.in": data, "generator.err": generator_err}
+            failure = f"generator {error}" if error else None
+            if failure is None:
+                expected, reference_err, error = stress_process([str(reference)], data, args.timeout)
+                files.update({"expected.out": expected, "reference.err": reference_err})
+                failure = f"reference {error}" if error else None
+            if failure is None:
+                actual, candidate_err, error = stress_process([str(candidate)], data, args.timeout)
+                files.update({"actual.out": actual, "candidate.err": candidate_err})
+                if error:
+                    failure = f"candidate {error}"
+                elif checker is not None:
+                    failure = stress_check(checker, path, files, args.timeout)
+                elif compare(actual) != compare(expected):
+                    failure = "output mismatch"
+            if failure is not None:
+                args.failure_dir.mkdir()
+                for name, content in files.items():
+                    (args.failure_dir / name).write_bytes(content)
+                (args.failure_dir / "failure.txt").write_text(
+                    f"seed {seed}\n{failure}\n", encoding="utf-8",
+                )
+                raise ValueError(f"seed {seed}: {failure}. Saved evidence to {args.failure_dir}")
+    print(f"PASS {args.cases} seeds ({args.seed} to {args.seed + args.cases - 1})")
 
 
 def judge(catalog, name, upstream, solution):
@@ -116,6 +214,9 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     lookup = commands.add_parser("find", help="search header and submission names")
     lookup.add_argument("terms", nargs="+")
+    lookup.add_argument("--upstream", action="store_true", help="show only pinned Library Checker adapters")
+    lookup.add_argument("--portable", action="store_true", help="show headers in the portable bundle")
+    lookup.add_argument("--json", action="store_true", help="return search results as JSON")
     test = commands.add_parser("check", help="bundle, compile, and run a submission's local fixtures")
     test.add_argument("name", nargs="?", help="submission ID shown by find or the verification catalog")
     test.add_argument("--source", type=Path, help="check your C++ source instead of the included adapter")
@@ -123,22 +224,39 @@ def main():
                       help="check a custom input and expected output pair (repeatable)")
     test.add_argument("--output", type=Path, help="save the standalone C++ source after every fixture passes")
     test.add_argument("--timeout", type=float, default=10.0, help="seconds per fixture (default: 10)")
+    test.add_argument("--tokens", action="store_true", help="compare whitespace-delimited tokens")
     upstream = commands.add_parser("judge", help="verify with the Library Checker generators and checker")
     upstream.add_argument("name", help="submission ID with upstream verification")
     upstream.add_argument("--upstream", type=Path, required=True, help="Library Checker problems checkout")
     upstream.add_argument("--source", type=Path, help="judge your C++ source instead of the included adapter")
+    fuzz = commands.add_parser("stress", help="compare a solution against a reference on seeded inputs")
+    fuzz.add_argument("--source", type=Path, required=True, help="candidate C++ source")
+    fuzz.add_argument("--reference", type=Path, required=True, help="reference C++ source")
+    fuzz.add_argument("--generator", type=Path, required=True, help="Python file taking one decimal seed")
+    fuzz.add_argument("--seed", type=int, default=0, help="first seed (default: 0)")
+    fuzz.add_argument("--cases", type=int, default=100, help="number of consecutive seeds (default: 100)")
+    fuzz.add_argument("--timeout", type=float, default=10.0, help="seconds per process (default: 10)")
+    comparison = fuzz.add_mutually_exclusive_group()
+    comparison.add_argument("--tokens", action="store_true", help="compare whitespace-delimited tokens")
+    comparison.add_argument("--checker", type=Path, metavar="CHECKER.py",
+                            help="validate candidates with a Python checker given input, actual and expected paths")
+    fuzz.add_argument("--failure-dir", type=Path, default=Path("stress-failure"),
+                     help="new directory for the first failure (default: stress-failure)")
     args = parser.parse_args()
 
     try:
-        catalog = load()
-        if args.command == "find":
-            find(catalog, args.terms)
+        if args.command in {"check", "stress"} and not 0 < args.timeout < float("inf"):
+            raise ValueError("--timeout must be positive and finite")
+        if args.command == "stress":
+            if args.cases < 1:
+                raise ValueError("--cases must be positive")
+            stress(args)
+        elif args.command == "find":
+            find(load(), args.terms, args.upstream, args.portable, args.json)
         elif args.command == "judge":
-            judge(catalog, args.name, args.upstream, args.source)
+            judge(load(), args.name, args.upstream, args.source)
         else:
-            if not 0 < args.timeout < float("inf"):
-                raise ValueError("--timeout must be positive and finite")
-            check(catalog, args.name, args.source, args.output, args.timeout, args.case)
+            check(load(), args.name, args.source, args.output, args.timeout, args.case, args.tokens)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"contest: {error}\n")
 
