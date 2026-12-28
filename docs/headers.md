@@ -136,6 +136,13 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Static rectangle sums](reference/geometry/static_rectangle_sum.md) | O((P+Q) log(P+Q+1)) for P points and Q queries |
 | Mathematics | [Bounded prime and divisor queries](reference/mathematics/prime_sieve.md) | O(L) time and space through L, O(1) primality and O(log(n+1)) divisor count |
 | Mathematics | [Binomial coefficients modulo a prime](reference/mathematics/prime_binomial.md) | O(L + log p) build through L, one step per base-p query digit |
+| Sorting and searching | [Greedy algorithms on sorted values](reference/sorting-searching/sorted_greedy.md) | O(n log(n+1)) time for one array, including sorting or tower insertion |
+| Sorting and searching | [Ordered updates and Josephus elimination](reference/sorting-searching/ordered_updates.md) | O(log(n+1)) price and gap updates, O(1) collecting swaps, O(n log(n+1)) Josephus order |
+| Sorting and searching | [Greedy interval and deadline scheduling](reference/sorting-searching/scheduling.md) | O(n log(n+1)) occupancy and scheduling, O(n) two-reader finish time |
+| Sorting and searching | [Count closed interval containments](reference/sorting-searching/interval_containment.md) | O(n log(n+1)) time and O(n) space |
+| Sorting and searching | [Subarray sums and distinct-value windows](reference/sorting-searching/subarray_search.md) | O(n) sliding sums and maximum queries, O(n log(n+1)) signed counts or compressed windows |
+| Sorting and searching | [Monotone feasibility and previous smaller values](reference/sorting-searching/monotone_search.md) | O(n log(U+2)) feasibility search and O(n) previous-smaller queries |
+| Sorting and searching | [Find two-, three-, and four-value sum witnesses](reference/sorting-searching/sum_witnesses.md) | O(n log(n+1)) two-sum, O(n²) three-sum, O(n² log(n+1)) four-sum |
 | Dynamic programming | [Counting with rolling dynamic programs](reference/dynamic-programming/counting_recurrences.md) | O(kT + k log k) coin sums, O(nm) array counts, O(H) tower table |
 | Dynamic programming | [Decimal digit dynamic programs](reference/dynamic-programming/digit_dp.md) | O(n log(n+1)) subtraction, O(10² log(B+2)) prefix count |
 | Dynamic programming | [Domino tilings by column profiles](reference/dynamic-programming/domino_tilings.md) | O(W · 3^W + H(2^W + T)) time for T profile transitions |

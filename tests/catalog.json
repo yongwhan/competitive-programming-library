@@ -2262,6 +2262,137 @@
         "count subsets of a target weight",
         "minimum elevator trips with subset packing"
       ]
+    },
+    "sorting-searching/sorted_greedy.hpp": {
+      "tests": {
+        "cses_sorting_structures.cpp": [
+          "test_sorted_greedy"
+        ]
+      },
+      "submissions": [
+        "cses_apartments",
+        "cses_distinct_numbers",
+        "cses_distinct_values_subsequences",
+        "cses_ferris_wheel",
+        "cses_missing_coin_sum",
+        "cses_stick_lengths",
+        "cses_towers"
+      ],
+      "intents": [
+        "match apartment sizes within tolerance",
+        "count strict decreasing towers",
+        "smallest missing coin subset sum",
+        "count distinct value subsequences"
+      ]
+    },
+    "sorting-searching/ordered_updates.hpp": {
+      "tests": {
+        "cses_sorting_structures.cpp": [
+          "test_ordered_updates"
+        ]
+      },
+      "submissions": [
+        "cses_collecting_numbers",
+        "cses_collecting_numbers_ii",
+        "cses_concert_tickets",
+        "cses_josephus_problem_i",
+        "cses_josephus_problem_ii",
+        "cses_traffic_lights"
+      ],
+      "intents": [
+        "buy highest affordable concert ticket",
+        "maintain largest distance between traffic lights",
+        "collect permutation in rounds after swaps",
+        "Josephus removal order"
+      ]
+    },
+    "sorting-searching/scheduling.hpp": {
+      "tests": {
+        "cses_sorting_structures.cpp": [
+          "test_scheduling"
+        ]
+      },
+      "submissions": [
+        "cses_movie_festival",
+        "cses_movie_festival_ii",
+        "cses_reading_books",
+        "cses_restaurant_customers",
+        "cses_room_allocation",
+        "cses_tasks_and_deadlines"
+      ],
+      "intents": [
+        "maximum movie schedule with interchangeable viewers",
+        "assign minimum rooms for closed intervals",
+        "tasks and deadlines completion reward"
+      ]
+    },
+    "sorting-searching/interval_containment.hpp": {
+      "tests": {
+        "cses_sorting_structures.cpp": [
+          "test_interval_containment"
+        ]
+      },
+      "submissions": [
+        "cses_nested_ranges_check",
+        "cses_nested_ranges_count"
+      ],
+      "intents": [
+        "count nested ranges with equal endpoints"
+      ]
+    },
+    "sorting-searching/subarray_search.hpp": {
+      "tests": {
+        "cses_sorting_structures.cpp": [
+          "test_subarray_search"
+        ]
+      },
+      "submissions": [
+        "cses_distinct_values_subarrays",
+        "cses_distinct_values_subarrays_ii",
+        "cses_maximum_subarray_sum",
+        "cses_maximum_subarray_sum_ii",
+        "cses_playlist",
+        "cses_subarray_divisibility",
+        "cses_subarray_sums_i",
+        "cses_subarray_sums_ii"
+      ],
+      "intents": [
+        "longest all distinct subarray",
+        "count subarrays summing to target with negative numbers",
+        "maximum sum with bounded subarray length"
+      ]
+    },
+    "sorting-searching/monotone_search.hpp": {
+      "tests": {
+        "cses_sorting_structures.cpp": [
+          "test_monotone_search"
+        ]
+      },
+      "submissions": [
+        "cses_array_division",
+        "cses_factory_machines",
+        "cses_nearest_smaller_values"
+      ],
+      "intents": [
+        "minimum time for periodic factory machines",
+        "minimize maximum contiguous partition sum",
+        "nearest previous strictly smaller element"
+      ]
+    },
+    "sorting-searching/sum_witnesses.hpp": {
+      "tests": {
+        "cses_sorting_structures.cpp": [
+          "test_sum_witnesses"
+        ]
+      },
+      "submissions": [
+        "cses_sum_of_four_values",
+        "cses_sum_of_three_values",
+        "cses_sum_of_two_values"
+      ],
+      "intents": [
+        "find two three or four distinct indices summing to a target"
+      ]
     }
   },
   "submissions": {
@@ -3715,6 +3846,181 @@
     "cses_two_sets_ii": {
       "title": "Two Sets II",
       "url": "https://cses.fi/problemset/task/1093/",
+      "oracle": true
+    },
+    "cses_apartments": {
+      "title": "Apartments",
+      "url": "https://cses.fi/problemset/task/1084/",
+      "oracle": true
+    },
+    "cses_array_division": {
+      "title": "Array Division",
+      "url": "https://cses.fi/problemset/task/1085/",
+      "oracle": true
+    },
+    "cses_collecting_numbers": {
+      "title": "Collecting Numbers",
+      "url": "https://cses.fi/problemset/task/2216/",
+      "oracle": true
+    },
+    "cses_collecting_numbers_ii": {
+      "title": "Collecting Numbers II",
+      "url": "https://cses.fi/problemset/task/2217/",
+      "oracle": true
+    },
+    "cses_concert_tickets": {
+      "title": "Concert Tickets",
+      "url": "https://cses.fi/problemset/task/1091/",
+      "oracle": true
+    },
+    "cses_distinct_numbers": {
+      "title": "Distinct Numbers",
+      "url": "https://cses.fi/problemset/task/1621/",
+      "oracle": true
+    },
+    "cses_distinct_values_subarrays": {
+      "title": "Distinct Values Subarrays",
+      "url": "https://cses.fi/problemset/task/3420/",
+      "oracle": true
+    },
+    "cses_distinct_values_subarrays_ii": {
+      "title": "Distinct Values Subarrays II",
+      "url": "https://cses.fi/problemset/task/2428/",
+      "oracle": true
+    },
+    "cses_distinct_values_subsequences": {
+      "title": "Distinct Values Subsequences",
+      "url": "https://cses.fi/problemset/task/3421/",
+      "oracle": true
+    },
+    "cses_factory_machines": {
+      "title": "Factory Machines",
+      "url": "https://cses.fi/problemset/task/1620/",
+      "oracle": true
+    },
+    "cses_ferris_wheel": {
+      "title": "Ferris Wheel",
+      "url": "https://cses.fi/problemset/task/1090/",
+      "oracle": true
+    },
+    "cses_josephus_problem_i": {
+      "title": "Josephus Problem I",
+      "url": "https://cses.fi/problemset/task/2162/",
+      "oracle": true
+    },
+    "cses_josephus_problem_ii": {
+      "title": "Josephus Problem II",
+      "url": "https://cses.fi/problemset/task/2163/",
+      "oracle": true
+    },
+    "cses_maximum_subarray_sum": {
+      "title": "Maximum Subarray Sum",
+      "url": "https://cses.fi/problemset/task/1643/",
+      "oracle": true
+    },
+    "cses_maximum_subarray_sum_ii": {
+      "title": "Maximum Subarray Sum II",
+      "url": "https://cses.fi/problemset/task/1644/",
+      "oracle": true
+    },
+    "cses_missing_coin_sum": {
+      "title": "Missing Coin Sum",
+      "url": "https://cses.fi/problemset/task/2183/",
+      "oracle": true
+    },
+    "cses_movie_festival": {
+      "title": "Movie Festival",
+      "url": "https://cses.fi/problemset/task/1629/",
+      "oracle": true
+    },
+    "cses_movie_festival_ii": {
+      "title": "Movie Festival II",
+      "url": "https://cses.fi/problemset/task/1632/",
+      "oracle": true
+    },
+    "cses_nearest_smaller_values": {
+      "title": "Nearest Smaller Values",
+      "url": "https://cses.fi/problemset/task/1645/",
+      "oracle": true
+    },
+    "cses_nested_ranges_check": {
+      "title": "Nested Ranges Check",
+      "url": "https://cses.fi/problemset/task/2168/",
+      "oracle": true
+    },
+    "cses_nested_ranges_count": {
+      "title": "Nested Ranges Count",
+      "url": "https://cses.fi/problemset/task/2169/",
+      "oracle": true
+    },
+    "cses_playlist": {
+      "title": "Playlist",
+      "url": "https://cses.fi/problemset/task/1141/",
+      "oracle": true
+    },
+    "cses_reading_books": {
+      "title": "Reading Books",
+      "url": "https://cses.fi/problemset/task/1631/",
+      "oracle": true
+    },
+    "cses_restaurant_customers": {
+      "title": "Restaurant Customers",
+      "url": "https://cses.fi/problemset/task/1619/",
+      "oracle": true
+    },
+    "cses_room_allocation": {
+      "title": "Room Allocation",
+      "url": "https://cses.fi/problemset/task/1164/",
+      "oracle": true
+    },
+    "cses_stick_lengths": {
+      "title": "Stick Lengths",
+      "url": "https://cses.fi/problemset/task/1074/",
+      "oracle": true
+    },
+    "cses_subarray_divisibility": {
+      "title": "Subarray Divisibility",
+      "url": "https://cses.fi/problemset/task/1662/",
+      "oracle": true
+    },
+    "cses_subarray_sums_i": {
+      "title": "Subarray Sums I",
+      "url": "https://cses.fi/problemset/task/1660/",
+      "oracle": true
+    },
+    "cses_subarray_sums_ii": {
+      "title": "Subarray Sums II",
+      "url": "https://cses.fi/problemset/task/1661/",
+      "oracle": true
+    },
+    "cses_sum_of_four_values": {
+      "title": "Sum of Four Values",
+      "url": "https://cses.fi/problemset/task/1642/",
+      "oracle": true
+    },
+    "cses_sum_of_three_values": {
+      "title": "Sum of Three Values",
+      "url": "https://cses.fi/problemset/task/1641/",
+      "oracle": true
+    },
+    "cses_sum_of_two_values": {
+      "title": "Sum of Two Values",
+      "url": "https://cses.fi/problemset/task/1640/",
+      "oracle": true
+    },
+    "cses_tasks_and_deadlines": {
+      "title": "Tasks and Deadlines",
+      "url": "https://cses.fi/problemset/task/1630/",
+      "oracle": true
+    },
+    "cses_towers": {
+      "title": "Towers",
+      "url": "https://cses.fi/problemset/task/1073/",
+      "oracle": true
+    },
+    "cses_traffic_lights": {
+      "title": "Traffic Lights",
+      "url": "https://cses.fi/problemset/task/1163/",
       "oracle": true
     }
   }

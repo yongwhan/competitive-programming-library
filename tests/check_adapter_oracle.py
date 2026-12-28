@@ -9,7 +9,7 @@ from itertools import combinations
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_dp, cses_graphs, cses_ranges, geometry, graphs, mathematics, strings, trees
+from adapter_oracles import arrays, cses_dp, cses_graphs, cses_ranges, cses_sorting, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -207,6 +207,41 @@ GENERATORS = {
     "cses_removal_game": cses_dp.removal_game,
     "cses_removing_digits": cses_dp.removing_digits,
     "cses_two_sets_ii": cses_dp.two_sets_ii,
+    "cses_apartments": cses_sorting.apartments,
+    "cses_array_division": cses_sorting.array_division,
+    "cses_collecting_numbers": cses_sorting.collecting_numbers,
+    "cses_collecting_numbers_ii": cses_sorting.collecting_numbers_ii,
+    "cses_concert_tickets": cses_sorting.concert_tickets,
+    "cses_distinct_numbers": cses_sorting.distinct_numbers,
+    "cses_distinct_values_subarrays": cses_sorting.distinct_values_subarrays,
+    "cses_distinct_values_subarrays_ii": cses_sorting.distinct_values_subarrays_ii,
+    "cses_distinct_values_subsequences": cses_sorting.distinct_values_subsequences,
+    "cses_factory_machines": cses_sorting.factory_machines,
+    "cses_ferris_wheel": cses_sorting.ferris_wheel,
+    "cses_josephus_problem_i": cses_sorting.josephus_problem_i,
+    "cses_josephus_problem_ii": cses_sorting.josephus_problem_ii,
+    "cses_maximum_subarray_sum": cses_sorting.maximum_subarray_sum,
+    "cses_maximum_subarray_sum_ii": cses_sorting.maximum_subarray_sum_ii,
+    "cses_missing_coin_sum": cses_sorting.missing_coin_sum,
+    "cses_movie_festival": cses_sorting.movie_festival,
+    "cses_movie_festival_ii": cses_sorting.movie_festival_ii,
+    "cses_nearest_smaller_values": cses_sorting.nearest_smaller_values,
+    "cses_nested_ranges_check": cses_sorting.nested_ranges_check,
+    "cses_nested_ranges_count": cses_sorting.nested_ranges_count,
+    "cses_playlist": cses_sorting.playlist,
+    "cses_reading_books": cses_sorting.reading_books,
+    "cses_restaurant_customers": cses_sorting.restaurant_customers,
+    "cses_room_allocation": cses_sorting.room_allocation,
+    "cses_stick_lengths": cses_sorting.stick_lengths,
+    "cses_subarray_divisibility": cses_sorting.subarray_divisibility,
+    "cses_subarray_sums_i": cses_sorting.subarray_sums_i,
+    "cses_subarray_sums_ii": cses_sorting.subarray_sums_ii,
+    "cses_sum_of_four_values": cses_sorting.sum_of_four_values,
+    "cses_sum_of_three_values": cses_sorting.sum_of_three_values,
+    "cses_sum_of_two_values": cses_sorting.sum_of_two_values,
+    "cses_tasks_and_deadlines": cses_sorting.tasks_and_deadlines,
+    "cses_towers": cses_sorting.towers,
+    "cses_traffic_lights": cses_sorting.traffic_lights,
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
     "cses_building_roads": cses_graphs.building_roads,
