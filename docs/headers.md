@@ -140,6 +140,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Static rectangle sums](reference/geometry/static_rectangle_sum.md) | O((P+Q) log(P+Q+1)) for P points and Q queries |
 | Mathematics | [Bounded prime and divisor queries](reference/mathematics/prime_sieve.md) | O(L) time and space through L, O(1) primality and O(log(n+1)) divisor count |
 | Mathematics | [Binomial coefficients modulo a prime](reference/mathematics/prime_binomial.md) | O(L + log p) build through L, one step per base-p query digit |
+| Interactive problems | [Interactive search and reconstruction](reference/interactive/protocol_algorithms.md) | Bounded binary search, merge comparisons, bit probes, and inversion feedback |
 | Introductory problems | [Integer sequences and digit positions](reference/introductory/integer_sequences.md) | Linear scans, O(log(n+1)) factorial or digit queries, O(1) spiral and coin piles |
 | Introductory problems | [Constructive permutations, partitions, and moves](reference/introductory/constructive_sequences.md) | O(n) for permutations and partitions, O(1) Gray lookup, O(2^n) Hanoi enumeration |
 | Introductory problems | [Knight distances and constructive grid entries](reference/introductory/grid_constructions.md) | O(1) pair and mex queries, O(n²) knight BFS, O(RC) recoloring |

@@ -2,9 +2,9 @@
 
 Every row links a public header to named regression tests and a complete judge solution. CI compiles headers independently and exercises those tests with GCC, Clang, and sanitizers.
 
-All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
+All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally. **Interactive judge** means fixtures and seeded tests use a live local protocol judge to check messages, query limits, and the final result.
 
-Coverage across 397 submissions includes 89 pinned Library Checker adapters, 285 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 403 submissions includes 89 pinned Library Checker adapters, 291 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -121,6 +121,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/vertex_biconnected_blocks.hpp`](../include/graphs/vertex_biconnected_blocks.hpp) · [Guide](reference/graphs/vertex_biconnected_blocks.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
 | [`graphs/vertex_blocks.hpp`](../include/graphs/vertex_blocks.hpp) · [Guide](reference/graphs/vertex_blocks.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_vertex_blocks`) | [`biconnected_components`](#biconnected-components) |
 | [`graphs/zero_one_bfs.hpp`](../include/graphs/zero_one_bfs.hpp) · [Guide](reference/graphs/zero_one_bfs.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_zero_one_bfs`) | [`atcoder_wizard_in_maze`](#atcoder-wizard-in-maze) |
+| [`interactive/protocol_algorithms.hpp`](../include/interactive/protocol_algorithms.hpp) · [Guide](reference/interactive/protocol_algorithms.md) | [cses_interactive_algorithms.cpp](../tests/cses_interactive_algorithms.cpp) (`test_interactive_channel`, `test_hidden_searches`, `test_scores_and_chairs`, `test_inversion_feedback`) | [`cses_colored_chairs`](#cses-colored-chairs), [`cses_hidden_integer`](#cses-hidden-integer), [`cses_hidden_permutation`](#cses-hidden-permutation), [`cses_inversion_sorting`](#cses-inversion-sorting), [`cses_k_th_highest_score`](#cses-k-th-highest-score), [`cses_permuted_binary_strings`](#cses-permuted-binary-strings) |
 | [`introductory/constructive_sequences.hpp`](../include/introductory/constructive_sequences.hpp) · [Guide](reference/introductory/constructive_sequences.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_constructive_sequences`) | [`cses_gray_code`](#cses-gray-code), [`cses_permutations`](#cses-permutations), [`cses_raab_game_i`](#cses-raab-game-i), [`cses_tower_of_hanoi`](#cses-tower-of-hanoi), [`cses_two_sets`](#cses-two-sets) |
 | [`introductory/exhaustive_search.hpp`](../include/introductory/exhaustive_search.hpp) · [Guide](reference/introductory/exhaustive_search.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_exhaustive_search`)<br>[cses_advanced_structures.cpp](../tests/cses_advanced_structures.cpp) (`test_subset_target_counts`) | [`cses_apple_division`](#cses-apple-division), [`cses_chessboard_and_queens`](#cses-chessboard-and-queens), [`cses_grid_path_description`](#cses-grid-path-description), [`cses_meet_in_the_middle`](#cses-meet-in-the-middle) |
 | [`introductory/grid_constructions.hpp`](../include/introductory/grid_constructions.hpp) · [Guide](reference/introductory/grid_constructions.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_grid_constructions`) | [`cses_grid_coloring_i`](#cses-grid-coloring-i), [`cses_knight_moves_grid`](#cses-knight-moves-grid), [`cses_mex_grid_construction`](#cses-mex-grid-construction), [`cses_two_knights`](#cses-two-knights) |
@@ -447,6 +448,10 @@ Semantic oracle and local fixtures. [Collecting Numbers](https://cses.fi/problem
 
 Semantic oracle and local fixtures. [Collecting Numbers II](https://cses.fi/problemset/task/2217/) · [Adapter source](../examples/judges/cses_collecting_numbers_ii.cpp)
 
+### cses-colored-chairs
+
+Interactive judge, semantic oracle, and local fixtures. [Colored Chairs](https://cses.fi/problemset/task/3273/) · [Adapter source](../examples/judges/cses_colored_chairs.cpp)
+
 ### cses-common-divisors
 
 Semantic oracle and local fixtures. [Common Divisors](https://cses.fi/problemset/task/1081/) · [Adapter source](../examples/judges/cses_common_divisors.cpp)
@@ -723,6 +728,14 @@ Semantic oracle and local fixtures. [Hamiltonian Flights](https://cses.fi/proble
 
 Semantic oracle and local fixtures. [Hamming Distance](https://cses.fi/problemset/task/2136/) · [Adapter source](../examples/judges/cses_hamming_distance.cpp)
 
+### cses-hidden-integer
+
+Interactive judge, semantic oracle, and local fixtures. [Hidden Integer](https://cses.fi/problemset/task/3112/) · [Adapter source](../examples/judges/cses_hidden_integer.cpp)
+
+### cses-hidden-permutation
+
+Interactive judge, semantic oracle, and local fixtures. [Hidden Permutation](https://cses.fi/problemset/task/3139/) · [Adapter source](../examples/judges/cses_hidden_permutation.cpp)
+
 ### cses-high-score
 
 Semantic oracle and local fixtures. [High Score](https://cses.fi/problemset/task/1673/) · [Adapter source](../examples/judges/cses_high_score.cpp)
@@ -759,6 +772,10 @@ Semantic oracle and local fixtures. [Inverse Suffix Array](https://cses.fi/probl
 
 Semantic oracle and local fixtures. [Inversion Probability](https://cses.fi/problemset/task/1728/) · [Adapter source](../examples/judges/cses_inversion_probability.cpp)
 
+### cses-inversion-sorting
+
+Interactive judge, semantic oracle, and local fixtures. [Inversion Sorting](https://cses.fi/problemset/task/3140/) · [Adapter source](../examples/judges/cses_inversion_sorting.cpp)
+
 ### cses-josephus-problem-i
 
 Semantic oracle and local fixtures. [Josephus Problem I](https://cses.fi/problemset/task/2162/) · [Adapter source](../examples/judges/cses_josephus_problem_i.cpp)
@@ -770,6 +787,10 @@ Semantic oracle and local fixtures. [Josephus Problem II](https://cses.fi/proble
 ### cses-josephus-queries
 
 Semantic oracle and local fixtures. [Josephus Queries](https://cses.fi/problemset/task/2164/) · [Adapter source](../examples/judges/cses_josephus_queries.cpp)
+
+### cses-k-th-highest-score
+
+Interactive judge, semantic oracle, and local fixtures. [K-th Highest Score](https://cses.fi/problemset/task/3305/) · [Adapter source](../examples/judges/cses_k_th_highest_score.cpp)
 
 ### cses-knight-moves-grid
 
@@ -990,6 +1011,10 @@ Semantic oracle and local fixtures. [Permutation Rounds](https://cses.fi/problem
 ### cses-permutations
 
 Semantic oracle and local fixtures. [Permutations](https://cses.fi/problemset/task/1070/) · [Adapter source](../examples/judges/cses_permutations.cpp)
+
+### cses-permuted-binary-strings
+
+Interactive judge, semantic oracle, and local fixtures. [Permuted Binary Strings](https://cses.fi/problemset/task/3228/) · [Adapter source](../examples/judges/cses_permuted_binary_strings.cpp)
 
 ### cses-pizzeria-queries
 

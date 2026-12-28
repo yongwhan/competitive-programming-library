@@ -6,10 +6,11 @@ import argparse
 from collections import deque
 from functools import lru_cache
 from itertools import combinations
+from pathlib import Path
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_advanced, cses_dp, cses_graphs, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
+from adapter_oracles import arrays, cses_advanced, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -426,7 +427,7 @@ GENERATORS = {
 
 GRAPH_CHECKS = {"distinct_routes": routes, "police_chase": chase, "message_route": message}
 PARTITION_CHECKS = {"cses_knuth_division", "cses_subarray_squares"}
-NAMES = sorted(GENERATORS.keys() | GRAPH_CHECKS.keys() | PARTITION_CHECKS)
+NAMES = sorted(GENERATORS.keys() | GRAPH_CHECKS.keys() | PARTITION_CHECKS | cses_interactive.JUDGES.keys())
 
 
 def preview(text, limit=8000):
@@ -437,6 +438,9 @@ def preview(text, limit=8000):
 
 def run(name, binary, repeats, seed, timeout=5):
     rng = random.Random(seed)
+    if name in cses_interactive.JUDGES:
+        cses_interactive.run_generated(name, binary, rng, repeats, seed, timeout)
+        return
     graph_check = GRAPH_CHECKS.get(name)
     for case in range(repeats):
         if graph_check:
@@ -484,20 +488,31 @@ def main():
     parser.add_argument("name", nargs="?", choices=NAMES)
     parser.add_argument("binary", nargs="?")
     parser.add_argument("--list", action="store_true", help="print IDs implemented by the oracle runner")
+    parser.add_argument("--list-interactive", action="store_true", help="print IDs with a live judge")
+    parser.add_argument("--fixture", action="append", nargs=2, type=Path, default=[],
+                        metavar=("HIDDEN_INPUT", "EXPECTED"), help="run an interactive fixture")
     parser.add_argument("--cases", type=int, default=48)
     parser.add_argument("--seed", type=int, default=80881)
     parser.add_argument("--timeout", type=float, default=5)
     args = parser.parse_args()
     if args.list:
         print("\n".join(NAMES))
+    elif args.list_interactive:
+        print("\n".join(sorted(cses_interactive.JUDGES)))
     else:
         if args.name is None or args.binary is None or args.cases < 1:
             parser.error("a submission ID, binary, and positive case count are required")
         if not 0 < args.timeout < float("inf"):
             parser.error("--timeout must be positive and finite")
         try:
-            run(args.name, args.binary, args.cases, args.seed, args.timeout)
-        except ValueError as error:
+            if args.fixture:
+                if args.name not in cses_interactive.JUDGES:
+                    raise ValueError("--fixture requires an interactive submission ID")
+                for input_file, expected_file in args.fixture:
+                    cses_interactive.run_fixture(args.name, args.binary, input_file, expected_file, args.timeout)
+            else:
+                run(args.name, args.binary, args.cases, args.seed, args.timeout)
+        except (OSError, ValueError) as error:
             parser.exit(1, f"{error}\n")
 
 

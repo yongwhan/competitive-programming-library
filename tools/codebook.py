@@ -17,6 +17,7 @@ TOPICS = {
     "data-structures": "Data structures",
     "dynamic-programming": "Dynamic programming",
     "introductory": "Introductory problems",
+    "interactive": "Interactive problems",
     "sorting-searching": "Sorting and searching",
     "geometry": "Geometry",
     "graphs": "Graphs",
