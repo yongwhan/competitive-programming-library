@@ -3,77 +3,74 @@
 #ifndef CP_SEGMENT_TREE_HPP
 #define CP_SEGMENT_TREE_HPP
 
+#include <algorithm>
 #include <cassert>
 #include <cstddef>
 #include <vector>
+
+#include "data-structures/point_range_fold.hpp"
 
 namespace cp {
 
 // Combine must be associative, and identity must be neutral on both sides.
 template <class Value, class Combine>
-class SegmentTree {
+class SegmentTree : private PointRangeFold<Value, Combine> {
+    using Core = PointRangeFold<Value, Combine>;
+    using Core::base;
+    using Core::op;
+    using Core::tree;
+    using Core::unit;
+
+    static std::size_t padded(std::size_t n) {
+        std::size_t capacity = 1;
+        while (capacity < n) {
+            capacity *= 2;
+        }
+        return capacity;
+    }
+
 public:
-    SegmentTree(const std::vector<Value>& values, Value identity, Combine combine)
-        : count_(values.size()), identity_(identity), combine_(combine) {
-        while (base_ < count_) {
-            base_ *= 2;
-        }
-        nodes_.assign(2 * base_, identity_);
-        for (std::size_t i = 0; i < count_; ++i) {
-            nodes_[base_ + i] = values[i];
-        }
-        for (std::size_t i = base_ - 1; i > 0; --i) {
-            update_parent(i);
+    SegmentTree(const std::vector<Value>& values, Value identity, Combine op)
+        : Core(padded(values.size()), identity, op), count_(values.size()) {
+        std::copy(values.begin(), values.end(), tree.begin() + base);
+        for (auto i = base; --i;) {
+            this->pull(i);
         }
     }
 
     void set(std::size_t index, const Value& value) {
         assert(index < count_);
-        index += base_;
-        nodes_[index] = value;
-        for (index /= 2; index > 0; index /= 2) {
-            update_parent(index);
-        }
+        Core::set(index, value);
     }
 
     // Fold the half-open range [begin, end) in its original order.
     Value fold(std::size_t begin, std::size_t end) const {
         assert(begin <= end && end <= count_);
-        Value left = identity_;
-        Value right = identity_;
-        for (begin += base_, end += base_; begin < end; begin /= 2, end /= 2) {
-            if (begin % 2 != 0) {
-                left = combine_(left, nodes_[begin++]);
-            }
-            if (end % 2 != 0) {
-                right = combine_(nodes_[--end], right);
-            }
-        }
-        return combine_(left, right);
+        return Core::fold(begin, end);
     }
 
-    Value all_fold() const { return nodes_[1]; }
+    Value all_fold() const { return tree[1]; }
 
     // Find the longest valid fold starting at begin or ending at end.
     // The predicate accepts identity and stays false once the fold is extended past its boundary.
     template <class Predicate>
     std::size_t max_right(std::size_t begin, Predicate predicate) const {
-        assert(begin <= count_ && predicate(identity_));
+        assert(begin <= count_ && predicate(unit));
         if (begin == count_) {
             return count_;
         }
-        Value aggregate = identity_;
-        return scan_right(1, 0, base_, begin, aggregate, predicate);
+        Value aggregate = unit;
+        return scan_right(1, 0, base, begin, aggregate, predicate);
     }
 
     template <class Predicate>
     std::size_t min_left(std::size_t end, Predicate predicate) const {
-        assert(end <= count_ && predicate(identity_));
+        assert(end <= count_ && predicate(unit));
         if (end == 0) {
             return 0;
         }
-        Value aggregate = identity_;
-        return scan_left(1, 0, base_, end, aggregate, predicate);
+        Value aggregate = unit;
+        return scan_left(1, 0, base, end, aggregate, predicate);
     }
 
 private:
@@ -84,7 +81,7 @@ private:
             return count_;
         }
         if (begin <= left) {
-            const Value candidate = combine_(aggregate, nodes_[node]);
+            const Value candidate = op(aggregate, tree[node]);
             if (predicate(candidate)) {
                 aggregate = candidate;
                 return count_;
@@ -105,7 +102,7 @@ private:
             return 0;
         }
         if (right <= end) {
-            const Value candidate = combine_(nodes_[node], aggregate);
+            const Value candidate = op(tree[node], aggregate);
             if (predicate(candidate)) {
                 aggregate = candidate;
                 return 0;
@@ -119,15 +116,7 @@ private:
         return first != 0 ? first : scan_left(2 * node, left, middle, end, aggregate, predicate);
     }
 
-    void update_parent(std::size_t index) {
-        nodes_[index] = combine_(nodes_[2 * index], nodes_[2 * index + 1]);
-    }
-
     std::size_t count_;
-    std::size_t base_ = 1;
-    Value identity_;
-    Combine combine_;
-    std::vector<Value> nodes_;
 };
 
 }  // namespace cp

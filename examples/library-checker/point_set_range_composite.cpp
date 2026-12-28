@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 
+#include "data-structures/point_range_fold.hpp"
 #include "data-structures/segment_tree.hpp"
 
 struct AffineFunction {

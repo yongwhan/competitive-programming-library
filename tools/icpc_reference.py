@@ -37,6 +37,7 @@ SHARED_TYPE_ALIASES = {
     "using Ints = std::vector<int>;",
     "using Flags = std::vector<bool>;",
     "using Coefficients = std::vector<std::uint32_t>;",
+    "using AdjacencyList = std::vector<std::vector<std::size_t>>;",
 }
 GUARD = re.compile(r"#ifndef (CP_[A-Z0-9_]+)")
 
