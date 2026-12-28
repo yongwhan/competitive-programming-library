@@ -73,6 +73,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Flow decomposition](reference/graphs/flow_decomposition.md) | O(V + E + L) time and space for paths and cycles with L output arc indices |
 | Graphs | [Dinic maximum flow](reference/graphs/dinic_flow.md) | O(V²E) time and O(V+E) space |
 | Graphs | [Dinic flow network](reference/graphs/flow_network.md) | O(V²E) worst case for general directed graphs |
+| Strings | [Distinct subsequences](reference/strings/distinct_subsequences.md) | Count distinct nonempty subsequences modulo a positive integer |
+| Strings | [Inverse Burrows–Wheeler transform](reference/strings/inverse_burrows_wheeler.md) | Linear reconstruction of marker-terminated strings |
 | Strings | [Minimum cyclic rotation](reference/strings/minimum_rotation.md) | O(n) time, O(1) auxiliary space |
 | Strings | [Find occurrences of a pattern](reference/strings/pattern_occurrences.md) | O(n + m) time and O(m) auxiliary space |
 | Strings | [KMP and prefix function](reference/strings/pattern_matching.md) | O(n + m) pattern search and O(n) prefix function |

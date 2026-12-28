@@ -7,10 +7,37 @@
 #include <cassert>
 #include <cstddef>
 #include <limits>
+#include <optional>
+#include <string>
 #include <string_view>
 #include <vector>
 
 namespace cp {
+
+// Lexicographically smallest lowercase string with this suffix order, if one exists.
+inline std::optional<std::string> lowercase_string_from_suffix_array(
+    const std::vector<std::size_t>& order) {
+    const auto n = order.size();
+    std::vector<std::size_t> rank(n + 1);
+    for (std::size_t i = 0; i < n; ++i) {
+        if (order[i] >= n || rank[order[i]] != 0) {
+            return std::nullopt;
+        }
+        rank[order[i]] = i + 1;
+    }
+    std::string result(n, 'a');
+    char symbol = 'a';
+    for (std::size_t i = 1; i < n; ++i) {
+        if (rank[order[i - 1] + 1] > rank[order[i] + 1]) {
+            if (symbol == 'z') {
+                return std::nullopt;
+            }
+            ++symbol;
+        }
+        result[order[i]] = symbol;
+    }
+    return result;
+}
 
 // Suffix offsets in lexicographic order, comparing unsigned bytes.
 inline std::vector<std::size_t> suffix_array(std::string_view text) {

@@ -10,6 +10,7 @@ Use to sort all suffixes and compare neighboring suffixes by their common prefix
 - `cp::longest_common_prefixes(text, order)` requires the suffix array of that same text. Output index `i` is the common prefix length of suffixes `order[i]` and `order[i + 1]`.
 - Suffix sorting takes `O(n log(n+1))` time and `O(n)` extra space for a fixed byte alphabet. The LCP pass takes linear time and space.
 - The LCP vector has one fewer entry than the suffix array for nonempty text.
+- `cp::lowercase_string_from_suffix_array(order)` reconstructs the lexicographically smallest lowercase string with the given zero-based suffix order in linear time and space. Invalid permutations and orders that need more than 26 letters return an empty optional.
 
 ## Correctness sketch
 

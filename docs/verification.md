@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 224 submissions includes 89 pinned Library Checker adapters, 112 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 242 submissions includes 89 pinned Library Checker adapters, 130 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -30,7 +30,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/range_add_sum.hpp`](../include/data-structures/range_add_sum.hpp) · [Guide](reference/data-structures/range_add_sum.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`range_add_range_sum`](#range-add-range-sum) |
 | [`data-structures/rollback_disjoint_set.hpp`](../include/data-structures/rollback_disjoint_set.hpp) · [Guide](reference/data-structures/rollback_disjoint_set.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_rollback`) | [`persistent_unionfind`](#persistent-unionfind) |
 | [`data-structures/rollback_union_find.hpp`](../include/data-structures/rollback_union_find.hpp) · [Guide](reference/data-structures/rollback_union_find.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_rollback_union_find`) | [`persistent_unionfind`](#persistent-unionfind) |
-| [`data-structures/segment_tree.hpp`](../include/data-structures/segment_tree.hpp) · [Guide](reference/data-structures/segment_tree.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_segment_tree`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`point_set_range_composite`](#point-set-range-composite), [`atcoder_segment_tree`](#atcoder-segment-tree), [`vertex_set_path_composite`](#vertex-set-path-composite), [`cses_path_queries_ii`](#cses-path-queries-ii), [`cses_dynamic_range_minimum`](#cses-dynamic-range-minimum), [`cses_hotel_queries`](#cses-hotel-queries), [`cses_prefix_sum_queries`](#cses-prefix-sum-queries), [`cses_pizzeria_queries`](#cses-pizzeria-queries), [`cses_subarray_sum_queries`](#cses-subarray-sum-queries), [`cses_distinct_values_queries_ii`](#cses-distinct-values-queries-ii) |
+| [`data-structures/segment_tree.hpp`](../include/data-structures/segment_tree.hpp) · [Guide](reference/data-structures/segment_tree.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_segment_tree`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`point_set_range_composite`](#point-set-range-composite), [`atcoder_segment_tree`](#atcoder-segment-tree), [`vertex_set_path_composite`](#vertex-set-path-composite), [`cses_path_queries_ii`](#cses-path-queries-ii), [`cses_dynamic_range_minimum`](#cses-dynamic-range-minimum), [`cses_hotel_queries`](#cses-hotel-queries), [`cses_prefix_sum_queries`](#cses-prefix-sum-queries), [`cses_pizzeria_queries`](#cses-pizzeria-queries), [`cses_subarray_sum_queries`](#cses-subarray-sum-queries), [`cses_distinct_values_queries_ii`](#cses-distinct-values-queries-ii), [`cses_palindrome_queries`](#cses-palindrome-queries) |
 | [`data-structures/segment_tree_beats.hpp`](../include/data-structures/segment_tree_beats.hpp) · [Guide](reference/data-structures/segment_tree_beats.md) | [range_clamps_and_subset_convolution.cpp](../tests/range_clamps_and_subset_convolution.cpp) (`test_segment_tree_beats`, `test_segment_tree_beats_at_scale`) | [`range_chmin_chmax_add_range_sum`](#range-chmin-chmax-add-range-sum) |
 | [`data-structures/sparse_table.hpp`](../include/data-structures/sparse_table.hpp) · [Guide](reference/data-structures/sparse_table.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`cses_static_range_minimum`](#cses-static-range-minimum) |
 | [`data-structures/splay_tree.hpp`](../include/data-structures/splay_tree.hpp) · [Guide](reference/data-structures/splay_tree.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_splay_tree`, `test_splay_tree_at_scale`) | [`ordered_set`](#ordered-set) |
@@ -129,17 +129,19 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`numerical-algorithms/multipoint_evaluation.hpp`](../include/numerical-algorithms/multipoint_evaluation.hpp) · [Guide](reference/numerical-algorithms/multipoint_evaluation.md) | [multipoint_evaluation.cpp](../tests/multipoint_evaluation.cpp) (`test_multipoint_against_horner`, `test_multipoint_sparse_at_scale`) | [`multipoint_evaluation`](#multipoint-evaluation) |
 | [`numerical-algorithms/polynomial_arithmetic.hpp`](../include/numerical-algorithms/polynomial_arithmetic.hpp) · [Guide](reference/numerical-algorithms/polynomial_arithmetic.md) | [advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_polynomial_arithmetic`) | [`polynomial_taylor_shift`](#polynomial-taylor-shift), [`division_of_polynomials`](#division-of-polynomials) |
 | [`numerical-algorithms/subset_convolution.hpp`](../include/numerical-algorithms/subset_convolution.hpp) · [Guide](reference/numerical-algorithms/subset_convolution.md) | [range_clamps_and_subset_convolution.cpp](../tests/range_clamps_and_subset_convolution.cpp) (`test_subset_convolution`) | [`subset_convolution`](#subset-convolution) |
-| [`strings/aho_corasick.hpp`](../include/strings/aho_corasick.hpp) · [Guide](reference/strings/aho_corasick.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_aho_corasick`, `test_aho_corasick_at_scale`) | [`aho_corasick`](#aho-corasick) |
+| [`strings/aho_corasick.hpp`](../include/strings/aho_corasick.hpp) · [Guide](reference/strings/aho_corasick.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_aho_corasick`, `test_aho_corasick_at_scale`) | [`aho_corasick`](#aho-corasick), [`cses_word_combinations`](#cses-word-combinations) |
+| [`strings/distinct_subsequences.hpp`](../include/strings/distinct_subsequences.hpp) · [Guide](reference/strings/distinct_subsequences.md) | [cses_string_structures.cpp](../tests/cses_string_structures.cpp) (`test_distinct_subsequences`) | [`cses_distinct_subsequences`](#cses-distinct-subsequences) |
+| [`strings/inverse_burrows_wheeler.hpp`](../include/strings/inverse_burrows_wheeler.hpp) · [Guide](reference/strings/inverse_burrows_wheeler.md) | [cses_string_structures.cpp](../tests/cses_string_structures.cpp) (`test_inverse_burrows_wheeler`) | [`cses_string_transform`](#cses-string-transform) |
 | [`strings/minimum_rotation.hpp`](../include/strings/minimum_rotation.hpp) · [Guide](reference/strings/minimum_rotation.md) | [compact_sequence_algorithms.cpp](../tests/compact_sequence_algorithms.cpp) (`test_minimum_rotation`) | [`cses_minimal_rotation`](#cses-minimal-rotation) |
 | [`strings/palindrome_lengths.hpp`](../include/strings/palindrome_lengths.hpp) · [Guide](reference/strings/palindrome_lengths.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_palindrome_lengths`) | [`enumerate_palindromes`](#enumerate-palindromes) |
-| [`strings/palindrome_radii.hpp`](../include/strings/palindrome_radii.hpp) · [Guide](reference/strings/palindrome_radii.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_palindrome_radii`) | [`enumerate_palindromes`](#enumerate-palindromes) |
-| [`strings/palindromic_tree.hpp`](../include/strings/palindromic_tree.hpp) · [Guide](reference/strings/palindromic_tree.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_palindromic_tree`) | [`timus_palindromes`](#timus-palindromes), [`eertree`](#eertree) |
-| [`strings/pattern_matching.hpp`](../include/strings/pattern_matching.hpp) · [Guide](reference/strings/pattern_matching.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`string_matching`](#string-matching) |
+| [`strings/palindrome_radii.hpp`](../include/strings/palindrome_radii.hpp) · [Guide](reference/strings/palindrome_radii.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_palindrome_radii`) | [`enumerate_palindromes`](#enumerate-palindromes), [`cses_longest_palindrome`](#cses-longest-palindrome) |
+| [`strings/palindromic_tree.hpp`](../include/strings/palindromic_tree.hpp) · [Guide](reference/strings/palindromic_tree.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_palindromic_tree`) | [`timus_palindromes`](#timus-palindromes), [`eertree`](#eertree), [`cses_all_palindromes`](#cses-all-palindromes) |
+| [`strings/pattern_matching.hpp`](../include/strings/pattern_matching.hpp) · [Guide](reference/strings/pattern_matching.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`string_matching`](#string-matching), [`cses_finding_borders`](#cses-finding-borders), [`cses_required_substring`](#cses-required-substring), [`cses_string_functions`](#cses-string-functions) |
 | [`strings/pattern_occurrences.hpp`](../include/strings/pattern_occurrences.hpp) · [Guide](reference/strings/pattern_occurrences.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`string_matching`](#string-matching) |
-| [`strings/suffix_array.hpp`](../include/strings/suffix_array.hpp) · [Guide](reference/strings/suffix_array.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_suffix_array`, `test_suffix_array_random_bytes`)<br>[contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`number_of_substrings`](#number-of-substrings), [`suffixarray`](#suffixarray) |
-| [`strings/suffix_automaton.hpp`](../include/strings/suffix_automaton.hpp) · [Guide](reference/strings/suffix_automaton.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_suffix_automaton`) | [`cses_counting_patterns`](#cses-counting-patterns) |
+| [`strings/suffix_array.hpp`](../include/strings/suffix_array.hpp) · [Guide](reference/strings/suffix_array.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_suffix_array`, `test_suffix_array_random_bytes`)<br>[contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`)<br>[cses_string_structures.cpp](../tests/cses_string_structures.cpp) (`test_lowercase_string_from_suffix_array`) | [`number_of_substrings`](#number-of-substrings), [`suffixarray`](#suffixarray), [`cses_repeating_substring`](#cses-repeating-substring), [`cses_inverse_suffix_array`](#cses-inverse-suffix-array), [`cses_substring_order_i`](#cses-substring-order-i), [`cses_substring_distribution`](#cses-substring-distribution) |
+| [`strings/suffix_automaton.hpp`](../include/strings/suffix_automaton.hpp) · [Guide](reference/strings/suffix_automaton.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_suffix_automaton`)<br>[cses_string_structures.cpp](../tests/cses_string_structures.cpp) (`test_suffix_automaton_order_and_positions`) | [`cses_counting_patterns`](#cses-counting-patterns), [`cses_finding_patterns`](#cses-finding-patterns), [`cses_pattern_positions`](#cses-pattern-positions), [`cses_distinct_substrings`](#cses-distinct-substrings), [`cses_substring_order_ii`](#cses-substring-order-ii) |
 | [`strings/suffix_index.hpp`](../include/strings/suffix_index.hpp) · [Guide](reference/strings/suffix_index.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`suffixarray`](#suffixarray), [`number_of_substrings`](#number-of-substrings) |
-| [`strings/z_function.hpp`](../include/strings/z_function.hpp) · [Guide](reference/strings/z_function.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`zalgorithm`](#zalgorithm) |
+| [`strings/z_function.hpp`](../include/strings/z_function.hpp) · [Guide](reference/strings/z_function.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`zalgorithm`](#zalgorithm), [`cses_finding_periods`](#cses-finding-periods), [`cses_string_functions`](#cses-string-functions) |
 | [`trees/cartesian_tree.hpp`](../include/trees/cartesian_tree.hpp) · [Guide](reference/trees/cartesian_tree.md) | [compact_sequence_algorithms.cpp](../tests/compact_sequence_algorithms.cpp) (`test_cartesian_tree`) | [`cartesian_tree`](#cartesian-tree) |
 | [`trees/centroid_decomposition.hpp`](../include/trees/centroid_decomposition.hpp) · [Guide](reference/trees/centroid_decomposition.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_centroid_decomposition`, `test_centroid_decomposition_at_scale`) | [`fixed_length_paths`](#fixed-length-paths), [`cses_fixed_length_paths_ii`](#cses-fixed-length-paths-ii) |
 | [`trees/heavy_light.hpp`](../include/trees/heavy_light.hpp) · [Guide](reference/trees/heavy_light.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_heavy_light`, `test_long_chain`) | [`vertex_add_path_sum`](#vertex-add-path-sum), [`vertex_add_subtree_sum`](#vertex-add-subtree-sum), [`vertex_set_path_composite`](#vertex-set-path-composite) |
@@ -312,6 +314,10 @@ Upstream Library Checker and local fixtures. [Convolution mod 1,000,000,007](htt
 
 Semantic oracle and local fixtures. [CSES Course Schedule](https://cses.fi/problemset/task/1679/) · [Adapter source](../examples/judges/course_schedule.cpp)
 
+### cses-all-palindromes
+
+Semantic oracle and local fixtures. [All Palindromes](https://cses.fi/problemset/task/3138/) · [Adapter source](../examples/judges/cses_all_palindromes.cpp)
+
 ### cses-area-of-rectangles
 
 Semantic oracle and local fixtures. [Area of Rectangles](https://cses.fi/problemset/task/1741/) · [Adapter source](../examples/judges/cses_area_of_rectangles.cpp)
@@ -372,6 +378,14 @@ Semantic oracle and local fixtures. [Distance Queries](https://cses.fi/problemse
 
 Semantic oracle and local fixtures. [Distinct Colors](https://cses.fi/problemset/task/1139/) · [Adapter source](../examples/judges/cses_distinct_colors.cpp)
 
+### cses-distinct-subsequences
+
+Semantic oracle and local fixtures. [Distinct Subsequences](https://cses.fi/problemset/task/1149/) · [Adapter source](../examples/judges/cses_distinct_subsequences.cpp)
+
+### cses-distinct-substrings
+
+Semantic oracle and local fixtures. [Distinct Substrings](https://cses.fi/problemset/task/2105/) · [Adapter source](../examples/judges/cses_distinct_substrings.cpp)
+
 ### cses-distinct-values-queries
 
 Semantic oracle and local fixtures. [Distinct Values Queries](https://cses.fi/problemset/task/1734/) · [Adapter source](../examples/judges/cses_distinct_values_queries.cpp)
@@ -399,6 +413,18 @@ Semantic oracle and local fixtures. [Edit Distance](https://cses.fi/problemset/t
 ### cses-finding-a-centroid
 
 Semantic oracle and local fixtures. [Finding a Centroid](https://cses.fi/problemset/task/2079/) · [Adapter source](../examples/judges/cses_finding_a_centroid.cpp)
+
+### cses-finding-borders
+
+Semantic oracle and local fixtures. [Finding Borders](https://cses.fi/problemset/task/1732/) · [Adapter source](../examples/judges/cses_finding_borders.cpp)
+
+### cses-finding-patterns
+
+Semantic oracle and local fixtures. [Finding Patterns](https://cses.fi/problemset/task/2102/) · [Adapter source](../examples/judges/cses_finding_patterns.cpp)
+
+### cses-finding-periods
+
+Semantic oracle and local fixtures. [Finding Periods](https://cses.fi/problemset/task/1733/) · [Adapter source](../examples/judges/cses_finding_periods.cpp)
 
 ### cses-fixed-length-paths-ii
 
@@ -452,6 +478,10 @@ Semantic oracle and local fixtures. [Hotel Queries](https://cses.fi/problemset/t
 
 Semantic oracle and local fixtures. [Increasing Array Queries](https://cses.fi/problemset/task/2416/) · [Adapter source](../examples/judges/cses_increasing_array_queries.cpp)
 
+### cses-inverse-suffix-array
+
+Semantic oracle and local fixtures. [Inverse Suffix Array](https://cses.fi/problemset/task/3225/) · [Adapter source](../examples/judges/cses_inverse_suffix_array.cpp)
+
 ### cses-knights-tour
 
 Semantic oracle and local fixtures. [Knight's Tour](https://cses.fi/problemset/task/1689/) · [Adapter source](../examples/judges/cses_knights_tour.cpp)
@@ -471,6 +501,10 @@ Semantic oracle and local fixtures. [List Removals](https://cses.fi/problemset/t
 ### cses-longest-flight-route
 
 Semantic oracle and local fixtures. [CSES Longest Flight Route](https://cses.fi/problemset/task/1680/) · [Adapter source](../examples/judges/cses_longest_flight_route.cpp)
+
+### cses-longest-palindrome
+
+Semantic oracle and local fixtures. [Longest Palindrome](https://cses.fi/problemset/task/1111/) · [Adapter source](../examples/judges/cses_longest_palindrome.cpp)
 
 ### cses-mail-delivery
 
@@ -504,6 +538,10 @@ Semantic oracle and local fixtures. [Movie Festival Queries](https://cses.fi/pro
 
 Semantic oracle and local fixtures. [Intersection Points](https://cses.fi/problemset/task/1740/) · [Adapter source](../examples/judges/cses_orthogonal_intersections.cpp)
 
+### cses-palindrome-queries
+
+Semantic oracle and local fixtures. [Palindrome Queries](https://cses.fi/problemset/task/2420/) · [Adapter source](../examples/judges/cses_palindrome_queries.cpp)
+
 ### cses-parcel-delivery
 
 Semantic oracle and local fixtures. [Parcel Delivery](https://cses.fi/problemset/task/2121/) · [Adapter source](../examples/judges/cses_parcel_delivery.cpp)
@@ -515,6 +553,10 @@ Semantic oracle and local fixtures. [Path Queries](https://cses.fi/problemset/ta
 ### cses-path-queries-ii
 
 Semantic oracle and local fixtures. [Path Queries II](https://cses.fi/problemset/task/2134/) · [Adapter source](../examples/judges/cses_path_queries_ii.cpp)
+
+### cses-pattern-positions
+
+Semantic oracle and local fixtures. [Pattern Positions](https://cses.fi/problemset/task/2104/) · [Adapter source](../examples/judges/cses_pattern_positions.cpp)
 
 ### cses-pizzeria-queries
 
@@ -568,6 +610,14 @@ Semantic oracle and local fixtures. [Range Updates and Sums](https://cses.fi/pro
 
 Semantic oracle and local fixtures. [Range Xor Queries](https://cses.fi/problemset/task/1650/) · [Adapter source](../examples/judges/cses_range_xor.cpp)
 
+### cses-repeating-substring
+
+Semantic oracle and local fixtures. [Repeating Substring](https://cses.fi/problemset/task/2106/) · [Adapter source](../examples/judges/cses_repeating_substring.cpp)
+
+### cses-required-substring
+
+Semantic oracle and local fixtures. [Required Substring](https://cses.fi/problemset/task/1112/) · [Adapter source](../examples/judges/cses_required_substring.cpp)
+
 ### cses-road-construction
 
 Semantic oracle and local fixtures. [Road Construction](https://cses.fi/problemset/task/1676/) · [Adapter source](../examples/judges/cses_road_construction.cpp)
@@ -608,6 +658,14 @@ Semantic oracle and local fixtures. [Static Range Minimum Queries](https://cses.
 
 Semantic oracle and local fixtures. [Static Range Sum Queries](https://cses.fi/problemset/task/1646/) · [Adapter source](../examples/judges/cses_static_range_sum.cpp)
 
+### cses-string-functions
+
+Semantic oracle and local fixtures. [String Functions](https://cses.fi/problemset/task/2107/) · [Adapter source](../examples/judges/cses_string_functions.cpp)
+
+### cses-string-transform
+
+Semantic oracle and local fixtures. [String Transform](https://cses.fi/problemset/task/1113/) · [Adapter source](../examples/judges/cses_string_transform.cpp)
+
 ### cses-subarray-squares
 
 Semantic oracle and local fixtures. [Subarray Squares](https://cses.fi/problemset/task/2086/) · [Adapter source](../examples/judges/cses_subarray_squares.cpp)
@@ -623,6 +681,18 @@ Semantic oracle and local fixtures. [Subarray Sum Queries II](https://cses.fi/pr
 ### cses-subordinates
 
 Semantic oracle and local fixtures. [Subordinates](https://cses.fi/problemset/task/1674/) · [Adapter source](../examples/judges/cses_subordinates.cpp)
+
+### cses-substring-distribution
+
+Semantic oracle and local fixtures. [Substring Distribution](https://cses.fi/problemset/task/2110/) · [Adapter source](../examples/judges/cses_substring_distribution.cpp)
+
+### cses-substring-order-i
+
+Semantic oracle and local fixtures. [Substring Order I](https://cses.fi/problemset/task/2108/) · [Adapter source](../examples/judges/cses_substring_order_i.cpp)
+
+### cses-substring-order-ii
+
+Semantic oracle and local fixtures. [Substring Order II](https://cses.fi/problemset/task/2109/) · [Adapter source](../examples/judges/cses_substring_order_ii.cpp)
 
 ### cses-subtree-queries
 
@@ -651,6 +721,10 @@ Semantic oracle and local fixtures. [Tree Matching](https://cses.fi/problemset/t
 ### cses-visible-buildings-queries
 
 Semantic oracle and local fixtures. [Visible Buildings Queries](https://cses.fi/problemset/task/3304/) · [Adapter source](../examples/judges/cses_visible_buildings_queries.cpp)
+
+### cses-word-combinations
+
+Semantic oracle and local fixtures. [Word Combinations](https://cses.fi/problemset/task/1731/) · [Adapter source](../examples/judges/cses_word_combinations.cpp)
 
 ### cut-and-paste
 

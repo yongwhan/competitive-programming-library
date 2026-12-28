@@ -99,6 +99,7 @@ void test_series_inverse() {
 void test_palindromic_tree() {
     cp::PalindromicTree empty;
     assert(empty.palindromes().empty());
+    assert(empty.longest_suffix_length() == 0);
     bool rejected = false;
     try {
         empty.append('Z');
@@ -125,6 +126,7 @@ void test_palindromic_tree() {
             }
             assert(count == expected.size());
             const auto& longest = suffixes.front();
+            assert(tree.longest_suffix_length() == longest.size());
             const auto found = ids.emplace(longest, ids.size() + 1);
             assert(tree.longest_suffix_id() == found.first->second);
             const auto links = tree.links(found.first->second);

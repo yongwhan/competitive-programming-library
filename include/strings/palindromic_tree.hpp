@@ -76,6 +76,10 @@ public:
         return last_ - 1;
     }
 
+    std::size_t longest_suffix_length() const {
+        return static_cast<std::size_t>(nodes_[last_].length);
+    }
+
     // The parent removes the two outer letters. The length -1 root has ID -1.
     Links links(std::size_t id) const {
         assert(id > 0 && id <= distinct_count());
