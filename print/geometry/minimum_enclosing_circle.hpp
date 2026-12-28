@@ -9,43 +9,37 @@
 #include <vector>
 
 namespace cp {
-using CircleCoord = std::complex<long double>;
+using std::complex;
+using std::mt19937;
+using std::pair;
+using std::shuffle;
+using std::sqrt;
+using std::vector;
 
-inline std::pair<CircleCoord, long double> minimum_enclosing_circle(
-    std::vector<CircleCoord> points, unsigned seed = 0) {
-    using Z = CircleCoord;
-    Z origin = points.empty() ? Z{} : points.front();
-    for (auto& p : points) p -= origin;
-    std::shuffle(points.begin(), points.end(), std::mt19937(seed));
-    Z center{};
-    long double radius2 = 0;
-    auto outside = [&](Z p) { return norm(p - center) > radius2 * (1 + 1e-12L); };
+using Z = complex<long double>;
 
-    for (int i = 0; i < int(points.size()); ++i) if (outside(points[i])) {
-        Z a = points[i];
-        center = a;
-        radius2 = 0;
-        for (int j = 0; j < i; ++j) if (outside(points[j])) {
-            Z b = points[j];
-            center = (a + b) / 2.L;
-            radius2 = norm(a - center);
-            for (int k = 0; k < j; ++k) if (outside(points[k])) {
-                Z c = points[k], u = b - a, v = c - a;
-                auto cross = imag(conj(u) * v);
-                if (cross != 0) {
-                    center = a + Z(0, 1) * (u * norm(v) - v * norm(u)) / (2 * cross);
-                } else {
-                    auto ab = norm(a - b), ac = norm(a - c),
-                         bc = norm(b - c);
-                    center = (ab >= ac && ab >= bc ? a + b
-                              : ac >= bc ? a + c : b + c) / 2.L;
-                }
-                radius2 = std::max({norm(a - center),
-                                    norm(b - center), norm(c - center)});
-            }
+inline auto mec(vector<Z> p, unsigned seed = 0) {
+    shuffle(p.begin(), p.end(), mt19937(seed));
+    Z b[3], a, c;
+    long double r;
+    auto solve = [&](auto self, int n, int k) -> void {
+        a = b[0];
+        c = k > 1 ? (b[1]-a)/2.L : Z{};
+        if (k == 3) {
+            Z u = b[1]-a, v = b[2]-a;
+            if (auto d = imag(conj(u)*v))
+                c = Z(0,1)*(u*norm(v)-v*norm(u))/(2*d);
         }
-    }
-    return {origin + center, std::sqrt(radius2)};
+        r = norm(c);
+        if (k < 3)
+            for (int i = 0; i < n; ++i)
+                if (norm(p[i]-a-c) > r + r*1e-12L) {
+                    b[k] = p[i];
+                    self(self,i,k+1);
+                }
+    };
+    solve(solve,p.size(),0);
+    return pair{a+c,sqrt(r)};
 }
 } // namespace cp
 #endif

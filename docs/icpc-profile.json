@@ -19,7 +19,7 @@
       "judges": [
         "point_add_range_sum"
       ],
-      "note": "Point add and range sum in O(log n). Size fits int; sums fit int64.",
+      "note": "Point add and prefix sum [0,r) in O(log n). Indices fit int; sums fit int64.",
       "typing_first": true
     },
     {
@@ -73,7 +73,13 @@
       ],
       "note": "Static kth in O(log sigma). O(n log sigma) stored counts; sizes fit int."
     },
-    "fenwick_tree_2d"
+    {
+      "header": "fenwick_tree_2d",
+      "judges": [
+        "point_add_rectangle_sum"
+      ],
+      "note": "Sparse 2D sums. Declare update sites first. Site counts fit int; sums fit int64."
+    }
   ],
   "graphs": [
     {
@@ -238,7 +244,7 @@
     {
       "header": "minimum_enclosing_circle",
       "judges": [],
-      "note": "Approximate center/radius in expected O(n). Integer coordinates in [-1e9, 1e9].",
+      "note": "Approximate center/radius, expected O(n). Integer coordinates in [-1e9, 1e9].",
       "test": "minimum_enclosing_circle",
       "typing_first": true
     },
