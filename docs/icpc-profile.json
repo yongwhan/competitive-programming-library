@@ -203,9 +203,16 @@
       "note": "Iterative Lengauer-Tarjan. O((V+E) log(V+1)). Unreachable entries are empty."
     },
     {
-      "header": "vertex_biconnected_blocks",
+      "header": "vertex_blocks",
+      "source": "maintained",
       "judges": [],
-      "note": "O(V+E) iterative vertex blocks with optional bridge flags. Adjacency uses shared edge IDs."
+      "note": "O(V+E) vertex blocks with original vertex IDs, including singletons and bridges."
+    },
+    {
+      "header": "vertex_biconnected_blocks",
+      "source": "maintained",
+      "judges": [],
+      "note": "Optional bridge flags for the vertex-block decomposition."
     },
     {
       "header": "biconnectivity",
@@ -418,6 +425,12 @@
     },
     "real_linear_system",
     {
+      "header": "simplex_value",
+      "source": "maintained",
+      "judges": [],
+      "note": "Dual simplex for feasibility, primal simplex for optimization. Absolute tolerance."
+    },
+    {
       "header": "simplex",
       "judges": [],
       "test": "real_linear_programs",
@@ -426,6 +439,12 @@
     "modular_power"
   ],
   "numerical-algorithms": [
+    {
+      "header": "convolution_998244353",
+      "source": "maintained",
+      "judges": [],
+      "note": "O(n log n) exact fixed-prime convolution, with output length at most 2^23."
+    },
     {
       "header": "modular_convolution",
       "judges": [

@@ -469,6 +469,16 @@
         "two_edge_connected_components"
       ]
     },
+    "graphs/vertex_blocks.hpp": {
+      "tests": {
+        "tree_connectivity.cpp": [
+          "test_vertex_blocks"
+        ]
+      },
+      "submissions": [
+        "biconnected_components"
+      ]
+    },
     "graphs/vertex_biconnected_blocks.hpp": {
       "tests": {
         "tree_connectivity.cpp": [
@@ -809,6 +819,16 @@
       },
       "submissions": [
         "fft_polynomial_product"
+      ]
+    },
+    "numerical-algorithms/convolution_998244353.hpp": {
+      "tests": {
+        "lazy_and_convolution.cpp": [
+          "test_convolution_998244353"
+        ]
+      },
+      "submissions": [
+        "convolution_mod"
       ]
     },
     "numerical-algorithms/modular_convolution.hpp": {
@@ -1186,6 +1206,16 @@
       },
       "submissions": [
         "inv_of_formal_power_series"
+      ]
+    },
+    "mathematics/simplex_value.hpp": {
+      "tests": {
+        "real_linear_programs.cpp": [
+          "test_simplex_value"
+        ]
+      },
+      "submissions": [
+        "cheese_if_you_please"
       ]
     },
     "mathematics/simplex.hpp": {

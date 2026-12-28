@@ -2,6 +2,7 @@
 
 #include "graphs/biconnectivity.hpp"
 #include "graphs/vertex_biconnected_blocks.hpp"
+#include "graphs/vertex_blocks.hpp"
 #include "trees/heavy_light.hpp"
 #include "trees/heavy_path_layout.hpp"
 
@@ -216,6 +217,22 @@ void check_biconnectivity(std::size_t n, const std::vector<Edge>& edges) {
     assert(observed == expected);
 }
 
+void test_vertex_blocks() {
+    using Arc = std::pair<std::size_t,std::size_t>;
+    const std::vector<std::vector<Arc>> graph{
+        {{1,0},{1,1}}, {{0,0},{0,1},{2,2}}, {{1,2}}, {}
+    };
+    auto blocks = cp::vertex_blocks(graph);
+    for (auto& block : blocks) {
+        std::sort(block.begin(),block.end());
+    }
+    std::sort(blocks.begin(),blocks.end());
+    assert((blocks == std::vector<cp::Indices>{{0,1},{1,2},{3}}));
+    std::vector<bool> bridges(3,true);
+    cp::vertex_biconnected_blocks(graph,&bridges);
+    assert((bridges == std::vector<bool>{false,false,true}));
+}
+
 void test_biconnectivity() {
     check_biconnectivity(0, {});
     std::vector<Edge> possible;
@@ -266,5 +283,6 @@ void test_long_chain() {
 int main() {
     test_heavy_light();
     test_biconnectivity();
+    test_vertex_blocks();
     test_long_chain();
 }

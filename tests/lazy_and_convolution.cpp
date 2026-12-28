@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "data-structures/lazy_segment_tree.hpp"
+#include "numerical-algorithms/convolution_998244353.hpp"
 #include "numerical-algorithms/modular_convolution.hpp"
 #include "mathematics/modular_power.hpp"
 
@@ -113,6 +114,15 @@ std::vector<std::uint32_t> direct_product(const std::vector<std::uint32_t>& firs
     return product;
 }
 
+void test_convolution_998244353() {
+    const cp::Coefficients a{0, UINT32_MAX, 998244353};
+    const cp::Coefficients b{1, 17, UINT32_MAX, 998244352};
+    assert(cp::convolution_998244353(a,b) == cp::convolve_mod(a,b,998244353));
+    assert(cp::convolution_998244353({},b).empty());
+    const auto single = cp::convolution_998244353({UINT32_MAX},{UINT32_MAX});
+    assert((single == cp::convolve_mod({UINT32_MAX},{UINT32_MAX},998244353)));
+}
+
 void test_modular_convolution_small() {
     static_assert(cp::modular_power<11>(3, 5) == 1);
     static_assert(cp::modular_power<15>(1234, 0) == 1);
@@ -171,6 +181,7 @@ void test_modular_convolution_constraint_scale() {
 int main() {
     test_lazy_small();
     test_lazy_constraint_scale();
+    test_convolution_998244353();
     test_modular_convolution_small();
     test_modular_convolution_constraint_scale();
 }

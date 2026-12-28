@@ -5,6 +5,7 @@
 
 #include "graphs/biconnectivity.hpp"
 #include "graphs/vertex_biconnected_blocks.hpp"
+#include "graphs/vertex_blocks.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);
