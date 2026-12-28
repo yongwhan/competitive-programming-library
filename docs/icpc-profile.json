@@ -159,6 +159,12 @@
       "note": "O(V^3+VE) maximum cardinality in an undirected graph. Unmatched mate is n. IDs fit int."
     },
     {
+      "header": "undirected_euler_vertices",
+      "source": "maintained",
+      "judges": [],
+      "note": "O(V+E) undirected trail from a supplied start. Adjacency entries share edge IDs."
+    },
+    {
       "header": "eulerian_walk",
       "judges": [],
       "note": "O(V+E) trail from a supplied start. Adjacency stores destination and original edge ID."
@@ -250,6 +256,12 @@
   ],
   "strings": [
     {
+      "header": "pattern_occurrences",
+      "source": "maintained",
+      "judges": [],
+      "note": "Linear KMP over arbitrary bytes. Include overlapping matches and empty-pattern boundaries."
+    },
+    {
       "header": "pattern_matching",
       "judges": [],
       "note": "Linear KMP and prefix function. Empty patterns match all boundaries."
@@ -259,6 +271,12 @@
       "source": "maintained",
       "judges": ["zalgorithm"],
       "note": "Linear Z-values; the first value is zero."
+    },
+    {
+      "header": "palindrome_lengths",
+      "source": "maintained",
+      "judges": [],
+      "note": "O(n) palindrome lengths, alternating between character and gap centers."
     },
     {
       "header": "palindrome_radii",

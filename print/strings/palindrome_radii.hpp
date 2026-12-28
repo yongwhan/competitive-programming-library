@@ -2,36 +2,24 @@
 #ifndef CP_PRINT_PALINDROME_RADII_HPP
 #define CP_PRINT_PALINDROME_RADII_HPP
 #include "../notation.hpp"
-#include <algorithm>
 #include <cstddef>
-#include <initializer_list>
 #include <string_view>
 #include <vector>
+#include "strings/palindrome_lengths.hpp"
 
 namespace cp {
-using std::min;
 using Indices = std::vector<std::size_t>;
-using std::size_t;
 using std::string_view;
-using std::vector;
 
 struct PalindromeRadii { Indices odd, even; };
 
-inline PalindromeRadii palindrome_radii(string_view s) {
-    const auto n = s.size();
+inline PalindromeRadii palindrome_radii(string_view text) {
+    auto lengths = palindrome_lengths(text);
+    auto n = text.size();
     PalindromeRadii out{Indices(n),Indices(n)};
-    for (size_t even : {0U,1U}) {
-        auto& d = even ? out.even : out.odd;
-        size_t center = 0, end = 0;
-        CP_FOR(i,n) {
-            auto k = i < end ? min(d[2*center-i],end-i) : 1-even;
-            while (k+even <= i && k < n-i && s[i-k-even] == s[i+k]) ++k;
-            d[i] = k;
-            if (i+k > end) {
-                center = i;
-                end = i+k;
-            }
-        }
+    CP_FOR(i,n) {
+        out.odd[i] = (lengths[2*i]+1)/2;
+        if (i) out.even[i] = lengths[2*i-1]/2;
     }
     return out;
 }

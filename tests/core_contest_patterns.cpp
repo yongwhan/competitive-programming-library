@@ -12,10 +12,32 @@
 #include "graphs/shortest_paths.hpp"
 #include "graphs/zero_one_bfs.hpp"
 #include "mathematics/modular_matrix.hpp"
+#include "strings/palindrome_lengths.hpp"
 #include "strings/palindrome_radii.hpp"
 #include "trees/rerooting.hpp"
 
 namespace {
+
+void test_palindrome_lengths() {
+    assert(cp::palindrome_lengths("").empty());
+    std::mt19937 random(193);
+    for (int trial = 0; trial < 600; ++trial) {
+        std::string text(random() % 100, '\0');
+        const auto alphabet = trial % 2 ? 256 : 3;
+        for (auto& c : text) {
+            c = static_cast<char>(random() % alphabet);
+        }
+        auto radii = cp::palindrome_radii(text);
+        auto lengths = cp::palindrome_lengths(text);
+        assert(lengths.size() == (text.empty() ? 0 : 2*text.size()-1));
+        for (std::size_t i = 0; i < text.size(); ++i) {
+            assert(lengths[2*i] == 2*radii.odd[i]-1);
+            if (i) {
+                assert(lengths[2*i-1] == 2*radii.even[i]);
+            }
+        }
+    }
+}
 
 void test_palindrome_radii() {
     const auto empty = cp::palindrome_radii("");
@@ -196,6 +218,7 @@ void test_rerooting() {
 
 int main() {
     test_palindrome_radii();
+    test_palindrome_lengths();
     test_zero_one_bfs();
     test_modular_matrix();
     test_rerooting();

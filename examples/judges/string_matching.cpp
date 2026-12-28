@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 
+#include "strings/pattern_occurrences.hpp"
 #include "strings/pattern_matching.hpp"
 
 int main() {

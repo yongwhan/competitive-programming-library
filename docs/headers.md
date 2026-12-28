@@ -32,6 +32,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | O(V + Q + I log(Q+1) log(V+1)) for I edge lifetimes over Q times, plus callback work |
 | Graphs | [Minimum spanning forest](reference/graphs/minimum_spanning_forest.md) | O(V + E log(E + 1)) time, O(V + E) extra space |
 | Graphs | [Directed arborescence](reference/graphs/directed_arborescence.md) | O((V+E) log(V+E+1)) minimum rooted directed spanning tree |
+| Graphs | [Undirected Euler trail vertices](reference/graphs/undirected_euler_vertices.md) | O(V + E) walk over undirected adjacency |
 | Graphs | [Eulerian walk from a fixed start](reference/graphs/eulerian_walk.md) | O(V + E) stack-based walk on edge-indexed adjacency |
 | Graphs | [Eulerian traversal](reference/graphs/eulerian_trail.md) | O(V + E) directed or undirected trail construction |
 | Graphs | [Vertex blocks](reference/graphs/vertex_biconnected_blocks.md) | O(V + E) stack-based vertex block decomposition on indexed adjacency |
@@ -61,9 +62,11 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Flow decomposition](reference/graphs/flow_decomposition.md) | O(V + E + L) time and space for paths and cycles with L output arc indices |
 | Graphs | [Dinic flow network](reference/graphs/flow_network.md) | O(V²E) worst case for general directed graphs |
 | Strings | [Minimum cyclic rotation](reference/strings/minimum_rotation.md) | O(n) time, O(1) auxiliary space |
+| Strings | [Find occurrences of a pattern](reference/strings/pattern_occurrences.md) | O(n + m) time and O(m) auxiliary space |
 | Strings | [KMP and prefix function](reference/strings/pattern_matching.md) | O(n + m) pattern search and O(n) prefix function |
 | Strings | [Z-function](reference/strings/z_function.md) | O(n) prefix-match lengths |
 | Strings | [Aho–Corasick](reference/strings/aho_corasick.md) | O(26S) build and space for S states, O(text length + S) occurrence counts |
+| Strings | [Palindrome lengths](reference/strings/palindrome_lengths.md) | O(n) time and space for every character and gap |
 | Strings | [Palindrome radii](reference/strings/palindrome_radii.md) | O(n) time and space for every center |
 | Strings | [Palindromic tree](reference/strings/palindromic_tree.md) | Amortized O(n) total appends, O(d) snapshot for d distinct palindromes |
 | Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |

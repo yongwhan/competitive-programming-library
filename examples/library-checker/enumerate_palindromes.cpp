@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 
+#include "strings/palindrome_lengths.hpp"
 #include "strings/palindrome_radii.hpp"
 
 int main() {
@@ -12,12 +13,12 @@ int main() {
     if (!(std::cin >> text)) {
         return 0;
     }
-    const auto radii = cp::palindrome_radii(text);
-    for (std::size_t i = 0; i < text.size(); ++i) {
+    const auto lengths = cp::palindrome_lengths(text);
+    for (std::size_t i = 0; i < lengths.size(); ++i) {
         if (i != 0) {
-            std::cout << ' ' << 2 * radii.even[i] << ' ';
+            std::cout << ' ';
         }
-        std::cout << 2 * radii.odd[i] - 1;
+        std::cout << lengths[i];
     }
     std::cout << '\n';
 }
