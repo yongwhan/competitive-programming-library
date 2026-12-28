@@ -339,6 +339,16 @@
         "min_plus_convolution_convex_arbitrary"
       ]
     },
+    "geometry/closest_points.hpp": {
+      "tests": {
+        "coverage_gaps.cpp": [
+          "test_closest_points"
+        ]
+      },
+      "submissions": [
+        "aoj_closest_points"
+      ]
+    },
     "geometry/closest_pair.hpp": {
       "tests": {
         "coverage_gaps.cpp": [
@@ -1483,6 +1493,10 @@
     "bipartitematching": {
       "title": "Matching on Bipartite Graph",
       "upstream": "graph/bipartitematching"
+    },
+    "aoj_closest_points": {
+      "title": "Closest Pair Distance (CGL_5_A)",
+      "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_5_A"
     },
     "closest_pair": {
       "title": "Closest Pair of Points",

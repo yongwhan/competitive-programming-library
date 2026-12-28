@@ -2,62 +2,64 @@
 #ifndef CP_PRINT_ASSIGNMENT_MATCHING_HPP
 #define CP_PRINT_ASSIGNMENT_MATCHING_HPP
 #include "../notation.hpp"
+#include <algorithm>
 #include <cstddef>
+#include <numeric>
 #include <utility>
 #include <vector>
 
 namespace cp {
 using Indices = std::vector<std::size_t>;
-using Flags = std::vector<bool>;
+using std::exchange;
+using std::pair;
 using std::size_t;
+using std::swap;
 using std::vector;
 
-namespace detail {
+// Rectangular assignment for at most as many rows as columns.
+// Adapted from Jeremy Lim and Joshua Andersson's CC0 WeightedMatching.h in KACTL.
+// https://github.com/kth-competitive-programming/kactl/blob/9e037d40fb003cc5cf3d2db6c54c13bca2ff83e4/content/graph/WeightedMatching.h
 template<class T>
-struct AssignmentSearch {
-    vector<T> price;
-    Indices owner, match;
+pair<T,Indices> assignment_matching(const vector<vector<T>>& a) {
+    auto n = a.size(), m = n ? a[0].size() : 0;
+    vector<T> price(m), dist(m);
+    Indices match(n,m), owner(m,n), cols(m), prev(m);
     T total{};
-
-    explicit AssignmentSearch(size_t n) : price(n),owner(n,n) {}
-
-    void extend(const vector<vector<T>>& a) {
-        auto n = price.size(), source = match.size(), c = n;
-        match.push_back(n);
-        vector<T> d(n);
-        Indices from(n);
-        Flags used(n);
-        auto r = source;
-        T base{};
+    for (auto i = n; i--;) {
+        dist = a[i];
+        std::iota(CP_ALL(cols),size_t{0});
+        std::fill(CP_ALL(prev),i);
+        size_t used = 0, c;
+        T delta{};
         for (;;) {
-            c = n;
-            CP_FOR(j,n) if (!used[j]) {
-                auto next = base+a[r][j]-price[j];
-                if (r == source || next < d[j]) { d[j] = next; from[j] = r; }
-                if (c == n || d[j] < d[c]) c = j;
+            for (auto j = used; j < m; ++j) {
+                auto k = cols[j];
+                auto d = dist[k]-price[k];
+                if (j == used || d < delta) {
+                    delta = d;
+                    swap(cols[used],cols[j]);
+                }
             }
-            r = owner[c];
+            c = cols[used++];
+            auto r = owner[c];
             if (r == n) break;
-            used[c] = true;
-            // A matched edge has zero reduced cost. Eliminate its row potential.
-            base = d[c]+price[c]-a[r][c];
+            auto base = dist[c]-a[r][c];
+            CP_FOR(j,m) {
+                auto d = base+a[r][j];
+                if (d < dist[j]) { dist[j] = d; prev[j] = r; }
+            }
         }
-        CP_FOR(j,n) if (used[j]) price[j] += d[j]-d[c];
-        total += d[c];
-        while (c != n) {
-            auto r = owner[c] = from[c];
+        total += dist[c];
+        while (used) {
+            auto j = cols[--used];
+            price[j] = dist[j]-delta;
+        }
+        while (c != m) {
+            auto r = owner[c] = prev[c];
             c = exchange(match[r],c);
         }
     }
-
-};
-} // namespace detail
-
-template<class T>
-std::pair<T,Indices> assignment_matching(const vector<vector<T>>& a) {
-    detail::AssignmentSearch<T> state(a.empty() ? 0 : a[0].size());
-    CP_FOR(i,a.size()) state.extend(a);
-    return {state.total,std::move(state.match)};
+    return {total,std::move(match)};
 }
 } // namespace cp
 #endif

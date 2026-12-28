@@ -5,7 +5,8 @@
 #include <vector>
 
 namespace cp {
-using std::size_t, std::vector;
+using std::size_t;
+using std::vector;
 
 template<class T, class Op>
 class PointRangeFold {
