@@ -35,9 +35,12 @@ Sorting costs `O(n log n)` and the extra scan costs `O(m)`. Count parallel fligh
 | Every move counts once | [BFS](../reference/graphs/unweighted_graph.md) |
 | Moves cost either zero or one | [0–1 BFS](../reference/graphs/zero_one_bfs.md) |
 | Moves have arbitrary nonnegative costs | [Dijkstra](../reference/graphs/shortest_paths.md) |
+| Many queries name different endpoints in a graph of a few hundred vertices | [Floyd–Warshall](../reference/graphs/floyd_warshall.md) |
 | Moves follow a DAG and prices may be negative | [Weighted DAG relaxation](../reference/graphs/dag_shortest_paths.md) |
 
 With routes `s→t` of cost 1 and `s→a→t` of cost 0 on both edges, BFS chooses the direct route and 0–1 BFS chooses the free one. If the edges instead cost 9, 2, and 3, Dijkstra chooses `s→a→t` at cost 5. In a DAG with costs 1, 3, and −5, process all incoming edges before visiting `t` to get −2.
+
+For [Shortest Routes II](../verification.md#cses-shortest-routes-ii), spend cubic time once and answer each query with one lookup. Insert both directions of each road. If there are only a few distinct sources and the graph is large and sparse, group queries by source and run Dijkstra only from those vertices.
 
 ### Transfer exercise
 

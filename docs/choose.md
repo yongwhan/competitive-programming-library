@@ -40,6 +40,8 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Shortest path in a DAG with signed weights | [Topological relaxation](reference/graphs/dag_shortest_paths.md) | A cycle invalidates the topological order. Check intermediate sums. |
 | Earliest arrival from several sources with unit edge costs | [Multi-source BFS](reference/graphs/unweighted_graph.md) | Seed all sources at distance zero. On a grid, emit only legal moves. |
 | Feasibility of differences bounded by constants | [Difference constraints](reference/graphs/bellman_ford.md) | For `x[v] - x[u] <= w`, add `u → v` with weight `w`. |
+| Many shortest-distance queries on a small graph | [Floyd–Warshall](reference/graphs/floyd_warshall.md) | Budget cubic time and quadratic memory. For sparse graphs with few sources, use a single-source algorithm per distinct source. |
+| Assign adjacent vertices different teams | [Bipartite two-coloring](reference/graphs/bipartite_coloring.md) | Visits all components and detects odd cycles. |
 | Shortest path with negative edges | [Bellman–Ford](reference/graphs/bellman_ford.md) | Check the reachable negative-cycle result and the `O(VE + V)` bound. |
 | Inorder tree where each subtree root is its array minimum | [Cartesian tree](reference/trees/cartesian_tree.md) | A sorted array creates a chain. |
 | Ancestor, LCA, or unweighted distance in a fixed tree | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | Choose a root consistent with the query. |

@@ -62,25 +62,30 @@ def find(catalog, terms, upstream_only, portable, json_output):
             print(f"    {submission['verification']}")
 
 
-def check(catalog, name, solution, output, timeout, cases, tokens):
+def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False):
     from difflib import unified_diff
     from itertools import islice
     import subprocess
     import tempfile
 
-    fixtures = []
+    catalog_fixtures = []
+    if oracle and name is None:
+        raise ValueError("--oracle requires a submission ID")
     if name is not None:
         if name not in catalog["submissions"]:
             raise ValueError(f"unknown submission ID: {name}")
-        solution = solution or source(name, catalog["submissions"][name])
+        spec = catalog["submissions"][name]
+        solution = solution or source(name, spec)
+        if oracle and not spec.get("oracle"):
+            raise ValueError(f"{name} has no semantic oracle")
         inputs = [FIXTURES / (name + ".in"), *sorted(FIXTURES.glob(name + ".*.in"))]
-        fixtures.extend((path, path.with_suffix(".out")) for path in inputs)
+        catalog_fixtures = [(path, path.with_suffix(".out")) for path in inputs]
     elif solution is None or not cases:
         raise ValueError("provide a submission ID or use --source with at least one --case")
-    fixtures.extend(cases)
+    fixtures = cases if oracle else [*catalog_fixtures, *cases]
 
     if output is not None:
-        protected = [solution, *(path for case in fixtures for path in case)]
+        protected = [solution, *(path for case in [*catalog_fixtures, *cases] for path in case)]
         destination = output.resolve()
         if any(path.resolve() == destination or (output.exists() and path.exists() and output.samefile(path))
                for path in protected):
@@ -106,6 +111,15 @@ def check(catalog, name, solution, output, timeout, cases, tokens):
                 diff = unified_diff(expected_lines, actual_lines, expected_file.name, "actual")
                 raise ValueError(f"{case.name}: fixture mismatch\n{''.join(islice(diff, 60))}")
             print(f"PASS {case.name}")
+        if oracle:
+            checker = ROOT / "tests/check_adapter_oracle.py"
+            result = subprocess.run(
+                [sys.executable, str(checker), name, str(binary), "--timeout", str(timeout)],
+                capture_output=True, text=True,
+            )
+            if result.returncode:
+                raise ValueError(result.stderr.strip() or f"{name}: semantic oracle failed")
+            print(result.stdout, end="")
     if output is not None:
         output.write_text(text, encoding="utf-8")
         print(f"Wrote {output}")
@@ -220,14 +234,16 @@ def main():
     lookup.add_argument("--upstream", action="store_true", help="show only pinned Library Checker adapters")
     lookup.add_argument("--portable", action="store_true", help="show headers in the portable bundle")
     lookup.add_argument("--json", action="store_true", help="return search results as JSON")
-    test = commands.add_parser("check", help="bundle, compile, and run a submission's local fixtures")
+    test = commands.add_parser("check", help="bundle, compile, and check a submission offline")
     test.add_argument("name", nargs="?", help="submission ID shown by find or the verification catalog")
     test.add_argument("--source", type=Path, help="check your C++ source instead of the included adapter")
     test.add_argument("--case", action="append", nargs=2, type=Path, default=[], metavar=("INPUT", "EXPECTED"),
                       help="check a custom input and expected output pair (repeatable)")
-    test.add_argument("--output", type=Path, help="save the standalone C++ source after every fixture passes")
-    test.add_argument("--timeout", type=float, default=10.0, help="seconds per fixture (default: 10)")
-    test.add_argument("--tokens", action="store_true", help="compare whitespace-delimited tokens")
+    test.add_argument("--output", type=Path, help="save the standalone C++ source after all checks pass")
+    test.add_argument("--timeout", type=float, default=10.0, help="seconds per case (default: 10)")
+    test.add_argument("--tokens", action="store_true", help="compare whitespace-delimited fixture tokens")
+    test.add_argument("--oracle", action="store_true",
+                      help="run the catalog's generated semantic cases in place of its fixed fixtures")
     upstream = commands.add_parser("judge", help="verify with the Library Checker generators and checker")
     upstream.add_argument("name", help="submission ID with upstream verification")
     upstream.add_argument("--upstream", type=Path, required=True, help="Library Checker problems checkout")
@@ -263,7 +279,8 @@ def main():
         elif args.command == "judge":
             judge(load(), args.name, args.upstream, args.source)
         else:
-            check(load(), args.name, args.source, args.output, args.timeout, args.case, args.tokens)
+            check(load(), args.name, args.source, args.output, args.timeout, args.case, args.tokens,
+                  oracle=args.oracle)
     except errors as error:
         parser.exit(1, f"contest: {error}\n")
 

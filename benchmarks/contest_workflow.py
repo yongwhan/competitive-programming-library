@@ -26,6 +26,10 @@ TASKS = (
      "static_range_count_distinct"),
     ("evaluate polynomial many points", "numerical-algorithms/multipoint_evaluation.hpp",
      "multipoint_evaluation"),
+    ("answer shortest distance queries between arbitrary pairs of vertices",
+     "graphs/floyd_warshall.hpp", "cses_shortest_routes_ii"),
+    ("assign each vertex one of two colors so adjacent vertices differ",
+     "graphs/bipartite_coloring.hpp", "cses_building_teams"),
 )
 
 
@@ -57,6 +61,8 @@ LOOKUPS = (
     ("when edges come and go dynamic connectivity", "graphs/offline_dynamic_connectivity.hpp"),
     ("kth successor", "graphs/functional_graph.hpp"),
     ("fps exp", "numerical-algorithms/formal_power_series.hpp"),
+    ("all pairs shortest paths", "graphs/floyd_warshall.hpp"),
+    ("bipartite coloring", "graphs/bipartite_coloring.hpp"),
 )
 
 

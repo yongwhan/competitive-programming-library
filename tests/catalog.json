@@ -495,6 +495,40 @@
         "rectangle_sum"
       ]
     },
+    "graphs/bipartite_coloring.hpp": {
+      "tests": {
+        "routing_recipes.cpp": [
+          "test_bipartite_coloring"
+        ]
+      },
+      "submissions": [
+        "cses_building_teams"
+      ],
+      "keywords": [
+        "bipartite check two coloring odd cycle building teams"
+      ],
+      "intents": [
+        "assign each vertex one of two colors so adjacent vertices differ",
+        "split an undirected graph into two groups without edges inside either group"
+      ]
+    },
+    "graphs/floyd_warshall.hpp": {
+      "tests": {
+        "routing_recipes.cpp": [
+          "test_floyd_warshall"
+        ]
+      },
+      "submissions": [
+        "cses_shortest_routes_ii"
+      ],
+      "keywords": [
+        "all pairs shortest paths APSP dense weighted graph negative cycles"
+      ],
+      "intents": [
+        "answer shortest distance queries between arbitrary pairs of vertices",
+        "compute distances between every pair in a small weighted graph"
+      ]
+    },
     "graphs/bellman_ford.hpp": {
       "tests": {
         "advanced_algorithms.cpp": [
@@ -1898,6 +1932,16 @@
     "cses_area_of_rectangles": {
       "title": "Area of Rectangles",
       "url": "https://cses.fi/problemset/task/1741/",
+      "oracle": true
+    },
+    "cses_building_teams": {
+      "title": "Building Teams",
+      "url": "https://cses.fi/problemset/task/1668/",
+      "oracle": true
+    },
+    "cses_shortest_routes_ii": {
+      "title": "Shortest Routes II",
+      "url": "https://cses.fi/problemset/task/1672/",
       "oracle": true
     },
     "cses_book_shop": {

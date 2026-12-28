@@ -30,6 +30,7 @@ The reported elapsed time covers input construction, algorithm execution, and re
 | `text-index` | 100,000 seeded binary characters and 500,000 single-character queries | Counts match a direct count of the text |
 | `xor` | Two arrays of 2²⁰ values, one a scaled impulse | The answer equals a scaled XOR-index permutation |
 | `flow` | 100,000 parallel two-edge routes between distinct terminals | Max flow equals the sum of the smaller capacities and the sink is unreachable in the residual network |
+| `dense-apsp` | 500 vertices with every pair joined by a road | Every distance matches the known cost along the adjacent-vertex chain |
 | `dynamic-tree` | 100,000 vertices in a chain and 50,000 cut, link, and query rounds | Reversed attachment preserves the full path sum |
 
 These are repeatable workload shapes. Dense or adversarial inputs can have different costs.
@@ -41,7 +42,7 @@ python3 benchmarks/contest_workflow.py
 python3 benchmarks/contest_workflow.py --baseline /path/to/previous/checkout
 ```
 
-The workflow probe first reports top-one, top-three, and missed results on 26 queries. It then checks ten statement-style search phrases for the intended header and judge adapter, exports the submissions, and runs their fixtures. It times lookup separately from bundling, compilation, and fixture execution. Use `--search-only` to skip the submission builds. The optional `--baseline` reports the same metrics on an earlier checkout. The fixed prompts are a regression workload and include queries for newly added features. Use these measurements for tool latency and discoverability. Human solution-writing time depends on the problem and contestant.
+The workflow probe first reports top-one, top-three, and missed results on 28 queries. It then checks twelve statement-style search phrases for the intended header and judge adapter, exports the submissions, and runs their fixtures. It times lookup separately from bundling, compilation, and fixture execution. Use `--search-only` to skip the submission builds. The optional `--baseline` reports the same metrics on an earlier checkout. The fixed prompts are a regression workload and include queries for newly added features. Use these measurements for tool latency and discoverability. Human solution-writing time depends on the problem and contestant.
 
 ## Compare a baseline
 

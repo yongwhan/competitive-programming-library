@@ -84,6 +84,27 @@ def main():
         assert check.returncode != 0 and "fixture mismatch" in check.stderr
         assert standalone.read_bytes() == previous
         assert run("check", "unionfind", "--timeout", "nan").returncode != 0
+        check = run("check", "unionfind", "--oracle")
+        assert check.returncode != 0 and "no semantic oracle" in check.stderr
+        check = run("check", "--oracle", "--source", str(incorrect))
+        assert check.returncode != 0 and "requires a submission ID" in check.stderr
+
+        alternate = scratch / "alternate_teams.cpp"
+        adapter = root / "examples/judges/cses_building_teams.cpp"
+        alternate.write_text(adapter.read_text().replace("(*colors)[i] + 1", "2 - (*colors)[i]"))
+        check = run("check", "cses_building_teams", "--source", str(alternate))
+        assert check.returncode != 0 and "fixture mismatch" in check.stderr
+        check = run("check", "cses_building_teams", "--source", str(alternate),
+                    "--oracle", "--output", str(standalone))
+        assert check.returncode == 0 and "48 semantic oracle cases passed" in check.stdout, check.stderr
+        previous = standalone.read_bytes()
+        check = run("check", "cses_building_teams", "--source", str(incorrect),
+                    "--oracle", "--output", str(standalone))
+        assert check.returncode != 0 and "oracle seed 80881, case 0" in check.stderr
+        assert standalone.read_bytes() == previous
+        fixture_output = root / "tests/fixtures/cses_building_teams.out"
+        check = run("check", "cses_building_teams", "--oracle", "--output", str(fixture_output))
+        assert check.returncode != 0 and "source and fixture paths" in check.stderr
         first_input = scratch / "sample 1.in"
         second_input = scratch / "sample 2.in"
         first_expected = scratch / "answer 1.txt"
