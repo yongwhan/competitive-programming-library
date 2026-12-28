@@ -17,10 +17,10 @@ int main() {
     for (auto& value : values) {
         std::cin >> value;
     }
-    const cp::SparseTable table(values);
+    cp::RMQ table(values);
     for (std::size_t i = 0; i < queries; ++i) {
         std::size_t begin, end;
         std::cin >> begin >> end;
-        std::cout << table.fold(begin - 1, end) << '\n';
+        std::cout << table.get(begin - 1, end) << '\n';
     }
 }
