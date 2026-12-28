@@ -156,6 +156,12 @@
       "note": "Successive shortest paths. Requires no negative residual cycle. Capacities and costs fit int64."
     },
     {
+      "header": "bipartite_right_matching",
+      "source": "maintained",
+      "judges": [],
+      "note": "Maximum matching by unit-network Dinic, with one mate per right vertex."
+    },
+    {
       "header": "hopcroft_karp",
       "judges": [
         "bipartitematching"
@@ -234,7 +240,7 @@
   "trees": [
     {
       "header": "lowest_common_ancestor",
-      "judges": [],
+      "judges": ["lca"],
       "note": "O(1) LCA after O(n log n) build. Iterative DFS. One tree; IDs fit int.",
       "typing_first": true,
       "title": "Lowest common ancestor"

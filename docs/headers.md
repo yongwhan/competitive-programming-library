@@ -58,6 +58,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [Hungarian assignment](reference/graphs/hungarian_assignment.md) | O(R²C) minimum-cost assignment of R rows to distinct columns, with incremental insertion and dual potentials |
 | Graphs | [General weighted matching](reference/graphs/general_weighted_matching.md) | O(V³) maximum-weight matching in an undirected graph, with optional unmatched vertices |
 | Graphs | [Blossom matching](reference/graphs/blossom_matching.md) | O(V³ + VE) maximum-cardinality matching in an undirected graph |
+| Graphs | [Bipartite matching and right mates](reference/graphs/bipartite_right_matching.md) | O((V+E)√V) unit-network flow |
 | Graphs | [Hopcroft–Karp](reference/graphs/hopcroft_karp.md) | O((V + E) sqrt(V)) time for maximum bipartite matching |
 | Graphs | [Gomory–Hu tree](reference/graphs/gomory_hu_tree.md) | V−1 max-flow runs, O(log V) pairwise minimum cut queries |
 | Graphs | [Flow decomposition](reference/graphs/flow_decomposition.md) | O(V + E + L) time and space for paths and cycles with L output arc indices |

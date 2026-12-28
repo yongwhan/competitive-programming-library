@@ -589,6 +589,16 @@
         "gomory_hu_min_cut"
       ]
     },
+    "graphs/bipartite_right_matching.hpp": {
+      "tests": {
+        "advanced_algorithms.cpp": [
+          "test_bipartite_right_matching"
+        ]
+      },
+      "submissions": [
+        "cses_school_dance"
+      ]
+    },
     "graphs/hopcroft_karp.hpp": {
       "tests": {
         "advanced_algorithms.cpp": [
@@ -1539,6 +1549,10 @@
     "binomial_coefficient_prime_mod": {
       "title": "Binomial Coefficient (Prime Mod)",
       "upstream": "enumerative_combinatorics/binomial_coefficient_prime_mod"
+    },
+    "cses_school_dance": {
+      "title": "CSES School Dance",
+      "url": "https://cses.fi/problemset/task/1696/"
     },
     "bipartitematching": {
       "title": "Matching on Bipartite Graph",

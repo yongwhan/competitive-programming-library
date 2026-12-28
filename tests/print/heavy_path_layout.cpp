@@ -11,6 +11,13 @@ int main() {
     assert(paths.lca(3,4) == 1);
     assert(paths.lca(1,4) == 1);
     assert(paths.lca(5,5) == 5);
+    const std::vector<std::vector<int>> same_tree{{1,2},{0,3,4},{0,5},{1},{1},{2}};
+    cp::LCA rmq(same_tree, 0);
+    for (int a = 0; a < int(same_tree.size()); ++a) {
+        for (int b = 0; b < int(same_tree.size()); ++b) {
+            assert(paths.lca(a,b) == std::size_t(rmq.get(a,b)));
+        }
+    }
     auto collect = [&](std::size_t a, std::size_t b, bool edges) {
         std::vector<std::size_t> vertices;
         paths.for_each_range(a,b,edges,[&](auto l, auto r) {
