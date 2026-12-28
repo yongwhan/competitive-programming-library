@@ -2624,6 +2624,70 @@
         "sort a hidden permutation with inversion feedback",
         "select a rank across two sorted score lists"
       ]
+    },
+    "mathematics/xor_basis.hpp": {
+      "tests": {
+        "cses_bitwise_structures.cpp": [
+          "test_xor_basis"
+        ]
+      },
+      "submissions": [
+        "cses_k_subset_xors",
+        "cses_maximum_xor_subset",
+        "cses_number_of_subset_xors"
+      ],
+      "intents": [
+        "maximum xor of a subset",
+        "count distinct subset xors",
+        "k smallest subset xors with duplicates"
+      ]
+    },
+    "numerical-algorithms/mask_transforms.hpp": {
+      "tests": {
+        "cses_bitwise_structures.cpp": [
+          "test_mask_transforms"
+        ]
+      },
+      "submissions": [
+        "cses_and_subset_count",
+        "cses_counting_bits",
+        "cses_sos_bit_problem"
+      ],
+      "intents": [
+        "sum set bits over integers up to n",
+        "SOS subset and superset counts",
+        "count subsets by exact bitwise AND"
+      ]
+    },
+    "numerical-algorithms/xor_pyramid.hpp": {
+      "tests": {
+        "cses_bitwise_structures.cpp": [
+          "test_xor_pyramid"
+        ]
+      },
+      "submissions": [
+        "cses_xor_pyramid_diagonal",
+        "cses_xor_pyramid_peak",
+        "cses_xor_pyramid_row"
+      ],
+      "intents": [
+        "compute an xor pyramid peak row or left diagonal"
+      ]
+    },
+    "sorting-searching/xor_subarrays.hpp": {
+      "tests": {
+        "cses_bitwise_structures.cpp": [
+          "test_xor_subarrays"
+        ]
+      },
+      "submissions": [
+        "cses_all_subarray_xors",
+        "cses_maximum_xor_subarray"
+      ],
+      "intents": [
+        "maximum contiguous subarray xor",
+        "enumerate all distinct nonempty subarray xors"
+      ]
     }
   },
   "submissions": {
@@ -4559,6 +4623,61 @@
       "url": "https://cses.fi/problemset/task/3140/",
       "oracle": true,
       "interactive": true
+    },
+    "cses_all_subarray_xors": {
+      "title": "All Subarray Xors",
+      "url": "https://cses.fi/problemset/task/3233/",
+      "oracle": true
+    },
+    "cses_and_subset_count": {
+      "title": "And Subset Count",
+      "url": "https://cses.fi/problemset/task/3141/",
+      "oracle": true
+    },
+    "cses_counting_bits": {
+      "title": "Counting Bits",
+      "url": "https://cses.fi/problemset/task/1146/",
+      "oracle": true
+    },
+    "cses_k_subset_xors": {
+      "title": "K Subset Xors",
+      "url": "https://cses.fi/problemset/task/3192/",
+      "oracle": true
+    },
+    "cses_maximum_xor_subarray": {
+      "title": "Maximum Xor Subarray",
+      "url": "https://cses.fi/problemset/task/1655/",
+      "oracle": true
+    },
+    "cses_maximum_xor_subset": {
+      "title": "Maximum Xor Subset",
+      "url": "https://cses.fi/problemset/task/3191/",
+      "oracle": true
+    },
+    "cses_number_of_subset_xors": {
+      "title": "Number of Subset Xors",
+      "url": "https://cses.fi/problemset/task/3211/",
+      "oracle": true
+    },
+    "cses_sos_bit_problem": {
+      "title": "SOS Bit Problem",
+      "url": "https://cses.fi/problemset/task/1654/",
+      "oracle": true
+    },
+    "cses_xor_pyramid_diagonal": {
+      "title": "Xor Pyramid Diagonal",
+      "url": "https://cses.fi/problemset/task/3194/",
+      "oracle": true
+    },
+    "cses_xor_pyramid_peak": {
+      "title": "Xor Pyramid Peak",
+      "url": "https://cses.fi/problemset/task/2419/",
+      "oracle": true
+    },
+    "cses_xor_pyramid_row": {
+      "title": "Xor Pyramid Row",
+      "url": "https://cses.fi/problemset/task/3195/",
+      "oracle": true
     }
   }
 }
