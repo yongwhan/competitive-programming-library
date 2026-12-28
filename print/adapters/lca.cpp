@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 #include <iostream>
+#include <vector>
 
-#include "trees/lowest_common_ancestor.hpp"
+#include "trees/heavy_path_layout.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);
@@ -18,10 +19,10 @@ int main() {
         tree[i].push_back(parent);
         tree[parent].push_back(i);
     }
-    cp::LCA ancestors(tree, 0);
+    cp::HeavyPathLayout ancestors(tree, 0);
     for (int i = 0; i < queries; ++i) {
         int a, b;
         std::cin >> a >> b;
-        std::cout << ancestors.get(a, b) << '\n';
+        std::cout << ancestors.lca(a, b) << '\n';
     }
 }

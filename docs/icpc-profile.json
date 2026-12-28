@@ -8,11 +8,16 @@
       "note": "Union by size, path compression. O(alpha(n)) amortized. Sizes fit int."
     },
     {
+      "header": "rollback_union_find",
+      "source": "maintained",
+      "judges": ["persistent_unionfind"],
+      "note": "O(log n) find and union, O(1) undo per union. Valid ancestor snapshots. Sizes fit int."
+    },
+    {
       "header": "rollback_disjoint_set",
-      "judges": [
-        "persistent_unionfind"
-      ],
-      "note": "O(log n) find and union, O(1) undo. Valid ancestor snapshots. Sizes fit int."
+      "judges": [],
+      "test": "rollback_counts",
+      "note": "Connectivity and component count queries around the rollback core."
     },
     {
       "header": "fenwick_tree",
@@ -125,10 +130,16 @@
       "note": "Linear 2-SAT via SCC. A literal is true when its variable equals its value."
     },
     {
+      "header": "dinic_flow",
+      "source": "maintained",
+      "judges": [],
+      "note": "Iterative Dinic. Vertex and paired arc IDs fit int; capacities and total flow fit uint64."
+    },
+    {
       "header": "flow_network",
       "judges": [],
       "test": "flow_network",
-      "note": "Iterative Dinic. Vertex and paired arc IDs fit int; capacities and total flow fit uint64."
+      "note": "Residual reachability and cut witnesses over the Dinic core."
     },
     {
       "header": "min_cost_flow",
@@ -223,18 +234,17 @@
   "trees": [
     {
       "header": "lowest_common_ancestor",
-      "judges": [
-        "lca"
-      ],
+      "judges": [],
       "note": "O(1) LCA after O(n log n) build. Iterative DFS. One tree; IDs fit int.",
       "typing_first": true,
       "title": "Lowest common ancestor"
     },
     {
       "header": "heavy_path_layout",
-      "judges": [],
+      "judges": ["lca"],
       "test": "heavy_path_layout",
-      "note": "O(n) layout. O(log n) path ranges in arbitrary order and O(1) subtree intervals."
+      "title": "Heavy-path layout and LCA",
+      "note": "O(n) layout, O(log n) LCA and path ranges, and O(1) subtree intervals."
     },
     {
       "header": "heavy_light",

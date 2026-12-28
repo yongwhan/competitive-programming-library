@@ -183,6 +183,16 @@
         "range_add_range_sum"
       ]
     },
+    "data-structures/rollback_union_find.hpp": {
+      "tests": {
+        "contest_algorithms.cpp": [
+          "test_rollback_union_find"
+        ]
+      },
+      "submissions": [
+        "persistent_unionfind"
+      ]
+    },
     "data-structures/rollback_disjoint_set.hpp": {
       "tests": {
         "contest_algorithms.cpp": [
@@ -536,6 +546,16 @@
       },
       "submissions": [
         "distinct_routes"
+      ]
+    },
+    "graphs/dinic_flow.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_dinic_flow"
+        ]
+      },
+      "submissions": [
+        "download_speed"
       ]
     },
     "graphs/flow_network.hpp": {

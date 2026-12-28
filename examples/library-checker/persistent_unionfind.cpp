@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "data-structures/rollback_disjoint_set.hpp"
+#include "data-structures/rollback_union_find.hpp"
 
 struct VersionQuery {
     int type;
@@ -34,7 +35,7 @@ int main() {
         std::size_t next_child;
         std::size_t snapshot;
     };
-    cp::RollbackDisjointSet sets(vertices);
+    cp::RollbackUnionFind sets(vertices);
     std::vector<int> answers(count + 1, -1);
     std::vector<Frame> pending{{0, 0, sets.snapshot()}};
     while (!pending.empty()) {

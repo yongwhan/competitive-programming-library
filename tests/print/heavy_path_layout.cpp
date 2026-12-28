@@ -7,6 +7,10 @@
 int main() {
     std::vector<std::vector<std::size_t>> tree{{1,2},{0,3,4},{0,5},{1},{1},{2}};
     cp::HeavyPathLayout paths(tree, 0);
+    assert(paths.lca(4,5) == 0);
+    assert(paths.lca(3,4) == 1);
+    assert(paths.lca(1,4) == 1);
+    assert(paths.lca(5,5) == 5);
     auto collect = [&](std::size_t a, std::size_t b, bool edges) {
         std::vector<std::size_t> vertices;
         paths.for_each_range(a,b,edges,[&](auto l, auto r) {

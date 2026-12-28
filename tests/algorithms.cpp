@@ -15,6 +15,7 @@
 #include "dynamic-programming/longest_common_subsequence.hpp"
 #include "geometry/convex_hull.hpp"
 #include "geometry/integer_point.hpp"
+#include "graphs/dinic_flow.hpp"
 #include "graphs/flow_network.hpp"
 #include "graphs/shortest_paths.hpp"
 #include "mathematics/binomial.hpp"
@@ -75,6 +76,17 @@ void test_shortest_paths() {
     assert(from_one.distance[0] == 1 && from_one.distance[3] == 0);
     assert((from_one.path_to(1) == std::vector<std::size_t>{1}));
     assert((from_one.path_to(3) == std::vector<std::size_t>{1, 2, 3}));
+}
+
+void test_dinic_flow() {
+    constexpr int sink = 150'000;
+    cp::DinicFlow chain(sink+1);
+    for (int v = 0; v < sink; ++v) {
+        chain.add_arc(v,v+1,8);
+    }
+    assert(chain.send(0,sink,3) == 3);
+    assert(chain.send(0,sink) == 5);
+    assert(chain.levels(0)[sink] == -1);
 }
 
 void test_flow() {
@@ -257,6 +269,7 @@ int main() {
     test_point_range_fold();
     test_segment_tree();
     test_shortest_paths();
+    test_dinic_flow();
     test_flow();
     test_deep_flow();
     test_suffix_array();

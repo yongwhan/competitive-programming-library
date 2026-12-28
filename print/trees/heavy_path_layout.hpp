@@ -58,6 +58,13 @@ public:
     V vertex_at(V i) const { return vertex_at_[i]; }
     pair<V,V> subtree(V v) const { return {position_[v],position_[v]+size_[v]}; }
 
+    V lca(V a, V b) const {
+        V answer = a;
+        // The final range starts at the common ancestor on the shared chain.
+        for_each_range(a,b,false,[&](V l, V) { answer = vertex_at(l); });
+        return answer;
+    }
+
     template<class Visit>
     void for_each_range(V a, V b, bool edges, Visit visit) const {
         while (head_[a] != head_[b]) {
