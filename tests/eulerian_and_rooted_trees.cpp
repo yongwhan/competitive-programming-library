@@ -41,6 +41,12 @@ void test_eulerian_trail() {
                 edges.emplace_back(rng() % n, rng() % n);
             }
             for (const auto kind : {cp::EulerianKind::directed, cp::EulerianKind::undirected}) {
+                cp::EulerAdjacency adjacency(n);
+                for (std::size_t i = 0; i < m; ++i) {
+                    auto [u,v] = edges[i];
+                    adjacency[u].emplace_back(v,i);
+                    if (kind == cp::EulerianKind::undirected) adjacency[v].emplace_back(u,i);
+                }
                 const auto brute = [&](auto&& self, std::size_t at, std::size_t mask) -> bool {
                     if (mask == (std::size_t{1} << m) - 1) {
                         return true;
@@ -65,6 +71,12 @@ void test_eulerian_trail() {
                 for (std::size_t start = 0; start < n; ++start) {
                     const bool expected = brute(brute, start, 0);
                     possible = possible || expected;
+                    const auto walk = cp::eulerian_walk(adjacency,m,start);
+                    assert(walk.has_value() == expected);
+                    if (walk) {
+                        assert(walk->vertices.front() == start);
+                        check_trail(edges,kind,*walk);
+                    }
                     const auto trail = cp::eulerian_trail(n, edges, kind, start);
                     assert(trail.has_value() == expected);
                     if (trail) {
