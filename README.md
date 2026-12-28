@@ -4,6 +4,8 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 ## Use it in a contest
 
+Browse the [searchable C++17 codebook](https://yongwhan.github.io/competitive-programming-library/) for implementations, constraints, and judge evidence.
+
 1. Find a header from the [selection guide](docs/choose.md), [API reference](docs/headers.md), or CLI. For a single-file submission, run these commands from a checkout or extracted release ZIP.
 
    ```sh

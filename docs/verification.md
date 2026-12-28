@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 147 submissions includes 81 pinned Library Checker adapters, 45 adapters with an independent oracle, and 22 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 150 submissions includes 81 pinned Library Checker adapters, 48 adapters with an independent oracle, and 22 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -64,9 +64,10 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/spherical_distance.hpp`](../include/geometry/spherical_distance.hpp) · [Guide](reference/geometry/spherical_distance.md) | [geometry_3d_measurements.cpp](../tests/geometry_3d_measurements.cpp) (`test_spherical_distance`) | [`aoj_spherical_distance`](#aoj-spherical-distance) |
 | [`geometry/static_rectangle_sum.hpp`](../include/geometry/static_rectangle_sum.hpp) · [Guide](reference/geometry/static_rectangle_sum.md) | [sweep_line_and_optimized_dp.cpp](../tests/sweep_line_and_optimized_dp.cpp) (`test_static_rectangle_sum`) | [`rectangle_sum`](#rectangle-sum) |
 | [`geometry/triangle_incircle.hpp`](../include/geometry/triangle_incircle.hpp) · [Guide](reference/geometry/triangle_incircle.md) | [incircle_and_circle_overlap.cpp](../tests/incircle_and_circle_overlap.cpp) (`test_triangle_incircle`) | [`aoj_triangle_incircle`](#aoj-triangle-incircle) |
-| [`graphs/bellman_ford.hpp`](../include/graphs/bellman_ford.hpp) · [Guide](reference/graphs/bellman_ford.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bellman_ford`, `test_bellman_ford_at_scale`) | [`shortest_path_negative_edges`](#shortest-path-negative-edges) |
+| [`graphs/bellman_ford.hpp`](../include/graphs/bellman_ford.hpp) · [Guide](reference/graphs/bellman_ford.md) | [advanced_algorithms.cpp](../tests/advanced_algorithms.cpp) (`test_bellman_ford`, `test_bellman_ford_at_scale`)<br>[routing_recipes.cpp](../tests/routing_recipes.cpp) (`test_difference_constraints`) | [`shortest_path_negative_edges`](#shortest-path-negative-edges), [`luogu_difference_constraints`](#luogu-difference-constraints) |
 | [`graphs/biconnectivity.hpp`](../include/graphs/biconnectivity.hpp) · [Guide](reference/graphs/biconnectivity.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
 | [`graphs/blossom_matching.hpp`](../include/graphs/blossom_matching.hpp) · [Guide](reference/graphs/blossom_matching.md) | [matching_and_cuts.cpp](../tests/matching_and_cuts.cpp) (`test_blossom_matching`, `test_blossom_matching_at_scale`) | [`general_matching`](#general-matching) |
+| [`graphs/dag_shortest_paths.hpp`](../include/graphs/dag_shortest_paths.hpp) · [Guide](reference/graphs/dag_shortest_paths.md) | [routing_recipes.cpp](../tests/routing_recipes.cpp) (`test_dag_shortest_paths`) | [`atcoder_peddler`](#atcoder-peddler) |
 | [`graphs/directed_arborescence.hpp`](../include/graphs/directed_arborescence.hpp) · [Guide](reference/graphs/directed_arborescence.md) | [versions_contours_arborescences.cpp](../tests/versions_contours_arborescences.cpp) (`test_directed_arborescence`) | [`directedmst`](#directedmst) |
 | [`graphs/dominator_tree.hpp`](../include/graphs/dominator_tree.hpp) · [Guide](reference/graphs/dominator_tree.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_dominator_tree`, `test_dominator_tree_at_scale`) | [`dominatortree`](#dominatortree) |
 | [`graphs/eulerian_trail.hpp`](../include/graphs/eulerian_trail.hpp) · [Guide](reference/graphs/eulerian_trail.md) | [eulerian_and_rooted_trees.cpp](../tests/eulerian_and_rooted_trees.cpp) (`test_eulerian_trail`, `test_eulerian_trail_at_scale`) | [`eulerian_trail_directed`](#eulerian-trail-directed), [`eulerian_trail_undirected`](#eulerian-trail-undirected) |
@@ -81,7 +82,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/offline_dynamic_connectivity.hpp`](../include/graphs/offline_dynamic_connectivity.hpp) · [Guide](reference/graphs/offline_dynamic_connectivity.md) | [static_order_and_dynamic_connectivity.cpp](../tests/static_order_and_dynamic_connectivity.cpp) (`test_offline_dynamic_connectivity`, `test_offline_dynamic_connectivity_at_scale`) | [`cses_dynamic_connectivity`](#cses-dynamic-connectivity) |
 | [`graphs/shortest_paths.hpp`](../include/graphs/shortest_paths.hpp) · [Guide](reference/graphs/shortest_paths.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_shortest_paths`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_dijkstra_floyd_warshall`) | [`investigation`](#investigation), [`shortest_path`](#shortest-path) |
 | [`graphs/two_sat.hpp`](../include/graphs/two_sat.hpp) · [Guide](reference/graphs/two_sat.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_two_sat`, `test_deep_implications`) | [`two_sat`](#two-sat) |
-| [`graphs/unweighted_graph.hpp`](../include/graphs/unweighted_graph.hpp) · [Guide](reference/graphs/unweighted_graph.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`, `test_dag_longest_path`) | [`message_route`](#message-route), [`course_schedule`](#course-schedule), [`cses_longest_flight_route`](#cses-longest-flight-route), [`scc`](#scc) |
+| [`graphs/unweighted_graph.hpp`](../include/graphs/unweighted_graph.hpp) · [Guide](reference/graphs/unweighted_graph.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`, `test_dag_longest_path`)<br>[routing_recipes.cpp](../tests/routing_recipes.cpp) (`test_multi_source_distances`) | [`message_route`](#message-route), [`course_schedule`](#course-schedule), [`cses_longest_flight_route`](#cses-longest-flight-route), [`cses_monsters`](#cses-monsters), [`scc`](#scc) |
 | [`graphs/zero_one_bfs.hpp`](../include/graphs/zero_one_bfs.hpp) · [Guide](reference/graphs/zero_one_bfs.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_zero_one_bfs`) | [`atcoder_wizard_in_maze`](#atcoder-wizard-in-maze) |
 | [`mathematics/binary_elimination.hpp`](../include/mathematics/binary_elimination.hpp) · [Guide](reference/mathematics/binary_elimination.md) | [binary_elimination.cpp](../tests/binary_elimination.cpp) (`test_binary_systems`, `test_binary_word_boundaries`) | [`inverse_matrix_mod_2`](#inverse-matrix-mod-2), [`matrix_rank_mod_2`](#matrix-rank-mod-2), [`system_of_linear_equations_mod_2`](#system-of-linear-equations-mod-2) |
 | [`mathematics/binomial.hpp`](../include/mathematics/binomial.hpp) · [Guide](reference/mathematics/binomial.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_binomial`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_binomial_pascal`) | [`combinations`](#combinations) |
@@ -191,6 +192,10 @@ Semantic oracle and local fixtures. [Subtree](https://atcoder.jp/contests/dp/tas
 ### atcoder-minimum-steiner-tree
 
 Semantic oracle and local fixtures. [Minimum Steiner Tree](https://atcoder.jp/contests/abc368/tasks/abc368_d?lang=en) · [Adapter source](../examples/judges/atcoder_minimum_steiner_tree.cpp)
+
+### atcoder-peddler
+
+Semantic oracle and local fixtures. [AtCoder Peddler](https://atcoder.jp/contests/abc188/tasks/abc188_e?lang=en) · [Adapter source](../examples/judges/atcoder_peddler.cpp)
 
 ### atcoder-segment-tree
 
@@ -307,6 +312,10 @@ Semantic oracle and local fixtures. [Minimizing Coins](https://cses.fi/problemse
 ### cses-monster-game-ii
 
 Semantic oracle and local fixtures. [Monster Game II](https://cses.fi/problemset/task/2085/) · [Adapter source](../examples/judges/cses_monster_game_ii.cpp)
+
+### cses-monsters
+
+Semantic oracle and local fixtures. [CSES Monsters](https://cses.fi/problemset/task/1194/) · [Adapter source](../examples/judges/cses_monsters.cpp)
 
 ### cses-orthogonal-intersections
 
@@ -467,6 +476,10 @@ Published judge data and local fixtures. [AOJ Longest Common Subsequence](https:
 ### longest-increasing-subsequence
 
 Upstream Library Checker and local fixtures. [Longest Increasing Subsequence](https://judge.yosupo.jp/problem/longest_increasing_subsequence) · [Adapter source](../examples/library-checker/longest_increasing_subsequence.cpp)
+
+### luogu-difference-constraints
+
+Semantic oracle and local fixtures. [Luogu Difference Constraints](https://www.luogu.com.cn/problem/P5960) · [Adapter source](../examples/judges/luogu_difference_constraints.cpp)
 
 ### matrix-det
 

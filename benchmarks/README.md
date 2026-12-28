@@ -58,6 +58,9 @@ Use an idle host with matching OS, CPU, compiler and flags. The comparison check
 | `collinear-hull` | 300,000 shuffled collinear points with duplicates | Exactly the two endpoints survive |
 | `periodic-suffixes` | 400,000 alternating bytes | Suffix offsets and all LCPs follow the known periodic formula |
 | `equal-rmq` | 500,000 equal entries, one million queries | Every suffix reports its first index and every prefix reports the common value |
+| `deep-flow` | 150,000 links with parallel forward edges and reverse edges | The middle cut has capacity five and its two sides are separated in the residual graph |
+| `long-shared-prefixes` | Two 200,000-byte runs of the same letter followed by distinct separators | Every suffix rank and adjacent common-prefix length follows a closed-form pattern |
+| `cocircular-grid` | 22,500 translated lattice points shuffled with seed 12809 | Euler counts match a grid triangulation and its unit edges contain a spanning tree |
 
 ## Booklet lookup and transcription estimate
 
