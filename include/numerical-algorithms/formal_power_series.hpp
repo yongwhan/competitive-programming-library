@@ -44,6 +44,14 @@ inline std::vector<std::uint32_t> invert_formal_power_series(
     return inverse;
 }
 
+namespace detail {
+
+inline std::uint32_t fps_multiply(std::uint32_t a, std::uint32_t b) {
+    return static_cast<std::uint64_t>(a) * b % ntt_prime_a;
+}
+
+}  // namespace detail
+
 // Return the first count coefficients of log(f), for f(0) = 1.
 inline std::vector<std::uint32_t> log_formal_power_series(
     const std::vector<std::uint32_t>& f, std::size_t count) {
@@ -71,10 +79,10 @@ inline std::vector<std::uint32_t> log_formal_power_series(
     inverse[1] = 1;
     for (std::size_t i = 1; i < count; ++i) {
         if (i > 1) {
-            inverse[i] = modulus - detail::ntt_multiply<modulus>(
+            inverse[i] = modulus - detail::fps_multiply(
                 static_cast<std::uint32_t>(modulus / i), inverse[modulus % i]);
         }
-        result[i] = detail::ntt_multiply<modulus>(quotient[i - 1], inverse[i]);
+        result[i] = detail::fps_multiply(quotient[i - 1], inverse[i]);
     }
     return result;
 }
@@ -143,16 +151,16 @@ inline std::vector<std::uint32_t> pow_formal_power_series(
     const auto inverse = modular_power<modulus>(leading, modulus - 2);
     std::vector<std::uint32_t> normalized(std::min(f.size() - first, count - shift));
     for (std::size_t i = 0; i < normalized.size(); ++i) {
-        normalized[i] = detail::ntt_multiply<modulus>(f[first + i] % modulus, inverse);
+        normalized[i] = detail::fps_multiply(f[first + i] % modulus, inverse);
     }
     auto log = log_formal_power_series(normalized, count - shift);
     for (auto& term : log) {
-        term = detail::ntt_multiply<modulus>(term, static_cast<std::uint32_t>(exponent % modulus));
+        term = detail::fps_multiply(term, static_cast<std::uint32_t>(exponent % modulus));
     }
     auto power = exp_formal_power_series(log, count - shift);
     const auto scale = modular_power<modulus>(leading, exponent % (modulus - 1));
     for (auto& term : power) {
-        term = detail::ntt_multiply<modulus>(term, scale);
+        term = detail::fps_multiply(term, scale);
     }
     power.insert(power.begin(), shift, 0);
     return power;
