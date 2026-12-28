@@ -12,6 +12,9 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [2D Fenwick tree](reference/data-structures/fenwick_tree_2d.md) | O(log²(P+1)) point additions and rectangle sums over P declared sites |
 | Data structures | [Point update and range fold](reference/data-structures/point_range_fold.md) | O(n) build, O(log n) point update and ordered range fold |
 | Data structures | [Segment tree](reference/data-structures/segment_tree.md) | O(n) build, O(log n) update, ordered fold, and boundary search, assuming constant-time combination |
+| Data structures | [Prefix fold](reference/data-structures/prefix_fold.md) | Linear build and constant-time static sums or XORs |
+| Data structures | [Dense grid range sums](reference/data-structures/grid_range_sum.md) | Static and updateable rectangle sums over a rectangular grid |
+| Data structures | [Maximum-subarray summary](reference/data-structures/max_subarray_fold.md) | Ordered combination for prefix, suffix, and maximum subarray sums |
 | Data structures | [Rollback union-find](reference/data-structures/rollback_union_find.md) | O(log n) find and union, O(1) snapshot and undo per union |
 | Data structures | [Rollback disjoint set](reference/data-structures/rollback_disjoint_set.md) | O(log n) find and union, O(1) snapshot, O(k) undo of k successful unions |
 | Data structures | [Implicit treap](reference/data-structures/implicit_treap.md) | Expected O(log(n+1)) edits, reversal, ordered folds, lazy updates, predicate splits, and node-position lookup |

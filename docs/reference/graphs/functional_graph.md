@@ -10,6 +10,7 @@ Use this structure when every vertex has exactly one outgoing edge, such as a te
 - `jump(v, steps)` returns the vertex reached after exactly `steps` edges. It accepts a full `std::uint64_t` step count. A jump that reaches a cycle takes constant time, and a jump that ends in a tail takes `O(log(steps+1))`.
 - `distance(from, to)` returns the first visit time to `to`, or `-1` if unreachable. It takes `O(log(D+1))` for a reachable tail candidate and constant time for a cycle target.
 - `orbit_size(v)` returns the number of distinct vertices visited before the first repeat in constant time.
+- `tail_steps_while(v, accept)` counts successor steps on the tail up to and including its cycle entry. The accepted vertices must be a prefix of that walk. If the start fails the predicate or already belongs to a cycle, the result is zero. Uses logarithmically many jumps in the tail length.
 
 ## Correctness sketch
 

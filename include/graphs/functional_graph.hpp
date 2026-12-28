@@ -94,6 +94,25 @@ public:
         return cycle_vertices_[cycle_offsets_[id] + offset];
     }
 
+    // Count accepted successor steps through the tail, including its cycle entry.
+    // accept must hold on a prefix of this walk. If it rejects v, return zero.
+    template<class Predicate>
+    int tail_steps_while(int v, Predicate accept) const {
+        check_vertex(v);
+        if (!accept(v)) {
+            return 0;
+        }
+        int steps = 0;
+        for (auto bit = jumps_.size(); bit-- > 0;) {
+            const auto length = static_cast<int>(std::uint64_t{1} << bit);
+            if (length <= depth_[v] && accept(jumps_[bit][v])) {
+                v = jumps_[bit][v];
+                steps += length;
+            }
+        }
+        return steps;
+    }
+
     // Return the first visit to the destination, or -1 if unreachable.
     int distance(int from, int to) const {
         check_vertex(from);
