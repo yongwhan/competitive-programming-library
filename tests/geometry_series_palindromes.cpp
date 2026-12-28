@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "geometry/furthest_pair.hpp"
+#include "geometry/hull_diameter.hpp"
 #include "numerical-algorithms/formal_power_series.hpp"
 #include "strings/palindromic_tree.hpp"
 

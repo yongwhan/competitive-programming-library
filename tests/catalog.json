@@ -349,6 +349,16 @@
         "static_convex_hull"
       ]
     },
+    "geometry/integer_point.hpp": {
+      "tests": {
+        "algorithms.cpp": [
+          "test_convex_hull"
+        ]
+      },
+      "submissions": [
+        "static_convex_hull"
+      ]
+    },
     "geometry/orthogonal_intersections.hpp": {
       "tests": {
         "sweep_line_and_optimized_dp.cpp": [
@@ -967,6 +977,21 @@
       ]
     },
     "geometry/furthest_pair.hpp": {
+      "tests": {
+        "geometry_series_palindromes.cpp": [
+          "test_furthest_pair"
+        ]
+      },
+      "submissions": [
+        "furthest_pair"
+      ],
+      "keywords": [
+        "rotating calipers",
+        "diameter",
+        "farthest pair"
+      ]
+    },
+    "geometry/hull_diameter.hpp": {
       "tests": {
         "geometry_series_palindromes.cpp": [
           "test_furthest_pair"

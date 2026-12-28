@@ -425,9 +425,10 @@ def render(output, paper, entries):
     page_frame(1, f"{len(entries)} implementations  /  {total} pages  /  {paper.upper()} landscape")
     label(MARGIN, height - 59, "Algorithm index", "Helvetica-Bold", 20, blue)
     label(MARGIN, height - 76, "Start with the shared preamble. Add named dependencies first and close namespace cp before main.", size=9)
-    label(MARGIN, height - 89, "Indices start at zero. Ranges are half-open. A > in the gutter marks a continued source line.", size=9)
+    notation = "Indices start at zero. Ranges are half-open. A > in the gutter marks a continued source line."
     if any(entry.judges for entry in entries):
-        label(MARGIN, height - 102, "* marks compact code checked directly by Library Checker.", size=9)
+        notation += "  * marks code checked directly by Library Checker."
+    label(MARGIN, height - 89, notation, size=9)
 
     includes = preamble(entries)
     license_rows = []
@@ -436,7 +437,7 @@ def render(output, paper, entries):
         if paragraph != "MIT License":
             license_rows.extend(wrap(paragraph, front_width, "Helvetica", 6.6) + [""])
     bottom_top = MARGIN + 15 + max((len(includes) + 1) // 2 * 8, len(license_rows) * 8)
-    index_top = height - (118 if any(entry.judges for entry in entries) else 108)
+    index_top = height - 108
 
     def index_height(group):
         return INDEX_LINE_HEIGHT * len(group) + 14 * len({entry.topic for entry in group})

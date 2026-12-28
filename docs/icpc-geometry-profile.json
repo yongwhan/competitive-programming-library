@@ -9,6 +9,8 @@
     }
   ],
   "geometry": [
+    "integer_point",
+    "hull_diameter",
     "convex_hull",
     "segment_intersection",
     "polygon",

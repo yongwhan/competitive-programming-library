@@ -266,6 +266,8 @@
     }
   ],
   "geometry": [
+    "integer_point",
+    "hull_diameter",
     {
       "header": "convex_hull",
       "judges": ["static_convex_hull"],

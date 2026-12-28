@@ -13,6 +13,7 @@
 #include "data-structures/segment_tree.hpp"
 #include "dynamic-programming/longest_common_subsequence.hpp"
 #include "geometry/convex_hull.hpp"
+#include "geometry/integer_point.hpp"
 #include "graphs/flow_network.hpp"
 #include "graphs/shortest_paths.hpp"
 #include "mathematics/binomial.hpp"
