@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 143 submissions includes 78 pinned Library Checker adapters, 44 adapters with an independent oracle, and 22 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 144 submissions includes 78 pinned Library Checker adapters, 45 adapters with an independent oracle, and 22 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -80,7 +80,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/offline_dynamic_connectivity.hpp`](../include/graphs/offline_dynamic_connectivity.hpp) · [Guide](reference/graphs/offline_dynamic_connectivity.md) | [static_order_and_dynamic_connectivity.cpp](../tests/static_order_and_dynamic_connectivity.cpp) (`test_offline_dynamic_connectivity`, `test_offline_dynamic_connectivity_at_scale`) | [`cses_dynamic_connectivity`](#cses-dynamic-connectivity) |
 | [`graphs/shortest_paths.hpp`](../include/graphs/shortest_paths.hpp) · [Guide](reference/graphs/shortest_paths.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_shortest_paths`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_dijkstra_floyd_warshall`) | [`investigation`](#investigation), [`shortest_path`](#shortest-path) |
 | [`graphs/two_sat.hpp`](../include/graphs/two_sat.hpp) · [Guide](reference/graphs/two_sat.md) | [constraint_algorithms.cpp](../tests/constraint_algorithms.cpp) (`test_two_sat`, `test_deep_implications`) | [`two_sat`](#two-sat) |
-| [`graphs/unweighted_graph.hpp`](../include/graphs/unweighted_graph.hpp) · [Guide](reference/graphs/unweighted_graph.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`) | [`message_route`](#message-route), [`course_schedule`](#course-schedule), [`scc`](#scc) |
+| [`graphs/unweighted_graph.hpp`](../include/graphs/unweighted_graph.hpp) · [Guide](reference/graphs/unweighted_graph.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_graphs`, `test_dag_longest_path`) | [`message_route`](#message-route), [`course_schedule`](#course-schedule), [`cses_longest_flight_route`](#cses-longest-flight-route), [`scc`](#scc) |
 | [`graphs/zero_one_bfs.hpp`](../include/graphs/zero_one_bfs.hpp) · [Guide](reference/graphs/zero_one_bfs.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_zero_one_bfs`) | [`atcoder_wizard_in_maze`](#atcoder-wizard-in-maze) |
 | [`mathematics/binary_elimination.hpp`](../include/mathematics/binary_elimination.hpp) · [Guide](reference/mathematics/binary_elimination.md) | [binary_elimination.cpp](../tests/binary_elimination.cpp) (`test_binary_systems`, `test_binary_word_boundaries`) | [`inverse_matrix_mod_2`](#inverse-matrix-mod-2), [`matrix_rank_mod_2`](#matrix-rank-mod-2), [`system_of_linear_equations_mod_2`](#system-of-linear-equations-mod-2) |
 | [`mathematics/binomial.hpp`](../include/mathematics/binomial.hpp) · [Guide](reference/mathematics/binomial.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_binomial`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_binomial_pascal`) | [`combinations`](#combinations) |
@@ -289,6 +289,10 @@ Semantic oracle and local fixtures. [Knuth Division](https://cses.fi/problemset/
 ### cses-list-removals
 
 Semantic oracle and local fixtures. [List Removals](https://cses.fi/problemset/task/1749/) · [Adapter source](../examples/judges/cses_list_removals.cpp)
+
+### cses-longest-flight-route
+
+Semantic oracle and local fixtures. [CSES Longest Flight Route](https://cses.fi/problemset/task/1680/) · [Adapter source](../examples/judges/cses_longest_flight_route.cpp)
 
 ### cses-minimal-rotation
 

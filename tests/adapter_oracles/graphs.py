@@ -37,6 +37,47 @@ def course_schedule(rng, index):
     return lines((count, len(edges)), *one_based(edges)), check
 
 
+def longest_flight_route(rng, index):
+    count = rng.randint(2, 9)
+    order = rng.sample(range(count), count)
+    if index % 2 == 0:
+        order = [0, *(v for v in order if v not in (0, count - 1)), count - 1]
+    choices = list(combinations(order, 2))
+    edges = set(rng.sample(choices, rng.randint(1, len(choices))))
+    if index % 4 == 0:
+        edges.update(zip(order, order[1:]))
+    graph = [[] for _ in range(count)]
+    for from_vertex, to in edges:
+        graph[from_vertex].append(to)
+
+    def lengths(vertex, length):
+        if vertex == count - 1:
+            yield length
+        else:
+            for to in graph[vertex]:
+                yield from lengths(to, length + 1)
+
+    longest = max(lengths(0, 1), default=0)
+
+    def check(output):
+        tokens = output.split()
+        if longest == 0:
+            if tokens != ["IMPOSSIBLE"]:
+                raise ValueError("reported a path to an unreachable destination")
+            return
+        if not tokens or tokens[0] != str(longest) or len(tokens) != longest + 1:
+            raise ValueError("wrong longest route length")
+        route = [int(token) - 1 for token in tokens[1:]]
+        if route[0] != 0 or route[-1] != count - 1:
+            raise ValueError("wrong route endpoints")
+        if any(edge not in edges for edge in zip(route, route[1:])):
+            raise ValueError("route uses a missing flight")
+
+    shuffled = sorted(edges)
+    rng.shuffle(shuffled)
+    return lines((count, len(edges)), *one_based(shuffled)), check
+
+
 def components(count, edges):
     graph = adjacency(count, edges)
     unseen = set(range(count))
