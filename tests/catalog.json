@@ -2688,6 +2688,68 @@
         "maximum contiguous subarray xor",
         "enumerate all distinct nonempty subarray xors"
       ]
+    },
+    "graphs/degree_sequence.hpp": {
+      "tests": {
+        "cses_construction.cpp": [
+          "test_degree_sequence"
+        ]
+      },
+      "submissions": [
+        "cses_chess_tournament"
+      ],
+      "intents": [
+        "realize a degree sequence as a simple graph",
+        "construct a chess tournament schedule"
+      ]
+    },
+    "graphs/rectangular_hamilton_path.hpp": {
+      "tests": {
+        "cses_construction.cpp": [
+          "test_rectangular_hamilton_path"
+        ]
+      },
+      "submissions": [
+        "cses_grid_path_construction"
+      ],
+      "intents": [
+        "visit all cells exactly once between two endpoints",
+        "rectangular grid hamiltonian path"
+      ]
+    },
+    "introductory/grid_board_constructions.hpp": {
+      "tests": {
+        "cses_construction.cpp": [
+          "test_grid_constructions"
+        ]
+      },
+      "submissions": [
+        "cses_distinct_sums_grid",
+        "cses_filling_trominos"
+      ],
+      "intents": [
+        "tile a rectangle with L trominos",
+        "construct distinct row and column sums"
+      ]
+    },
+    "sorting-searching/permutation_constructions.hpp": {
+      "tests": {
+        "cses_construction.cpp": [
+          "test_permutation_constructions"
+        ]
+      },
+      "submissions": [
+        "cses_inverse_inversions",
+        "cses_monotone_subsequences",
+        "cses_third_permutation",
+        "cses_permutation_prime_sums"
+      ],
+      "intents": [
+        "construct a permutation with a target inversion count",
+        "prescribe longest monotone subsequence length",
+        "avoid two permutations",
+        "prime sums of two permutations"
+      ]
     }
   },
   "submissions": {
@@ -4677,6 +4739,46 @@
     "cses_xor_pyramid_row": {
       "title": "Xor Pyramid Row",
       "url": "https://cses.fi/problemset/task/3195/",
+      "oracle": true
+    },
+    "cses_inverse_inversions": {
+      "title": "Inverse Inversions",
+      "url": "https://cses.fi/problemset/task/2214/",
+      "oracle": true
+    },
+    "cses_monotone_subsequences": {
+      "title": "Monotone Subsequences",
+      "url": "https://cses.fi/problemset/task/2215/",
+      "oracle": true
+    },
+    "cses_third_permutation": {
+      "title": "Third Permutation",
+      "url": "https://cses.fi/problemset/task/3422/",
+      "oracle": true
+    },
+    "cses_permutation_prime_sums": {
+      "title": "Permutation Prime Sums",
+      "url": "https://cses.fi/problemset/task/3423/",
+      "oracle": true
+    },
+    "cses_chess_tournament": {
+      "title": "Chess Tournament",
+      "url": "https://cses.fi/problemset/task/1697/",
+      "oracle": true
+    },
+    "cses_distinct_sums_grid": {
+      "title": "Distinct Sums Grid",
+      "url": "https://cses.fi/problemset/task/3424/",
+      "oracle": true
+    },
+    "cses_filling_trominos": {
+      "title": "Filling Trominos",
+      "url": "https://cses.fi/problemset/task/2423/",
+      "oracle": true
+    },
+    "cses_grid_path_construction": {
+      "title": "Grid Path Construction",
+      "url": "https://cses.fi/problemset/task/2418/",
       "oracle": true
     }
   }

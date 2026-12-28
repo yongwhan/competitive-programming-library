@@ -10,7 +10,7 @@ from pathlib import Path
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_advanced, cses_bitwise, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
+from adapter_oracles import arrays, cses_advanced, cses_bitwise, cses_construction, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -308,6 +308,14 @@ GENERATORS = {
     "cses_xor_pyramid_diagonal": cses_bitwise.xor_pyramid_diagonal,
     "cses_xor_pyramid_peak": cses_bitwise.xor_pyramid_peak,
     "cses_xor_pyramid_row": cses_bitwise.xor_pyramid_row,
+    "cses_chess_tournament": cses_construction.chess_tournament,
+    "cses_distinct_sums_grid": cses_construction.distinct_sums_grid,
+    "cses_filling_trominos": cses_construction.filling_trominos,
+    "cses_grid_path_construction": cses_construction.grid_path_construction,
+    "cses_inverse_inversions": cses_construction.inverse_inversions,
+    "cses_monotone_subsequences": cses_construction.monotone_subsequences,
+    "cses_permutation_prime_sums": cses_construction.permutation_prime_sums,
+    "cses_third_permutation": cses_construction.third_permutation,
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
     "cses_building_roads": cses_graphs.building_roads,
