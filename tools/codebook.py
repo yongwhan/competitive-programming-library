@@ -7,8 +7,8 @@ from html import escape
 from pathlib import Path
 import re
 
-from bundle import bundle
-from catalog import judge_link, load
+from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
+from catalog import judge_link, load, verification_label
 from reference_examples import example, reference_pages
 
 TOPICS = {
@@ -36,7 +36,7 @@ PAGE_START = """<!doctype html>
   h2 { font-size: 1.3rem; margin: 2rem 0 .5rem; }
   h3 { font-size: 1rem; margin: 0; }
   a { color: #095a48; }
-  input { box-sizing: border-box; display: block; width: 100%; padding: .55rem; margin-top: .3rem;
+  input[type=search] { box-sizing: border-box; display: block; width: 100%; padding: .55rem; margin: .3rem 0;
           font: inherit; border: 1px solid #627871; border-radius: .3rem; background: #fff; }
   :focus-visible { outline: 3px solid #156a55; outline-offset: 3px; }
   #count { margin-top: .35rem; color: #3c554e; }
@@ -69,6 +69,7 @@ PAGE_START = """<!doctype html>
 <div id="search-area" hidden>
 <label for="query">Search algorithms or problem names</label>
 <input type="search" id="query" placeholder="e.g. rotating calipers" autocomplete="off">
+<label><input type="checkbox" id="portable"> Portable C++17 headers only</label>
 <p id="count" role="status"></p>
 </div>
 </header>
@@ -77,6 +78,7 @@ PAGE_START = """<!doctype html>
 PAGE_END = """<script>
 const searchArea = document.getElementById("search-area");
 const query = document.getElementById("query");
+const portable = document.getElementById("portable");
 const count = document.getElementById("count");
 const cards = Array.from(document.querySelectorAll("article"));
 const sections = Array.from(document.querySelectorAll("main > section"));
@@ -87,7 +89,8 @@ function filter() {
   const terms = words(query.value);
   let shown = 0;
   cards.forEach((card, index) => {
-    card.hidden = !terms.every(term => indexes[index].has(term));
+    card.hidden = (portable.checked && card.dataset.portable === "false") ||
+                  !terms.every(term => indexes[index].has(term));
     if (!card.hidden) shown++;
   });
   sections.forEach(section => {
@@ -99,6 +102,7 @@ function filter() {
 
 searchArea.hidden = false;
 query.addEventListener("input", filter);
+portable.addEventListener("change", filter);
 filter();
 
 for (const button of document.querySelectorAll("button[data-copy]")) {
@@ -139,6 +143,8 @@ def prose_block(text):
 
 def render(catalog):
     pages = reference_pages()
+    bounds = dict(re.findall(r"\]\(reference/([^\n)]+)\.md\) \| (.+?) \|",
+                             (ROOT / "docs/headers.md").read_text(encoding="utf-8")))
     chunks = [PAGE_START, '<nav aria-label="Topics"><ul>\n']
     topics = sorted({header.split("/", 1)[0] for header in pages})
     for topic in topics:
@@ -153,17 +159,21 @@ def render(catalog):
             intro, api, correctness, _, edge_cases = re.split(r"^## .+\n", content, flags=re.MULTILINE)
             title = intro.splitlines()[0][2:]
             row = catalog["headers"][header]
-            search = [title, header, *row.get("keywords", []), *row["submissions"]]
+            complexity = bounds[header.removesuffix(".hpp")].replace("`", "")
+            portable = header not in WIDE_INTEGER_HEADERS
+            requirement = "Portable C++17" if portable else "Requires 128-bit integers"
+            search = [title, header, api, complexity, requirement, *row.get("keywords", []), *row["submissions"]]
             links = []
             for name in row["submissions"]:
                 spec = catalog["submissions"][name]
-                label = "upstream checks" if "upstream" in spec else "local fixtures"
-                search.append(spec["title"])
-                links.append(f'<a href="{escape(judge_link(name, spec))}">{escape(spec["title"])}</a> ({label})')
+                label = verification_label(spec)
+                search.extend((spec["title"], label))
+                links.append(f'<a href="{escape(judge_link(name, spec))}">{escape(spec["title"])}</a> ({escape(label)})')
             card_id = header[:-4].replace("/", "-")
             chunks.append(
-                f'<article id="{card_id}" data-search="{escape(" ".join(search))}">\n'
+                f'<article id="{card_id}" data-portable="{str(portable).lower()}" data-search="{escape(" ".join(search))}">\n'
                 f"<h3>{escape(title)}</h3><p><code>{escape(header)}</code></p>\n"
+                f"<p>{escape(complexity)} · {escape(requirement)}</p>\n"
                 f"{prose_block(api)}"
                 f"<p>{' · '.join(links)}</p>\n"
             )
