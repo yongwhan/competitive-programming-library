@@ -51,6 +51,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Graphs | [2-SAT](reference/graphs/two_sat.md) | O(V + C) time and space, where V is the number of variables and C is the number of clauses |
 | Graphs | [Minimum-cost flow](reference/graphs/min_cost_flow.md) | O(V²(V + E) log(VC + 2)) worst-case time and O(V + E) space, where C bounds the absolute arc cost |
 | Graphs | [Successive shortest paths](reference/graphs/min_cost_max_flow.md) | O(VE + F(V + E log(E+1))) for F path augmentations, with no negative-cost residual cycle |
+| Graphs | [Minimum-cost assignment](reference/graphs/assignment_matching.md) | O(R² C) complete rectangular assignment and total cost |
 | Graphs | [Hungarian assignment](reference/graphs/hungarian_assignment.md) | O(R²C) minimum-cost assignment of R rows to distinct columns, with incremental insertion and dual potentials |
 | Graphs | [General weighted matching](reference/graphs/general_weighted_matching.md) | O(V³) maximum-weight matching in an undirected graph, with optional unmatched vertices |
 | Graphs | [Blossom matching](reference/graphs/blossom_matching.md) | O(V³ + VE) maximum-cardinality matching in an undirected graph |
@@ -70,6 +71,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Mathematics | [Gaussian elimination and determinants](reference/mathematics/modular_elimination.md) | O(RC min(R,C)) field elimination, O(n³ log(m+1)) determinant modulo m |
 | Mathematics | [Packed binary Gaussian elimination](reference/mathematics/binary_elimination.md) | O(R min(R,C) ceil(C/64) + RC) binary-field reduction, rank, systems, and inversion |
 | Mathematics | [Real linear systems](reference/mathematics/real_linear_system.md) | O(RC min(R,C)) partial-pivot elimination with a nullspace basis |
+| Mathematics | [Modular power](reference/mathematics/modular_power.md) | O(log(k + 1)) for exponent k and a 32-bit modulus greater than one |
 | Mathematics | [Two-phase simplex](reference/mathematics/simplex.md) | O(RC) work per tableau pivot, with optimal, infeasible and unbounded statuses |
 | Mathematics | [Binomial coefficient](reference/mathematics/binomial.md) | O(min(k, n − k) log n) worst-case time |
 | Geometry | [Integer point predicates](reference/geometry/integer_point.md) | Exact orientation and squared distance |

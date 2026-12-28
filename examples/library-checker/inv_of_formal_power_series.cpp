@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 
+#include "mathematics/modular_power.hpp"
 #include "numerical-algorithms/formal_power_series.hpp"
 
 int main() {

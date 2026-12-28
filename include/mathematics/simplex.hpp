@@ -36,14 +36,12 @@ inline LinearProgramResult simplex(const RealMatrix& a,
 
     auto pivot = [&](int r, int s) {
         auto& row = t[r];
-        const auto inverse = 1/row[s];
+        auto scale = 1/std::exchange(row[s],1);
+        for (auto& x : row) x *= scale;
         for (auto& other : t) if (&other != &row && other[s]) {
-            const auto factor = other[s]*inverse;
-            for (int j = 0; j <= rhs; ++j) if (j != s) other[j] -= row[j]*factor;
-            other[s] = -factor;
+            auto factor = std::exchange(other[s],0);
+            for (int j = 0; j <= rhs; ++j) other[j] -= row[j]*factor;
         }
-        for (int j = 0; j <= rhs; ++j) if (j != s) row[j] *= inverse;
-        row[s] = inverse;
         std::swap(basic[r], nonbasic[s]);
     };
     auto optimize = [&](int objective) {

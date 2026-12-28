@@ -20,12 +20,6 @@ namespace detail {
 constexpr uint32_t ntt_prime_a = 998244353;
 constexpr size_t ntt_max_length = size_t{1} << 23;
 
-template<uint32_t Mod>
-uint32_t ntt_power(uint64_t a, uint32_t e) {
-    uint64_t r = 1;
-    for (; e; e /= 2, a = a*a%Mod) if (e%2) r = r*a%Mod;
-    return r;
-}
 } // namespace detail
 
 inline Coefficients convolve_mod(Coefficients a,
@@ -41,7 +35,9 @@ inline Coefficients convolve_mod(Coefficients a,
 
     auto mul = [](auto x, auto y) { return uint64_t(x)*y % mod; };
     Coefficients roots(n/2,1);
-    auto w = detail::ntt_power<mod>(3,(mod-1)/n);
+    // 3^119 is a primitive root of order 2^23. Squaring halves the order.
+    uint32_t w = 15311432;
+    for (auto m = n; m < detail::ntt_max_length; m *= 2) w = mul(w,w);
     for (size_t i = 1; i < roots.size(); ++i) roots[i] = mul(roots[i-1],w);
     Coefficients work(n);
     auto transform = [&](auto& values) {
@@ -66,7 +62,8 @@ inline Coefficients convolve_mod(Coefficients a,
     reverse(a.begin()+1,a.end());
     transform(a);
     a.resize(count);
-    auto inverse = detail::ntt_power<mod>(n,mod-2);
+    // n divides mod-1, so n*(mod-(mod-1)/n) is 1 modulo mod.
+    auto inverse = mod-(mod-1)/n;
     for (auto& x : a) x = mul(x,inverse);
     return a;
 }

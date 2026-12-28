@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "data-structures/lazy_segment_tree.hpp"
 #include "numerical-algorithms/modular_convolution.hpp"
+#include "mathematics/modular_power.hpp"
 
 #include <algorithm>
 #include <cassert>
@@ -113,6 +114,11 @@ std::vector<std::uint32_t> direct_product(const std::vector<std::uint32_t>& firs
 }
 
 void test_modular_convolution_small() {
+    static_assert(cp::modular_power<11>(3, 5) == 1);
+    static_assert(cp::modular_power<15>(1234, 0) == 1);
+    static_assert(cp::modular_power<15>(8, 3) == 2);
+    static_assert(cp::modular_power<4294967295U>(4294967294ULL, 2) == 1);
+
     std::mt19937 rng(238);
     constexpr auto maximum = std::numeric_limits<std::uint32_t>::max();
     for (const auto modulus : {1u, 2u, 6u, 998244353u, 469762049u, 1224736769u, 1000000007u, 1996488706u, maximum}) {

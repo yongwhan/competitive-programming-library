@@ -6,6 +6,7 @@
 #include <utility>
 #include <vector>
 
+#include "graphs/assignment_matching.hpp"
 #include "graphs/hungarian_assignment.hpp"
 
 int main() {

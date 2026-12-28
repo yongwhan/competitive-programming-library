@@ -550,6 +550,16 @@
         "bipartitematching"
       ]
     },
+    "graphs/assignment_matching.hpp": {
+      "tests": {
+        "assignment_and_decomposition.cpp": [
+          "test_hungarian_assignment"
+        ]
+      },
+      "submissions": [
+        "assignment"
+      ]
+    },
     "graphs/hungarian_assignment.hpp": {
       "tests": {
         "assignment_and_decomposition.cpp": [
@@ -1086,6 +1096,16 @@
       },
       "submissions": [
         "road_times"
+      ]
+    },
+    "mathematics/modular_power.hpp": {
+      "tests": {
+        "lazy_and_convolution.cpp": [
+          "test_modular_convolution_small"
+        ]
+      },
+      "submissions": [
+        "inv_of_formal_power_series"
       ]
     },
     "mathematics/simplex.hpp": {

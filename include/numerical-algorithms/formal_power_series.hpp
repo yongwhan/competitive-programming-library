@@ -8,6 +8,7 @@
 #include <stdexcept>
 #include <vector>
 
+#include "mathematics/modular_power.hpp"
 #include "numerical-algorithms/modular_convolution.hpp"
 
 namespace cp {
@@ -26,7 +27,7 @@ inline std::vector<std::uint32_t> invert_formal_power_series(
         throw std::length_error("series inverse exceeds 2^22 coefficients");
     }
 
-    std::vector<std::uint32_t> inverse{detail::ntt_power<modulus>(f.front() % modulus, modulus - 2)};
+    std::vector<std::uint32_t> inverse{modular_power<modulus>(f.front() % modulus, modulus - 2)};
     while (inverse.size() < count) {
         const auto known = inverse.size();
         const auto target = std::min(2 * known, count);

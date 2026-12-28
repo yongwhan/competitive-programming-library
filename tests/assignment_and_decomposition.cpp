@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "graphs/flow_decomposition.hpp"
 #include "graphs/flow_network.hpp"
+#include "graphs/assignment_matching.hpp"
 #include "graphs/hungarian_assignment.hpp"
 
 #include <algorithm>
@@ -29,6 +30,10 @@ std::int64_t check_assignment(const std::vector<std::vector<std::int64_t>>& cost
 }
 
 void test_hungarian_assignment() {
+    const std::vector<std::vector<long long>> costs{{-3, 4, 1}, {2, 6, -5}};
+    const auto [cost, columns] = cp::assignment_matching(costs);
+    assert(cost == -8 && (columns == std::vector<std::size_t>{0, 2}));
+
     const auto empty = cp::hungarian_assignment({});
     assert(empty.cost == 0 && empty.column_for_row.empty());
     constexpr auto low = std::numeric_limits<std::int64_t>::min();
