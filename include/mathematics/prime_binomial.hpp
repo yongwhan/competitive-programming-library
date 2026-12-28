@@ -33,6 +33,17 @@ public:
         }
     }
 
+    // These two accessors require n within the precomputed table.
+    std::uint32_t factorial(std::size_t n) const {
+        assert(n < factorial_.size());
+        return factorial_[n];
+    }
+
+    std::uint32_t inverse_factorial(std::size_t n) const {
+        assert(n < inverse_.size());
+        return inverse_[n];
+    }
+
     std::uint32_t choose(std::uint64_t n, std::uint64_t k) const {
         if (k > n) {
             return 0;

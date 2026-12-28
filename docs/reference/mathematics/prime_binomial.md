@@ -8,6 +8,7 @@ Use factorial tables for many queries with one prime modulus.
 
 - `cp::PrimeBinomial(prime, max_n)` requires a prime `uint32_t` modulus and precomputes through `L = min(max_n, prime-1)`.
 - `choose(n, k)` accepts unsigned 64-bit arguments and returns zero when `k > n`. Pass the largest planned `n` to the constructor. A table through `prime-1` supports all 64-bit `n` via Lucas’s theorem.
+- `factorial(n)` and `inverse_factorial(n)` expose the precomputed values for 0 ≤ n ≤ L.
 - Build time is `O(L + log prime)` and space is `O(L)`. Queries take one step per base-prime digit of `n`.
 
 ## Correctness sketch
