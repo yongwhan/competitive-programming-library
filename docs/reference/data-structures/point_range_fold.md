@@ -11,9 +11,14 @@ Store values with an associative operation and a two-sided identity. The tree us
 - An empty fold returns the identity. Indices must be within the initialized range.
 - [Segment tree](segment_tree.md) builds from initial values in linear time and supports full-fold and boundary queries.
 
-## Example
+## Correctness sketch
+
+The two cursors select disjoint nodes covering the interval. Nodes taken from the left extend the left accumulator, and nodes taken from the right precede the right accumulator. This preserves the original order for noncommutative operations and works with an unpadded leaf array.
+
+## Runnable example
 
 ```cpp
+#include <iostream>
 #include <string>
 #include <vector>
 #include "data-structures/point_range_fold.hpp"
@@ -26,6 +31,16 @@ int main() {
     tree.set(0, words[0]);
     tree.set(1, "x");
     tree.set(2, words[2]);
-    return tree.fold(0, 3) == "axc" ? 0 : 1;
+    std::cout << tree.fold(0, 3) << '\n';
 }
 ```
+
+```text
+axc
+```
+
+## Contest edge cases
+
+- A zero-length tree accepts the empty fold. Point replacement requires an existing index.
+- Both sides of the operation need the same neutral identity.
+- The stated bounds assume a constant-time combine operation.
