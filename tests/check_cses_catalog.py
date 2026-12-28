@@ -41,6 +41,15 @@ GEOMETRY_TASKS = {
 }
 
 
+# Mathematics section from the same index.
+MATHEMATICS_TASKS = {
+    1079, 1081, 1082, 1095, 1096, 1098, 1099, 1712, 1713, 1715,
+    1716, 1717, 1722, 1723, 1724, 1725, 1726, 1727, 1728, 1729,
+    1730, 2064, 2164, 2182, 2185, 2187, 2207, 2208, 2209, 2210,
+    2417, 3154, 3355, 3396, 3397, 3398, 3406,
+}
+
+
 def check_section(catalog, section, expected):
     adapters = {}
     for name, row in catalog["submissions"].items():
@@ -66,6 +75,7 @@ def main():
     check_section(catalog, "Range Queries", RANGE_TASKS)
     check_section(catalog, "String Algorithms", STRING_TASKS)
     check_section(catalog, "Geometry", GEOMETRY_TASKS)
+    check_section(catalog, "Mathematics", MATHEMATICS_TASKS)
 
 
 if __name__ == "__main__":

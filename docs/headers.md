@@ -90,6 +90,13 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Mathematics | [Gaussian elimination and determinants](reference/mathematics/modular_elimination.md) | O(RC min(R,C)) field elimination, O(n³ log(m+1)) determinant modulo m |
 | Mathematics | [Packed binary Gaussian elimination](reference/mathematics/binary_elimination.md) | O(R min(R,C) ceil(C/64) + RC) binary-field reduction, rank, systems, and inversion |
 | Mathematics | [Real linear systems](reference/mathematics/real_linear_system.md) | O(RC min(R,C)) partial-pivot elimination with a nullspace basis |
+| Mathematics | [Counting with divisibility](reference/mathematics/divisibility_counts.md) | O(L log L) divisor scan, O(2^k) prime coverage after sorting, O(sqrt(n)) divisor sum |
+| Mathematics | [Exact decimal rounding of count ratios](reference/mathematics/exact_decimal_ratio.md) | O(L log(bound * 10⁶ + 1)) time, O(L) space for L limbs |
+| Mathematics | [Minimum cost with an exact walk length](reference/mathematics/fixed_walk_cost.md) | O(n³ log(k+1) + n²) time and O(n²) space |
+| Mathematics | [Decomposition into four squares](reference/mathematics/four_squares.md) | O(B) preprocessing and O(sqrt(B) + log n) per query, B = 25,300 |
+| Mathematics | [Impartial heap games](reference/mathematics/impartial_games.md) | O(n) heap checks, O(Lk + k log k) subtraction table, O(L²) split table |
+| Mathematics | [Permutation ranks and elimination](reference/mathematics/permutation_index.md) | O(n²) ranking, O(log n) step-two elimination, O(n) derangements |
+| Mathematics | [Empty vertices after independent walks](reference/mathematics/random_walk_occupancy.md) | O(V² + steps * VE) time and O(V) auxiliary space |
 | Mathematics | [Modular power](reference/mathematics/modular_power.md) | O(log(k + 1)) for exponent k and a 32-bit modulus greater than one |
 | Mathematics | [Linear program optimum](reference/mathematics/simplex_value.md) | O(mn) per tableau pivot |
 | Mathematics | [Two-phase simplex](reference/mathematics/simplex.md) | O(RC) work per tableau pivot, with optimal, infeasible and unbounded statuses |
