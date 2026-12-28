@@ -2550,6 +2550,56 @@
         "find minimum pairwise Hamming distance of bit strings",
         "detect or count same-color corners in a subgrid"
       ]
+    },
+    "data-structures/sliding_window_folds.hpp": {
+      "tests": {
+        "cses_window_structures.cpp": [
+          "test_sliding_window_folds"
+        ]
+      },
+      "submissions": [
+        "cses_sliding_window_minimum",
+        "cses_sliding_window_or",
+        "cses_sliding_window_sum",
+        "cses_sliding_window_xor"
+      ],
+      "intents": [
+        "compute xor of generated window sums minima xors or ors",
+        "stream fixed width window aggregates"
+      ]
+    },
+    "data-structures/sliding_window_statistics.hpp": {
+      "tests": {
+        "cses_window_structures.cpp": [
+          "test_sliding_window_statistics"
+        ]
+      },
+      "submissions": [
+        "cses_sliding_window_cost",
+        "cses_sliding_window_distinct_values",
+        "cses_sliding_window_inversions",
+        "cses_sliding_window_median",
+        "cses_sliding_window_mex",
+        "cses_sliding_window_mode"
+      ],
+      "intents": [
+        "compute mode lower median mex or inversions in each sliding window",
+        "minimize cost to equalize sliding window values"
+      ]
+    },
+    "sorting-searching/sliding_histogram_area.hpp": {
+      "tests": {
+        "cses_window_structures.cpp": [
+          "test_sliding_histogram_area"
+        ]
+      },
+      "submissions": [
+        "cses_sliding_window_advertisement"
+      ],
+      "intents": [
+        "largest histogram rectangle in every fixed width window",
+        "maximum advertisement area in a sliding window of boards"
+      ]
     }
   },
   "submissions": {
@@ -4393,6 +4443,61 @@
     "cses_task_assignment": {
       "title": "Task Assignment",
       "url": "https://cses.fi/problemset/task/2129/",
+      "oracle": true
+    },
+    "cses_sliding_window_advertisement": {
+      "title": "Sliding Window Advertisement",
+      "url": "https://cses.fi/problemset/task/3227/",
+      "oracle": true
+    },
+    "cses_sliding_window_cost": {
+      "title": "Sliding Window Cost",
+      "url": "https://cses.fi/problemset/task/1077/",
+      "oracle": true
+    },
+    "cses_sliding_window_distinct_values": {
+      "title": "Sliding Window Distinct Values",
+      "url": "https://cses.fi/problemset/task/3222/",
+      "oracle": true
+    },
+    "cses_sliding_window_inversions": {
+      "title": "Sliding Window Inversions",
+      "url": "https://cses.fi/problemset/task/3223/",
+      "oracle": true
+    },
+    "cses_sliding_window_median": {
+      "title": "Sliding Window Median",
+      "url": "https://cses.fi/problemset/task/1076/",
+      "oracle": true
+    },
+    "cses_sliding_window_mex": {
+      "title": "Sliding Window Mex",
+      "url": "https://cses.fi/problemset/task/3219/",
+      "oracle": true
+    },
+    "cses_sliding_window_minimum": {
+      "title": "Sliding Window Minimum",
+      "url": "https://cses.fi/problemset/task/3221/",
+      "oracle": true
+    },
+    "cses_sliding_window_mode": {
+      "title": "Sliding Window Mode",
+      "url": "https://cses.fi/problemset/task/3224/",
+      "oracle": true
+    },
+    "cses_sliding_window_or": {
+      "title": "Sliding Window Or",
+      "url": "https://cses.fi/problemset/task/3405/",
+      "oracle": true
+    },
+    "cses_sliding_window_sum": {
+      "title": "Sliding Window Sum",
+      "url": "https://cses.fi/problemset/task/3220/",
+      "oracle": true
+    },
+    "cses_sliding_window_xor": {
+      "title": "Sliding Window Xor",
+      "url": "https://cses.fi/problemset/task/3426/",
       "oracle": true
     }
   }

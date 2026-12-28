@@ -9,7 +9,7 @@ from itertools import combinations
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_advanced, cses_dp, cses_graphs, cses_intro, cses_ranges, cses_sorting, geometry, graphs, mathematics, strings, trees
+from adapter_oracles import arrays, cses_advanced, cses_dp, cses_graphs, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -285,6 +285,17 @@ GENERATORS = {
     "cses_signal_processing": cses_advanced.signal_processing,
     "cses_substring_reversals": cses_advanced.substring_reversals,
     "cses_task_assignment": cses_advanced.task_assignment,
+    "cses_sliding_window_advertisement": cses_windows.sliding_window_advertisement,
+    "cses_sliding_window_cost": cses_windows.sliding_window_cost,
+    "cses_sliding_window_distinct_values": cses_windows.sliding_window_distinct_values,
+    "cses_sliding_window_inversions": cses_windows.sliding_window_inversions,
+    "cses_sliding_window_median": cses_windows.sliding_window_median,
+    "cses_sliding_window_mex": cses_windows.sliding_window_mex,
+    "cses_sliding_window_minimum": cses_windows.sliding_window_minimum,
+    "cses_sliding_window_mode": cses_windows.sliding_window_mode,
+    "cses_sliding_window_or": cses_windows.sliding_window_or,
+    "cses_sliding_window_sum": cses_windows.sliding_window_sum,
+    "cses_sliding_window_xor": cses_windows.sliding_window_xor,
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
     "cses_building_roads": cses_graphs.building_roads,

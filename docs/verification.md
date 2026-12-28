@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 386 submissions includes 89 pinned Library Checker adapters, 274 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 397 submissions includes 89 pinned Library Checker adapters, 285 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -32,6 +32,8 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/rollback_union_find.hpp`](../include/data-structures/rollback_union_find.hpp) · [Guide](reference/data-structures/rollback_union_find.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_rollback_union_find`) | [`persistent_unionfind`](#persistent-unionfind) |
 | [`data-structures/segment_tree.hpp`](../include/data-structures/segment_tree.hpp) · [Guide](reference/data-structures/segment_tree.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_segment_tree`)<br>[search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_segment_boundaries`) | [`point_set_range_composite`](#point-set-range-composite), [`atcoder_segment_tree`](#atcoder-segment-tree), [`vertex_set_path_composite`](#vertex-set-path-composite), [`cses_path_queries_ii`](#cses-path-queries-ii), [`cses_dynamic_range_minimum`](#cses-dynamic-range-minimum), [`cses_hotel_queries`](#cses-hotel-queries), [`cses_prefix_sum_queries`](#cses-prefix-sum-queries), [`cses_pizzeria_queries`](#cses-pizzeria-queries), [`cses_subarray_sum_queries`](#cses-subarray-sum-queries), [`cses_distinct_values_queries_ii`](#cses-distinct-values-queries-ii), [`cses_palindrome_queries`](#cses-palindrome-queries), [`cses_mountain_range`](#cses-mountain-range) |
 | [`data-structures/segment_tree_beats.hpp`](../include/data-structures/segment_tree_beats.hpp) · [Guide](reference/data-structures/segment_tree_beats.md) | [range_clamps_and_subset_convolution.cpp](../tests/range_clamps_and_subset_convolution.cpp) (`test_segment_tree_beats`, `test_segment_tree_beats_at_scale`) | [`range_chmin_chmax_add_range_sum`](#range-chmin-chmax-add-range-sum) |
+| [`data-structures/sliding_window_folds.hpp`](../include/data-structures/sliding_window_folds.hpp) · [Guide](reference/data-structures/sliding_window_folds.md) | [cses_window_structures.cpp](../tests/cses_window_structures.cpp) (`test_sliding_window_folds`) | [`cses_sliding_window_minimum`](#cses-sliding-window-minimum), [`cses_sliding_window_or`](#cses-sliding-window-or), [`cses_sliding_window_sum`](#cses-sliding-window-sum), [`cses_sliding_window_xor`](#cses-sliding-window-xor) |
+| [`data-structures/sliding_window_statistics.hpp`](../include/data-structures/sliding_window_statistics.hpp) · [Guide](reference/data-structures/sliding_window_statistics.md) | [cses_window_structures.cpp](../tests/cses_window_structures.cpp) (`test_sliding_window_statistics`) | [`cses_sliding_window_cost`](#cses-sliding-window-cost), [`cses_sliding_window_distinct_values`](#cses-sliding-window-distinct-values), [`cses_sliding_window_inversions`](#cses-sliding-window-inversions), [`cses_sliding_window_median`](#cses-sliding-window-median), [`cses_sliding_window_mex`](#cses-sliding-window-mex), [`cses_sliding_window_mode`](#cses-sliding-window-mode) |
 | [`data-structures/sparse_table.hpp`](../include/data-structures/sparse_table.hpp) · [Guide](reference/data-structures/sparse_table.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_ranges`) | [`cses_static_range_minimum`](#cses-static-range-minimum) |
 | [`data-structures/splay_tree.hpp`](../include/data-structures/splay_tree.hpp) · [Guide](reference/data-structures/splay_tree.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_splay_tree`, `test_splay_tree_at_scale`) | [`ordered_set`](#ordered-set) |
 | [`data-structures/static_range_minimum.hpp`](../include/data-structures/static_range_minimum.hpp) · [Guide](reference/data-structures/static_range_minimum.md) | [compact_sequence_algorithms.cpp](../tests/compact_sequence_algorithms.cpp) (`test_static_range_minimum`) | [`staticrmq`](#staticrmq), [`cses_missing_coin_sum_queries`](#cses-missing-coin-sum-queries) |
@@ -155,6 +157,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`sorting-searching/monotone_search.hpp`](../include/sorting-searching/monotone_search.hpp) · [Guide](reference/sorting-searching/monotone_search.md) | [cses_sorting_structures.cpp](../tests/cses_sorting_structures.cpp) (`test_monotone_search`) | [`cses_array_division`](#cses-array-division), [`cses_factory_machines`](#cses-factory-machines), [`cses_nearest_smaller_values`](#cses-nearest-smaller-values) |
 | [`sorting-searching/ordered_updates.hpp`](../include/sorting-searching/ordered_updates.hpp) · [Guide](reference/sorting-searching/ordered_updates.md) | [cses_sorting_structures.cpp](../tests/cses_sorting_structures.cpp) (`test_ordered_updates`) | [`cses_collecting_numbers`](#cses-collecting-numbers), [`cses_collecting_numbers_ii`](#cses-collecting-numbers-ii), [`cses_concert_tickets`](#cses-concert-tickets), [`cses_josephus_problem_i`](#cses-josephus-problem-i), [`cses_josephus_problem_ii`](#cses-josephus-problem-ii), [`cses_traffic_lights`](#cses-traffic-lights) |
 | [`sorting-searching/scheduling.hpp`](../include/sorting-searching/scheduling.hpp) · [Guide](reference/sorting-searching/scheduling.md) | [cses_sorting_structures.cpp](../tests/cses_sorting_structures.cpp) (`test_scheduling`) | [`cses_movie_festival`](#cses-movie-festival), [`cses_movie_festival_ii`](#cses-movie-festival-ii), [`cses_reading_books`](#cses-reading-books), [`cses_restaurant_customers`](#cses-restaurant-customers), [`cses_room_allocation`](#cses-room-allocation), [`cses_tasks_and_deadlines`](#cses-tasks-and-deadlines) |
+| [`sorting-searching/sliding_histogram_area.hpp`](../include/sorting-searching/sliding_histogram_area.hpp) · [Guide](reference/sorting-searching/sliding_histogram_area.md) | [cses_window_structures.cpp](../tests/cses_window_structures.cpp) (`test_sliding_histogram_area`) | [`cses_sliding_window_advertisement`](#cses-sliding-window-advertisement) |
 | [`sorting-searching/sorted_greedy.hpp`](../include/sorting-searching/sorted_greedy.hpp) · [Guide](reference/sorting-searching/sorted_greedy.md) | [cses_sorting_structures.cpp](../tests/cses_sorting_structures.cpp) (`test_sorted_greedy`) | [`cses_apartments`](#cses-apartments), [`cses_distinct_numbers`](#cses-distinct-numbers), [`cses_distinct_values_subsequences`](#cses-distinct-values-subsequences), [`cses_ferris_wheel`](#cses-ferris-wheel), [`cses_missing_coin_sum`](#cses-missing-coin-sum), [`cses_stick_lengths`](#cses-stick-lengths), [`cses_towers`](#cses-towers) |
 | [`sorting-searching/subarray_search.hpp`](../include/sorting-searching/subarray_search.hpp) · [Guide](reference/sorting-searching/subarray_search.md) | [cses_sorting_structures.cpp](../tests/cses_sorting_structures.cpp) (`test_subarray_search`) | [`cses_distinct_values_subarrays`](#cses-distinct-values-subarrays), [`cses_distinct_values_subarrays_ii`](#cses-distinct-values-subarrays-ii), [`cses_maximum_subarray_sum`](#cses-maximum-subarray-sum), [`cses_maximum_subarray_sum_ii`](#cses-maximum-subarray-sum-ii), [`cses_playlist`](#cses-playlist), [`cses_subarray_divisibility`](#cses-subarray-divisibility), [`cses_subarray_sums_i`](#cses-subarray-sums-i), [`cses_subarray_sums_ii`](#cses-subarray-sums-ii) |
 | [`sorting-searching/sum_witnesses.hpp`](../include/sorting-searching/sum_witnesses.hpp) · [Guide](reference/sorting-searching/sum_witnesses.md) | [cses_sorting_structures.cpp](../tests/cses_sorting_structures.cpp) (`test_sum_witnesses`) | [`cses_sum_of_four_values`](#cses-sum-of-four-values), [`cses_sum_of_three_values`](#cses-sum-of-three-values), [`cses_sum_of_two_values`](#cses-sum-of-two-values) |
@@ -1151,6 +1154,50 @@ Semantic oracle and local fixtures. [Shortest Routes II](https://cses.fi/problem
 ### cses-signal-processing
 
 Semantic oracle and local fixtures. [Signal Processing](https://cses.fi/problemset/task/2113/) · [Adapter source](../examples/judges/cses_signal_processing.cpp)
+
+### cses-sliding-window-advertisement
+
+Semantic oracle and local fixtures. [Sliding Window Advertisement](https://cses.fi/problemset/task/3227/) · [Adapter source](../examples/judges/cses_sliding_window_advertisement.cpp)
+
+### cses-sliding-window-cost
+
+Semantic oracle and local fixtures. [Sliding Window Cost](https://cses.fi/problemset/task/1077/) · [Adapter source](../examples/judges/cses_sliding_window_cost.cpp)
+
+### cses-sliding-window-distinct-values
+
+Semantic oracle and local fixtures. [Sliding Window Distinct Values](https://cses.fi/problemset/task/3222/) · [Adapter source](../examples/judges/cses_sliding_window_distinct_values.cpp)
+
+### cses-sliding-window-inversions
+
+Semantic oracle and local fixtures. [Sliding Window Inversions](https://cses.fi/problemset/task/3223/) · [Adapter source](../examples/judges/cses_sliding_window_inversions.cpp)
+
+### cses-sliding-window-median
+
+Semantic oracle and local fixtures. [Sliding Window Median](https://cses.fi/problemset/task/1076/) · [Adapter source](../examples/judges/cses_sliding_window_median.cpp)
+
+### cses-sliding-window-mex
+
+Semantic oracle and local fixtures. [Sliding Window Mex](https://cses.fi/problemset/task/3219/) · [Adapter source](../examples/judges/cses_sliding_window_mex.cpp)
+
+### cses-sliding-window-minimum
+
+Semantic oracle and local fixtures. [Sliding Window Minimum](https://cses.fi/problemset/task/3221/) · [Adapter source](../examples/judges/cses_sliding_window_minimum.cpp)
+
+### cses-sliding-window-mode
+
+Semantic oracle and local fixtures. [Sliding Window Mode](https://cses.fi/problemset/task/3224/) · [Adapter source](../examples/judges/cses_sliding_window_mode.cpp)
+
+### cses-sliding-window-or
+
+Semantic oracle and local fixtures. [Sliding Window Or](https://cses.fi/problemset/task/3405/) · [Adapter source](../examples/judges/cses_sliding_window_or.cpp)
+
+### cses-sliding-window-sum
+
+Semantic oracle and local fixtures. [Sliding Window Sum](https://cses.fi/problemset/task/3220/) · [Adapter source](../examples/judges/cses_sliding_window_sum.cpp)
+
+### cses-sliding-window-xor
+
+Semantic oracle and local fixtures. [Sliding Window Xor](https://cses.fi/problemset/task/3426/) · [Adapter source](../examples/judges/cses_sliding_window_xor.cpp)
 
 ### cses-stair-game
 
