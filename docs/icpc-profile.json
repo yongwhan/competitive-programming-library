@@ -175,6 +175,11 @@
       "note": "O(V+E) iterative vertex blocks, bridges, articulation points and bridge-free components. IDs fit int."
     },
     {
+      "header": "assignment_matching",
+      "judges": [],
+      "note": "O(R^2 C) batch assignment for R <= C. Returns total cost and one column per row."
+    },
+    {
       "header": "hungarian_assignment",
       "judges": [
         "assignment"
@@ -350,7 +355,8 @@
       "note": "Packed GF(2) elimination, rank, solve and inverse. Set bits in BinaryMatrix; reduce by XOR."
     },
     "real_linear_system",
-    "simplex"
+    "simplex",
+    "modular_power"
   ],
   "numerical-algorithms": [
     {

@@ -10,7 +10,6 @@
 
 namespace cp {
 using std::min;
-using std::move;
 using Indices = std::vector<std::size_t>;
 using std::size_t;
 using std::vector;
@@ -54,7 +53,7 @@ inline StrongComponents strongly_connected_components(const AdjacencyList& graph
         u = p;
     }
     for (auto& i : id) i = n+count-i;
-    return {count,move(id)};
+    return {count,std::move(id)};
 }
 }  // namespace cp
 #endif

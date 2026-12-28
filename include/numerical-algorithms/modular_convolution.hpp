@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <stdexcept>
+#include "mathematics/modular_power.hpp"
 #include <utility>
 #include <vector>
 
@@ -20,19 +21,6 @@ inline constexpr std::size_t ntt_max_length = std::size_t{1} << 23;
 template <std::uint32_t Mod>
 constexpr std::uint32_t ntt_multiply(std::uint32_t a, std::uint32_t b) {
     return static_cast<std::uint32_t>(static_cast<std::uint64_t>(a) * b % Mod);
-}
-
-template <std::uint32_t Mod>
-constexpr std::uint32_t ntt_power(std::uint32_t value, std::uint32_t exponent) {
-    std::uint32_t result = 1;
-    while (exponent > 0) {
-        if (exponent % 2 != 0) {
-            result = ntt_multiply<Mod>(result, value);
-        }
-        value = ntt_multiply<Mod>(value, value);
-        exponent /= 2;
-    }
-    return result;
 }
 
 template <std::uint32_t Mod>
@@ -70,7 +58,7 @@ std::vector<std::uint32_t> convolve_ntt_prime(
     // All supported primes have primitive root 3.
     std::vector<std::uint32_t> roots(padded);
     for (std::size_t half = 1; half < padded; half *= 2) {
-        const auto step = ntt_power<Mod>(3, (Mod - 1) / static_cast<std::uint32_t>(2 * half));
+        const auto step = modular_power<Mod>(3, (Mod - 1) / static_cast<std::uint32_t>(2 * half));
         roots[half] = 1;
         for (std::size_t offset = 1; offset < half; ++offset) {
             roots[half + offset] = ntt_multiply<Mod>(roots[half + offset - 1], step);
@@ -95,7 +83,7 @@ std::vector<std::uint32_t> convolve_ntt_prime(
     // The inverse has the same roots with negated frequency indices and a 1/n scale.
     std::reverse(left.begin() + 1, left.end());
     ntt_transform<Mod>(left, roots);
-    const auto inverse_size = ntt_power<Mod>(static_cast<std::uint32_t>(padded), Mod - 2);
+    const auto inverse_size = modular_power<Mod>(static_cast<std::uint32_t>(padded), Mod - 2);
     left.resize(output_size);
     for (auto& value : left) {
         value = ntt_multiply<Mod>(value, inverse_size);
@@ -110,8 +98,8 @@ inline void combine_ntt_residues(std::vector<std::uint32_t>& first,
     constexpr auto b = ntt_prime_b;
     constexpr auto c = ntt_prime_c;
     constexpr auto ab = static_cast<std::uint64_t>(a) * b;
-    constexpr auto inverse_a = ntt_power<b>(a % b, b - 2);
-    constexpr auto inverse_ab = ntt_power<c>(static_cast<std::uint32_t>(ab % c), c - 2);
+    constexpr auto inverse_a = modular_power<b>(a % b, b - 2);
+    constexpr auto inverse_ab = modular_power<c>(static_cast<std::uint32_t>(ab % c), c - 2);
     const auto ab_mod = ab % modulus;
 
     for (std::size_t i = 0; i < first.size(); ++i) {

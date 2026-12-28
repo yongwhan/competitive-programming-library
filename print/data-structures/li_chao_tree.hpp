@@ -8,7 +8,6 @@
 #include <vector>
 
 namespace cp {
-using std::move;
 using std::sort;
 using std::swap;
 struct AffineLine {
@@ -34,7 +33,7 @@ class LiChaoTree {
 
 public:
     explicit LiChaoTree(std::vector<std::int64_t> coordinates)
-        : xs(move(coordinates)) {
+        : xs(std::move(coordinates)) {
         sort(xs.begin(), xs.end());
         xs.erase(std::unique(xs.begin(), xs.end()), xs.end());
         tree.resize(4 * xs.size());

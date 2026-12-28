@@ -29,7 +29,7 @@ STD_IMPORT = re.compile(r"using std::([a-z][a-zA-Z0-9_]*);")
 PRINT_NOTATION = "../notation.hpp"
 SHARED_PRINT_IMPORTS = {
     "vector", "pair", "size_t", "int64_t", "uint64_t", "uint32_t", "string_view", "optional",
-    "min", "max", "swap", "move", "abs", "sort", "reverse",
+    "min", "max", "swap", "abs", "sort", "reverse",
 }
 # These aliases have the same meaning in every listing that declares them.
 SHARED_TYPE_ALIASES = {
@@ -491,9 +491,13 @@ def render(output, paper, entries):
 
     limit = index_top - bottom_top - 16
     index_groups = []
-    for columns in (2, 3):
+    for columns in (2, 3, 4):
+        usable_width = (width - 2 * MARGIN - (columns - 1) * GUTTER) / columns - 24
+        if any(stringWidth(e.title + (" *" if e.judges else ""), "Helvetica", 8.5) > usable_width
+               for e in entries):
+            continue
         layouts = []
-        for cuts in combinations(range(1, len(entries) + 1), columns - 1):
+        for cuts in combinations(range(1, len(entries)), columns - 1):
             bounds = (0, *cuts, len(entries))
             groups = [entries[a:b] for a, b in zip(bounds, bounds[1:])]
             heights = [index_height(group) for group in groups]
