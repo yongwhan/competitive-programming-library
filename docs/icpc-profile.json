@@ -200,7 +200,13 @@
       "typing_first": true,
       "title": "Lowest common ancestor"
     },
-    "heavy_path_layout",
+    {
+      "header": "heavy_path_layout",
+      "source": "maintained",
+      "judges": [],
+      "test": "heavy_path_layout",
+      "note": "O(n) layout. O(log n) path ranges in arbitrary order and O(1) subtree intervals."
+    },
     {
       "header": "heavy_light",
       "judges": [
