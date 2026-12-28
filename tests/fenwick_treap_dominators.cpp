@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+#include "data-structures/dense_fenwick_tree_2d.hpp"
 #include "data-structures/fenwick_tree_2d.hpp"
 #include "data-structures/implicit_treap.hpp"
 #include "graphs/dominator_tree.hpp"
@@ -16,6 +17,15 @@
 
 void test_fenwick_tree_2d() {
     using Point = cp::FenwickTree2D::Point;
+    cp::DenseFenwick2D dense(4, {{1, -10}, {1, -10}, {3, 20}});
+    dense.add(1, -10, 4);
+    dense.add(1, -10, -1);
+    dense.add(3, 20, 7);
+    assert(dense.prefix_sum(0, 30) == 0);
+    assert(dense.prefix_sum(2, -10) == 0);
+    assert(dense.prefix_sum(3, 30) == 3);
+    assert(dense.prefix_sum(4, 30) == 10);
+
     cp::FenwickTree2D empty({});
     assert(!empty.add(1, 2, 3) && empty.rectangle_sum(-10, -10, 10, 10) == 0);
 

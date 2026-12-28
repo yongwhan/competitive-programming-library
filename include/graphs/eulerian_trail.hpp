@@ -9,14 +9,11 @@
 #include <utility>
 #include <vector>
 
+#include "graphs/eulerian_walk.hpp"
+
 namespace cp {
 
 enum class EulerianKind { directed, undirected };
-
-struct EulerianTrail {
-    std::vector<std::size_t> vertices;
-    std::vector<std::size_t> edges;  // Input edge indices, in traversal order.
-};
 
 // Uses every edge exactly once. An optional start constrains the first vertex.
 inline std::optional<EulerianTrail> eulerian_trail(
@@ -30,8 +27,7 @@ inline std::optional<EulerianTrail> eulerian_trail(
     }
 
     const bool directed = kind == EulerianKind::directed;
-    using Step = std::pair<std::size_t, std::size_t>;  // Destination and edge index.
-    std::vector<std::vector<Step>> adjacency(vertices);
+    EulerAdjacency adjacency(vertices);
     std::vector<std::size_t> incoming(vertices);
     for (std::size_t i = 0; i < edges.size(); ++i) {
         const auto [from, to] = edges[i];
@@ -81,39 +77,7 @@ inline std::optional<EulerianTrail> eulerian_trail(
     }
 
     const auto origin = start.value_or(first == vertices ? active : first);
-    std::vector<std::size_t> cursor(vertices);
-    std::vector<bool> used(edges.size());
-    std::vector<Step> stack;
-    stack.reserve(edges.size() + 1);
-    stack.emplace_back(origin, edges.size());
-    EulerianTrail trail;
-    trail.vertices.reserve(edges.size() + 1);
-    trail.edges.reserve(edges.size());
-    while (!stack.empty()) {
-        const auto [from, incoming_edge] = stack.back();
-        auto& next = cursor[from];
-        const auto& outgoing = adjacency[from];
-        while (next < outgoing.size() && used[outgoing[next].second]) {
-            ++next;
-        }
-        if (next < outgoing.size()) {
-            const auto step = outgoing[next++];
-            used[step.second] = true;
-            stack.push_back(step);
-        } else {
-            trail.vertices.push_back(from);
-            if (incoming_edge != edges.size()) {
-                trail.edges.push_back(incoming_edge);
-            }
-            stack.pop_back();
-        }
-    }
-    if (trail.edges.size() != edges.size()) {
-        return std::nullopt;
-    }
-    std::reverse(trail.vertices.begin(), trail.vertices.end());
-    std::reverse(trail.edges.begin(), trail.edges.end());
-    return trail;
+    return eulerian_walk(adjacency, edges.size(), origin);
 }
 
 }  // namespace cp
