@@ -252,8 +252,16 @@
     }
   ],
   "geometry": [
-    "convex_hull",
-    "segment_intersection",
+    {
+      "header": "convex_hull",
+      "judges": ["static_convex_hull"],
+      "note": "Monotone chains in O(n log n). Coordinates in [-1e9, 1e9]."
+    },
+    {
+      "header": "segment_intersection",
+      "judges": [],
+      "note": "Closed segments, including overlap and points. Coordinates in [-1e9, 1e9]."
+    },
     "polygon",
     "polygon_centroid",
     "convex_polygon_clipping",

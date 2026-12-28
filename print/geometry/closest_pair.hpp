@@ -21,11 +21,7 @@ struct ClosestPair {
 
 inline std::optional<ClosestPair> closest_pair(const std::vector<Point>& p) {
     if (p.size() < 2) return std::nullopt;
-    auto distance = [&](std::size_t a, std::size_t b) {
-        auto x = p[a].x - p[b].x, y = p[a].y - p[b].y;
-        return x*x + y*y;
-    };
-    ClosestPair best{0, 1, distance(0, 1)};
+    ClosestPair best{0,1,squared_distance(p[0],p[1])};
     if (!best.squared_distance) return best;
     std::vector<std::size_t> order(p.size());
     std::iota(order.begin(), order.end(), std::size_t{0});
@@ -43,7 +39,7 @@ inline std::optional<ClosestPair> closest_pair(const std::vector<Point>& p) {
         auto it = strip.lower_bound({y-radius,0});
         for (; it != strip.end() && it->first <= y+radius; ++it) {
             auto j = it->second;
-            auto squared = distance(id,j);
+            auto squared = squared_distance(p[id],p[j]);
             if (squared < best.squared_distance) {
                 best = {std::min(id,j),std::max(id,j),squared};
                 if (!squared) return best;
