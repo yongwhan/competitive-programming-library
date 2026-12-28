@@ -29,7 +29,7 @@ public:
         size_[n] = 0;
         Indices order{root}, heavy(n,n);
         parent_[root] = root;
-        CP_FOR(i,order.size()) {
+        REP(i,order.size()) {
             auto v = order[i];
             for (auto u : tree[v]) if (u != parent_[v]) {
                 parent_[u] = v;

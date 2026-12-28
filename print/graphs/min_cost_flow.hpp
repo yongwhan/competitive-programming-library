@@ -43,14 +43,14 @@ public:
             epsilon = max({epsilon,scaled,-scaled});
             if (u != v) { excess[u] -= lo; excess[v] += lo; }
         }
-        CP_FOR(u,n) {
+        REP(u,n) {
             if (excess[u] > 0) { g.add_arc(n,u,excess[u]); supply += excess[u]; }
             if (excess[u] < 0) { g.add_arc(u,n+1,-excess[u]); demand -= excess[u]; }
         }
         if (supply != demand || g.send(n,n+1,supply) != FlowNetwork::Cap(supply)) return {};
         // Keep the feasible flow on ordinary arcs and drop the auxiliary arcs.
-        CP_FOR(u,n) if (excess[u]) g.adj[u].pop_back();
-        std::fill(CP_ALL(excess),0);
+        REP(u,n) if (excess[u]) g.adj[u].pop_back();
+        std::fill(ALL(excess),0);
 
         auto reduced = [&](int u, int e) {
             I c = cost[e/2];
@@ -65,9 +65,9 @@ public:
         do {
             epsilon -= epsilon/2;
             std::vector<int> active, next(n);
-            CP_FOR(u,n) for (int e : g.adj[u])
+            REP(u,n) for (int e : g.adj[u])
                 if (g.edges[e].cap && reduced(u,e) < 0) push(u,e,g.edges[e].cap);
-            CP_FOR(u,n) if (excess[u] > 0) active.push_back(u);
+            REP(u,n) if (excess[u] > 0) active.push_back(u);
             while (!active.empty()) {
                 int u = active.back();
                 active.pop_back();
@@ -91,9 +91,9 @@ public:
 
         auto residue = [&](I x) { I r = x%scale; return r < 0 ? r+scale : r; };
         std::vector<bool> blocked(scale);
-        CP_FOR(u,n) for (int e : g.adj[u])
+        REP(u,n) for (int e : g.adj[u])
             if (g.edges[e].cap && reduced(u,e) == -1) blocked[scale-1-residue(price[u])] = true;
-        I shift = std::find(CP_ALL(blocked),false)-blocked.begin();
+        I shift = std::find(ALL(blocked),false)-blocked.begin();
         for (auto& p : price) p = p/scale - (p%scale < 0) + (residue(p) >= scale-shift);
         for (std::size_t i = 0; i < flow.size(); ++i) flow[i] += I(g.edges[2*i+1].cap);
         return Result{flow,price};

@@ -14,7 +14,7 @@ struct FlowNetwork : DinicFlow {
     Flags residual_reachable(int s) const {
         auto d = levels(s);
         Flags reached(d.size());
-        CP_FOR(i,d.size()) reached[i] = d[i] >= 0;
+        REP(i,d.size()) reached[i] = d[i] >= 0;
         return reached;
     }
 };

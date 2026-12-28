@@ -20,13 +20,12 @@ inline Indices undirected_euler_vertices(const EulerAdjacency& g, size_t m, size
     for (auto& row : g) odd += row.size()%2;
     if (odd != 2*(g[s].size()%2)) return {};
     Indices next(g.size()), stack{s}, path(m+1);
-    auto end = path.size();
+    auto end = m+1;
     vector<char> used(m);
     while (!stack.empty()) {
         auto u = stack.back();
-        auto& i = next[u];
-        if (i < g[u].size()) {
-            auto [v,e] = g[u][i++];
+        if (auto i = next[u]++; i < g[u].size()) {
+            auto [v,e] = g[u][i];
             if (!exchange(used[e],1)) stack.push_back(v);
         } else {
             path[--end] = u;

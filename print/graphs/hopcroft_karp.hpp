@@ -21,7 +21,7 @@ struct BipartiteMatching {
 inline BipartiteMatching hopcroft_karp(const AdjacencyList& g, size_t right_count) {
     auto [count,right] = bipartite_right_matching(g,right_count);
     Indices left(g.size(),right_count);
-    CP_FOR(v,right_count) if (right[v] < g.size()) left[right[v]] = v;
+    REP(v,right_count) if (right[v] < g.size()) left[right[v]] = v;
     return {std::move(left),std::move(right),count};
 }
 } // namespace cp

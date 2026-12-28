@@ -26,7 +26,7 @@ pair<T,Indices> assignment_matching(const vector<vector<T>>& a) {
     T total{};
     for (auto i = n; i--;) {
         dist = a[i];
-        CP_FOR(j,m) {
+        REP(j,m) {
             cols[j] = j;
             prev[j] = i;
         }
@@ -45,7 +45,7 @@ pair<T,Indices> assignment_matching(const vector<vector<T>>& a) {
             auto r = owner[c];
             if (r == n) break;
             auto base = dist[c]-a[r][c];
-            CP_FOR(j,m) {
+            REP(j,m) {
                 auto d = base+a[r][j];
                 if (d < dist[j]) { dist[j] = d; prev[j] = r; }
             }

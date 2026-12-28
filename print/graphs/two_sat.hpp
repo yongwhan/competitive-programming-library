@@ -35,7 +35,7 @@ public:
     optional<Flags> solve() const {
         auto ids = strongly_connected_components(graph).component;
         Flags values(graph.size() / 2);
-        CP_FOR(i,values.size()) {
+        REP(i,values.size()) {
             if (ids[2*i] == ids[2*i+1]) return std::nullopt;
             values[i] = ids[2*i] > ids[2*i+1];
         }

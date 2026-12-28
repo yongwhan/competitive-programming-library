@@ -43,7 +43,7 @@ public:
         for (auto u : nodes[0].next) if (u) order.push_back(u);
         for (size_t i = 1; i < order.size(); ++i) {
             auto v = order[i];
-            CP_FOR(c,26) {
+            REP(c,26) {
                 State fallback = nodes[nodes[v].failure].next[c];
                 auto& to = nodes[v].next[c];
                 if (to) {
