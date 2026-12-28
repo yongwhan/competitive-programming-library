@@ -2902,6 +2902,93 @@
         "decode Prüfer code",
         "binary tree postorder from preorder and inorder"
       ]
+    },
+    "dynamic-programming/letter_subgrid_counts.hpp": {
+      "tests": {
+        "cses_counting.cpp": [
+          "test_letter_subgrid_counts"
+        ]
+      },
+      "submissions": [
+        "cses_filled_subgrid_count_i",
+        "cses_filled_subgrid_count_ii",
+        "cses_all_letter_subgrid_count_i",
+        "cses_all_letter_subgrid_count_ii",
+        "cses_border_subgrid_count_i",
+        "cses_border_subgrid_count_ii"
+      ],
+      "intents": [
+        "count monochromatic filled squares or rectangles",
+        "count monochromatic border subgrids",
+        "count squares containing all letters"
+      ]
+    },
+    "dynamic-programming/equal_pair_removals.hpp": {
+      "tests": {
+        "cses_counting.cpp": [
+          "test_pair_removals"
+        ]
+      },
+      "submissions": [
+        "cses_empty_string"
+      ],
+      "intents": [
+        "count adjacent equal character deletion histories",
+        "empty string by deleting equal pairs"
+      ]
+    },
+    "mathematics/permutation_counting.hpp": {
+      "tests": {
+        "cses_counting.cpp": [
+          "test_permutation_counting"
+        ]
+      },
+      "submissions": [
+        "cses_raab_game_ii",
+        "cses_permutation_inversions",
+        "cses_counting_permutations",
+        "cses_counting_reorders",
+        "cses_collecting_numbers_distribution"
+      ],
+      "intents": [
+        "permutations by number of inversions or descents",
+        "count card score comparison games",
+        "forbid consecutive neighbor values or equal letters"
+      ]
+    },
+    "mathematics/grid_counting.hpp": {
+      "tests": {
+        "cses_counting.cpp": [
+          "test_grid_counting"
+        ]
+      },
+      "submissions": [
+        "cses_counting_bishops",
+        "cses_grid_paths_ii",
+        "cses_grid_completion"
+      ],
+      "intents": [
+        "count bishops without attacking",
+        "monotone grid paths with sparse traps",
+        "complete two disjoint grid permutations"
+      ]
+    },
+    "mathematics/combinatorial_distributions.hpp": {
+      "tests": {
+        "cses_counting.cpp": [
+          "test_combinatorial_distributions"
+        ]
+      },
+      "submissions": [
+        "cses_counting_sequences",
+        "cses_tournament_graph_distribution",
+        "cses_functional_graph_distribution"
+      ],
+      "intents": [
+        "surjective sequences",
+        "tournament strongly connected component counts",
+        "functional graph number of components"
+      ]
     }
   },
   "submissions": {
@@ -5071,6 +5158,96 @@
     "cses_new_flight_routes": {
       "title": "New Flight Routes",
       "url": "https://cses.fi/problemset/task/1685/",
+      "oracle": true
+    },
+    "cses_filled_subgrid_count_i": {
+      "title": "Filled Subgrid Count I",
+      "url": "https://cses.fi/problemset/task/3413/",
+      "oracle": true
+    },
+    "cses_filled_subgrid_count_ii": {
+      "title": "Filled Subgrid Count II",
+      "url": "https://cses.fi/problemset/task/3414/",
+      "oracle": true
+    },
+    "cses_all_letter_subgrid_count_i": {
+      "title": "All Letter Subgrid Count I",
+      "url": "https://cses.fi/problemset/task/3415/",
+      "oracle": true
+    },
+    "cses_all_letter_subgrid_count_ii": {
+      "title": "All Letter Subgrid Count II",
+      "url": "https://cses.fi/problemset/task/3416/",
+      "oracle": true
+    },
+    "cses_border_subgrid_count_i": {
+      "title": "Border Subgrid Count I",
+      "url": "https://cses.fi/problemset/task/3417/",
+      "oracle": true
+    },
+    "cses_border_subgrid_count_ii": {
+      "title": "Border Subgrid Count II",
+      "url": "https://cses.fi/problemset/task/3418/",
+      "oracle": true
+    },
+    "cses_raab_game_ii": {
+      "title": "Raab Game II",
+      "url": "https://cses.fi/problemset/task/3400/",
+      "oracle": true
+    },
+    "cses_empty_string": {
+      "title": "Empty String",
+      "url": "https://cses.fi/problemset/task/1080/",
+      "oracle": true
+    },
+    "cses_permutation_inversions": {
+      "title": "Permutation Inversions",
+      "url": "https://cses.fi/problemset/task/2229/",
+      "oracle": true
+    },
+    "cses_counting_bishops": {
+      "title": "Counting Bishops",
+      "url": "https://cses.fi/problemset/task/2176/",
+      "oracle": true
+    },
+    "cses_counting_sequences": {
+      "title": "Counting Sequences",
+      "url": "https://cses.fi/problemset/task/2228/",
+      "oracle": true
+    },
+    "cses_grid_paths_ii": {
+      "title": "Grid Paths II",
+      "url": "https://cses.fi/problemset/task/1078/",
+      "oracle": true
+    },
+    "cses_counting_permutations": {
+      "title": "Counting Permutations",
+      "url": "https://cses.fi/problemset/task/1075/",
+      "oracle": true
+    },
+    "cses_grid_completion": {
+      "title": "Grid Completion",
+      "url": "https://cses.fi/problemset/task/2429/",
+      "oracle": true
+    },
+    "cses_counting_reorders": {
+      "title": "Counting Reorders",
+      "url": "https://cses.fi/problemset/task/2421/",
+      "oracle": true
+    },
+    "cses_tournament_graph_distribution": {
+      "title": "Tournament Graph Distribution",
+      "url": "https://cses.fi/problemset/task/3232/",
+      "oracle": true
+    },
+    "cses_collecting_numbers_distribution": {
+      "title": "Collecting Numbers Distribution",
+      "url": "https://cses.fi/problemset/task/3157/",
+      "oracle": true
+    },
+    "cses_functional_graph_distribution": {
+      "title": "Functional Graph Distribution",
+      "url": "https://cses.fi/problemset/task/2415/",
       "oracle": true
     }
   }

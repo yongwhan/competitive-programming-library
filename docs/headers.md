@@ -101,6 +101,9 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
 | Strings | [Suffix index with adjacent LCPs](reference/strings/suffix_index.md) | O(n log²(n+1)) build, O(n) extra space |
 | Strings | [Suffix automaton](reference/strings/suffix_automaton.md) | O(n) build for lowercase text, O(pattern length) occurrence count |
+| Mathematics | [Counting permutations with local constraints](reference/mathematics/permutation_counting.md) | Count permutation inversions, descents, score comparisons, and orderings with forbidden neighbors |
+| Mathematics | [Sparse grid paths, bishop placements, and grid completion](reference/mathematics/grid_counting.md) | Count sparse monotone paths, nonattacking bishops, or two disjoint permutations in a partially filled grid |
+| Mathematics | [Surjective sequences and graph component distributions](reference/mathematics/combinatorial_distributions.md) | Count words using every symbol and labeled graphs with a prescribed component count |
 | Mathematics | [Subset XOR basis](reference/mathematics/xor_basis.md) | O(B) insertion, O(B²+kB) sorted enumeration for k results |
 | Mathematics | [Modular square matrices](reference/mathematics/modular_matrix.md) | O(n³) multiplication, O(n³ log(k+1) + n²) power |
 | Mathematics | [Gaussian elimination and determinants](reference/mathematics/modular_elimination.md) | O(RC min(R,C)) field elimination, O(n³ log(m+1)) determinant modulo m |
@@ -169,6 +172,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Sorting and searching | [Sliding histogram rectangle areas](reference/sorting-searching/sliding_histogram_area.md) | O(n log²(w+1)) time and O(n+w) space for w windows |
 | Sorting and searching | [Monotone feasibility and previous smaller values](reference/sorting-searching/monotone_search.md) | O(n log(U+2)) feasibility search and O(n) previous-smaller queries |
 | Sorting and searching | [Find two-, three-, and four-value sum witnesses](reference/sorting-searching/sum_witnesses.md) | O(n log(n+1)) two-sum, O(n²) three-sum, O(n² log(n+1)) four-sum |
+| Dynamic programming | [Letter subgrid counts](reference/dynamic-programming/letter_subgrid_counts.md) | Count filled, border-only, or alphabet-covering squares and rectangles |
+| Dynamic programming | [Adjacent equal-pair removals](reference/dynamic-programming/equal_pair_removals.md) | Count histories that delete a string by removing equal adjacent pairs |
 | Dynamic programming | [Counting with rolling dynamic programs](reference/dynamic-programming/counting_recurrences.md) | O(kT + k log k) coin sums, O(nm) array counts, O(H) tower table |
 | Dynamic programming | [Decimal digit dynamic programs](reference/dynamic-programming/digit_dp.md) | O(n log(n+1)) subtraction, O(10² log(B+2)) prefix count |
 | Dynamic programming | [Domino tilings by column profiles](reference/dynamic-programming/domino_tilings.md) | O(W · 3^W + H(2^W + T)) time for T profile transitions |

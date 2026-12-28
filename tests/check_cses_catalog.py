@@ -115,6 +115,13 @@ ADVANCED_GRAPH_TASKS = {
 }
 
 
+# Counting Problems section from the same index.
+COUNTING_TASKS = {
+    1075, 1078, 1080, 2176, 2228, 2229, 2415, 2421, 2429, 3157,
+    3232, 3400, 3413, 3414, 3415, 3416, 3417, 3418,
+}
+
+
 def check_section(catalog, section, expected, *, interactive=False):
     adapters = {}
     for name, row in catalog["submissions"].items():
@@ -152,6 +159,7 @@ def main():
     check_section(catalog, "Bitwise Operations", BITWISE_TASKS)
     check_section(catalog, "Construction Problems", CONSTRUCTION_TASKS)
     check_section(catalog, "Advanced Graph Problems", ADVANCED_GRAPH_TASKS)
+    check_section(catalog, "Counting Problems", COUNTING_TASKS)
 
 
 if __name__ == "__main__":

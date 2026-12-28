@@ -10,7 +10,7 @@ from pathlib import Path
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_advanced, cses_advanced_graph, cses_bitwise, cses_construction, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
+from adapter_oracles import arrays, cses_advanced, cses_advanced_graph, cses_bitwise, cses_construction, cses_counting, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -344,6 +344,24 @@ GENERATORS = {
     "cses_tree_isomorphism_ii": partial(cses_advanced_graph.oracle, "tree_isomorphism_ii"),
     "cses_tree_traversals": partial(cses_advanced_graph.oracle, "tree_traversals"),
     "cses_visiting_cities": partial(cses_advanced_graph.oracle, "visiting_cities"),
+    "cses_all_letter_subgrid_count_i": partial(cses_counting.oracle, "all_letter_subgrid_count_i"),
+    "cses_all_letter_subgrid_count_ii": partial(cses_counting.oracle, "all_letter_subgrid_count_ii"),
+    "cses_border_subgrid_count_i": partial(cses_counting.oracle, "border_subgrid_count_i"),
+    "cses_border_subgrid_count_ii": partial(cses_counting.oracle, "border_subgrid_count_ii"),
+    "cses_collecting_numbers_distribution": partial(cses_counting.oracle, "collecting_numbers_distribution"),
+    "cses_counting_bishops": partial(cses_counting.oracle, "counting_bishops"),
+    "cses_counting_permutations": partial(cses_counting.oracle, "counting_permutations"),
+    "cses_counting_reorders": partial(cses_counting.oracle, "counting_reorders"),
+    "cses_counting_sequences": partial(cses_counting.oracle, "counting_sequences"),
+    "cses_empty_string": partial(cses_counting.oracle, "empty_string"),
+    "cses_filled_subgrid_count_i": partial(cses_counting.oracle, "filled_subgrid_count_i"),
+    "cses_filled_subgrid_count_ii": partial(cses_counting.oracle, "filled_subgrid_count_ii"),
+    "cses_functional_graph_distribution": partial(cses_counting.oracle, "functional_graph_distribution"),
+    "cses_grid_completion": partial(cses_counting.oracle, "grid_completion"),
+    "cses_grid_paths_ii": partial(cses_counting.oracle, "grid_paths_ii"),
+    "cses_permutation_inversions": partial(cses_counting.oracle, "permutation_inversions"),
+    "cses_raab_game_ii": partial(cses_counting.oracle, "raab_game_ii"),
+    "cses_tournament_graph_distribution": partial(cses_counting.oracle, "tournament_graph_distribution"),
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
     "cses_building_roads": cses_graphs.building_roads,
