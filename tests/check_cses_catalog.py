@@ -3,7 +3,11 @@
 
 import json
 from pathlib import Path
-import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+from catalog import cses_task_id
 
 # Graph Algorithms section from https://cses.fi/problemset/
 GRAPH_TASKS = {
@@ -141,10 +145,9 @@ ADDITIONAL_II_TASKS = {
 def check_section(catalog, section, expected, *, interactive=False):
     adapters = {}
     for name, row in catalog["submissions"].items():
-        match = re.fullmatch(r"https://cses\.fi/problemset/task/(\d+)/?", row.get("url", ""))
-        if not match or int(match[1]) not in expected:
+        task = cses_task_id(row.get("url", ""))
+        if task not in expected:
             continue
-        task = int(match[1])
         if task in adapters:
             raise ValueError(f"CSES {section} task {task} has duplicate adapters")
         if not row.get("oracle"):
@@ -158,26 +161,33 @@ def check_section(catalog, section, expected, *, interactive=False):
     print(f"CSES {section}: {len(adapters)}/{len(expected)} fixture-backed adapters with oracles.")
 
 
+CSES_SECTIONS = {
+    "Graph Algorithms": GRAPH_TASKS,
+    "Tree Algorithms": TREE_TASKS,
+    "Range Queries": RANGE_TASKS,
+    "String Algorithms": STRING_TASKS,
+    "Geometry": GEOMETRY_TASKS,
+    "Mathematics": MATHEMATICS_TASKS,
+    "Dynamic Programming": DYNAMIC_PROGRAMMING_TASKS,
+    "Sorting and Searching": SORTING_SEARCHING_TASKS,
+    "Introductory Problems": INTRODUCTORY_TASKS,
+    "Advanced Techniques": ADVANCED_TASKS,
+    "Sliding Window Problems": SLIDING_WINDOW_TASKS,
+    "Interactive Problems": INTERACTIVE_TASKS,
+    "Bitwise Operations": BITWISE_TASKS,
+    "Construction Problems": CONSTRUCTION_TASKS,
+    "Advanced Graph Problems": ADVANCED_GRAPH_TASKS,
+    "Counting Problems": COUNTING_TASKS,
+    "Additional Problems I": ADDITIONAL_I_TASKS,
+    "Additional Problems II": ADDITIONAL_II_TASKS,
+}
+CSES_TASKS = set().union(*CSES_SECTIONS.values())
+
+
 def main():
     catalog = json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf-8"))
-    check_section(catalog, "Graph Algorithms", GRAPH_TASKS)
-    check_section(catalog, "Tree Algorithms", TREE_TASKS)
-    check_section(catalog, "Range Queries", RANGE_TASKS)
-    check_section(catalog, "String Algorithms", STRING_TASKS)
-    check_section(catalog, "Geometry", GEOMETRY_TASKS)
-    check_section(catalog, "Mathematics", MATHEMATICS_TASKS)
-    check_section(catalog, "Dynamic Programming", DYNAMIC_PROGRAMMING_TASKS)
-    check_section(catalog, "Sorting and Searching", SORTING_SEARCHING_TASKS)
-    check_section(catalog, "Introductory Problems", INTRODUCTORY_TASKS)
-    check_section(catalog, "Advanced Techniques", ADVANCED_TASKS)
-    check_section(catalog, "Sliding Window Problems", SLIDING_WINDOW_TASKS)
-    check_section(catalog, "Interactive Problems", INTERACTIVE_TASKS, interactive=True)
-    check_section(catalog, "Bitwise Operations", BITWISE_TASKS)
-    check_section(catalog, "Construction Problems", CONSTRUCTION_TASKS)
-    check_section(catalog, "Advanced Graph Problems", ADVANCED_GRAPH_TASKS)
-    check_section(catalog, "Counting Problems", COUNTING_TASKS)
-    check_section(catalog, "Additional Problems I", ADDITIONAL_I_TASKS)
-    check_section(catalog, "Additional Problems II", ADDITIONAL_II_TASKS)
+    for section, tasks in CSES_SECTIONS.items():
+        check_section(catalog, section, tasks, interactive=section == "Interactive Problems")
 
 
 if __name__ == "__main__":

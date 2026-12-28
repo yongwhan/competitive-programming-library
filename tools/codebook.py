@@ -7,10 +7,15 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import subprocess
 
+from build_identity import COMMIT_META, source_commit
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
-from catalog import judge_link, load, verification_label
-from discovery import CONCEPT_GAPS, FILLER, JUDGE_ID, NUMBERS, PATTERNS, WEIGHTS, normalized_text, search_fields
+from catalog import cses_task_id, judge_link, load, verification_label
+from discovery import (
+    CONCEPT_GAPS, FILLER, JUDGE_ID, NUMBERS, PATTERNS, WEIGHTS,
+    normalized_text, public_problem_id, search_fields,
+)
 from reference_examples import example, reference_pages, standalone_example
 
 TOPICS = {
@@ -74,6 +79,7 @@ PAGE_START = """<!doctype html>
 <header>
 <h1>C++17 contest reference</h1>
 <p>Find an algorithm, check its API, and copy its C++ header with dependencies.</p>
+BUILD_SUMMARY
 <div id="search-area" hidden>
 <label for="query">Search algorithms, problems, or operations</label>
 <input type="search" id="query" placeholder="e.g. rotating calipers" autocomplete="off">
@@ -199,11 +205,19 @@ def prose_block(text):
     return f'<pre class="api">{escape(text)}</pre>\n'
 
 
-def render(catalog, *, downloads=False):
+def render(catalog, *, downloads=False, commit=None):
     pages = reference_pages()
     bounds = dict(re.findall(r"\]\(reference/([^\n)]+)\.md\) \| (.+?) \|",
                              (ROOT / "docs/headers.md").read_text(encoding="utf-8")))
-    chunks = [PAGE_START]
+    page_start = PAGE_START
+    if commit:
+        page_start = page_start.replace("</head>", f'<meta name="{COMMIT_META}" content="{escape(commit)}">\n</head>')
+    tasks = {cses_task_id(row.get("url", "")) for row in catalog["submissions"].values()} - {None}
+    coverage = f"<p>{len(tasks)} CSES tasks"
+    if commit:
+        coverage += f" · Source commit <code>{escape(commit)}</code>"
+    page_start = page_start.replace("BUILD_SUMMARY", coverage + "</p>")
+    chunks = [page_start]
     if downloads:
         chunks.append('''<nav aria-label="Verified downloads">
   <ul>
@@ -240,11 +254,14 @@ def render(catalog, *, downloads=False):
             context = normalized_text(api)
             search = search_fields(header, title, row, submissions, context)
             judge_submissions = [(name, spec) for name, spec in submissions if "upstream" in spec]
-            upstream = search_fields(header, title, row, judge_submissions, context) if judge_submissions else None
+            upstream = (search_fields(header, title, row, judge_submissions, context, upstream_only=True)
+                        if judge_submissions else None)
             links = []
             for name, spec in submissions:
                 label = verification_label(spec)
                 links.append(f'<a href="{escape(judge_link(name, spec))}">{escape(spec["title"])}</a> ({escape(label)})')
+            for url in row.get("related_problems", []):
+                links.append(f'<a href="{escape(url)}">{escape(public_problem_id(url))}</a> (Related problem)')
             card_id = header[:-4].replace("/", "-")
             chunks.append(
                 f'<article id="{card_id}" data-portable="{str(portable).lower()}" data-search="{escape(json.dumps(search))}" data-upstream="{escape(json.dumps(upstream))}">\n'
@@ -271,8 +288,8 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     try:
-        args.output.write_text(render(load(), downloads=args.downloads), encoding="utf-8")
-    except (OSError, ValueError) as error:
+        args.output.write_text(render(load(), downloads=args.downloads, commit=source_commit()), encoding="utf-8")
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"codebook: {error}\n")
 
 

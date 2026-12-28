@@ -14,10 +14,16 @@ MANIFEST = ROOT / "tests/catalog.json"
 MATRIX = ROOT / "docs/verification.md"
 FIXTURES = ROOT / "tests/fixtures"
 NAME = re.compile(r"[a-z][a-z0-9_]*")
+CSES_TASK_URL = re.compile(r"https://cses\.fi/problemset/task/(\d+)/?")
 
 
 def load():
     return json.loads(MANIFEST.read_text(encoding="utf-8"))
+
+
+def cses_task_id(url):
+    match = CSES_TASK_URL.fullmatch(url)
+    return int(match[1]) if match else None
 
 
 def source(name, submission):
@@ -220,11 +226,13 @@ def check(catalog):
 
     used = set()
     for header, row in headers.items():
-        for field in ("keywords", "intents", "concepts"):
+        for field in ("keywords", "intents", "concepts", "related_problems"):
             phrases = row.get(field, [])
             require(isinstance(phrases, list)
                     and all(isinstance(value, str) and value.strip() for value in phrases),
                     f"{header}: {field} must be a list of nonempty strings")
+        require(all(url.startswith("https://") for url in row.get("related_problems", [])),
+                f"{header}: related problems must use HTTPS URLs")
         require(row["tests"], f"{header}: missing regression evidence")
         for filename, functions in row["tests"].items():
             path = ROOT / "tests" / filename
