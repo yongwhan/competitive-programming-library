@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <iostream>
 
-#include "mathematics/combinatorial_distributions.hpp"
+#include "mathematics/modular_combinatorics.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);

@@ -7,7 +7,7 @@
 #include <string_view>
 #include <vector>
 
-#include "mathematics/prime_binomial.hpp"
+#include "mathematics/modular_combinatorics.hpp"
 
 namespace cp {
 

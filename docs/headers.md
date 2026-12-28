@@ -103,7 +103,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Strings | [Suffix automaton](reference/strings/suffix_automaton.md) | O(n) build for lowercase text, O(pattern length) occurrence count |
 | Mathematics | [Counting permutations with local constraints](reference/mathematics/permutation_counting.md) | Count permutation inversions, descents, score comparisons, and orderings with forbidden neighbors |
 | Mathematics | [Sparse grid paths, bishop placements, and grid completion](reference/mathematics/grid_counting.md) | Count sparse monotone paths, nonattacking bishops, or two disjoint permutations in a partially filled grid |
-| Mathematics | [Surjective sequences and graph component distributions](reference/mathematics/combinatorial_distributions.md) | Count words using every symbol and labeled graphs with a prescribed component count |
+| Mathematics | [Surjective sequences modulo a prime](reference/mathematics/modular_combinatorics.md) | Count sequences using every symbol in the alphabet |
+| Mathematics | [Tournament and functional graph component distributions](reference/mathematics/combinatorial_distributions.md) | Count labeled graphs with a prescribed component count |
 | Mathematics | [Subset XOR basis](reference/mathematics/xor_basis.md) | O(B) insertion, O(B²+kB) sorted enumeration for k results |
 | Mathematics | [Modular square matrices](reference/mathematics/modular_matrix.md) | O(n³) multiplication, O(n³ log(k+1) + n²) power |
 | Mathematics | [Gaussian elimination and determinants](reference/mathematics/modular_elimination.md) | O(RC min(R,C)) field elimination, O(n³ log(m+1)) determinant modulo m |

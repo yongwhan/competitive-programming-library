@@ -2980,14 +2980,26 @@
         ]
       },
       "submissions": [
-        "cses_counting_sequences",
         "cses_tournament_graph_distribution",
         "cses_functional_graph_distribution"
       ],
       "intents": [
-        "surjective sequences",
         "tournament strongly connected component counts",
         "functional graph number of components"
+      ]
+    },
+    "mathematics/modular_combinatorics.hpp": {
+      "tests": {
+        "cses_counting.cpp": [
+          "test_modular_combinatorics"
+        ]
+      },
+      "submissions": [
+        "cses_counting_sequences"
+      ],
+      "intents": [
+        "surjective sequences",
+        "count sequences using every symbol"
       ]
     }
   },

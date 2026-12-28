@@ -7,23 +7,9 @@
 #include <vector>
 
 #include "mathematics/modular_power.hpp"
-#include "mathematics/prime_binomial.hpp"
+#include "mathematics/modular_combinatorics.hpp"
 
 namespace cp {
-
-// Sequences of length n using every one of symbols distinguished symbols.
-template<std::uint32_t Mod>
-std::uint32_t surjective_sequence_count(std::size_t n, std::size_t symbols) {
-    using namespace counting_detail;
-    if (symbols > n) return 0;
-    const PrimeBinomial table(Mod, symbols);
-    std::uint32_t total = 0;
-    for (std::size_t i = 0; i <= symbols; ++i) {
-        add_signed<Mod>(total, multiply<Mod>(choose<Mod>(table, symbols, i), modular_power<Mod>(i, n)),
-            symbols - i);
-    }
-    return total;
-}
 
 // Counts of labeled tournaments on n vertices by number of strong components.
 template<std::uint32_t Mod>

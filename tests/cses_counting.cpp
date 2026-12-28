@@ -8,6 +8,7 @@
 #include "dynamic-programming/letter_subgrid_counts.hpp"
 #include "mathematics/combinatorial_distributions.hpp"
 #include "mathematics/grid_counting.hpp"
+#include "mathematics/modular_combinatorics.hpp"
 #include "mathematics/permutation_counting.hpp"
 
 namespace {
@@ -70,10 +71,13 @@ void test_grid_counting() {
     assert(cp::two_permutation_grid_completions<mod>({"AA", ".."}) == 0);
 }
 
-void test_combinatorial_distributions() {
+void test_modular_combinatorics() {
     assert(cp::surjective_sequence_count<mod>(6, 4) == 1560);
     assert(cp::surjective_sequence_count<mod>(2, 3) == 0);
     assert(cp::surjective_sequence_count<mod>(0, 0) == 1);
+}
+
+void test_combinatorial_distributions() {
     assert((cp::tournament_component_distribution<mod>(3) == std::vector<std::uint32_t>{0, 2, 0, 6}));
     assert((cp::functional_component_distribution<mod>(3) == std::vector<std::uint32_t>{0, 17, 9, 1}));
 }
@@ -83,5 +87,6 @@ int main() {
     test_permutation_counting();
     test_pair_removals();
     test_grid_counting();
+    test_modular_combinatorics();
     test_combinatorial_distributions();
 }
