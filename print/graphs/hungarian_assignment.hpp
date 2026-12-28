@@ -6,12 +6,15 @@
 #include <vector>
 
 namespace cp {
+using std::size_t;
+using std::vector;
+
 template<class Cost>
 class BasicIncrementalHungarianAssignment {
-    using Row = std::vector<Cost>;
-    using Id = std::size_t;
-    using Ids = std::vector<Id>;
-    std::vector<Row> costs;
+    using Row = vector<Cost>;
+    using Id = size_t;
+    using Ids = vector<Id>;
+    vector<Row> costs;
     Row price;
     Ids owner, match;
 
@@ -27,7 +30,7 @@ public:
         match.push_back(n);
         Row d = costs.back();
         Ids from(n,source);
-        std::vector<bool> used(n);
+        vector<bool> used(n);
         for (Id j = 0; j < n; ++j) d[j] -= price[j];
         for (;;) {
             c = n;

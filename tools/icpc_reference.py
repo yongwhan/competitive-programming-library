@@ -26,6 +26,7 @@ PROFILE = ROOT / "docs/icpc-profile.json"
 GEOMETRY_PROFILE = ROOT / "docs/icpc-geometry-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
 STD_IMPORT = re.compile(r"using std::([a-z][a-zA-Z0-9_]*);")
+SHARED_PRINT_TYPES = {"vector", "pair", "size_t", "int64_t", "uint64_t", "uint32_t", "string_view", "optional"}
 GUARD = re.compile(r"#ifndef (CP_[A-Z0-9_]+)")
 
 
@@ -95,12 +96,14 @@ def read_header(path, topic, title, complexity, judges=(), source="maintained", 
     while start < end and not raw[start].strip():
         start += 1
     imports = []
-    if typing_first:
-        while start < end and (standard := STD_IMPORT.fullmatch(raw[start].strip())):
-            imports.append(standard[1])
-            start += 1
-        while start < end and not raw[start].strip():
-            start += 1
+    while start < end and (standard := STD_IMPORT.fullmatch(raw[start].strip())):
+        name = standard[1]
+        if not typing_first and (source != "print" or name not in SHARED_PRINT_TYPES):
+            break
+        imports.append(name)
+        start += 1
+    while start < end and not raw[start].strip():
+        start += 1
     while end > start and not raw[end - 1].strip():
         end -= 1
     body = raw[start:end]
@@ -167,8 +170,10 @@ def read_profile(path):
 
 def preamble(entries):
     includes = sorted({f"#include <{header}>" for entry in entries for header in entry.system_headers})
-    imports = sorted({f"using std::{name};" for entry in entries for name in entry.std_imports})
-    return [*includes, "namespace cp {", *imports]
+    imports = sorted({f"std::{name}" for entry in entries for name in entry.std_imports})
+    declarations = ["using " + ", ".join(imports[i:i + 2]) + ";"
+                    for i in range(0, len(imports), 2)]
+    return [*includes, "namespace cp {", *declarations]
 
 
 def render_source(entries):

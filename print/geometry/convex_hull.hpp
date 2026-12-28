@@ -6,8 +6,11 @@
 #include <vector>
 
 namespace cp {
+using std::int64_t;
+using std::vector;
+
 struct Point {
-    std::int64_t x,y;
+    int64_t x,y;
     friend bool operator==(Point a, Point b) { return a.x == b.x && a.y == b.y; }
     friend bool operator<(Point a, Point b) { return a.x == b.x ? a.y < b.y : a.x < b.x; }
 };
@@ -21,11 +24,11 @@ inline auto squared_distance(Point a, Point b) {
     return x*x+y*y;
 }
 
-inline std::vector<Point> convex_hull(std::vector<Point> points) {
+inline vector<Point> convex_hull(vector<Point> points) {
     std::sort(points.begin(),points.end());
     points.erase(std::unique(points.begin(),points.end()),points.end());
     if (points.size() < 2) return points;
-    std::vector<Point> hull;
+    vector<Point> hull;
     for (int pass = 0; pass < 2; ++pass) {
         auto base = hull.size();
         for (auto p : points) {

@@ -8,11 +8,15 @@
 #include <vector>
 
 namespace cp {
+using std::size_t;
+using std::uint64_t;
+using std::vector;
+
 struct FlowNetwork {
-    using Cap = std::uint64_t;
+    using Cap = uint64_t;
     struct Edge { int to; Cap cap; };
-    std::vector<std::vector<int>> adj;
-    std::vector<Edge> edges;
+    vector<vector<int>> adj;
+    vector<Edge> edges;
 
     explicit FlowNetwork(int n) : adj(n) {}
     void add_arc(int u, int v, Cap cap) {
@@ -23,10 +27,10 @@ struct FlowNetwork {
         edges.push_back({u, 0});
     }
 
-    std::vector<int> levels(int s) const {
-        std::vector<int> d(adj.size(), -1), q{s};
+    vector<int> levels(int s) const {
+        vector<int> d(adj.size(), -1), q{s};
         d[s] = 0;
-        for (std::size_t i = 0; i < q.size(); ++i) {
+        for (size_t i = 0; i < q.size(); ++i) {
             int u = q[i];
             for (int id : adj[u]) {
                 auto [v, cap] = edges[id];
@@ -39,10 +43,10 @@ struct FlowNetwork {
         return d;
     }
 
-    std::vector<bool> residual_reachable(int s) const {
+    vector<bool> residual_reachable(int s) const {
         auto d = levels(s);
-        std::vector<bool> reached(d.size());
-        for (std::size_t i = 0; i < d.size(); ++i) reached[i] = d[i] >= 0;
+        vector<bool> reached(d.size());
+        for (size_t i = 0; i < d.size(); ++i) reached[i] = d[i] >= 0;
         return reached;
     }
 
@@ -52,7 +56,7 @@ struct FlowNetwork {
         while (total < limit) {
             auto d = levels(s);
             if (d[t] < 0) return total;
-            std::vector<int> next(adj.size()), path{s};
+            vector<int> next(adj.size()), path{s};
             while (!path.empty() && total < limit) {
                 int u = path.back();
                 if (u == t) {

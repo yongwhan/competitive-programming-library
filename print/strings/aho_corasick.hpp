@@ -7,6 +7,10 @@
 #include <vector>
 
 namespace cp {
+using std::size_t;
+using std::string_view;
+using std::vector;
+
 class AhoCorasick {
 public:
     using State = int;
@@ -16,11 +20,11 @@ private:
         std::array<State, 26> next{};
         State parent = 0, failure = 0;
     };
-    std::vector<Node> nodes{Node{}};
-    std::vector<State> order{0};
+    vector<Node> nodes{Node{}};
+    vector<State> order{0};
 
 public:
-    State add(std::string_view pattern) {
+    State add(string_view pattern) {
         State v = 0;
         for (char letter : pattern) {
             int c = letter - 'a';
@@ -35,7 +39,7 @@ public:
 
     // Insert all patterns before this single build.
     void build() {
-        for (std::size_t i = 0; i < order.size(); ++i) {
+        for (size_t i = 0; i < order.size(); ++i) {
             State v = order[i];
             for (int c = 0; c < 26; ++c) {
                 State fallback = nodes[nodes[v].failure].next[c];
@@ -48,13 +52,13 @@ public:
         }
     }
 
-    std::size_t size() const { return nodes.size(); }
+    size_t size() const { return nodes.size(); }
     State parent(State v) const { return nodes[v].parent; }
     State failure(State v) const { return nodes[v].failure; }
     State advance(State v, char letter) const { return nodes[v].next[letter-'a']; }
 
-    std::vector<std::size_t> count_occurrences(std::string_view text) const {
-        std::vector<std::size_t> result(nodes.size());
+    vector<size_t> count_occurrences(string_view text) const {
+        vector<size_t> result(nodes.size());
         State v = 0;
         for (char letter : text) ++result[v = advance(v, letter)];
         for (auto i = order.size(); i-- > 1;) result[failure(order[i])] += result[order[i]];

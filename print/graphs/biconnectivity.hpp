@@ -7,6 +7,8 @@
 #include <vector>
 
 namespace cp {
+using std::pair;
+using std::size_t;
 using std::vector;
 
 struct Biconnectivity {
@@ -15,9 +17,9 @@ struct Biconnectivity {
 };
 
 inline Biconnectivity biconnectivity(
-    int n, const vector<std::pair<std::size_t, std::size_t>>& edges) {
+    int n, const vector<pair<size_t, size_t>>& edges) {
     Biconnectivity out{{}, {}, vector<bool>(n), vector<bool>(edges.size())};
-    vector<vector<std::pair<int, int>>> g(n);
+    vector<vector<pair<int, int>>> g(n);
     for (int id = 0; id < static_cast<int>(edges.size()); ++id) {
         auto [u, v] = edges[id];
         if (u != v) { g[u].emplace_back(v,id); g[v].emplace_back(u,id); }
@@ -65,7 +67,7 @@ inline Biconnectivity biconnectivity(
     for (int u = 0; u < n; ++u) if (!seen[u]) {
         auto& group = out.edge_components.emplace_back(1,u);
         seen[u] = true;
-        for (std::size_t i = 0; i < group.size(); ++i) {
+        for (size_t i = 0; i < group.size(); ++i) {
             for (auto [v,id] : g[group[i]]) if (!out.bridge[id] && !seen[v]) {
                 seen[v] = true;
                 group.push_back(v);

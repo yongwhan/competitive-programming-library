@@ -7,11 +7,15 @@
 #include <vector>
 
 namespace cp {
-using AdjacencyList = std::vector<std::vector<std::size_t>>;
+using std::pair;
+using std::size_t;
+using std::vector;
+
+using AdjacencyList = vector<vector<size_t>>;
 
 class HeavyLight {
-    using Vertex = std::size_t;
-    std::vector<Vertex> parent, size, head, pos, vertex_at_pos;
+    using Vertex = size_t;
+    vector<Vertex> parent, size, head, pos, vertex_at_pos;
 
 public:
     struct Segment { Vertex begin, end; bool reversed; };
@@ -20,7 +24,7 @@ public:
         : parent(tree.size(), root), size(tree.size(), 1),
           head(tree.size()), pos(tree.size()), vertex_at_pos(tree.size()) {
         Vertex n = tree.size(), timer = 0;
-        std::vector<Vertex> order{root}, heavy(n, n);
+        vector<Vertex> order{root}, heavy(n, n);
         for (Vertex i = 0; i < order.size(); ++i) {
             auto v = order[i];
             for (auto u : tree[v]) if (u != parent[v]) {
@@ -33,7 +37,7 @@ public:
             size[p] += size[v];
             if (heavy[p] == n || size[v] > size[heavy[p]]) heavy[p] = v;
         }
-        std::vector<Vertex> pending{root};
+        vector<Vertex> pending{root};
         while (!pending.empty()) {
             auto first = pending.back();
             pending.pop_back();
@@ -48,11 +52,11 @@ public:
 
     Vertex position(Vertex v) const { return pos[v]; }
     Vertex vertex_at(Vertex i) const { return vertex_at_pos[i]; }
-    std::pair<Vertex, Vertex> subtree(Vertex v) const { return {pos[v], pos[v]+size[v]}; }
+    pair<Vertex, Vertex> subtree(Vertex v) const { return {pos[v], pos[v]+size[v]}; }
 
     template<class Visit>
     void for_each_path_segment(Vertex a, Vertex b, bool edges, Visit visit) const {
-        std::vector<Segment> suffix;
+        vector<Segment> suffix;
         while (head[a] != head[b]) {
             // The later head cannot be an ancestor of the earlier head.
             if (pos[head[a]] > pos[head[b]]) {

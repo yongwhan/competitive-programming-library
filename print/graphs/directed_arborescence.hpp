@@ -9,19 +9,24 @@
 #include "data-structures/rollback_disjoint_set.hpp"
 
 namespace cp {
+using std::int64_t;
+using std::optional;
+using std::size_t;
+using std::vector;
+
 struct ArborescenceEdge {
-    std::size_t from, to;
-    std::int64_t weight;
+    size_t from, to;
+    int64_t weight;
 };
 
-inline std::optional<std::vector<std::size_t>> minimum_arborescence(
-    std::size_t n, std::size_t root, const std::vector<ArborescenceEdge>& edges) {
+inline optional<vector<size_t>> minimum_arborescence(
+    size_t n, size_t root, const vector<ArborescenceEdge>& edges) {
     struct Node {
-        std::int64_t cost = 0, lazy = 0;
+        int64_t cost = 0, lazy = 0;
         int l = 0, r = 0, rank = 0;
     };
-    std::vector<Node> h(edges.size() + 1);
-    auto subtract = [&](int x, std::int64_t delta) {
+    vector<Node> h(edges.size() + 1);
+    auto subtract = [&](int x, int64_t delta) {
         if (x) { h[x].cost -= delta; h[x].lazy += delta; }
     };
     auto push = [&](int x) {
@@ -38,11 +43,11 @@ inline std::optional<std::vector<std::size_t>> minimum_arborescence(
         h[a].rank = h[h[a].r].rank + 1;
         return a;
     };
-    struct Cycle { int vertex; std::size_t snap; std::vector<int> arcs; };
+    struct Cycle { int vertex; size_t snap; vector<int> arcs; };
     RollbackDisjointSet dsu(n);
-    std::vector<Cycle> cycles;
-    std::vector<int> heap(n), seen(n,-1), take(n), path;
-    for (std::size_t i = 0; i < edges.size(); ++i) {
+    vector<Cycle> cycles;
+    vector<int> heap(n), seen(n,-1), take(n), path;
+    for (size_t i = 0; i < edges.size(); ++i) {
         auto e = edges[i];
         if (e.from == e.to || e.to == root) continue;
         h[i+1] = {e.weight, 0, 0, 0, 1};
@@ -87,8 +92,8 @@ inline std::optional<std::vector<std::size_t>> minimum_arborescence(
         for (int arc : it->arcs) take[dest(arc)] = arc;
         take[dest(entering)] = entering;
     }
-    std::vector<std::size_t> answer(n,edges.size());
-    for (std::size_t v = 0; v < n; ++v) if (take[v]) answer[v] = take[v]-1;
+    vector<size_t> answer(n,edges.size());
+    for (size_t v = 0; v < n; ++v) if (take[v]) answer[v] = take[v]-1;
     return answer;
 }
 } // namespace cp

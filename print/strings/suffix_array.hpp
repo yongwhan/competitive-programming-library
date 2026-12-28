@@ -9,14 +9,19 @@
 #include <vector>
 
 namespace cp {
-inline std::vector<std::size_t> suffix_array(std::string_view s) {
+using std::pair;
+using std::size_t;
+using std::string_view;
+using std::vector;
+
+inline vector<size_t> suffix_array(string_view s) {
     const auto n = s.size()+1;
-    std::vector<std::size_t> order(n), shifted(n), rank(n), next_rank(n);
-    std::iota(order.begin(),order.end(),std::size_t{0});
-    for (std::size_t i = 0; i+1 < n; ++i) rank[i] = 1+static_cast<unsigned char>(s[i]);
-    std::size_t classes = 257;
-    for (std::size_t w = 0;; w = w ? 2*w : 1) {
-        std::vector<std::size_t> end(classes);
+    vector<size_t> order(n), shifted(n), rank(n), next_rank(n);
+    std::iota(order.begin(),order.end(),size_t{0});
+    for (size_t i = 0; i+1 < n; ++i) rank[i] = 1+static_cast<unsigned char>(s[i]);
+    size_t classes = 257;
+    for (size_t w = 0;; w = w ? 2*w : 1) {
+        vector<size_t> end(classes);
         for (auto r : rank) ++end[r];
         std::partial_sum(end.begin(),end.end(),end.begin());
         for (auto i = n; i-- > 0;) {
@@ -27,8 +32,8 @@ inline std::vector<std::size_t> suffix_array(std::string_view s) {
         order.swap(shifted);
         classes = 1;
         next_rank[order[0]] = 0;
-        auto key = [&](auto p) { return std::pair{rank[p],rank[(p+w)%n]}; };
-        for (std::size_t i = 1; i < n; ++i) {
+        auto key = [&](auto p) { return pair{rank[p],rank[(p+w)%n]}; };
+        for (size_t i = 1; i < n; ++i) {
             classes += key(order[i-1]) != key(order[i]);
             next_rank[order[i]] = classes-1;
         }
@@ -37,13 +42,13 @@ inline std::vector<std::size_t> suffix_array(std::string_view s) {
     }
 }
 
-inline std::vector<std::size_t> longest_common_prefixes(
-    std::string_view s, const std::vector<std::size_t>& order) {
+inline vector<size_t> longest_common_prefixes(
+    string_view s, const vector<size_t>& order) {
     auto n = s.size();
     if (!n) return {};
-    std::vector<std::size_t> rank(n), lcp(n-1);
-    for (std::size_t i = 0; i < n; ++i) rank[order[i]] = i;
-    for (std::size_t i = 0, k = 0; i < n; ++i) {
+    vector<size_t> rank(n), lcp(n-1);
+    for (size_t i = 0; i < n; ++i) rank[order[i]] = i;
+    for (size_t i = 0, k = 0; i < n; ++i) {
         if (!rank[i]) { k = 0; continue; }
         auto j = order[rank[i]-1];
         while (k < n-i && k < n-j && s[i+k] == s[j+k]) ++k;
