@@ -121,8 +121,14 @@ def main():
     model_tests = []
     for entry in entries:
         if entry.test:
-            model_tests.append(ROOT / "tests/print" / (entry.test + ".cpp"))
-            continue
+            model = ROOT / "tests/print" / (entry.test + ".cpp")
+            if model.is_file():
+                model_tests.append((model, False))
+                continue
+            model = ROOT / "tests" / (entry.test + ".cpp")
+            if not local_includes(model) <= headers:
+                parser.exit(1, f"{model}: model requires headers outside the print profile\n")
+            model_tests.append((model, True))
         names = [name for name in manifest["headers"][entry.path]["submissions"] if name in eligible]
         if not names:
             parser.exit(1, f"{entry.path}: no submission can be checked with the printed preamble and code\n")
@@ -158,10 +164,14 @@ def main():
                     matches = vertex_blocks(output) == vertex_blocks(expected)
                 if not matches:
                     parser.exit(1, f"{name}: printed source failed {fixture.name}\n")
-        for test in model_tests:
+        for test, uses_exported_headers in model_tests:
             print(f"Checking printed code with {test.name} model", flush=True)
+            model_driver = test
+            if uses_exported_headers:
+                driver.write_text(adapter_lines(test), encoding="utf-8")
+                model_driver = driver
             subprocess.run([compiler, "-std=c++17", "-O2", "-include", str(header),
-                            "-I", str(INCLUDE), str(test), "-o", str(binary)], check=True)
+                            "-I", str(INCLUDE), str(model_driver), "-o", str(binary)], check=True)
             subprocess.run([str(binary)], check=True, timeout=20)
     print(f"Printed code passed {len(selected)} adapters and {len(model_tests)} model tests "
           f"for {len(headers)} headers ({upstream_count} selected upstream problems).")

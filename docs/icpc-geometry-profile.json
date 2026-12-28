@@ -10,7 +10,11 @@
   ],
   "geometry": [
     "integer_point",
-    "hull_diameter",
+    {
+      "header": "hull_diameter",
+      "judges": [],
+      "note": "O(n) diameter of a counterclockwise strict hull with no duplicate vertices."
+    },
     "convex_hull",
     "segment_intersection",
     "polygon",
@@ -94,7 +98,8 @@
     {
       "header": "simplex",
       "judges": [],
-      "note": "Two-phase maximization with Bland's rule. Finite long double tableau; tolerance is absolute."
+      "test": "real_linear_programs",
+      "note": "Find a feasible basis by dual simplex, then optimize by primal simplex. Bland's rule and absolute tolerance."
     }
   ]
 }
