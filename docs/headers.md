@@ -7,6 +7,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Disjoint set](reference/data-structures/disjoint_set.md) | Amortized near-constant union and find |
 | Data structures | [Deque with ordered aggregation](reference/data-structures/aggregate_deque.md) | Amortized O(1) updates at both ends, O(1) ordered fold for constant-time operations |
 | Data structures | [Queue with ordered aggregation](reference/data-structures/aggregate_queue.md) | Amortized O(1) push and pop, O(1) ordered fold for constant-time operations |
+| Data structures | [Generated sliding window folds](reference/data-structures/sliding_window_folds.md) | O(n) time and O(1) or O(k) working space depending on the fold |
+| Data structures | [Sliding window order statistics](reference/data-structures/sliding_window_statistics.md) | O(n log(n+1)) time using ranks and Fenwick counts |
 | Data structures | [Fenwick tree](reference/data-structures/fenwick_tree.md) | O(n) build and O(log(n+1)) update, range sum, and frequency selection |
 | Data structures | [2D Fenwick over indexed rows](reference/data-structures/dense_fenwick_tree_2d.md) | Point additions and prefix sums on dense rows and sparse columns |
 | Data structures | [2D Fenwick tree](reference/data-structures/fenwick_tree_2d.md) | O(log²(P+1)) point additions and rectangle sums over P declared sites |
@@ -148,6 +150,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Sorting and searching | [Greedy interval and deadline scheduling](reference/sorting-searching/scheduling.md) | O(n log(n+1)) occupancy and scheduling, O(n) two-reader finish time |
 | Sorting and searching | [Count closed interval containments](reference/sorting-searching/interval_containment.md) | O(n log(n+1)) time and O(n) space |
 | Sorting and searching | [Subarray sums and distinct-value windows](reference/sorting-searching/subarray_search.md) | O(n) sliding sums and maximum queries, O(n log(n+1)) signed counts or compressed windows |
+| Sorting and searching | [Sliding histogram rectangle areas](reference/sorting-searching/sliding_histogram_area.md) | O(n log²(w+1)) time and O(n+w) space for w windows |
 | Sorting and searching | [Monotone feasibility and previous smaller values](reference/sorting-searching/monotone_search.md) | O(n log(U+2)) feasibility search and O(n) previous-smaller queries |
 | Sorting and searching | [Find two-, three-, and four-value sum witnesses](reference/sorting-searching/sum_witnesses.md) | O(n log(n+1)) two-sum, O(n²) three-sum, O(n² log(n+1)) four-sum |
 | Dynamic programming | [Counting with rolling dynamic programs](reference/dynamic-programming/counting_recurrences.md) | O(kT + k log k) coin sums, O(nm) array counts, O(H) tower table |

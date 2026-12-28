@@ -83,6 +83,13 @@ ADVANCED_TASKS = {
 }
 
 
+# Sliding Window Problems section from the same index.
+SLIDING_WINDOW_TASKS = {
+    1076, 1077, 3219, 3220, 3221, 3222, 3223, 3224, 3227, 3405,
+    3426,
+}
+
+
 def check_section(catalog, section, expected):
     adapters = {}
     for name, row in catalog["submissions"].items():
@@ -113,6 +120,7 @@ def main():
     check_section(catalog, "Sorting and Searching", SORTING_SEARCHING_TASKS)
     check_section(catalog, "Introductory Problems", INTRODUCTORY_TASKS)
     check_section(catalog, "Advanced Techniques", ADVANCED_TASKS)
+    check_section(catalog, "Sliding Window Problems", SLIDING_WINDOW_TASKS)
 
 
 if __name__ == "__main__":
