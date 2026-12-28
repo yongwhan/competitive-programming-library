@@ -9,7 +9,7 @@ from itertools import combinations
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_graphs, cses_ranges, geometry, graphs, strings, trees
+from adapter_oracles import arrays, cses_graphs, cses_ranges, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -152,6 +152,41 @@ GENERATORS = {
     "course_schedule": graphs.course_schedule,
     "cses_all_manhattan_distances": lambda rng, i: geometry.cses_manhattan_distances(rng, i, maximum=False),
     "cses_all_palindromes": strings.all_palindromes,
+    "cses_another_game": mathematics.another_game,
+    "cses_binomial_coefficients": mathematics.binomial_coefficients,
+    "cses_bracket_sequences_i": mathematics.bracket_sequences_i,
+    "cses_bracket_sequences_ii": mathematics.bracket_sequences_ii,
+    "cses_candy_lottery": mathematics.candy_lottery,
+    "cses_christmas_party": mathematics.christmas_party,
+    "cses_common_divisors": mathematics.common_divisors,
+    "cses_counting_coprime_pairs": mathematics.counting_coprime_pairs,
+    "cses_counting_grids": mathematics.counting_grids,
+    "cses_counting_necklaces": mathematics.counting_necklaces,
+    "cses_creating_strings_ii": mathematics.creating_strings_ii,
+    "cses_dice_probability": mathematics.dice_probability,
+    "cses_distributing_apples": mathematics.distributing_apples,
+    "cses_divisor_analysis": mathematics.divisor_analysis,
+    "cses_exponentiation": mathematics.exponentiation,
+    "cses_exponentiation_ii": mathematics.exponentiation_ii,
+    "cses_fibonacci_numbers": mathematics.fibonacci_numbers,
+    "cses_graph_paths_ii": mathematics.graph_paths_ii,
+    "cses_grundys_game": mathematics.grundys_game,
+    "cses_inversion_probability": mathematics.inversion_probability,
+    "cses_josephus_queries": mathematics.josephus_queries,
+    "cses_moving_robots": mathematics.moving_robots,
+    "cses_next_prime": mathematics.next_prime,
+    "cses_nim_game_i": mathematics.nim_game_i,
+    "cses_nim_game_ii": mathematics.nim_game_ii,
+    "cses_permutation_order": mathematics.permutation_order,
+    "cses_permutation_rounds": mathematics.permutation_rounds,
+    "cses_prime_multiples": mathematics.prime_multiples,
+    "cses_stair_game": mathematics.stair_game,
+    "cses_stick_game": mathematics.stick_game,
+    "cses_sum_of_divisors": mathematics.sum_of_divisors,
+    "cses_sum_of_four_squares": mathematics.sum_of_four_squares,
+    "cses_system_of_linear_equations": mathematics.system_of_linear_equations,
+    "cses_throwing_dice": mathematics.throwing_dice,
+    "cses_triangle_number_sums": mathematics.triangle_number_sums,
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
     "cses_building_roads": cses_graphs.building_roads,

@@ -1041,7 +1041,9 @@
       },
       "submissions": [
         "pow_of_matrix",
-        "cses_graph_paths_i"
+        "cses_graph_paths_i",
+        "cses_fibonacci_numbers",
+        "cses_throwing_dice"
       ]
     },
     "mathematics/prime_binomial.hpp": {
@@ -1051,7 +1053,12 @@
         ]
       },
       "submissions": [
-        "binomial_coefficient_prime_mod"
+        "binomial_coefficient_prime_mod",
+        "cses_binomial_coefficients",
+        "cses_bracket_sequences_i",
+        "cses_bracket_sequences_ii",
+        "cses_creating_strings_ii",
+        "cses_distributing_apples"
       ]
     },
     "mathematics/prime_sieve.hpp": {
@@ -1061,7 +1068,13 @@
         ]
       },
       "submissions": [
-        "cses_counting_divisors"
+        "cses_counting_divisors",
+        "cses_counting_coprime_pairs",
+        "cses_counting_necklaces",
+        "cses_inversion_probability",
+        "cses_next_prime",
+        "cses_permutation_rounds",
+        "cses_triangle_number_sums"
       ]
     },
     "numerical-algorithms/convolution.hpp": {
@@ -1554,7 +1567,8 @@
         "matrix_rank",
         "matrix_det",
         "matrix_det_arbitrary_mod",
-        "inverse_matrix"
+        "inverse_matrix",
+        "cses_system_of_linear_equations"
       ],
       "intents": [
         "matrix determinant for a composite modulus",
@@ -1596,7 +1610,13 @@
         ]
       },
       "submissions": [
-        "inv_of_formal_power_series"
+        "inv_of_formal_power_series",
+        "cses_counting_grids",
+        "cses_counting_necklaces",
+        "cses_divisor_analysis",
+        "cses_exponentiation",
+        "cses_exponentiation_ii",
+        "cses_permutation_rounds"
       ]
     },
     "mathematics/simplex_value.hpp": {
@@ -2028,6 +2048,113 @@
         "shift",
         "division",
         "substitution"
+      ]
+    },
+    "mathematics/divisibility_counts.hpp": {
+      "tests": {
+        "cses_mathematics_structures.cpp": [
+          "test_divisibility_counts"
+        ]
+      },
+      "submissions": [
+        "cses_common_divisors",
+        "cses_prime_multiples",
+        "cses_sum_of_divisors"
+      ],
+      "intents": [
+        "count common divisors and prime multiples",
+        "sum all divisors up to an integer"
+      ]
+    },
+    "mathematics/exact_decimal_ratio.hpp": {
+      "tests": {
+        "cses_mathematics_structures.cpp": [
+          "test_exact_decimal_ratio"
+        ]
+      },
+      "submissions": [
+        "cses_candy_lottery",
+        "cses_dice_probability",
+        "cses_inversion_probability"
+      ],
+      "intents": [
+        "round an exact probability to six decimal places",
+        "round ties to nearest even"
+      ]
+    },
+    "mathematics/fixed_walk_cost.hpp": {
+      "tests": {
+        "cses_mathematics_structures.cpp": [
+          "test_fixed_walk_cost"
+        ]
+      },
+      "submissions": [
+        "cses_graph_paths_ii"
+      ],
+      "intents": [
+        "minimum cost walk with exactly k edges",
+        "min-plus matrix exponentiation"
+      ]
+    },
+    "mathematics/four_squares.hpp": {
+      "tests": {
+        "cses_mathematics_structures.cpp": [
+          "test_four_squares"
+        ]
+      },
+      "submissions": [
+        "cses_sum_of_four_squares"
+      ],
+      "intents": [
+        "find four squares that sum to an integer"
+      ]
+    },
+    "mathematics/impartial_games.hpp": {
+      "tests": {
+        "cses_mathematics_structures.cpp": [
+          "test_impartial_games"
+        ]
+      },
+      "submissions": [
+        "cses_another_game",
+        "cses_grundys_game",
+        "cses_nim_game_i",
+        "cses_nim_game_ii",
+        "cses_stair_game",
+        "cses_stick_game"
+      ],
+      "intents": [
+        "find winning states in subtraction or splitting games",
+        "stair game and bounded Nim"
+      ]
+    },
+    "mathematics/permutation_index.hpp": {
+      "tests": {
+        "cses_mathematics_structures.cpp": [
+          "test_permutation_index"
+        ]
+      },
+      "submissions": [
+        "cses_christmas_party",
+        "cses_josephus_queries",
+        "cses_permutation_order"
+      ],
+      "intents": [
+        "rank and unrank lexicographic permutations",
+        "find the kth Josephus elimination"
+      ]
+    },
+    "mathematics/random_walk_occupancy.hpp": {
+      "tests": {
+        "cses_mathematics_structures.cpp": [
+          "test_random_walk_occupancy"
+        ]
+      },
+      "submissions": [
+        "cses_moving_robots"
+      ],
+      "intents": [
+        "expected empty vertices after independent random walks"
       ]
     }
   },
@@ -3208,6 +3335,181 @@
     "division_of_polynomials": {
       "title": "Division of Polynomials",
       "upstream": "polynomial/division_of_polynomials"
+    },
+    "cses_another_game": {
+      "title": "Another Game",
+      "url": "https://cses.fi/problemset/task/2208/",
+      "oracle": true
+    },
+    "cses_binomial_coefficients": {
+      "title": "Binomial Coefficients",
+      "url": "https://cses.fi/problemset/task/1079/",
+      "oracle": true
+    },
+    "cses_bracket_sequences_i": {
+      "title": "Bracket Sequences I",
+      "url": "https://cses.fi/problemset/task/2064/",
+      "oracle": true
+    },
+    "cses_bracket_sequences_ii": {
+      "title": "Bracket Sequences II",
+      "url": "https://cses.fi/problemset/task/2187/",
+      "oracle": true
+    },
+    "cses_candy_lottery": {
+      "title": "Candy Lottery",
+      "url": "https://cses.fi/problemset/task/1727/",
+      "oracle": true
+    },
+    "cses_christmas_party": {
+      "title": "Christmas Party",
+      "url": "https://cses.fi/problemset/task/1717/",
+      "oracle": true
+    },
+    "cses_common_divisors": {
+      "title": "Common Divisors",
+      "url": "https://cses.fi/problemset/task/1081/",
+      "oracle": true
+    },
+    "cses_counting_coprime_pairs": {
+      "title": "Counting Coprime Pairs",
+      "url": "https://cses.fi/problemset/task/2417/",
+      "oracle": true
+    },
+    "cses_counting_grids": {
+      "title": "Counting Grids",
+      "url": "https://cses.fi/problemset/task/2210/",
+      "oracle": true
+    },
+    "cses_counting_necklaces": {
+      "title": "Counting Necklaces",
+      "url": "https://cses.fi/problemset/task/2209/",
+      "oracle": true
+    },
+    "cses_creating_strings_ii": {
+      "title": "Creating Strings II",
+      "url": "https://cses.fi/problemset/task/1715/",
+      "oracle": true
+    },
+    "cses_dice_probability": {
+      "title": "Dice Probability",
+      "url": "https://cses.fi/problemset/task/1725/",
+      "oracle": true
+    },
+    "cses_distributing_apples": {
+      "title": "Distributing Apples",
+      "url": "https://cses.fi/problemset/task/1716/",
+      "oracle": true
+    },
+    "cses_divisor_analysis": {
+      "title": "Divisor Analysis",
+      "url": "https://cses.fi/problemset/task/2182/",
+      "oracle": true
+    },
+    "cses_exponentiation": {
+      "title": "Exponentiation",
+      "url": "https://cses.fi/problemset/task/1095/",
+      "oracle": true
+    },
+    "cses_exponentiation_ii": {
+      "title": "Exponentiation II",
+      "url": "https://cses.fi/problemset/task/1712/",
+      "oracle": true
+    },
+    "cses_fibonacci_numbers": {
+      "title": "Fibonacci Numbers",
+      "url": "https://cses.fi/problemset/task/1722/",
+      "oracle": true
+    },
+    "cses_graph_paths_ii": {
+      "title": "Graph Paths II",
+      "url": "https://cses.fi/problemset/task/1724/",
+      "oracle": true
+    },
+    "cses_grundys_game": {
+      "title": "Grundy's Game",
+      "url": "https://cses.fi/problemset/task/2207/",
+      "oracle": true
+    },
+    "cses_inversion_probability": {
+      "title": "Inversion Probability",
+      "url": "https://cses.fi/problemset/task/1728/",
+      "oracle": true
+    },
+    "cses_josephus_queries": {
+      "title": "Josephus Queries",
+      "url": "https://cses.fi/problemset/task/2164/",
+      "oracle": true
+    },
+    "cses_moving_robots": {
+      "title": "Moving Robots",
+      "url": "https://cses.fi/problemset/task/1726/",
+      "oracle": true
+    },
+    "cses_next_prime": {
+      "title": "Next Prime",
+      "url": "https://cses.fi/problemset/task/3396/",
+      "oracle": true
+    },
+    "cses_nim_game_i": {
+      "title": "Nim Game I",
+      "url": "https://cses.fi/problemset/task/1730/",
+      "oracle": true
+    },
+    "cses_nim_game_ii": {
+      "title": "Nim Game II",
+      "url": "https://cses.fi/problemset/task/1098/",
+      "oracle": true
+    },
+    "cses_permutation_order": {
+      "title": "Permutation Order",
+      "url": "https://cses.fi/problemset/task/3397/",
+      "oracle": true
+    },
+    "cses_permutation_rounds": {
+      "title": "Permutation Rounds",
+      "url": "https://cses.fi/problemset/task/3398/",
+      "oracle": true
+    },
+    "cses_prime_multiples": {
+      "title": "Prime Multiples",
+      "url": "https://cses.fi/problemset/task/2185/",
+      "oracle": true
+    },
+    "cses_stair_game": {
+      "title": "Stair Game",
+      "url": "https://cses.fi/problemset/task/1099/",
+      "oracle": true
+    },
+    "cses_stick_game": {
+      "title": "Stick Game",
+      "url": "https://cses.fi/problemset/task/1729/",
+      "oracle": true
+    },
+    "cses_sum_of_divisors": {
+      "title": "Sum of Divisors",
+      "url": "https://cses.fi/problemset/task/1082/",
+      "oracle": true
+    },
+    "cses_sum_of_four_squares": {
+      "title": "Sum of Four Squares",
+      "url": "https://cses.fi/problemset/task/3355/",
+      "oracle": true
+    },
+    "cses_system_of_linear_equations": {
+      "title": "System of Linear Equations",
+      "url": "https://cses.fi/problemset/task/3154/",
+      "oracle": true
+    },
+    "cses_throwing_dice": {
+      "title": "Throwing Dice",
+      "url": "https://cses.fi/problemset/task/1096/",
+      "oracle": true
+    },
+    "cses_triangle_number_sums": {
+      "title": "Triangle Number Sums",
+      "url": "https://cses.fi/problemset/task/3406/",
+      "oracle": true
     }
   }
 }
