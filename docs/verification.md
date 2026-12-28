@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally.
 
-Coverage across 343 submissions includes 89 pinned Library Checker adapters, 231 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 367 submissions includes 89 pinned Library Checker adapters, 255 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -117,6 +117,10 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`graphs/vertex_biconnected_blocks.hpp`](../include/graphs/vertex_biconnected_blocks.hpp) · [Guide](reference/graphs/vertex_biconnected_blocks.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_biconnectivity`, `test_long_chain`) | [`biconnected_components`](#biconnected-components), [`two_edge_connected_components`](#two-edge-connected-components) |
 | [`graphs/vertex_blocks.hpp`](../include/graphs/vertex_blocks.hpp) · [Guide](reference/graphs/vertex_blocks.md) | [tree_connectivity.cpp](../tests/tree_connectivity.cpp) (`test_vertex_blocks`) | [`biconnected_components`](#biconnected-components) |
 | [`graphs/zero_one_bfs.hpp`](../include/graphs/zero_one_bfs.hpp) · [Guide](reference/graphs/zero_one_bfs.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_zero_one_bfs`) | [`atcoder_wizard_in_maze`](#atcoder-wizard-in-maze) |
+| [`introductory/constructive_sequences.hpp`](../include/introductory/constructive_sequences.hpp) · [Guide](reference/introductory/constructive_sequences.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_constructive_sequences`) | [`cses_gray_code`](#cses-gray-code), [`cses_permutations`](#cses-permutations), [`cses_raab_game_i`](#cses-raab-game-i), [`cses_tower_of_hanoi`](#cses-tower-of-hanoi), [`cses_two_sets`](#cses-two-sets) |
+| [`introductory/exhaustive_search.hpp`](../include/introductory/exhaustive_search.hpp) · [Guide](reference/introductory/exhaustive_search.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_exhaustive_search`) | [`cses_apple_division`](#cses-apple-division), [`cses_chessboard_and_queens`](#cses-chessboard-and-queens), [`cses_grid_path_description`](#cses-grid-path-description) |
+| [`introductory/grid_constructions.hpp`](../include/introductory/grid_constructions.hpp) · [Guide](reference/introductory/grid_constructions.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_grid_constructions`) | [`cses_grid_coloring_i`](#cses-grid-coloring-i), [`cses_knight_moves_grid`](#cses-knight-moves-grid), [`cses_mex_grid_construction`](#cses-mex-grid-construction), [`cses_two_knights`](#cses-two-knights) |
+| [`introductory/integer_sequences.hpp`](../include/introductory/integer_sequences.hpp) · [Guide](reference/introductory/integer_sequences.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_integer_sequences`) | [`cses_coin_piles`](#cses-coin-piles), [`cses_digit_queries`](#cses-digit-queries), [`cses_increasing_array`](#cses-increasing-array), [`cses_missing_number`](#cses-missing-number), [`cses_number_spiral`](#cses-number-spiral), [`cses_trailing_zeros`](#cses-trailing-zeros), [`cses_weird_algorithm`](#cses-weird-algorithm) |
 | [`mathematics/binary_elimination.hpp`](../include/mathematics/binary_elimination.hpp) · [Guide](reference/mathematics/binary_elimination.md) | [binary_elimination.cpp](../tests/binary_elimination.cpp) (`test_binary_systems`, `test_binary_word_boundaries`) | [`inverse_matrix_mod_2`](#inverse-matrix-mod-2), [`matrix_rank_mod_2`](#matrix-rank-mod-2), [`system_of_linear_equations_mod_2`](#system-of-linear-equations-mod-2) |
 | [`mathematics/binomial.hpp`](../include/mathematics/binomial.hpp) · [Guide](reference/mathematics/binomial.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_binomial`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_binomial_pascal`) | [`combinations`](#combinations) |
 | [`mathematics/divisibility_counts.hpp`](../include/mathematics/divisibility_counts.hpp) · [Guide](reference/mathematics/divisibility_counts.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_divisibility_counts`) | [`cses_common_divisors`](#cses-common-divisors), [`cses_prime_multiples`](#cses-prime-multiples), [`cses_sum_of_divisors`](#cses-sum-of-divisors) |
@@ -126,7 +130,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`mathematics/impartial_games.hpp`](../include/mathematics/impartial_games.hpp) · [Guide](reference/mathematics/impartial_games.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_impartial_games`) | [`cses_another_game`](#cses-another-game), [`cses_grundys_game`](#cses-grundys-game), [`cses_nim_game_i`](#cses-nim-game-i), [`cses_nim_game_ii`](#cses-nim-game-ii), [`cses_stair_game`](#cses-stair-game), [`cses_stick_game`](#cses-stick-game) |
 | [`mathematics/modular_elimination.hpp`](../include/mathematics/modular_elimination.hpp) · [Guide](reference/mathematics/modular_elimination.md) | [modular_elimination.cpp](../tests/modular_elimination.cpp) (`test_modular_system`, `test_modular_determinants`, `test_modular_inversion`) | [`system_of_linear_equations`](#system-of-linear-equations), [`matrix_rank`](#matrix-rank), [`matrix_det`](#matrix-det), [`matrix_det_arbitrary_mod`](#matrix-det-arbitrary-mod), [`inverse_matrix`](#inverse-matrix), [`cses_system_of_linear_equations`](#cses-system-of-linear-equations) |
 | [`mathematics/modular_matrix.hpp`](../include/mathematics/modular_matrix.hpp) · [Guide](reference/mathematics/modular_matrix.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_modular_matrix`) | [`pow_of_matrix`](#pow-of-matrix), [`cses_graph_paths_i`](#cses-graph-paths-i), [`cses_fibonacci_numbers`](#cses-fibonacci-numbers), [`cses_throwing_dice`](#cses-throwing-dice) |
-| [`mathematics/modular_power.hpp`](../include/mathematics/modular_power.hpp) · [Guide](reference/mathematics/modular_power.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`cses_counting_grids`](#cses-counting-grids), [`cses_counting_necklaces`](#cses-counting-necklaces), [`cses_divisor_analysis`](#cses-divisor-analysis), [`cses_exponentiation`](#cses-exponentiation), [`cses_exponentiation_ii`](#cses-exponentiation-ii), [`cses_permutation_rounds`](#cses-permutation-rounds) |
+| [`mathematics/modular_power.hpp`](../include/mathematics/modular_power.hpp) · [Guide](reference/mathematics/modular_power.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`cses_counting_grids`](#cses-counting-grids), [`cses_counting_necklaces`](#cses-counting-necklaces), [`cses_divisor_analysis`](#cses-divisor-analysis), [`cses_exponentiation`](#cses-exponentiation), [`cses_exponentiation_ii`](#cses-exponentiation-ii), [`cses_permutation_rounds`](#cses-permutation-rounds), [`cses_bit_strings`](#cses-bit-strings) |
 | [`mathematics/permutation_index.hpp`](../include/mathematics/permutation_index.hpp) · [Guide](reference/mathematics/permutation_index.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_permutation_index`) | [`cses_christmas_party`](#cses-christmas-party), [`cses_josephus_queries`](#cses-josephus-queries), [`cses_permutation_order`](#cses-permutation-order) |
 | [`mathematics/prime_binomial.hpp`](../include/mathematics/prime_binomial.hpp) · [Guide](reference/mathematics/prime_binomial.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_binomial`) | [`binomial_coefficient_prime_mod`](#binomial-coefficient-prime-mod), [`cses_binomial_coefficients`](#cses-binomial-coefficients), [`cses_bracket_sequences_i`](#cses-bracket-sequences-i), [`cses_bracket_sequences_ii`](#cses-bracket-sequences-ii), [`cses_creating_strings_ii`](#cses-creating-strings-ii), [`cses_distributing_apples`](#cses-distributing-apples) |
 | [`mathematics/prime_sieve.hpp`](../include/mathematics/prime_sieve.hpp) · [Guide](reference/mathematics/prime_sieve.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_sieve`) | [`cses_counting_divisors`](#cses-counting-divisors), [`cses_counting_coprime_pairs`](#cses-counting-coprime-pairs), [`cses_counting_necklaces`](#cses-counting-necklaces), [`cses_inversion_probability`](#cses-inversion-probability), [`cses_next_prime`](#cses-next-prime), [`cses_permutation_rounds`](#cses-permutation-rounds), [`cses_triangle_number_sums`](#cses-triangle-number-sums) |
@@ -160,6 +164,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`strings/palindromic_tree.hpp`](../include/strings/palindromic_tree.hpp) · [Guide](reference/strings/palindromic_tree.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_palindromic_tree`) | [`timus_palindromes`](#timus-palindromes), [`eertree`](#eertree), [`cses_all_palindromes`](#cses-all-palindromes) |
 | [`strings/pattern_matching.hpp`](../include/strings/pattern_matching.hpp) · [Guide](reference/strings/pattern_matching.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`string_matching`](#string-matching), [`cses_finding_borders`](#cses-finding-borders), [`cses_required_substring`](#cses-required-substring), [`cses_string_functions`](#cses-string-functions) |
 | [`strings/pattern_occurrences.hpp`](../include/strings/pattern_occurrences.hpp) · [Guide](reference/strings/pattern_occurrences.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`string_matching`](#string-matching) |
+| [`strings/string_reordering.hpp`](../include/strings/string_reordering.hpp) · [Guide](reference/strings/string_reordering.md) | [cses_intro_structures.cpp](../tests/cses_intro_structures.cpp) (`test_string_reordering`) | [`cses_creating_strings`](#cses-creating-strings), [`cses_palindrome_reorder`](#cses-palindrome-reorder), [`cses_repetitions`](#cses-repetitions), [`cses_string_reorder`](#cses-string-reorder) |
 | [`strings/suffix_array.hpp`](../include/strings/suffix_array.hpp) · [Guide](reference/strings/suffix_array.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_suffix_array`, `test_suffix_array_random_bytes`)<br>[contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`)<br>[cses_string_structures.cpp](../tests/cses_string_structures.cpp) (`test_lowercase_string_from_suffix_array`) | [`number_of_substrings`](#number-of-substrings), [`suffixarray`](#suffixarray), [`cses_repeating_substring`](#cses-repeating-substring), [`cses_inverse_suffix_array`](#cses-inverse-suffix-array), [`cses_substring_order_i`](#cses-substring-order-i), [`cses_substring_distribution`](#cses-substring-distribution) |
 | [`strings/suffix_automaton.hpp`](../include/strings/suffix_automaton.hpp) · [Guide](reference/strings/suffix_automaton.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_suffix_automaton`)<br>[cses_string_structures.cpp](../tests/cses_string_structures.cpp) (`test_suffix_automaton_order_and_positions`) | [`cses_counting_patterns`](#cses-counting-patterns), [`cses_finding_patterns`](#cses-finding-patterns), [`cses_pattern_positions`](#cses-pattern-positions), [`cses_distinct_substrings`](#cses-distinct-substrings), [`cses_substring_order_ii`](#cses-substring-order-ii) |
 | [`strings/suffix_index.hpp`](../include/strings/suffix_index.hpp) · [Guide](reference/strings/suffix_index.md) | [contest_algorithms.cpp](../tests/contest_algorithms.cpp) (`test_strings_and_lis`) | [`suffixarray`](#suffixarray), [`number_of_substrings`](#number-of-substrings) |
@@ -352,6 +357,10 @@ Semantic oracle and local fixtures. [Another Game](https://cses.fi/problemset/ta
 
 Semantic oracle and local fixtures. [Apartments](https://cses.fi/problemset/task/1084/) · [Adapter source](../examples/judges/cses_apartments.cpp)
 
+### cses-apple-division
+
+Semantic oracle and local fixtures. [Apple Division](https://cses.fi/problemset/task/1623/) · [Adapter source](../examples/judges/cses_apple_division.cpp)
+
 ### cses-area-of-rectangles
 
 Semantic oracle and local fixtures. [Area of Rectangles](https://cses.fi/problemset/task/1741/) · [Adapter source](../examples/judges/cses_area_of_rectangles.cpp)
@@ -367,6 +376,10 @@ Semantic oracle and local fixtures. [Array Division](https://cses.fi/problemset/
 ### cses-binomial-coefficients
 
 Semantic oracle and local fixtures. [Binomial Coefficients](https://cses.fi/problemset/task/1079/) · [Adapter source](../examples/judges/cses_binomial_coefficients.cpp)
+
+### cses-bit-strings
+
+Semantic oracle and local fixtures. [Bit Strings](https://cses.fi/problemset/task/1617/) · [Adapter source](../examples/judges/cses_bit_strings.cpp)
 
 ### cses-book-shop
 
@@ -392,6 +405,10 @@ Semantic oracle and local fixtures. [Building Teams](https://cses.fi/problemset/
 
 Semantic oracle and local fixtures. [Candy Lottery](https://cses.fi/problemset/task/1727/) · [Adapter source](../examples/judges/cses_candy_lottery.cpp)
 
+### cses-chessboard-and-queens
+
+Semantic oracle and local fixtures. [Chessboard and Queens](https://cses.fi/problemset/task/1624/) · [Adapter source](../examples/judges/cses_chessboard_and_queens.cpp)
+
 ### cses-christmas-party
 
 Semantic oracle and local fixtures. [Christmas Party](https://cses.fi/problemset/task/1717/) · [Adapter source](../examples/judges/cses_christmas_party.cpp)
@@ -407,6 +424,10 @@ Semantic oracle and local fixtures. [Coin Combinations I](https://cses.fi/proble
 ### cses-coin-combinations-ii
 
 Semantic oracle and local fixtures. [Coin Combinations II](https://cses.fi/problemset/task/1636/) · [Adapter source](../examples/judges/cses_coin_combinations_ii.cpp)
+
+### cses-coin-piles
+
+Semantic oracle and local fixtures. [Coin Piles](https://cses.fi/problemset/task/1754/) · [Adapter source](../examples/judges/cses_coin_piles.cpp)
 
 ### cses-collecting-numbers
 
@@ -476,6 +497,10 @@ Semantic oracle and local fixtures. [Counting Tilings](https://cses.fi/problemse
 
 Semantic oracle and local fixtures. [Counting Towers](https://cses.fi/problemset/task/2413/) · [Adapter source](../examples/judges/cses_counting_towers.cpp)
 
+### cses-creating-strings
+
+Semantic oracle and local fixtures. [Creating Strings](https://cses.fi/problemset/task/1622/) · [Adapter source](../examples/judges/cses_creating_strings.cpp)
+
 ### cses-creating-strings-ii
 
 Semantic oracle and local fixtures. [Creating Strings II](https://cses.fi/problemset/task/1715/) · [Adapter source](../examples/judges/cses_creating_strings_ii.cpp)
@@ -495,6 +520,10 @@ Semantic oracle and local fixtures. [Dice Combinations](https://cses.fi/problems
 ### cses-dice-probability
 
 Semantic oracle and local fixtures. [Dice Probability](https://cses.fi/problemset/task/1725/) · [Adapter source](../examples/judges/cses_dice_probability.cpp)
+
+### cses-digit-queries
+
+Semantic oracle and local fixtures. [Digit Queries](https://cses.fi/problemset/task/2431/) · [Adapter source](../examples/judges/cses_digit_queries.cpp)
 
 ### cses-distance-queries
 
@@ -640,6 +669,18 @@ Semantic oracle and local fixtures. [Graph Paths I](https://cses.fi/problemset/t
 
 Semantic oracle and local fixtures. [Graph Paths II](https://cses.fi/problemset/task/1724/) · [Adapter source](../examples/judges/cses_graph_paths_ii.cpp)
 
+### cses-gray-code
+
+Semantic oracle and local fixtures. [Gray Code](https://cses.fi/problemset/task/2205/) · [Adapter source](../examples/judges/cses_gray_code.cpp)
+
+### cses-grid-coloring-i
+
+Semantic oracle and local fixtures. [Grid Coloring I](https://cses.fi/problemset/task/3311/) · [Adapter source](../examples/judges/cses_grid_coloring_i.cpp)
+
+### cses-grid-path-description
+
+Semantic oracle and local fixtures. [Grid Path Description](https://cses.fi/problemset/task/1625/) · [Adapter source](../examples/judges/cses_grid_path_description.cpp)
+
 ### cses-grid-paths-i
 
 Semantic oracle and local fixtures. [Grid Paths I](https://cses.fi/problemset/task/1638/) · [Adapter source](../examples/judges/cses_grid_paths_i.cpp)
@@ -659,6 +700,10 @@ Semantic oracle and local fixtures. [High Score](https://cses.fi/problemset/task
 ### cses-hotel-queries
 
 Semantic oracle and local fixtures. [Hotel Queries](https://cses.fi/problemset/task/1143/) · [Adapter source](../examples/judges/cses_hotel_queries.cpp)
+
+### cses-increasing-array
+
+Semantic oracle and local fixtures. [Increasing Array](https://cses.fi/problemset/task/1094/) · [Adapter source](../examples/judges/cses_increasing_array.cpp)
 
 ### cses-increasing-array-queries
 
@@ -691,6 +736,10 @@ Semantic oracle and local fixtures. [Josephus Problem II](https://cses.fi/proble
 ### cses-josephus-queries
 
 Semantic oracle and local fixtures. [Josephus Queries](https://cses.fi/problemset/task/2164/) · [Adapter source](../examples/judges/cses_josephus_queries.cpp)
+
+### cses-knight-moves-grid
+
+Semantic oracle and local fixtures. [Knight Moves Grid](https://cses.fi/problemset/task/3217/) · [Adapter source](../examples/judges/cses_knight_moves_grid.cpp)
 
 ### cses-knights-tour
 
@@ -752,6 +801,10 @@ Semantic oracle and local fixtures. [Maximum Subarray Sum](https://cses.fi/probl
 
 Semantic oracle and local fixtures. [Maximum Subarray Sum II](https://cses.fi/problemset/task/1644/) · [Adapter source](../examples/judges/cses_maximum_subarray_sum_ii.cpp)
 
+### cses-mex-grid-construction
+
+Semantic oracle and local fixtures. [Mex Grid Construction](https://cses.fi/problemset/task/3419/) · [Adapter source](../examples/judges/cses_mex_grid_construction.cpp)
+
 ### cses-minimal-grid-path
 
 Semantic oracle and local fixtures. [Minimal Grid Path](https://cses.fi/problemset/task/3359/) · [Adapter source](../examples/judges/cses_minimal_grid_path.cpp)
@@ -775,6 +828,10 @@ Semantic oracle and local fixtures. [Missing Coin Sum](https://cses.fi/problemse
 ### cses-missing-coin-sum-queries
 
 Semantic oracle and local fixtures. [Missing Coin Sum Queries](https://cses.fi/problemset/task/2184/) · [Adapter source](../examples/judges/cses_missing_coin_sum_queries.cpp)
+
+### cses-missing-number
+
+Semantic oracle and local fixtures. [Missing Number](https://cses.fi/problemset/task/1083/) · [Adapter source](../examples/judges/cses_missing_number.cpp)
 
 ### cses-money-sums
 
@@ -832,6 +889,10 @@ Semantic oracle and local fixtures. [Nim Game I](https://cses.fi/problemset/task
 
 Semantic oracle and local fixtures. [Nim Game II](https://cses.fi/problemset/task/1098/) · [Adapter source](../examples/judges/cses_nim_game_ii.cpp)
 
+### cses-number-spiral
+
+Semantic oracle and local fixtures. [Number Spiral](https://cses.fi/problemset/task/1071/) · [Adapter source](../examples/judges/cses_number_spiral.cpp)
+
 ### cses-orthogonal-intersections
 
 Semantic oracle and local fixtures. [Intersection Points](https://cses.fi/problemset/task/1740/) · [Adapter source](../examples/judges/cses_orthogonal_intersections.cpp)
@@ -839,6 +900,10 @@ Semantic oracle and local fixtures. [Intersection Points](https://cses.fi/proble
 ### cses-palindrome-queries
 
 Semantic oracle and local fixtures. [Palindrome Queries](https://cses.fi/problemset/task/2420/) · [Adapter source](../examples/judges/cses_palindrome_queries.cpp)
+
+### cses-palindrome-reorder
+
+Semantic oracle and local fixtures. [Palindrome Reorder](https://cses.fi/problemset/task/1755/) · [Adapter source](../examples/judges/cses_palindrome_reorder.cpp)
 
 ### cses-parcel-delivery
 
@@ -863,6 +928,10 @@ Semantic oracle and local fixtures. [Permutation Order](https://cses.fi/problems
 ### cses-permutation-rounds
 
 Semantic oracle and local fixtures. [Permutation Rounds](https://cses.fi/problemset/task/3398/) · [Adapter source](../examples/judges/cses_permutation_rounds.cpp)
+
+### cses-permutations
+
+Semantic oracle and local fixtures. [Permutations](https://cses.fi/problemset/task/1070/) · [Adapter source](../examples/judges/cses_permutations.cpp)
 
 ### cses-pizzeria-queries
 
@@ -916,6 +985,10 @@ Semantic oracle and local fixtures. [Prime Multiples](https://cses.fi/problemset
 
 Semantic oracle and local fixtures. [Projects](https://cses.fi/problemset/task/1140/) · [Adapter source](../examples/judges/cses_projects.cpp)
 
+### cses-raab-game-i
+
+Semantic oracle and local fixtures. [Raab Game I](https://cses.fi/problemset/task/3399/) · [Adapter source](../examples/judges/cses_raab_game_i.cpp)
+
 ### cses-range-interval-queries
 
 Semantic oracle and local fixtures. [Range Interval Queries](https://cses.fi/problemset/task/3163/) · [Adapter source](../examples/judges/cses_range_interval_queries.cpp)
@@ -955,6 +1028,10 @@ Semantic oracle and local fixtures. [Removing Digits](https://cses.fi/problemset
 ### cses-repeating-substring
 
 Semantic oracle and local fixtures. [Repeating Substring](https://cses.fi/problemset/task/2106/) · [Adapter source](../examples/judges/cses_repeating_substring.cpp)
+
+### cses-repetitions
+
+Semantic oracle and local fixtures. [Repetitions](https://cses.fi/problemset/task/1069/) · [Adapter source](../examples/judges/cses_repetitions.cpp)
 
 ### cses-required-substring
 
@@ -1027,6 +1104,10 @@ Semantic oracle and local fixtures. [Stick Lengths](https://cses.fi/problemset/t
 ### cses-string-functions
 
 Semantic oracle and local fixtures. [String Functions](https://cses.fi/problemset/task/2107/) · [Adapter source](../examples/judges/cses_string_functions.cpp)
+
+### cses-string-reorder
+
+Semantic oracle and local fixtures. [String Reorder](https://cses.fi/problemset/task/1743/) · [Adapter source](../examples/judges/cses_string_reorder.cpp)
 
 ### cses-string-transform
 
@@ -1112,6 +1193,10 @@ Semantic oracle and local fixtures. [Teleporters Path](https://cses.fi/problemse
 
 Semantic oracle and local fixtures. [Throwing Dice](https://cses.fi/problemset/task/1096/) · [Adapter source](../examples/judges/cses_throwing_dice.cpp)
 
+### cses-tower-of-hanoi
+
+Semantic oracle and local fixtures. [Tower of Hanoi](https://cses.fi/problemset/task/2165/) · [Adapter source](../examples/judges/cses_tower_of_hanoi.cpp)
+
 ### cses-towers
 
 Semantic oracle and local fixtures. [Towers](https://cses.fi/problemset/task/1073/) · [Adapter source](../examples/judges/cses_towers.cpp)
@@ -1119,6 +1204,10 @@ Semantic oracle and local fixtures. [Towers](https://cses.fi/problemset/task/107
 ### cses-traffic-lights
 
 Semantic oracle and local fixtures. [Traffic Lights](https://cses.fi/problemset/task/1163/) · [Adapter source](../examples/judges/cses_traffic_lights.cpp)
+
+### cses-trailing-zeros
+
+Semantic oracle and local fixtures. [Trailing Zeros](https://cses.fi/problemset/task/1618/) · [Adapter source](../examples/judges/cses_trailing_zeros.cpp)
 
 ### cses-tree-diameter
 
@@ -1140,6 +1229,14 @@ Semantic oracle and local fixtures. [Tree Matching](https://cses.fi/problemset/t
 
 Semantic oracle and local fixtures. [Triangle Number Sums](https://cses.fi/problemset/task/3406/) · [Adapter source](../examples/judges/cses_triangle_number_sums.cpp)
 
+### cses-two-knights
+
+Semantic oracle and local fixtures. [Two Knights](https://cses.fi/problemset/task/1072/) · [Adapter source](../examples/judges/cses_two_knights.cpp)
+
+### cses-two-sets
+
+Semantic oracle and local fixtures. [Two Sets](https://cses.fi/problemset/task/1092/) · [Adapter source](../examples/judges/cses_two_sets.cpp)
+
 ### cses-two-sets-ii
 
 Semantic oracle and local fixtures. [Two Sets II](https://cses.fi/problemset/task/1093/) · [Adapter source](../examples/judges/cses_two_sets_ii.cpp)
@@ -1147,6 +1244,10 @@ Semantic oracle and local fixtures. [Two Sets II](https://cses.fi/problemset/tas
 ### cses-visible-buildings-queries
 
 Semantic oracle and local fixtures. [Visible Buildings Queries](https://cses.fi/problemset/task/3304/) · [Adapter source](../examples/judges/cses_visible_buildings_queries.cpp)
+
+### cses-weird-algorithm
+
+Semantic oracle and local fixtures. [Weird Algorithm](https://cses.fi/problemset/task/1068/) · [Adapter source](../examples/judges/cses_weird_algorithm.cpp)
 
 ### cses-word-combinations
 

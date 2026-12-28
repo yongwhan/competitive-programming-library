@@ -1626,7 +1626,8 @@
         "cses_divisor_analysis",
         "cses_exponentiation",
         "cses_exponentiation_ii",
-        "cses_permutation_rounds"
+        "cses_permutation_rounds",
+        "cses_bit_strings"
       ]
     },
     "mathematics/simplex_value.hpp": {
@@ -2392,6 +2393,96 @@
       ],
       "intents": [
         "find two three or four distinct indices summing to a target"
+      ]
+    },
+    "introductory/integer_sequences.hpp": {
+      "tests": {
+        "cses_intro_structures.cpp": [
+          "test_integer_sequences"
+        ]
+      },
+      "submissions": [
+        "cses_coin_piles",
+        "cses_digit_queries",
+        "cses_increasing_array",
+        "cses_missing_number",
+        "cses_number_spiral",
+        "cses_trailing_zeros",
+        "cses_weird_algorithm"
+      ],
+      "intents": [
+        "query number spiral and decimal digit positions",
+        "find factorial zeroes and test coin piles",
+        "find the missing integer or increment an array"
+      ]
+    },
+    "introductory/constructive_sequences.hpp": {
+      "tests": {
+        "cses_intro_structures.cpp": [
+          "test_constructive_sequences"
+        ]
+      },
+      "submissions": [
+        "cses_gray_code",
+        "cses_permutations",
+        "cses_raab_game_i",
+        "cses_tower_of_hanoi",
+        "cses_two_sets"
+      ],
+      "intents": [
+        "construct equal sum partitions or nonconsecutive permutations",
+        "generate Raab card orders, Gray code and Hanoi moves"
+      ]
+    },
+    "introductory/grid_constructions.hpp": {
+      "tests": {
+        "cses_intro_structures.cpp": [
+          "test_grid_constructions"
+        ]
+      },
+      "submissions": [
+        "cses_grid_coloring_i",
+        "cses_knight_moves_grid",
+        "cses_mex_grid_construction",
+        "cses_two_knights"
+      ],
+      "intents": [
+        "find knight grid distances and nonattacking pairs",
+        "construct a mex grid or replace each grid color"
+      ]
+    },
+    "introductory/exhaustive_search.hpp": {
+      "tests": {
+        "cses_intro_structures.cpp": [
+          "test_exhaustive_search"
+        ]
+      },
+      "submissions": [
+        "cses_apple_division",
+        "cses_chessboard_and_queens",
+        "cses_grid_path_description"
+      ],
+      "intents": [
+        "balance group weights by meet in the middle",
+        "count chessboard queens or Hamiltonian direction paths"
+      ]
+    },
+    "strings/string_reordering.hpp": {
+      "tests": {
+        "cses_intro_structures.cpp": [
+          "test_string_reordering"
+        ]
+      },
+      "submissions": [
+        "cses_creating_strings",
+        "cses_palindrome_reorder",
+        "cses_repetitions",
+        "cses_string_reorder"
+      ],
+      "intents": [
+        "find the longest equal-letter run",
+        "construct the smallest reorder without equal adjacent letters",
+        "enumerate unique string permutations or form a palindrome"
       ]
     }
   },
@@ -4021,6 +4112,126 @@
     "cses_traffic_lights": {
       "title": "Traffic Lights",
       "url": "https://cses.fi/problemset/task/1163/",
+      "oracle": true
+    },
+    "cses_apple_division": {
+      "title": "Apple Division",
+      "url": "https://cses.fi/problemset/task/1623/",
+      "oracle": true
+    },
+    "cses_bit_strings": {
+      "title": "Bit Strings",
+      "url": "https://cses.fi/problemset/task/1617/",
+      "oracle": true
+    },
+    "cses_chessboard_and_queens": {
+      "title": "Chessboard and Queens",
+      "url": "https://cses.fi/problemset/task/1624/",
+      "oracle": true
+    },
+    "cses_coin_piles": {
+      "title": "Coin Piles",
+      "url": "https://cses.fi/problemset/task/1754/",
+      "oracle": true
+    },
+    "cses_creating_strings": {
+      "title": "Creating Strings",
+      "url": "https://cses.fi/problemset/task/1622/",
+      "oracle": true
+    },
+    "cses_digit_queries": {
+      "title": "Digit Queries",
+      "url": "https://cses.fi/problemset/task/2431/",
+      "oracle": true
+    },
+    "cses_gray_code": {
+      "title": "Gray Code",
+      "url": "https://cses.fi/problemset/task/2205/",
+      "oracle": true
+    },
+    "cses_grid_coloring_i": {
+      "title": "Grid Coloring I",
+      "url": "https://cses.fi/problemset/task/3311/",
+      "oracle": true
+    },
+    "cses_grid_path_description": {
+      "title": "Grid Path Description",
+      "url": "https://cses.fi/problemset/task/1625/",
+      "oracle": true
+    },
+    "cses_increasing_array": {
+      "title": "Increasing Array",
+      "url": "https://cses.fi/problemset/task/1094/",
+      "oracle": true
+    },
+    "cses_knight_moves_grid": {
+      "title": "Knight Moves Grid",
+      "url": "https://cses.fi/problemset/task/3217/",
+      "oracle": true
+    },
+    "cses_mex_grid_construction": {
+      "title": "Mex Grid Construction",
+      "url": "https://cses.fi/problemset/task/3419/",
+      "oracle": true
+    },
+    "cses_missing_number": {
+      "title": "Missing Number",
+      "url": "https://cses.fi/problemset/task/1083/",
+      "oracle": true
+    },
+    "cses_number_spiral": {
+      "title": "Number Spiral",
+      "url": "https://cses.fi/problemset/task/1071/",
+      "oracle": true
+    },
+    "cses_palindrome_reorder": {
+      "title": "Palindrome Reorder",
+      "url": "https://cses.fi/problemset/task/1755/",
+      "oracle": true
+    },
+    "cses_permutations": {
+      "title": "Permutations",
+      "url": "https://cses.fi/problemset/task/1070/",
+      "oracle": true
+    },
+    "cses_raab_game_i": {
+      "title": "Raab Game I",
+      "url": "https://cses.fi/problemset/task/3399/",
+      "oracle": true
+    },
+    "cses_repetitions": {
+      "title": "Repetitions",
+      "url": "https://cses.fi/problemset/task/1069/",
+      "oracle": true
+    },
+    "cses_string_reorder": {
+      "title": "String Reorder",
+      "url": "https://cses.fi/problemset/task/1743/",
+      "oracle": true
+    },
+    "cses_tower_of_hanoi": {
+      "title": "Tower of Hanoi",
+      "url": "https://cses.fi/problemset/task/2165/",
+      "oracle": true
+    },
+    "cses_trailing_zeros": {
+      "title": "Trailing Zeros",
+      "url": "https://cses.fi/problemset/task/1618/",
+      "oracle": true
+    },
+    "cses_two_knights": {
+      "title": "Two Knights",
+      "url": "https://cses.fi/problemset/task/1072/",
+      "oracle": true
+    },
+    "cses_two_sets": {
+      "title": "Two Sets",
+      "url": "https://cses.fi/problemset/task/1092/",
+      "oracle": true
+    },
+    "cses_weird_algorithm": {
+      "title": "Weird Algorithm",
+      "url": "https://cses.fi/problemset/task/1068/",
       "oracle": true
     }
   }

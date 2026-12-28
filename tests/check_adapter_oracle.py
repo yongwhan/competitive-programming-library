@@ -9,7 +9,7 @@ from itertools import combinations
 import random
 import subprocess
 
-from adapter_oracles import arrays, cses_dp, cses_graphs, cses_ranges, cses_sorting, geometry, graphs, mathematics, strings, trees
+from adapter_oracles import arrays, cses_dp, cses_graphs, cses_intro, cses_ranges, cses_sorting, geometry, graphs, mathematics, strings, trees
 
 
 def make_graph(rng, directed):
@@ -242,6 +242,30 @@ GENERATORS = {
     "cses_tasks_and_deadlines": cses_sorting.tasks_and_deadlines,
     "cses_towers": cses_sorting.towers,
     "cses_traffic_lights": cses_sorting.traffic_lights,
+    "cses_apple_division": cses_intro.apple_division,
+    "cses_bit_strings": cses_intro.bit_strings,
+    "cses_chessboard_and_queens": cses_intro.chessboard_and_queens,
+    "cses_coin_piles": cses_intro.coin_piles,
+    "cses_creating_strings": cses_intro.creating_strings,
+    "cses_digit_queries": cses_intro.digit_queries,
+    "cses_gray_code": cses_intro.gray_code,
+    "cses_grid_coloring_i": cses_intro.grid_coloring_i,
+    "cses_grid_path_description": cses_intro.grid_path_description,
+    "cses_increasing_array": cses_intro.increasing_array,
+    "cses_knight_moves_grid": cses_intro.knight_moves_grid,
+    "cses_mex_grid_construction": cses_intro.mex_grid_construction,
+    "cses_missing_number": cses_intro.missing_number,
+    "cses_number_spiral": cses_intro.number_spiral,
+    "cses_palindrome_reorder": cses_intro.palindrome_reorder,
+    "cses_permutations": cses_intro.permutations,
+    "cses_raab_game_i": cses_intro.raab_game_i,
+    "cses_repetitions": cses_intro.repetitions,
+    "cses_string_reorder": cses_intro.string_reorder,
+    "cses_tower_of_hanoi": cses_intro.tower_of_hanoi,
+    "cses_trailing_zeros": cses_intro.trailing_zeros,
+    "cses_two_knights": cses_intro.two_knights,
+    "cses_two_sets": cses_intro.two_sets,
+    "cses_weird_algorithm": cses_intro.weird_algorithm,
     "cses_area_of_rectangles": geometry.cses_area_of_rectangles,
     "cses_book_shop": arrays.cses_book_shop,
     "cses_building_roads": cses_graphs.building_roads,
