@@ -12,9 +12,11 @@
 #include <utility>
 #include <vector>
 
+#include "data-structures/disjoint_set.hpp"
 #include "data-structures/segment_tree.hpp"
 #include "data-structures/static_range_minimum.hpp"
 #include "geometry/convex_hull.hpp"
+#include "geometry/delaunay.hpp"
 #include "graphs/unweighted_graph.hpp"
 #include "strings/suffix_array.hpp"
 #include "graphs/flow_network.hpp"
@@ -87,6 +89,22 @@ bool flow() {
         limit += capacity;
     }
     return network.send(0, sink) == limit && !network.residual_reachable(0)[sink];
+}
+
+bool deep_flow() {
+    constexpr std::size_t sink = 150'000;
+    constexpr std::size_t cut = sink / 2;
+    cp::FlowNetwork network(sink + 1);
+    for (std::size_t i = 0; i < sink; ++i) {
+        network.add_arc(i, i + 1, i == cut ? 2 : 19);
+        network.add_arc(i + 1, i, 30);
+        network.add_arc(i, i + 1, i == cut ? 3 : 23);
+    }
+    const auto flow_value = network.send(0, sink);
+    const auto reachable = network.residual_reachable(0);
+    return flow_value == 5 &&
+           static_cast<std::size_t>(std::count(reachable.begin(), reachable.end(), true)) == cut + 1 &&
+           reachable[cut] && !reachable[cut + 1];
 }
 
 bool dynamic_tree() {
@@ -166,6 +184,48 @@ bool periodic_suffixes() {
     return lcp[count / 2 - 1] == 0;
 }
 
+bool long_shared_prefixes() {
+    constexpr std::size_t run = 200'000;
+    const auto text = std::string(run, 'a') + 'b' + std::string(run, 'a') + 'c';
+    const auto order = cp::suffix_array(text);
+    const auto lcp = cp::longest_common_prefixes(text, order);
+    for (std::size_t i = 0; i < run; ++i) {
+        if (order[2 * i] != i || order[2 * i + 1] != run + 1 + i ||
+            lcp[2 * i] != run - i || lcp[2 * i + 1] != run - i - 1) {
+            return false;
+        }
+    }
+    return order[2 * run] == run && order[2 * run + 1] == 2 * run + 1 && lcp.back() == 0;
+}
+
+bool cocircular_grid() {
+    constexpr std::int64_t side = 150;
+    std::vector<cp::Point> points;
+    for (std::int64_t x = 0; x < side; ++x) {
+        for (std::int64_t y = 0; y < side; ++y) {
+            points.push_back({x + 1'000'000, y - 1'000'000});
+        }
+    }
+    std::mt19937 random(12809);
+    std::shuffle(points.begin(), points.end(), random);
+    const auto triangulation = cp::delaunay_triangulation(points);
+    const auto triangles = static_cast<std::size_t>(2 * (side - 1) * (side - 1));
+    if (triangulation.triangles.size() != triangles ||
+        triangulation.edges.size() != points.size() + triangles - 1) {
+        return false;
+    }
+    cp::DisjointSet connected(points.size());
+    std::size_t unit_edges = 0;
+    for (const auto& [a, b] : triangulation.edges) {
+        const auto dx = points[a].x - points[b].x;
+        const auto dy = points[a].y - points[b].y;
+        if (dx * dx + dy * dy == 1 && connected.unite(a, b)) {
+            ++unit_edges;
+        }
+    }
+    return unit_edges == points.size() - 1;
+}
+
 bool equal_rmq() {
     constexpr std::size_t count = 500'000;
     const cp::StaticRangeMinimum table(std::vector<int>(count, 7));
@@ -188,7 +248,9 @@ int main(int argc, char** argv) {
     const Workload workloads[]{{"boundary", boundary}, {"text-index", text_index},
                                {"xor", xor_masks}, {"flow", flow}, {"dynamic-tree", dynamic_tree},
                                {"wide-bfs", wide_bfs}, {"collinear-hull", collinear_hull},
-                               {"periodic-suffixes", periodic_suffixes}, {"equal-rmq", equal_rmq}};
+                               {"periodic-suffixes", periodic_suffixes}, {"equal-rmq", equal_rmq},
+                               {"deep-flow", deep_flow}, {"long-shared-prefixes", long_shared_prefixes},
+                               {"cocircular-grid", cocircular_grid}};
     if (argc > 2) {
         return 2;
     }

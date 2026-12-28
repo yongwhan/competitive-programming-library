@@ -15,7 +15,8 @@ from time import perf_counter
 
 
 WORKLOADS = ("boundary", "text-index", "xor", "flow", "dynamic-tree",
-             "wide-bfs", "collinear-hull", "periodic-suffixes", "equal-rmq")
+             "wide-bfs", "collinear-hull", "periodic-suffixes", "equal-rmq",
+             "deep-flow", "long-shared-prefixes", "cocircular-grid")
 
 
 def cpu_model():

@@ -8,6 +8,7 @@
 #include <limits>
 #include <optional>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 
 namespace cp {
@@ -24,27 +25,27 @@ struct BellmanFordResult {
     std::vector<bool> negative_infinite;
 };
 
-// Requires source and edge endpoints in [0, vertices). Throws if a relaxation
-// would require a sum outside signed 64-bit range.
-inline BellmanFordResult bellman_ford(
-    std::size_t vertices, const std::vector<BellmanFordEdge>& edges, std::size_t source) {
-    assert(source < vertices);
-    BellmanFordResult result{
-        std::vector<std::optional<std::int64_t>>(vertices), std::vector<bool>(vertices)};
+namespace detail {
+
+inline std::int64_t checked_path_sum(std::int64_t base, std::int64_t weight) {
+    if ((weight > 0 && base > std::numeric_limits<std::int64_t>::max() - weight) ||
+        (weight < 0 && base < std::numeric_limits<std::int64_t>::min() - weight)) {
+        throw std::overflow_error("signed path distance overflow");
+    }
+    return base + weight;
+}
+
+inline BellmanFordResult bellman_ford_relax(
+    std::vector<std::optional<std::int64_t>> initial, const std::vector<BellmanFordEdge>& edges) {
+    const auto vertices = initial.size();
+    BellmanFordResult result{std::move(initial), std::vector<bool>(vertices)};
     auto& distance = result.distance;
-    distance[source] = 0;
     const auto candidate = [&](const BellmanFordEdge& edge) -> std::optional<std::int64_t> {
         assert(edge.from < vertices && edge.to < vertices);
         if (!distance[edge.from]) {
             return std::nullopt;
         }
-        const auto base = *distance[edge.from];
-        const auto weight = edge.weight;
-        if ((weight > 0 && base > std::numeric_limits<std::int64_t>::max() - weight) ||
-            (weight < 0 && base < std::numeric_limits<std::int64_t>::min() - weight)) {
-            throw std::overflow_error("Bellman-Ford distance overflow");
-        }
-        return base + weight;
+        return checked_path_sum(*distance[edge.from], edge.weight);
     };
 
     for (std::size_t pass = 1; pass < vertices; ++pass) {
@@ -89,6 +90,34 @@ inline BellmanFordResult bellman_ford(
         }
     }
     return result;
+}
+
+}  // namespace detail
+
+// Requires source and edge endpoints in [0, vertices). Throws if a relaxation
+// would require a sum outside signed 64-bit range.
+inline BellmanFordResult bellman_ford(
+    std::size_t vertices, const std::vector<BellmanFordEdge>& edges, std::size_t source) {
+    assert(source < vertices);
+    std::vector<std::optional<std::int64_t>> initial(vertices);
+    initial[source] = 0;
+    return detail::bellman_ford_relax(std::move(initial), edges);
+}
+
+// Each edge encodes x[to] - x[from] <= weight. Returns nullopt on inconsistency.
+inline std::optional<std::vector<std::int64_t>> difference_constraints(
+    std::size_t vertices, const std::vector<BellmanFordEdge>& edges) {
+    const auto result = detail::bellman_ford_relax(
+        std::vector<std::optional<std::int64_t>>(vertices, 0), edges);
+    std::vector<std::int64_t> solution;
+    solution.reserve(vertices);
+    for (const auto& distance : result.distance) {
+        if (!distance) {
+            return std::nullopt;
+        }
+        solution.push_back(*distance);
+    }
+    return solution;
 }
 
 }  // namespace cp

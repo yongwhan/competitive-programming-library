@@ -395,11 +395,16 @@
         "advanced_algorithms.cpp": [
           "test_bellman_ford",
           "test_bellman_ford_at_scale"
+        ],
+        "routing_recipes.cpp": [
+          "test_difference_constraints"
         ]
       },
       "submissions": [
-        "shortest_path_negative_edges"
-      ]
+        "shortest_path_negative_edges",
+        "luogu_difference_constraints"
+      ],
+      "keywords": ["difference constraints negative cycle feasible inequalities"]
     },
     "graphs/biconnectivity.hpp": {
       "tests": {
@@ -596,15 +601,19 @@
         "contest_algorithms.cpp": [
           "test_graphs",
           "test_dag_longest_path"
+        ],
+        "routing_recipes.cpp": [
+          "test_multi_source_distances"
         ]
       },
       "submissions": [
         "message_route",
         "course_schedule",
         "cses_longest_flight_route",
+        "cses_monsters",
         "scc"
       ],
-      "keywords": ["DAG longest path topological dynamic programming"]
+      "keywords": ["DAG longest path topological dynamic programming", "multi source shortest path simultaneous grid escape"]
     },
     "graphs/zero_one_bfs.hpp": {
       "tests": {
@@ -851,6 +860,17 @@
         "branching historical versions",
         "copy array range from another version"
       ]
+    },
+    "graphs/dag_shortest_paths.hpp": {
+      "tests": {
+        "routing_recipes.cpp": [
+          "test_dag_shortest_paths"
+        ]
+      },
+      "submissions": [
+        "atcoder_peddler"
+      ],
+      "keywords": ["DAG shortest paths negative weights topological relaxation"]
     },
     "graphs/directed_arborescence.hpp": {
       "tests": {
@@ -1382,6 +1402,11 @@
       "url": "https://cses.fi/problemset/task/1634/",
       "oracle": true
     },
+    "cses_monsters": {
+      "title": "CSES Monsters",
+      "url": "https://cses.fi/problemset/task/1194/",
+      "oracle": true
+    },
     "cses_monster_game_ii": {
       "title": "Monster Game II",
       "url": "https://cses.fi/problemset/task/2085/",
@@ -1657,6 +1682,11 @@
       "title": "Z Algorithm",
       "upstream": "string/zalgorithm"
     },
+    "atcoder_peddler": {
+      "title": "AtCoder Peddler",
+      "url": "https://atcoder.jp/contests/abc188/tasks/abc188_e?lang=en",
+      "oracle": true
+    },
     "atcoder_segment_tree": {
       "title": "AtCoder Segment Tree",
       "url": "https://atcoder.jp/contests/practice2/tasks/practice2_j",
@@ -1747,6 +1777,11 @@
     "matrix_rank": {
       "title": "Rank of Matrix",
       "upstream": "linear_algebra/matrix_rank"
+    },
+    "luogu_difference_constraints": {
+      "title": "Luogu Difference Constraints",
+      "url": "https://www.luogu.com.cn/problem/P5960",
+      "oracle": true
     },
     "matrix_det": {
       "title": "Determinant of Matrix",

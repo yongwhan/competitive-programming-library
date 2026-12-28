@@ -16,9 +16,9 @@ Time and space are `O(n + m)`. Print `IMPOSSIBLE` if the target lacks a distance
 
 **Submission** [`shortest_path`](../verification.md#shortest-path)
 
-**Worked solution.** Use [Dijkstra](../reference/graphs/shortest_paths.md) when edges have different nonnegative costs. With costs 2 on `s→a`, 3 on `a→t`, and 9 on `s→t`, the two-edge route costs 5. Recover one route by searching from `s` using only tight edges, where `dist[u] + w = dist[v]`. Every shortest route uses tight edges. Conversely, along a tight path the edge costs telescope to the distance of the destination.
+**Worked solution.** Use [Dijkstra](../reference/graphs/shortest_paths.md) when edges have different nonnegative costs. With costs 2 on `s→a`, 3 on `a→t`, and 9 on `s→t`, the two-edge route costs 5. Call `shortest_paths_with_predecessors` and use `result.path_to(target)`. The witness must begin at the source, end at the target, use only existing directed edges, and have the reported total cost. Compare the cost with an independently computed optimum when testing. Parallel edges can have different weights, so check that a real edge realizes each distance difference.
 
-The search adds `O(n + m)` to Dijkstra’s `O(n + m log(m + 1))` bound for a heap with stale entries. Mark first visits during recovery because zero-weight edges can form tight cycles. Output `-1` for an unreachable target.
+Dijkstra takes `O(n + m log(m + 1))` time with stale heap entries. Recovery takes time proportional to the path length. Output `-1` for an unreachable target.
 
 ## 3. Combine — Investigation
 
@@ -28,6 +28,17 @@ The search adds `O(n + m)` to Dijkstra’s `O(n + m log(m + 1))` bound for a hea
 
 Sorting costs `O(n log n)` and the extra scan costs `O(m)`. Count parallel flights separately and reduce only the route count modulo 1,000,000,007. A zero count modulo that number says nothing about reachability.
 
+### Choose by the cost model
+
+| What changes in the same routing problem | Algorithm |
+| --- | --- |
+| Every move counts once | [BFS](../reference/graphs/unweighted_graph.md) |
+| Moves cost either zero or one | [0–1 BFS](../reference/graphs/zero_one_bfs.md) |
+| Moves have arbitrary nonnegative costs | [Dijkstra](../reference/graphs/shortest_paths.md) |
+| Moves follow a DAG and prices may be negative | [Weighted DAG relaxation](../reference/graphs/dag_shortest_paths.md) |
+
+With routes `s→t` of cost 1 and `s→a→t` of cost 0 on both edges, BFS chooses the direct route and 0–1 BFS chooses the free one. If the edges instead cost 9, 2, and 3, Dijkstra chooses `s→a→t` at cost 5. In a DAG with costs 1, 3, and −5, process all incoming edges before visiting `t` to get −2.
+
 ### Transfer exercise
 
 **Attempt.** A grid allows free moves along arrows and paid moves in other directions. Find the fewest paid moves from the top-left cell to the bottom-right cell.
@@ -35,6 +46,6 @@ Sorting costs `O(n log n)` and the extra scan costs `O(m)`. Count parallel fligh
 <details>
 <summary>Model solution</summary>
 
-Use 0–1 BFS and generate neighbors on demand. Push free moves to the front and paid moves to the back. Ordinary BFS counts steps; a chain of free moves can be longer than an expensive shortcut.
+Use 0–1 BFS and generate neighbors on demand. Push free moves to the front and paid moves to the back. Validate the returned route by simulating each legal move and counting the paid ones. Then try [Monsters](../verification.md#cses-monsters). Here movement takes one turn, and the extra constraint is a strict arrival deadline. Compute the earliest monster time for every cell with multi-source BFS, then reject any player step arriving at or after that time. Play back each move in a candidate witness and check the boundary, walls, and deadline at every step.
 
 </details>
