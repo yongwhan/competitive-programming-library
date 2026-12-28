@@ -91,6 +91,10 @@
       "note": "Packed GF(2) elimination, rank, solve and inverse. Set bits in BinaryMatrix; reduce by XOR."
     },
     "real_linear_system",
-    "simplex"
+    {
+      "header": "simplex",
+      "judges": [],
+      "note": "Two-phase maximization with Bland's rule. Finite long double tableau; tolerance is absolute."
+    }
   ]
 }
