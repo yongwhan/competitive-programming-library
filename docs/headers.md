@@ -24,7 +24,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Data structures | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | O(n log(n+1)) build, O(1 + log(σ+1)) static range selection and counts for σ distinct values |
 | Data structures | [Mo’s algorithm](reference/data-structures/mo_algorithm.md) | O(q log(q+1)) sorting and O(n sqrt(q) + q) window movements for q offline queries |
 | Data structures | [Discrete Li Chao tree](reference/data-structures/li_chao_tree.md) | O(log(M+1)) line insertion and min query, O(log²(M+1)) segment insertion for M query coordinates |
-| Graphs | [BFS, topological sort, DAG longest path, SCC](reference/graphs/unweighted_graph.md) | O(V + E) time for each, plus O(S) to scan S BFS source entries. O(V + E) additional space for SCC, O(V) for the rest |
+| Graphs | [BFS, topological sort, DAG longest path](reference/graphs/unweighted_graph.md) | O(V + E) time for each, plus O(S) to scan S BFS source entries. O(V) additional space |
+| Graphs | [Strongly connected components](reference/graphs/strongly_connected_components.md) | O(V + E) time and auxiliary space, with component IDs in topological order |
 | Graphs | [Dominator tree](reference/graphs/dominator_tree.md) | O((V + E) log(V+1)) time and O(V + E) space for immediate dominators |
 | Graphs | [Offline dynamic connectivity](reference/graphs/offline_dynamic_connectivity.md) | O(V + Q + I log(Q+1) log(V+1)) for I edge lifetimes over Q times, plus callback work |
 | Graphs | [Minimum spanning forest](reference/graphs/minimum_spanning_forest.md) | O(V + E log(E + 1)) time, O(V + E) extra space |

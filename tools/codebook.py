@@ -141,11 +141,27 @@ def prose_block(text):
     return f'<pre class="api">{escape(text)}</pre>\n'
 
 
-def render(catalog):
+def render(catalog, *, downloads=False):
     pages = reference_pages()
     bounds = dict(re.findall(r"\]\(reference/([^\n)]+)\.md\) \| (.+?) \|",
                              (ROOT / "docs/headers.md").read_text(encoding="utf-8")))
-    chunks = [PAGE_START, '<nav aria-label="Topics"><ul>\n']
+    chunks = [PAGE_START]
+    if downloads:
+        chunks.append('''<nav aria-label="Verified downloads">
+  <ul>
+    <li><a href="downloads/cp-library.zip">Library ZIP</a></li>
+    <li>General booklet <a href="downloads/icpc-reference-a4.pdf">A4</a> ·
+      <a href="downloads/icpc-reference-letter.pdf">US Letter</a> ·
+      <a href="downloads/icpc-source.hpp">C++ source</a></li>
+    <li>Geometry booklet <a href="downloads/icpc-geometry-a4.pdf">A4</a> ·
+      <a href="downloads/icpc-geometry-letter.pdf">US Letter</a> ·
+      <a href="downloads/icpc-geometry-source.hpp">C++ source</a></li>
+    <li><a href="downloads/build.txt">Verified commit and CI run</a> ·
+      <a href="downloads/SHA256SUMS">Checksums</a></li>
+  </ul>
+</nav>
+''')
+    chunks.append('<nav aria-label="Topics"><ul>\n')
     topics = sorted({header.split("/", 1)[0] for header in pages})
     for topic in topics:
         chunks.append(f'<li id="nav-{topic}"><a href="#{topic}">{escape(TOPICS[topic])}</a></li>\n')
@@ -190,10 +206,11 @@ def render(catalog):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--downloads", action="store_true", help="link the hosted verified downloads")
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     try:
-        args.output.write_text(render(load()), encoding="utf-8")
+        args.output.write_text(render(load(), downloads=args.downloads), encoding="utf-8")
     except (OSError, ValueError) as error:
         parser.exit(1, f"codebook: {error}\n")
 

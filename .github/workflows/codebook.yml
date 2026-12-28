@@ -1,19 +1,19 @@
 name: Publish contest codebook
 on:
-  push:
+  workflow_run:
+    workflows: [Verify library]
+    types: [completed]
     branches: [master]
-    paths:
-      - '.github/workflows/codebook.yml'
-      - 'docs/headers.md'
-      - 'docs/reference/**'
-      - 'include/**'
-      - 'tests/catalog.json'
-      - 'tests/check_codebook.py'
-      - 'tools/**'
   workflow_dispatch:
+    inputs:
+      verified_run:
+        description: Successful Verify library run ID on the current master
+        required: true
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: github-pages
@@ -23,20 +23,61 @@ jobs:
   build:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.verified.outputs.sha }}
     steps:
+      - name: Select artifacts from a verified master push
+        id: verified
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.verified_run }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          sha=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID" --jq '
+            select(.conclusion == "success" and .event == "push" and .head_branch == "master"
+                   and .path == ".github/workflows/verify.yml"
+                   and .head_repository.full_name == .repository.full_name) | .head_sha')
+          current=$(gh api "repos/$GH_REPO/branches/master" --jq .commit.sha)
+          if [[ -z "$sha" || "$sha" != "$current" ]]; then
+            echo "No successful verification for this current master revision; leaving the published downloads in place."
+            exit 0
+          fi
+          printf 'sha=%s\nrun=%s\n' "$sha" "$RUN_ID" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.verified.outputs.sha != ''
         with:
+          ref: ${{ steps.verified.outputs.sha }}
           persist-credentials: false
-      - run: |
+      - name: Assemble the codebook and checked downloads
+        if: steps.verified.outputs.sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ steps.verified.outputs.run }}
+          VERIFIED_SHA: ${{ steps.verified.outputs.sha }}
+        run: |
           python3 tests/check_codebook.py
-          mkdir -p site
-          python3 tools/codebook.py site/index.html
+          mkdir -p site/downloads
+          python3 tools/codebook.py --downloads site/index.html
+          gh run download "$RUN_ID" --name cp-library --dir site/downloads
+          gh run download "$RUN_ID" --name icpc-reference --dir "$RUNNER_TEMP/booklets"
+          for filename in icpc-reference-a4.pdf icpc-reference-letter.pdf icpc-source.hpp \
+                          icpc-geometry-a4.pdf icpc-geometry-letter.pdf icpc-geometry-source.hpp; do
+            cp "$RUNNER_TEMP/booklets/$filename" "site/downloads/$filename"
+          done
+          test -s site/downloads/cp-library.zip
+          printf '%s\n%s/%s/actions/runs/%s\n' "$VERIFIED_SHA" "$GITHUB_SERVER_URL" "$GH_REPO" "$RUN_ID" \
+            > site/downloads/build.txt
+          (cd site/downloads && sha256sum cp-library.zip *.pdf *.hpp > SHA256SUMS)
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.verified.outputs.sha != ''
         with:
           path: site
 
   deploy:
     needs: build
+    if: needs.build.outputs.sha != ''
     runs-on: ubuntu-latest
     permissions:
       pages: write

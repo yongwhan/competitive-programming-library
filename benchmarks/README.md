@@ -69,9 +69,11 @@ Use matching A4 or Letter copies and the exact generated source for each profile
 ```sh
 python3 benchmarks/booklet_workflow.py \
   --before /tmp/old.pdf /tmp/old.hpp --after /tmp/new.pdf /tmp/new.hpp \
-  --before-v140 --kactl /path/to/kactl
+  --kactl /path/to/kactl --json /tmp/booklet-comparison.json
 ```
 
 Use `--before-v140` when the baseline is the published v1.40.0 general booklet. Current printed source records each listing's dependencies in comments. The KACTL option follows local includes from the provided checkout.
 
-The script searches the general booklet's index and KACTL's body listing headings. For the tasks found in every edition, it reports distinct start pages and two character counts. The body count covers the named routines. The working-set count adds the full required listings and counts each shared dependency once. The typing time is a fixed-rate estimate. Both counts exclude shared setup, comments and whitespace. A separate line reports the count with shared declarations and macros included. Choosing routines and correcting typos are outside the timing model. Use the same tasks for a human timing trial.
+The default workload covers 31 tasks in range queries, graphs, trees, strings, geometry, numerical algorithms, and DP. Use `--workload original` to reproduce the starter comparison. The script reads the general booklet's index and KACTL's body listing headings. Quoted include references do not count as listings. The candidate must retain the baseline's task coverage.
+
+Totals use the tasks present in every edition. They include the selected routine bodies and count each shared dependency once. Setup declarations and macros are reported separately. A listing can support more operations than the task needs. For example, the printed 2D Fenwick tree compresses x as well as y, while the min-cost flow listing also handles lower bounds and supplies. Both character counts exclude comments and whitespace. The fixed-rate typing estimate omits lookup and typo correction.

@@ -20,7 +20,7 @@ Browse the [searchable C++17 codebook](https://yongwhan.github.io/competitive-pr
    python3 tools/contest.py stress --source main.cpp --reference brute.cpp --generator gen.py
    ```
 
-3. [Download the tagged ZIP and PDFs](https://github.com/yongwhan/competitive-programming-library/releases/latest) for offline use. The ZIP includes searchable `codebook.html`, full and portable single-header builds, and prebundled judge solutions. The [print guide](docs/codebook.md#compact-icpc-booklet) covers the 25-page A4 and US Letter references.
+3. Get the [verified ZIP and PDFs from the codebook](https://yongwhan.github.io/competitive-programming-library/) for offline use. The ZIP includes searchable `codebook.html`, full and portable single-header builds, and prebundled judge solutions. The [print guide](docs/codebook.md#compact-icpc-booklet) covers the A4 and US Letter references. [Tagged versions](https://github.com/yongwhan/competitive-programming-library/releases)
 
 ## Use it in a C++17 project
 
