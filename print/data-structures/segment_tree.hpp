@@ -9,32 +9,36 @@
 namespace cp {
 using std::size_t;
 using std::vector;
+using std::copy;
 
 template<class T, class Op>
 class SegmentTree {
-    size_t base = 1, count;
+    using Index = size_t;
+    Index base = 1, count;
     T identity;
     Op op;
     vector<T> tree;
+
+    void pull(Index i) { tree[i] = op(tree[2*i],tree[2*i+1]); }
 
 public:
     SegmentTree(const vector<T>& values, T identity, Op op)
         : count(values.size()), identity(identity), op(op) {
         while (base < count) base *= 2;
         tree.assign(2 * base, identity);
-        std::copy(CP_ALL(values), tree.begin() + base);
-        for (auto i = base - 1; i; --i) tree[i] = op(tree[2*i], tree[2*i+1]);
+        copy(CP_ALL(values),tree.begin()+base);
+        for (auto i = base; --i;) pull(i);
     }
 
-    size_t size() const { return count; }
+    Index size() const { return count; }
     T all_fold() const { return tree[1]; }
 
-    void set(size_t i, const T& value) {
+    void set(Index i, const T& value) {
         tree[i += base] = value;
-        while (i /= 2) tree[i] = op(tree[2*i], tree[2*i+1]);
+        while (i /= 2) pull(i);
     }
 
-    T fold(size_t l, size_t r) const {
+    T fold(Index l, Index r) const {
         T front = identity, back = identity;
         for (l += base, r += base; l < r; l /= 2, r /= 2) {
             if (l % 2) front = op(front, tree[l++]);

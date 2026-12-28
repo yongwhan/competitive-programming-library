@@ -15,7 +15,6 @@ using Indices = std::vector<std::size_t>;
 using Ints = std::vector<int>;
 using std::int64_t;
 using std::optional;
-using std::pair;
 using std::size_t;
 using std::swap;
 using std::vector;
@@ -30,27 +29,25 @@ inline optional<Indices> minimum_arborescence(
         void lower(int u, int64_t d) {
             if (u) { a[u].w -= d; a[u].lazy += d; }
         }
-        pair<int,int> children(int u) {
-            auto& [w,d,l,r,k] = a[u];
-            lower(l,d);
-            lower(r,d);
-            d = 0;
-            return {l,r};
+        void push(int u) {
+            auto& x = a[u];
+            lower(x.l,x.lazy);
+            lower(x.r,x.lazy);
+            x.lazy = 0;
         }
         int meld(int u, int v) {
             if (!u || !v) return u|v;
             if (a[u].w > a[v].w) swap(u,v);
-            auto [l,r] = children(u);
-            r = meld(r,v);
-            if (a[l].rank < a[r].rank) swap(l,r);
-            a[u].l = l;
-            a[u].r = r;
-            a[u].rank = a[r].rank+1;
+            push(u);
+            auto& x = a[u];
+            x.r = meld(x.r,v);
+            if (a[x.l].rank < a[x.r].rank) swap(x.l,x.r);
+            x.rank = a[x.r].rank+1;
             return u;
         }
         int pop(int u) {
-            auto [l,r] = children(u);
-            return meld(l,r);
+            push(u);
+            return meld(a[u].l,a[u].r);
         }
     } h{vector<Heap::Node>(edges.size()+1)};
     struct Cycle { int rep; size_t snap; Ints arcs; };

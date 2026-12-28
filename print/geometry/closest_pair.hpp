@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <numeric>
 #include <optional>
 #include <set>
 #include <utility>
@@ -14,6 +15,8 @@
 #include "geometry/integer_point.hpp"
 
 namespace cp {
+using Indices = std::vector<std::size_t>;
+using std::pair;
 using std::sort;
 using std::int64_t;
 using std::optional;
@@ -26,33 +29,31 @@ struct ClosestPair {
 };
 
 inline optional<ClosestPair> closest_pair(const vector<Point>& p) {
-    if (p.size() < 2) return std::nullopt;
-    auto points = p;
-    sort(CP_ALL(points));
-    auto a = points[0], b = points[1];
-    auto distance = squared_distance(a,b);
-    std::set<Point> strip;
+    auto n = p.size();
+    if (n < 2) return {};
+    Indices order(n);
+    std::iota(CP_ALL(order),size_t{0});
+    sort(CP_ALL(order),[&](auto i, auto j) { return p[i] < p[j]; });
+    std::set<pair<int64_t,size_t>> strip;
+    ClosestPair out{order[0],order[1],squared_distance(p[order[0]],p[order[1]])};
     size_t first = 0;
-    for (auto q : points) {
-        if (!distance) break;
-        auto [x,y] = q;
-        auto radius = 1+int64_t(std::sqrt(static_cast<long double>(distance)));
-        while (x-points[first].x >= radius) {
-            auto old = points[first++];
-            strip.erase({old.y,old.x});
+    for (auto i : order) {
+        if (!out.squared_distance) break;
+        auto [x,y] = p[i];
+        auto r = 1+int64_t(std::sqrt(static_cast<long double>(out.squared_distance)));
+        while (x-p[order[first]].x >= r) {
+            auto j = order[first++];
+            strip.erase({p[j].y,j});
         }
-        for (auto it = strip.lower_bound({y-radius,0});
-             it != strip.end() && it->x < y+radius; ++it) {
-            Point other{it->y,it->x};
-            auto d = squared_distance(q,other);
-            if (d < distance) { a = q; b = other; distance = d; }
+        for (auto it = strip.lower_bound({y-r,0}); it != strip.end() && it->first < y+r; ++it) {
+            auto j = it->second;
+            auto d = squared_distance(p[i],p[j]);
+            if (d < out.squared_distance) out = {i,j,d};
         }
-        strip.insert({y,x});
+        strip.emplace(y,i);
     }
-    auto i = std::find(CP_ALL(p),a);
-    auto j = std::find(a == b ? i+1 : p.begin(),p.end(),b);
-    auto [lo,hi] = std::minmax(i,j);
-    return ClosestPair{size_t(lo-p.begin()),size_t(hi-p.begin()),distance};
+    if (out.first > out.second) std::swap(out.first,out.second);
+    return out;
 }
 } // namespace cp
 #endif

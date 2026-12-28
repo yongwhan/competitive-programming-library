@@ -4,22 +4,23 @@
 #include <algorithm>
 #include <cstddef>
 #include <vector>
+#include <utility>
 
 namespace cp {
+using Ints = std::vector<int>;
+using std::pair;
 using std::swap;
 using std::size_t;
 using std::vector;
 
 class RollbackDisjointSet {
-    struct Change { int child, size; };
-    vector<int> link;
-    vector<Change> history;
+    Ints link;
+    vector<pair<int,int>> history;
 
 public:
     explicit RollbackDisjointSet(size_t n) : link(n,-1) {}
     int find(int v) const {
-        while (link[v] >= 0) v = link[v];
-        return v;
+        return link[v] < 0 ? v : find(link[v]);
     }
 
     bool unite(int a, int b) {
@@ -27,9 +28,8 @@ public:
         b = find(b);
         if (a == b) return false;
         if (link[a] > link[b]) swap(a, b);
-        history.push_back({b,link[b]});
-        link[a] += link[b];
-        link[b] = a;
+        history.emplace_back(b,link[b]);
+        link[a] += std::exchange(link[b],a);
         return true;
     }
 
