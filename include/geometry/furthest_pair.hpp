@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "geometry/convex_hull.hpp"
+#include "geometry/hull_diameter.hpp"
 
 namespace cp {
 
@@ -28,46 +29,12 @@ inline std::optional<FurthestPair> furthest_pair(const std::vector<Point>& point
         return FurthestPair{0, 1, 0};
     }
 
-    Point first = hull.front();
-    Point second = hull.back();
-    std::int64_t best = 0;
-    const auto consider = [&](Point a, Point b) {
-        const auto dx = a.x - b.x;
-        const auto dy = a.y - b.y;
-        const auto distance = dx * dx + dy * dy;
-        if (distance > best) {
-            first = a;
-            second = b;
-            best = distance;
-        }
+    auto [first,second] = hull_diameter(hull);
+    auto index = [&](std::size_t i) {
+        return static_cast<std::size_t>(std::find(points.begin(),points.end(),hull[i])-points.begin());
     };
-
-    if (hull.size() == 2) {
-        consider(first, second);
-    } else {
-        std::size_t opposite = 1;
-        for (std::size_t i = 0; i < hull.size(); ++i) {
-            const auto next = (i + 1) % hull.size();
-            const auto area = [&](std::size_t j) {
-                return orientation(hull[i], hull[next], hull[j]);
-            };
-            auto following = (opposite + 1) % hull.size();
-            while (area(following) > area(opposite)) {
-                opposite = following;
-                following = (opposite + 1) % hull.size();
-            }
-            consider(hull[i], hull[opposite]);
-            consider(hull[next], hull[opposite]);
-            if (area(following) == area(opposite)) {
-                consider(hull[i], hull[following]);
-                consider(hull[next], hull[following]);
-            }
-        }
-    }
-
-    const auto a = static_cast<std::size_t>(std::find(points.begin(), points.end(), first) - points.begin());
-    const auto b = static_cast<std::size_t>(std::find(points.begin(), points.end(), second) - points.begin());
-    return FurthestPair{std::min(a, b), std::max(a, b), best};
+    auto [a,b] = std::minmax({index(first),index(second)});
+    return FurthestPair{a,b,squared_distance(hull[first],hull[second])};
 }
 
 }  // namespace cp

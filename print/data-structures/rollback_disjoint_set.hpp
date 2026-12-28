@@ -10,13 +10,12 @@ using std::size_t;
 using std::vector;
 
 class RollbackDisjointSet {
-    struct Change { int a, b, old_a, old_b; };
+    struct Change { int child, size; };
     vector<int> link;
     vector<Change> history;
-    size_t groups;
 
 public:
-    explicit RollbackDisjointSet(size_t n) : link(n, -1), groups(n) {}
+    explicit RollbackDisjointSet(size_t n) : link(n,-1) {}
     int find(int v) const {
         while (link[v] >= 0) v = link[v];
         return v;
@@ -27,25 +26,24 @@ public:
         b = find(b);
         if (a == b) return false;
         if (link[a] > link[b]) std::swap(a, b);
-        history.push_back({a, b, link[a], link[b]});
+        history.push_back({b,link[b]});
         link[a] += link[b];
         link[b] = a;
-        --groups;
         return true;
     }
 
     size_t snapshot() const { return history.size(); }
-    size_t components() const { return groups; }
+    size_t components() const { return link.size()-history.size(); }
     size_t component_size(int v) const { return -link[find(v)]; }
     bool connected(int a, int b) const { return find(a) == find(b); }
 
     void rollback(size_t saved) {
         while (history.size() > saved) {
-            auto [a, b, old_a, old_b] = history.back();
-            link[a] = old_a;
-            link[b] = old_b;
+            auto [b,size] = history.back();
+            // There is no path compression, so b still points to the root it joined.
+            link[link[b]] -= size;
+            link[b] = size;
             history.pop_back();
-            ++groups;
         }
     }
 };

@@ -72,6 +72,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Mathematics | [Real linear systems](reference/mathematics/real_linear_system.md) | O(RC min(R,C)) partial-pivot elimination with a nullspace basis |
 | Mathematics | [Two-phase simplex](reference/mathematics/simplex.md) | O(RC) work per tableau pivot, with optimal, infeasible and unbounded statuses |
 | Mathematics | [Binomial coefficient](reference/mathematics/binomial.md) | O(min(k, n − k) log n) worst-case time |
+| Geometry | [Integer point predicates](reference/geometry/integer_point.md) | Exact orientation and squared distance |
+| Geometry | [Convex hull diameter](reference/geometry/hull_diameter.md) | O(n) furthest pair on a strict convex hull |
 | Geometry | [Convex hull](reference/geometry/convex_hull.md) | O(n log n) time and O(n) extra space |
 | Geometry | [Closed segment intersection](reference/geometry/segment_intersection.md) | O(1) with exact integer predicates |
 | Geometry | [Polygon area and point location](reference/geometry/polygon.md) | O(n) time and O(1) extra space |

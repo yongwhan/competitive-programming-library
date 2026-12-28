@@ -7,6 +7,7 @@
 #include "graphs/strongly_connected_components.hpp"
 
 namespace cp {
+using Flags = std::vector<bool>;
 using std::optional;
 using std::size_t;
 using std::vector;
@@ -30,9 +31,9 @@ public:
 
     void force(Literal a) { add_clause(a, a); }
 
-    optional<vector<bool>> solve() const {
+    optional<Flags> solve() const {
         auto ids = strongly_connected_components(graph).component;
-        vector<bool> values(graph.size() / 2);
+        Flags values(graph.size() / 2);
         for (size_t i = 0; i < values.size(); ++i) {
             if (ids[2*i] == ids[2*i+1]) return std::nullopt;
             values[i] = ids[2*i] > ids[2*i+1];

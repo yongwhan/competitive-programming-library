@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "geometry/furthest_pair.hpp"
+#include "geometry/hull_diameter.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);

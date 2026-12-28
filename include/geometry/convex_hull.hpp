@@ -4,28 +4,10 @@
 #define CP_CONVEX_HULL_HPP
 
 #include <algorithm>
-#include <cstdint>
 #include <vector>
+#include "geometry/integer_point.hpp"
 
 namespace cp {
-
-struct Point {
-    std::int64_t x;
-    std::int64_t y;
-
-    friend bool operator==(Point a, Point b) {
-        return a.x == b.x && a.y == b.y;
-    }
-
-    friend bool operator<(Point a, Point b) {
-        return a.x < b.x || (a.x == b.x && a.y < b.y);
-    }
-};
-
-// Point coordinates must lie in [-1'000'000'000, 1'000'000'000].
-inline std::int64_t orientation(Point a, Point b, Point c) {
-    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-}
 
 // Counterclockwise vertices, starting at the lexicographically smallest point.
 // A collinear set returns its endpoints. The first vertex is never repeated.

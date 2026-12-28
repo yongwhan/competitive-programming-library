@@ -7,6 +7,7 @@
 #include <optional>
 #include <vector>
 #include "geometry/convex_hull.hpp"
+#include "geometry/hull_diameter.hpp"
 
 namespace cp {
 using std::int64_t;
@@ -19,27 +20,11 @@ struct FurthestPair { size_t first, second; int64_t squared_distance; };
 inline optional<FurthestPair> furthest_pair(const vector<Point>& points) {
     if (points.size() < 2) return {};
     auto hull = convex_hull(points);
-    auto n = hull.size();
-    if (n == 1) return FurthestPair{0,1,0};
-    FurthestPair best{};
-    auto check = [&](size_t i, size_t j) {
-        auto d = squared_distance(hull[i],hull[j]);
-        if (best.squared_distance < d) best = {i,j,d};
-    };
-    for (size_t i = 0, j = 1; i < n; ++i) {
-        auto k = (i+1)%n;
-        auto area = [&](size_t p) { return orientation(hull[i],hull[k],hull[p]); };
-        while (area((j+1)%n) > area(j)) j = (j+1)%n;
-        check(i,j);
-        check(k,j);
-        auto next = (j+1)%n;
-        if (area(next) == area(j)) { check(i,next); check(k,next); }
-    }
+    if (hull.size() == 1) return FurthestPair{0,1,0};
+    auto [first,second] = hull_diameter(hull);
     auto index = [&](size_t i) { return std::find(points.begin(),points.end(),hull[i])-points.begin(); };
-    best.first = index(best.first);
-    best.second = index(best.second);
-    if (best.first > best.second) std::swap(best.first,best.second);
-    return best;
+    auto [a,b] = std::minmax({size_t(index(first)),size_t(index(second))});
+    return FurthestPair{a,b,squared_distance(hull[first],hull[second])};
 }
 } // namespace cp
 #endif

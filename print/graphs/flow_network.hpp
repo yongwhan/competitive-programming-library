@@ -8,6 +8,8 @@
 #include <vector>
 
 namespace cp {
+using Ints = std::vector<int>;
+using Flags = std::vector<bool>;
 using std::size_t;
 using std::uint64_t;
 using std::vector;
@@ -15,7 +17,7 @@ using std::vector;
 struct FlowNetwork {
     using Cap = uint64_t;
     struct Edge { int to; Cap cap; };
-    vector<vector<int>> adj;
+    vector<Ints> adj;
     vector<Edge> edges;
 
     explicit FlowNetwork(int n) : adj(n) {}
@@ -27,8 +29,8 @@ struct FlowNetwork {
         edges.push_back({u, 0});
     }
 
-    vector<int> levels(int s) const {
-        vector<int> d(adj.size(), -1), q{s};
+    Ints levels(int s) const {
+        Ints d(adj.size(), -1), q{s};
         d[s] = 0;
         for (size_t i = 0; i < q.size(); ++i) {
             int u = q[i];
@@ -43,9 +45,9 @@ struct FlowNetwork {
         return d;
     }
 
-    vector<bool> residual_reachable(int s) const {
+    Flags residual_reachable(int s) const {
         auto d = levels(s);
-        vector<bool> reached(d.size());
+        Flags reached(d.size());
         for (size_t i = 0; i < d.size(); ++i) reached[i] = d[i] >= 0;
         return reached;
     }
@@ -56,7 +58,7 @@ struct FlowNetwork {
         while (total < limit) {
             auto d = levels(s);
             if (d[t] < 0) return total;
-            vector<int> next(adj.size()), path{s};
+            Ints next(adj.size()), path{s};
             while (!path.empty() && total < limit) {
                 int u = path.back();
                 if (u == t) {

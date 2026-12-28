@@ -27,6 +27,13 @@ GEOMETRY_PROFILE = ROOT / "docs/icpc-geometry-profile.json"
 SYSTEM_INCLUDE = re.compile(r"#include <([a-z_][a-z_0-9]*)>")
 STD_IMPORT = re.compile(r"using std::([a-z][a-zA-Z0-9_]*);")
 SHARED_PRINT_TYPES = {"vector", "pair", "size_t", "int64_t", "uint64_t", "uint32_t", "string_view", "optional"}
+# These aliases have the same meaning in every listing that declares them.
+SHARED_TYPE_ALIASES = {
+    "using Indices = std::vector<std::size_t>;",
+    "using Ints = std::vector<int>;",
+    "using Flags = std::vector<bool>;",
+    "using Coefficients = std::vector<std::uint32_t>;",
+}
 GUARD = re.compile(r"#ifndef (CP_[A-Z0-9_]+)")
 
 
@@ -45,6 +52,7 @@ class Entry:
     test: str = ""
     typing_first: bool = False
     std_imports: tuple = ()
+    type_aliases: tuple = ()
 
     @property
     def stem(self):
@@ -95,12 +103,16 @@ def read_header(path, topic, title, complexity, judges=(), source="maintained", 
     end = meaningful[-2][0]
     while start < end and not raw[start].strip():
         start += 1
-    imports = []
-    while start < end and (standard := STD_IMPORT.fullmatch(raw[start].strip())):
-        name = standard[1]
-        if not typing_first and (source != "print" or name not in SHARED_PRINT_TYPES):
+    imports, aliases = [], []
+    while start < end:
+        declaration = raw[start].strip()
+        standard = STD_IMPORT.fullmatch(declaration)
+        if declaration in SHARED_TYPE_ALIASES:
+            aliases.append(declaration)
+        elif standard and (typing_first or (source == "print" and standard[1] in SHARED_PRINT_TYPES)):
+            imports.append(standard[1])
+        else:
             break
-        imports.append(name)
         start += 1
     while start < end and not raw[start].strip():
         start += 1
@@ -113,7 +125,7 @@ def read_header(path, topic, title, complexity, judges=(), source="maintained", 
     if not any('R"' in line or line.endswith("\\") for line in body):
         body = [re.sub(r"^ +", lambda spaces: " " * (len(spaces[0]) // 2), line) for line in body]
     return Entry(topic, path, title, complexity, start + 1, body, dependencies, system,
-                 judges, source, test, typing_first, tuple(imports))
+                 judges, source, test, typing_first, tuple(imports), tuple(aliases))
 
 
 def read_profile(path):
@@ -170,10 +182,12 @@ def read_profile(path):
 
 def preamble(entries):
     includes = sorted({f"#include <{header}>" for entry in entries for header in entry.system_headers})
-    imports = sorted({f"std::{name}" for entry in entries for name in entry.std_imports})
+    aliases = sorted({alias for entry in entries for alias in entry.type_aliases})
+    alias_imports = {f"std::{name}" for alias in aliases for name in re.findall(r"std::(\w+)", alias)}
+    imports = sorted({f"std::{name}" for entry in entries for name in entry.std_imports} | alias_imports)
     declarations = ["using " + ", ".join(imports[i:i + 2]) + ";"
                     for i in range(0, len(imports), 2)]
-    return [*includes, "namespace cp {", *declarations]
+    return [*includes, "namespace cp {", *declarations, *(a.replace("std::", "") for a in aliases)]
 
 
 def render_source(entries):
@@ -423,11 +437,12 @@ def render(output, paper, entries):
     pdf.bookmarkPage("index")
     pdf.addOutlineEntry("Index", "index")
     page_frame(1, f"{len(entries)} implementations  /  {total} pages  /  {paper.upper()} landscape")
-    label(MARGIN, height - 59, "Algorithm index", "Helvetica-Bold", 20, blue)
-    label(MARGIN, height - 76, "Start with the shared preamble. Add named dependencies first and close namespace cp before main.", size=9)
-    label(MARGIN, height - 89, "Indices start at zero. Ranges are half-open. A > in the gutter marks a continued source line.", size=9)
+    label(MARGIN, height - 50, "Algorithm index", "Helvetica-Bold", 20, blue)
+    label(MARGIN, height - 65, "Start with the shared preamble. Add named dependencies first and close namespace cp before main.", size=9)
+    notation = "Indices start at zero. Ranges are half-open. A > in the gutter marks a continued source line."
     if any(entry.judges for entry in entries):
-        label(MARGIN, height - 102, "* marks compact code checked directly by Library Checker.", size=9)
+        notation += "  * marks code checked directly by Library Checker."
+    label(MARGIN, height - 77, notation, size=9)
 
     includes = preamble(entries)
     license_rows = []
@@ -436,7 +451,7 @@ def render(output, paper, entries):
         if paragraph != "MIT License":
             license_rows.extend(wrap(paragraph, front_width, "Helvetica", 6.6) + [""])
     bottom_top = MARGIN + 15 + max((len(includes) + 1) // 2 * 8, len(license_rows) * 8)
-    index_top = height - (118 if any(entry.judges for entry in entries) else 108)
+    index_top = height - 93
 
     def index_height(group):
         return INDEX_LINE_HEIGHT * len(group) + 14 * len({entry.topic for entry in group})

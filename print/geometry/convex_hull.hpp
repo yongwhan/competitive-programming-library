@@ -2,27 +2,12 @@
 #ifndef CP_PRINT_CONVEX_HULL_HPP
 #define CP_PRINT_CONVEX_HULL_HPP
 #include <algorithm>
-#include <cstdint>
 #include <vector>
+#include "geometry/integer_point.hpp"
 
 namespace cp {
 using std::int64_t;
 using std::vector;
-
-struct Point {
-    int64_t x,y;
-    friend bool operator==(Point a, Point b) { return a.x == b.x && a.y == b.y; }
-    friend bool operator<(Point a, Point b) { return a.x == b.x ? a.y < b.y : a.x < b.x; }
-};
-
-inline auto orientation(Point a, Point b, Point c) {
-    return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
-}
-
-inline auto squared_distance(Point a, Point b) {
-    auto x = a.x-b.x, y = a.y-b.y;
-    return x*x+y*y;
-}
 
 inline vector<Point> convex_hull(vector<Point> points) {
     std::sort(points.begin(),points.end());

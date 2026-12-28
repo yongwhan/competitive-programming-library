@@ -9,6 +9,8 @@
 #include "data-structures/rollback_disjoint_set.hpp"
 
 namespace cp {
+using Indices = std::vector<std::size_t>;
+using Ints = std::vector<int>;
 using std::int64_t;
 using std::optional;
 using std::size_t;
@@ -19,7 +21,7 @@ struct ArborescenceEdge {
     int64_t weight;
 };
 
-inline optional<vector<size_t>> minimum_arborescence(
+inline optional<Indices> minimum_arborescence(
     size_t n, size_t root, const vector<ArborescenceEdge>& edges) {
     struct Node {
         int64_t cost = 0, lazy = 0;
@@ -43,10 +45,10 @@ inline optional<vector<size_t>> minimum_arborescence(
         h[a].rank = h[h[a].r].rank + 1;
         return a;
     };
-    struct Cycle { int vertex; size_t snap; vector<int> arcs; };
+    struct Cycle { int vertex; size_t snap; Ints arcs; };
     RollbackDisjointSet dsu(n);
     vector<Cycle> cycles;
-    vector<int> heap(n), seen(n,-1), take(n), path;
+    Ints heap(n), seen(n,-1), take(n), path;
     for (size_t i = 0; i < edges.size(); ++i) {
         auto e = edges[i];
         if (e.from == e.to || e.to == root) continue;
@@ -92,7 +94,7 @@ inline optional<vector<size_t>> minimum_arborescence(
         for (int arc : it->arcs) take[dest(arc)] = arc;
         take[dest(entering)] = entering;
     }
-    vector<size_t> answer(n,edges.size());
+    Indices answer(n,edges.size());
     for (size_t v = 0; v < n; ++v) if (take[v]) answer[v] = take[v]-1;
     return answer;
 }

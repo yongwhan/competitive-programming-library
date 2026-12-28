@@ -8,15 +8,16 @@
 #include <vector>
 
 namespace cp {
+using Indices = std::vector<std::size_t>;
 using std::size_t;
 using std::string_view;
 using std::vector;
 
-struct PalindromeRadii { vector<size_t> odd, even; };
+struct PalindromeRadii { Indices odd, even; };
 
 inline PalindromeRadii palindrome_radii(string_view s) {
     const auto n = s.size();
-    PalindromeRadii out{vector<size_t>(n),vector<size_t>(n)};
+    PalindromeRadii out{Indices(n),Indices(n)};
     for (size_t even : {0U,1U}) {
         auto& d = even ? out.even : out.odd;
         size_t left = 0, right = 0;

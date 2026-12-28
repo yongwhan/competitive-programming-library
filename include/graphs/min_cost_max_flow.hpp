@@ -11,10 +11,11 @@
 #include <vector>
 
 namespace cp {
+using Ints = std::vector<int>;
 class MinCostMaxFlow {
     using I = std::int64_t;
     struct Arc { int to; I cap, cost; };
-    std::vector<std::vector<int>> adj;
+    std::vector<Ints> adj;
     std::vector<Arc> arcs;
 
 public:
@@ -35,7 +36,7 @@ public:
         const auto inf = std::numeric_limits<I>::max();
         const int n = adj.size();
         std::vector<I> price(n), dist(n);
-        std::vector<int> parent(n);
+        Ints parent(n);
         for (int pass = n;;) {
             bool changed = false;
             for (int u = 0; u < n; ++u) for (int e : adj[u]) {

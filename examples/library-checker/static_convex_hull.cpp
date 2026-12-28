@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "geometry/convex_hull.hpp"
+#include "geometry/integer_point.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);
