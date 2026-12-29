@@ -39,16 +39,22 @@ Copy [the profile](icpc-profile.json) and pass `--profile path/to/profile.json` 
 
 The library ZIP built from a checkout includes `codebook.html`. Open it in a browser to search by
 algorithm name, operation, or judge problem. The best matches appear above the topic sections. You can also paste a problem URL or enter a supported judge problem ID, such as CGL_7_C. Try a specific operation such as “circle through three points,” or an algorithm name with an incomplete word or a single typo.
-Filter to portable headers or to entries with Library Checker evidence. Use an adapter ID from the judge links with [the contest CLI](contest.md). Each entry includes the API,
+Filter to portable headers or to entries with Library Checker evidence. A judge URL filters each result to the matching
+problem. Each adapter links to its standalone C++ and primary fixture pair. The hosted codebook serves these files from
+the verified ZIP for the displayed commit. The offline codebook reads them directly from the extracted ZIP.
+For interactive tasks, the downloads are judge data and the expected outcome. Use the [contest CLI](contest.md)
+to replay the dialogue. Each header entry includes the API,
 a short example, a standalone copy of that example, and a standalone header. Compile the standalone
 example directly with `c++ -std=c++17 example.cpp` and compare its output to the displayed result.
 Search and copy work offline. To print a subset, filter
 the entries, open the source blocks you want to include, and use your browser’s print dialog.
 
-Generate a fresh copy from a checkout with Python 3.
+Generate a fresh codebook with its offline downloads from a checkout with Python 3.
 
 ```sh
-python3 tools/codebook.py /tmp/codebook.html
+python3 tools/package.py /tmp/cp-library.zip
+python3 -m zipfile -e /tmp/cp-library.zip /tmp/cp-codebook
+# Open /tmp/cp-codebook/codebook.html
 ```
 
 ## Choose a structure

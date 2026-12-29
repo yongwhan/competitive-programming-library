@@ -35,8 +35,12 @@ You can also look up a known judge problem ID directly. For example, `find CGL_7
 
 ## Start a practice workspace
 
+Use a submission ID or paste an exact judge URL into `init`, `check`, or
+`judge`. When a single URL has several adapters, choose from the IDs in the
+error message. A guide may list related problems for which there is no adapter.
+
 ```sh
-python3 tools/contest.py init cses_school_dance /tmp/school-dance
+python3 tools/contest.py init https://cses.fi/problemset/task/1696/ /tmp/school-dance
 python3 tools/contest.py check cses_school_dance --source /tmp/school-dance/main.cpp \
   --oracle --output /tmp/school-dance/submit.cpp
 ```
@@ -70,7 +74,7 @@ For a submission marked **Semantic oracle**, use its built-in check on your own 
 python3 tools/contest.py check cses_building_teams --source main.cpp --oracle --output /tmp/submit.cpp
 ```
 
-The oracle runs 48 reproducible, locally generated cases and validates the result. This mode replaces the catalog's fixed fixtures. Explicit `--case` pairs still run before the generated cases, with exact or token comparison. On rejection, the tool prints the failing seed, case index, and input and output previews. The standalone file is written after all checks pass.
+The oracle defaults to 48 reproducible cases with seed 80881. Set `--oracle-seed` and `--oracle-cases` to repeat a reported seed or test a longer run. This mode replaces the catalog's fixed fixtures. Explicit `--case` pairs still run before the generated cases, with exact or token comparison. On rejection, the tool prints the failing seed, case index, and input and output previews. The standalone file is written after all checks pass.
 
 ## Check an interactive submission
 
@@ -91,7 +95,7 @@ python3 tools/contest.py check --source main.cpp \
   --output /tmp/submit.cpp
 ```
 
-The tool compiles the bundled program once and checks each pair in order. Write maintained includes as single-line quoted directives such as `#include "graphs/shortest_paths.hpp"`. Conditional includes stay inside their branches. With a submission ID, custom cases run after that problem's catalog fixtures. The standalone file is written only after every case passes.
+The tool compiles the bundled program once and checks each pair in order. Use a single-line include such as `#include "graphs/shortest_paths.hpp"` or `#include <graphs/shortest_paths.hpp>` for a maintained header. Conditional includes stay inside their branches. With a submission ID, custom cases run after that problem's catalog fixtures. The standalone file is written only after every case passes.
 
 ## Stress-test against a slow solution
 

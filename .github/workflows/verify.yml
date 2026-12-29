@@ -91,8 +91,8 @@ jobs:
           python3 tools/package.py cp-library.zip
           python3 tools/package.py cp-library-rebuilt.zip
           cmp cp-library.zip cp-library-rebuilt.zip
-          python3 tools/codebook.py --downloads "$RUNNER_TEMP/index.html"
-          python3 tests/check_cses_release.py "$RUNNER_TEMP/index.html" cp-library.zip --commit "$GITHUB_SHA"
+          python3 tools/codebook.py --downloads --verified-zip cp-library.zip "$RUNNER_TEMP/index.html"
+          python3 tests/check_cses_release.py "$RUNNER_TEMP/index.html" cp-library.zip --commit "$GITHUB_SHA" --check-downloads
           python3 -m zipfile -e cp-library.zip packaged
           g++ -x c++ -std=c++17 -pedantic-errors -Ipackaged packaged/tests/portability.cpp.in -o "$RUNNER_TEMP/portable"
           "$RUNNER_TEMP/portable"

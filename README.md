@@ -8,13 +8,12 @@ Read the [Spring 2027 companion guide](textbook/spring-2027/) for the code used 
 
 ## Use it in a contest
 
-Browse the [searchable C++17 codebook](https://yongwhan.github.io/competitive-programming-library/) for implementations, constraints, and judge evidence.
+Paste a judge URL into the [searchable C++17 codebook](https://yongwhan.github.io/competitive-programming-library/) to download the matching standalone C++, fixture input, and expected output. Search by operation to compare implementations and constraints.
 
 1. Find a header from the [selection guide](docs/choose.md), [API reference](docs/headers.md), or CLI. For a single-file submission, run these commands from a checkout or extracted release ZIP.
 
    ```sh
-   python3 tools/contest.py find https://cses.fi/problemset/task/1696/
-   python3 tools/contest.py init cses_school_dance /tmp/school-dance
+   python3 tools/contest.py init https://cses.fi/problemset/task/1696/ /tmp/school-dance
    ```
 
 2. Write your solution in the workspace, check it against samples or a catalog oracle, then [stress-test it against a slow reference](docs/contest.md#stress-test-against-a-slow-solution) or [run the upstream judge checker](docs/contest.md#verify-with-a-judge-checker).

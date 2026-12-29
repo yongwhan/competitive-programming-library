@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sys
 
-from bundle import INCLUDE, LOCAL_INCLUDE, ROOT, WIDE_INTEGER_HEADERS, bundle
+from bundle import INCLUDE, LOCAL_INCLUDE, ROOT, WIDE_INTEGER_HEADERS, Bundler, bundle
 
 MANIFEST = ROOT / "tests/catalog.json"
 MATRIX = ROOT / "docs/verification.md"
@@ -34,8 +34,9 @@ def source(name, submission):
 
 
 def exported_sources(catalog):
+    bundler = Bundler()
     return {
-        name + ".cpp": bundle([], source(name, spec))
+        name + ".cpp": bundler.bundle([], source(name, spec))
         for name, spec in sorted(catalog["submissions"].items())
     }
 

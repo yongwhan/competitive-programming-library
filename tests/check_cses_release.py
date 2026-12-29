@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from build_identity import COMMIT_FILE, COMMIT_META, source_commit
 from catalog import cses_task_id, load
+from codebook import submission_paths
 from check_cses_catalog import CSES_TASKS
 
 
@@ -21,6 +22,7 @@ class CodebookCoverage(HTMLParser):
         self.commits = []
         self.links = set()
         self.searchable = set()
+        self.downloads = set()
         self.problem_phrases = ()
         self.feed(html)
         self.close()
@@ -32,6 +34,8 @@ class CodebookCoverage(HTMLParser):
         if tag == "article":
             self.problem_phrases = json.loads(fields["data-search"])[2]
         if tag == "a":
+            if fields.get("class") == "artifact":
+                self.downloads.add(fields["href"])
             task = cses_task_id(fields.get("href", ""))
             if task is not None:
                 self.links.add(task)
@@ -59,34 +63,38 @@ def adapters(catalog):
     return names
 
 
-def check_artifacts(codebook, library, expected_commit):
+def check_artifacts(codebook, library, expected_commit, check_downloads=False):
     if expected_commit != source_commit():
         raise ValueError("the requested commit does not match the source checkout")
 
-    def check_codebook(html, label):
+    catalog = load()
+    assets = {path for name in catalog["submissions"] for path in submission_paths(name)}
+
+    def check_codebook(html, label, prefix):
         coverage = CodebookCoverage(html)
         if coverage.commits != [expected_commit]:
             raise ValueError(f"{label}: expected source commit {expected_commit}, got {coverage.commits}")
         check_ids(coverage.links, CSES_TASKS, f"{label} links")
         check_ids(coverage.searchable, CSES_TASKS, f"{label} search index")
+        check_ids(coverage.downloads, {prefix + asset for asset in assets}, f"{label} downloads")
 
-    expected = adapters(load())
+    expected = adapters(catalog)
     check_ids(expected.keys(), CSES_TASKS, "source catalog")
-    check_codebook(codebook.read_text(encoding="utf-8"), "public codebook")
+    check_codebook(codebook.read_text(encoding="utf-8"), "public codebook", "downloads/")
     with ZipFile(library) as archive:
         if archive.read(COMMIT_FILE).decode("ascii").strip() != expected_commit:
             raise ValueError(f"library ZIP: expected source commit {expected_commit}")
-        check_codebook(archive.read("codebook.html").decode("utf-8"), "offline codebook")
+        check_codebook(archive.read("codebook.html").decode("utf-8"), "offline codebook", "")
         packaged = adapters(json.loads(archive.read("tests/catalog.json")))
         check_ids(packaged.keys(), CSES_TASKS, "ZIP catalog")
         if packaged != expected:
             raise ValueError("library ZIP: task-to-adapter mapping differs from the source catalog")
-        for name in packaged.values():
-            source = archive.getinfo(f"submissions/{name}.cpp")
-            if source.file_size == 0:
-                raise ValueError(f"library ZIP: empty standalone adapter {name}")
-            for extension in ("in", "out"):
-                archive.getinfo(f"tests/fixtures/{name}.{extension}")
+        for asset in sorted(assets):
+            content = archive.read(asset)
+            if asset.startswith("submissions/") and not content:
+                raise ValueError(f"library ZIP: empty standalone adapter {asset}")
+            if check_downloads and (codebook.parent / "downloads" / asset).read_bytes() != content:
+                raise ValueError(f"hosted download differs from verified ZIP: {asset}")
 
 
 def main():
@@ -94,12 +102,13 @@ def main():
     parser.add_argument("codebook", type=Path)
     parser.add_argument("library", type=Path)
     parser.add_argument("--commit", required=True)
+    parser.add_argument("--check-downloads", action="store_true", help="compare staged files with the ZIP")
     args = parser.parse_args()
     try:
-        check_artifacts(args.codebook, args.library, args.commit)
+        check_artifacts(args.codebook, args.library, args.commit, args.check_downloads)
     except (BadZipFile, KeyError, OSError, ValueError) as error:
         parser.exit(1, f"CSES release: {error}\n")
-    print(f"Both codebooks and the ZIP expose all {len(CSES_TASKS)} CSES task IDs from {args.commit}.")
+    print(f"Both codebooks and the ZIP expose all {len(CSES_TASKS)} CSES task IDs and the full catalog of downloads from {args.commit}.")
 
 
 if __name__ == "__main__":

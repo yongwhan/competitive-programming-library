@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 import re
 
-from bundle import INCLUDE, LOCAL_INCLUDE, ROOT, bundle
+from bundle import INCLUDE, LOCAL_INCLUDE, ROOT, Bundler
 
 REFERENCE = ROOT / "docs/reference"
 INDEX = ROOT / "docs/headers.md"
@@ -52,8 +52,8 @@ def example(header, page):
     return program, expected
 
 
-def standalone_example(header, program):
-    return bundle([], Path(header).with_suffix(".cpp"), source_text=program)
+def standalone_example(header, program, bundler):
+    return bundler.bundle([], Path(header).with_suffix(".cpp"), source_text=program)
 
 
 def main():
@@ -67,10 +67,11 @@ def main():
         if args.header is not None and args.header not in pages:
             raise ValueError(f"unknown header: {args.header}")
         headers = [args.header] if args.header is not None else sorted(pages)
+        bundler = Bundler() if args.standalone else None
         for header in headers:
             program, expected = example(header, pages[header])
-            if args.standalone:
-                program = standalone_example(header, program)
+            if bundler is not None:
+                program = standalone_example(header, program, bundler)
             path = args.directory / header
             path.parent.mkdir(parents=True, exist_ok=True)
             path.with_suffix(".cpp").write_text(program, encoding="utf-8")
