@@ -48,3 +48,5 @@ For a product of many polynomials, multiply constant factors separately and merg
 [Stirling numbers of the second kind](../../verification.md#stirling-number-of-the-second-kind) reduce inclusion-exclusion over empty blocks to one convolution. [Wildcard Pattern Matching](../../verification.md#wildcard-pattern-matching) uses three exact convolutions to compute a nonnegative mismatch sum, using code zero for wildcards in either input.
 
 [Shift of Sampling Points of Polynomial](../../verification.md#shift-of-sampling-points-of-polynomial) uses inverse factorials for the Lagrange weights of consecutive samples, then convolves with reciprocal distances. Copy points already present in the input and split at field wraparound to avoid zero denominators.
+
+The [Stirling Number of the First Kind](../../verification.md#stirling-number-of-the-first-kind) adapter multiplies the factors of the falling factorial in a balanced product tree. Its monomial coefficients are the signed Stirling row.
