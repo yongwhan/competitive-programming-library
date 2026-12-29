@@ -20,6 +20,7 @@ from discovery import (
     PATTERNS, REFERENCE_INDEX, problem_url_key, query_terms, render_reference_index, search_score, words,
 )
 from reference_examples import example, reference_pages, standalone_example
+from practice_codebook import load_exercises, script as practice_script
 
 
 class Index(HTMLParser):
@@ -48,6 +49,112 @@ class Index(HTMLParser):
             self.anchors.add(attrs["href"][1:])
         assert not (tag in {"script", "iframe", "img", "link"} and
                     ("src" in attrs or "href" in attrs)), attrs
+
+
+class PracticeIndex(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.exercises = {}
+        self.active = None
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "section" and attrs.get("class") == "exercise":
+            self.active = {"links": [], "choices": []}
+            self.exercises[attrs["id"]] = self.active
+        if self.active is None:
+            return
+        if tag == "form":
+            self.active["form"] = attrs
+        if tag == "input":
+            self.active["choices"].append(attrs)
+        if tag == "a":
+            self.active["links"].append(attrs)
+        if tag == "details":
+            assert "open" not in attrs, "practice solutions must start collapsed"
+
+    def handle_endtag(self, tag):
+        if tag == "section":
+            self.active = None
+
+
+def check_practice(catalog, html, node):
+    from catalog import judge_link
+    from codebook import submission_paths
+
+    groups = load_exercises(catalog)
+    exercises = {exercise["submission"]: exercise for group in groups.values() for exercise in group}
+    offline = PracticeIndex(html).exercises
+    hosted = PracticeIndex(render(catalog, downloads=True)).exercises
+    assert len(groups) >= 6 and len(exercises) >= 12
+    assert offline.keys() == hosted.keys() == {"practice-" + name for name in exercises}
+    for name, exercise in exercises.items():
+        spec = catalog["submissions"][name]
+        header = "#" + exercise["header"].removesuffix(".hpp").replace("/", "-")
+        for layout, prefix in ((offline, ""), (hosted, "downloads/")):
+            rendered = layout["practice-" + name]
+            links = {link["href"]: link for link in rendered["links"]}
+            assert "data-practice-reference" in links[header]
+            assert judge_link(name, spec) in links
+            for path in submission_paths(name):
+                artifact = links[prefix + path]
+                if prefix:
+                    assert "download" in artifact
+                else:
+                    assert artifact["target"] == "_blank"
+            assert rendered["form"]["data-answer"] == str(exercise["answer"])
+            assert [radio["data-feedback"] for radio in rendered["choices"]] == [
+                feedback for _, feedback in exercise["choices"]
+            ]
+    source = practice_script()
+    assert source in html
+    if node:
+        driver = """
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const source = require("node:fs").readFileSync(0, "utf8");
+const data = new Map();
+const storage = { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) };
+function load(localStorage) {
+  const status = {textContent: ""};
+  const answer = {open: false};
+  const progress = {hidden: true};
+  let choice;
+  const form = {
+    dataset: {practice: "example", answer: "1"},
+    nextElementSibling: answer,
+    querySelector: selector => selector === "input:checked" ? choice : status,
+    addEventListener(type, listener) { this.submit = listener; },
+  };
+  const document = {querySelectorAll: () => [form], getElementById: () => progress};
+  vm.runInNewContext(source, {document, localStorage});
+  return {progress, status, answer, choose(value) {
+    choice = {value, dataset: {feedback: "Feedback for " + value}};
+    form.submit({preventDefault() {}});
+  }};
+}
+const first = load(storage);
+assert.equal(first.progress.textContent, "0 of 1 solved");
+first.choose("0");
+assert.equal(first.status.textContent, "Feedback for 0");
+assert.equal(first.answer.open, false);
+assert.equal(data.size, 0);
+first.choose("1");
+assert.equal(first.answer.open, true);
+assert.equal(first.progress.textContent, "1 of 1 solved");
+first.choose("1");
+assert.equal(first.progress.textContent, "1 of 1 solved");
+assert.equal(load(storage).progress.textContent, "1 of 1 solved");
+const blocked = load({
+  getItem() { throw new Error("Blocked"); },
+  setItem() { throw new Error("Blocked"); },
+});
+blocked.choose("1");
+assert.equal(blocked.progress.textContent, "1 of 1 solved");
+"""
+        subprocess.run([node, "-e", driver], input=source, text=True, check=True, timeout=10)
+    print(f"Algorithm practice covers {len(exercises)} checked exercises across {len(groups)} topics.")
 
 
 def check_search(index, catalog, html, node):
@@ -239,6 +346,7 @@ def main():
         assert search_score(search, words(query)) is not None, query
     assert json.loads(index.cards["strings-minimum_rotation"]["data-upstream"]) is None
     assert json.loads(index.cards["data-structures-static_range_minimum"]["data-upstream"])
+    check_practice(catalog, html, node)
     check_search(index, catalog, html, node)
     if node:
         check_contest_search(index, catalog, html, node)
