@@ -26,11 +26,14 @@ The hosted and offline codebooks show the source commit beside the CSES task cou
 The ZIP carries the same commit in `BUILD_COMMIT.txt`. Before publishing, CI verifies
 that both codebooks link and index all 400 audited IDs, and that the ZIP catalogs and
 ships the corresponding standalone adapters and primary fixtures for the verified commit.
+CI also compares every hosted source and primary fixture download against the checked ZIP.
 
 ```sh
-python3 tools/codebook.py --downloads /tmp/index.html
-python3 tools/package.py /tmp/cp-library.zip
-python3 tests/check_cses_release.py /tmp/index.html /tmp/cp-library.zip --commit "$(git rev-parse HEAD)"
+mkdir -p /tmp/cp-site/downloads
+python3 tools/package.py /tmp/cp-site/downloads/cp-library.zip
+python3 tools/codebook.py --downloads --verified-zip /tmp/cp-site/downloads/cp-library.zip /tmp/cp-site/index.html
+python3 tests/check_cses_release.py /tmp/cp-site/index.html /tmp/cp-site/downloads/cp-library.zip \
+  --commit "$(git rev-parse HEAD)" --check-downloads
 ```
 
 ## Build version-matched assets

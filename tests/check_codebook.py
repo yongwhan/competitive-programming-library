@@ -13,10 +13,12 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from build_identity import source_commit
-from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
+from bundle import ROOT, WIDE_INTEGER_HEADERS, Bundler
 from catalog import load
 from codebook import render, search_script
-from discovery import PATTERNS, REFERENCE_INDEX, query_terms, render_reference_index, search_score, words
+from discovery import (
+    PATTERNS, REFERENCE_INDEX, problem_url_key, query_terms, render_reference_index, search_score, words,
+)
 from reference_examples import example, reference_pages, standalone_example
 
 
@@ -26,6 +28,8 @@ class Index(HTMLParser):
         self.ids = set()
         self.cards = {}
         self.anchors = set()
+        self.problems = {}
+        self.active_card = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -36,6 +40,10 @@ class Index(HTMLParser):
             if tag == "article":
                 assert attrs["data-search"]
                 self.cards[element_id] = attrs
+                self.active_card = element_id
+                self.problems[element_id] = []
+        if tag == "li" and "data-problem-url" in attrs:
+            self.problems[self.active_card].append(attrs)
         if tag == "a" and attrs["href"].startswith("#"):
             self.anchors.add(attrs["href"][1:])
         assert not (tag in {"script", "iframe", "img", "link"} and
@@ -118,7 +126,7 @@ def check_contest_search(index, catalog, html, node):
     driver = """
 const fs = require("node:fs");
 const vm = require("node:vm");
-const {script, cards, prompts, modes} = JSON.parse(fs.readFileSync(0, "utf8"));
+const {script, cards, problems, prompts, modes} = JSON.parse(fs.readFileSync(0, "utf8"));
 function element() {
   return { value: "", checked: false, children: [], addEventListener() {},
            replaceChildren() { this.children = []; },
@@ -130,6 +138,11 @@ const articles = cards.map(card => ({
   id: card.id,
   dataset: {search: card["data-search"], portable: card["data-portable"], upstream: card["data-upstream"]},
   querySelector() { return {textContent: card.id}; },
+  querySelectorAll() {
+    return problems[card.id].map(row => ({
+      dataset: {problemUrl: row["data-problem-url"], upstream: row["data-upstream"]},
+    }));
+  },
 }));
 const document = {
   getElementById(id) { return elements[id]; },
@@ -146,13 +159,17 @@ const result = modes.map(flags => prompts.map(prompt => {
   return {
     ranked: elements.ranked.children.map(item => item.children[0].href.slice(1)),
     visible: articles.filter(card => !card.hidden).map(card => card.id),
+    problems: Object.fromEntries(articles.filter(card => !card.hidden).map(card => [
+      card.id, vm.runInContext("problemLists", context)[articles.indexOf(card)]
+        .filter(row => !row.hidden).map(row => [row.dataset.problemUrl, row.dataset.upstream]),
+    ])),
   };
 }));
 process.stdout.write(JSON.stringify(result));
 """
     script = html.split("<script>", 1)[1].split("</script>", 1)[0]
     result = subprocess.run([node, "-e", driver],
-                            input=json.dumps(dict(script=script, cards=cards, prompts=list(prompts), modes=modes)),
+                            input=json.dumps(dict(script=script, cards=cards, problems=index.problems, prompts=list(prompts), modes=modes)),
                             text=True, capture_output=True, timeout=20)
     assert result.returncode == 0, result.stderr
     relevance = 0
@@ -162,10 +179,20 @@ process.stdout.write(JSON.stringify(result));
                 [sys.executable, str(ROOT / "tools/contest.py"), "find", "--json", *flags, query],
                 text=True, timeout=10,
             )
-            ranked = [entry["header"] for entry in json.loads(cli)]
+            matches = json.loads(cli)
+            ranked = [entry["header"] for entry in matches]
             visible = [header_for_card[card] for card in browser["visible"]]
             browser_ranked = [header_for_card[card] for card in browser["ranked"]]
             assert (browser_ranked, visible) == (ranked[:8], sorted(ranked)), (flags, query, ranked, browser_ranked)
+            if problem_url_key(query):
+                for match in matches:
+                    card_id = match["header"][:-4].replace("/", "-")
+                    urls = [problem_url_key(row["url"]) for row in match["submissions"]]
+                    # Related links can coexist with real adapters for the same URL.
+                    assert set(url for url, _ in browser["problems"][card_id]) == {problem_url_key(query)}
+                    assert all(url == problem_url_key(query) for url in urls)
+            if "--upstream" in flags:
+                assert all(upstream == "true" for rows in browser["problems"].values() for _, upstream in rows)
             if not expected:
                 assert not ranked, (flags, query, ranked)
             elif not flags:
@@ -196,10 +223,11 @@ def main():
     index.feed(html)
     assert index.anchors and index.anchors <= index.ids
     assert index.cards.keys() == {name[:-4].replace("/", "-") for name in catalog["headers"]}
+    bundler = Bundler()
     for header, page in reference_pages().items():
         program, _ = example(header, page)
-        assert escape(standalone_example(header, program)) in html, header
-        assert escape(bundle([header], None)) in html, header
+        assert escape(standalone_example(header, program, bundler)) in html, header
+        assert escape(bundler.bundle([header], None)) in html, header
         card = index.cards[header[:-4].replace("/", "-")]
         assert card["data-portable"] == str(header not in WIDE_INTEGER_HEADERS).lower()
     for query, card_id in (

@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from bundle import INCLUDE, bundle
+from bundle import Bundler
 
 
 def escape_literal(line):
@@ -16,8 +16,8 @@ def escape_literal(line):
 
 def render():
     snippets = {}
-    for path in sorted(INCLUDE.rglob("*.hpp")):
-        header = path.relative_to(INCLUDE).as_posix()
+    bundler = Bundler()
+    for header, path in sorted(bundler.available.items()):
         prefix = "cp-" + path.stem.replace("_", "-")
         if prefix in snippets:
             raise ValueError(f"duplicate VS Code snippet prefix: {prefix}")
@@ -25,7 +25,7 @@ def render():
             "scope": "cpp",
             "prefix": prefix,
             "description": f"Competitive Programming Library · {header}",
-            "body": [escape_literal(line) for line in bundle([header], None).splitlines()],
+            "body": [escape_literal(line) for line in bundler.bundle([header], None).splitlines()],
         }
     return json.dumps(snippets, ensure_ascii=False, indent=2) + "\n"
 

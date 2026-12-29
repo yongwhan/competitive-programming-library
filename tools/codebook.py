@@ -8,13 +8,14 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from zipfile import BadZipFile, ZipFile
 
-from build_identity import COMMIT_META, source_commit
-from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
+from build_identity import COMMIT_FILE, COMMIT_META, source_commit
+from bundle import ROOT, WIDE_INTEGER_HEADERS, Bundler
 from catalog import cses_task_id, judge_link, load, verification_label
 from discovery import (
     CONCEPT_GAPS, FILLER, JUDGE_ID, NUMBERS, PATTERNS, WEIGHTS,
-    normalized_text, public_problem_id, search_fields,
+    normalized_text, problem_url_key, public_problem_id, search_fields,
 )
 from reference_examples import example, reference_pages, standalone_example
 
@@ -62,6 +63,9 @@ PAGE_START = """<!doctype html>
   summary { cursor: pointer; font-weight: 600; width: fit-content; }
   pre { padding: .7rem .9rem; background: #f3f7f5; overflow: auto; tab-size: 4; }
   .api { white-space: pre-wrap; font: inherit; }
+  .problems { padding-left: 1.3rem; }
+  .problems li { margin: .45rem 0; overflow-wrap: anywhere; }
+  .evidence { display: block; font-size: .9rem; }
   button { font: inherit; margin: .5rem 0 0; padding: .15rem .6rem; }
   @media print {
     :root, article, pre { background: white; color: black; }
@@ -78,13 +82,13 @@ PAGE_START = """<!doctype html>
 <body>
 <header>
 <h1>C++17 contest reference</h1>
-<p>Find an algorithm, check its API, and copy its C++ header with dependencies.</p>
+<p>Search by operation or paste a judge URL to find an implementation and its checked submission.</p>
 BUILD_SUMMARY
 <div id="search-area" hidden>
 <label for="query">Search algorithms, problems, judge URLs, or operations</label>
 <input type="search" id="query" placeholder="e.g. rotating calipers" autocomplete="off">
 <div class="search-options">
-<label><input type="checkbox" id="portable"> Portable C++17</label>
+<label><input type="checkbox" id="portable"> Portable C++17 headers</label>
 <label><input type="checkbox" id="upstream"> Upstream Library Checker</label>
 </div>
 <p id="count" role="status"></p>
@@ -108,10 +112,12 @@ const sections = Array.from(document.querySelectorAll("main > section"), section
 SEARCH_IMPLEMENTATION
 const indexes = cards.map(card => searchIndex(JSON.parse(card.dataset.search)));
 const cardSections = cards.map(card => card.parentElement);
+const problemLists = cards.map(card => Array.from(card.querySelectorAll("[data-problem-url]")));
 let upstreamIndexes;
 
 function filter() {
   const terms = queryTerms(query.value);
+  const problem = terms[0]?.startsWith("url:") ? terms[0].slice(4) : "";
   const matches = [];
   const visibleSections = new Set();
   if (upstream.checked && !upstreamIndexes) {
@@ -127,6 +133,10 @@ function filter() {
     if (!hidden) {
       matches.push({card, rank});
       visibleSections.add(cardSections[index]);
+      for (const row of problemLists[index]) {
+        row.hidden = (upstream.checked && row.dataset.upstream !== "true") ||
+          (problem !== "" && row.dataset.problemUrl !== problem);
+      }
     }
   });
   sections.forEach(({section, nav}) => {
@@ -205,15 +215,56 @@ def prose_block(text):
     return f'<pre class="api">{escape(text)}</pre>\n'
 
 
+def submission_paths(name):
+    fixture = f"tests/fixtures/{name}"
+    return f"submissions/{name}.cpp", f"{fixture}.in", f"{fixture}.out"
+
+
+def stage_downloads(catalog, archive_path, destination, commit):
+    """Copy only catalog-listed files from the checked artifact of this revision."""
+    if not commit:
+        raise ValueError("staging verified downloads requires source commit metadata")
+    paths = [path for name in sorted(catalog["submissions"]) for path in submission_paths(name)]
+    with ZipFile(archive_path) as archive:
+        if archive.read(COMMIT_FILE).decode("ascii").strip() != commit:
+            raise ValueError("the verification ZIP and codebook must come from the same commit")
+        entries = [archive.getinfo(path) for path in paths]
+        for entry in entries:
+            output = destination / entry.filename
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(archive.read(entry))
+
+
+def problem_row(url, title, name=None, spec=None, *, downloads=False):
+    row = (f'<li data-problem-url="{escape(problem_url_key(url))}"'
+           f' data-upstream="{str(spec is not None and "upstream" in spec).lower()}">\n'
+           f'<a href="{escape(url)}">{escape(title)}</a>')
+    if spec is None:
+        return row + ' (Related problem)</li>\n'
+    prefix = "downloads/" if downloads else ""
+    link_attrs = 'class="artifact" download' if downloads else 'class="artifact" target="_blank" rel="noopener"'
+    source, input_path, output_path = submission_paths(name)
+    input_label, output_label = ("Judge data", "Expected outcome") if spec.get("interactive") else (
+        "Fixture input", "Fixture output")
+    return (
+        row + f' <code>{escape(name)}</code>\n'
+        f'<span class="evidence">{escape(verification_label(spec))}</span>\n'
+        f'<a {link_attrs} href="{prefix}{source}">Standalone C++</a> · '
+        f'<a {link_attrs} href="{prefix}{input_path}">{input_label}</a> · '
+        f'<a {link_attrs} href="{prefix}{output_path}">{output_label}</a></li>\n'
+    )
+
+
 def render(catalog, *, downloads=False, commit=None):
     pages = reference_pages()
+    bundler = Bundler()
     bounds = dict(re.findall(r"\]\(reference/([^\n)]+)\.md\) \| (.+?) \|",
                              (ROOT / "docs/headers.md").read_text(encoding="utf-8")))
     page_start = PAGE_START
     if commit:
         page_start = page_start.replace("</head>", f'<meta name="{COMMIT_META}" content="{escape(commit)}">\n</head>')
     tasks = {cses_task_id(row.get("url", "")) for row in catalog["submissions"].values()} - {None}
-    coverage = f"<p>{len(tasks)} CSES tasks"
+    coverage = f'<p>{len(catalog["headers"])} headers · {len(catalog["submissions"])} submissions · {len(tasks)} CSES tasks'
     if commit:
         coverage += f" · Source commit <code>{escape(commit)}</code>"
     page_start = page_start.replace("BUILD_SUMMARY", coverage + "</p>")
@@ -236,6 +287,8 @@ def render(catalog, *, downloads=False, commit=None):
     guide_root = (f"https://github.com/yongwhan/competitive-programming-library/blob/{commit or 'master'}/"
                   if downloads else "")
     chunks.append(f'<nav aria-label="Practice"><ul>'
+                  f'<li><a href="{escape(guide_root)}docs/compare.md">Compare algorithms</a></li>'
+                  f'<li><a href="{escape(guide_root)}docs/practice-tracks.md">Practice tracks</a></li>'
                   f'<li><a href="{escape(guide_root)}docs/learning-path.md">Learning paths</a></li>'
                   f'<li><a href="{escape(guide_root)}docs/paper-practice.md">Paper drills</a></li>'
                   '</ul></nav>\n')
@@ -262,27 +315,23 @@ def render(catalog, *, downloads=False, commit=None):
             judge_submissions = [(name, spec) for name, spec in submissions if "upstream" in spec]
             upstream = (search_fields(header, title, row, judge_submissions, context, upstream_only=True)
                         if judge_submissions else None)
-            links = []
-            for name, spec in submissions:
-                label = verification_label(spec)
-                links.append(f'<a href="{escape(judge_link(name, spec))}">{escape(spec["title"])}</a> '
-                             f'<code>{escape(name)}</code> ({escape(label)})')
-            for url in row.get("related_problems", []):
-                links.append(f'<a href="{escape(url)}">{escape(public_problem_id(url))}</a> (Related problem)')
+            links = [problem_row(judge_link(name, spec), spec["title"], name, spec, downloads=downloads)
+                     for name, spec in submissions]
+            links.extend(problem_row(url, public_problem_id(url)) for url in row.get("related_problems", []))
             card_id = header[:-4].replace("/", "-")
             chunks.append(
                 f'<article id="{card_id}" data-portable="{str(portable).lower()}" data-search="{escape(json.dumps(search))}" data-upstream="{escape(json.dumps(upstream))}">\n'
                 f"<h3>{escape(title)}</h3><p><code>{escape(header)}</code></p>\n"
                 f"<p>{escape(complexity)} · {escape(requirement)}</p>\n"
                 f"{prose_block(api)}"
-                f"<p>{' · '.join(links)}</p>\n"
+                f'<ul class="problems">{"".join(links)}</ul>\n'
             )
             chunks.append("<details><summary>Correctness and edge cases</summary>\n")
             chunks.extend([prose_block(correctness), prose_block(edge_cases), "</details>\n"])
             chunks.append(code_block("Example walkthrough", program))
-            chunks.append(code_block("Standalone runnable example", standalone_example(header, program), copy=True))
+            chunks.append(code_block("Standalone runnable example", standalone_example(header, program, bundler), copy=True))
             chunks.append(code_block("Expected output", expected))
-            chunks.append(code_block("Standalone header", bundle([header], None), copy=True))
+            chunks.append(code_block("Standalone header", bundler.bundle([header], None), copy=True))
             chunks.append("</article>\n")
         chunks.append("</section>\n")
     chunks.extend(["</main>\n", PAGE_END.replace("SEARCH_IMPLEMENTATION", search_script())])
@@ -293,10 +342,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--downloads", action="store_true", help="link the hosted verified downloads")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--verified-zip", type=Path, help="stage source and fixture downloads from this checked ZIP")
     args = parser.parse_args()
+    if args.verified_zip and not args.downloads:
+        parser.error("--verified-zip requires --downloads")
     try:
-        args.output.write_text(render(load(), downloads=args.downloads, commit=source_commit()), encoding="utf-8")
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        catalog = load()
+        commit = source_commit()
+        if args.verified_zip:
+            stage_downloads(catalog, args.verified_zip, args.output.parent / "downloads", commit)
+        args.output.write_text(render(catalog, downloads=args.downloads, commit=commit), encoding="utf-8")
+    except (BadZipFile, KeyError, OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"codebook: {error}\n")
 
 

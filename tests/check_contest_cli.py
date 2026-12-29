@@ -95,10 +95,16 @@ def main():
         assert not (scratch / "missing").exists()
 
         replay = scratch / "replay"
-        created = run("init", "unionfind", str(replay), "--with-solution")
+        created = run("init", "http://judge.yosupo.jp/problem/unionfind/?ref=test#problem", str(replay), "--with-solution")
         assert created.returncode == 0, created.stderr
-        check = run("check", "unionfind", "--source", str(replay / "main.cpp"))
+        check = run("check", "https://judge.yosupo.jp/problem/unionfind", "--source", str(replay / "main.cpp"))
         assert check.returncode == 0 and "PASS unionfind.in" in check.stdout, check.stderr
+        ambiguous = run("init", "https://onlinejudge.u-aizu.ac.jp/problems/CGL_4_C", str(scratch / "ambiguous"))
+        assert ambiguous.returncode != 0 and "multiple submissions" in ambiguous.stderr
+        assert "aoj_convex_polygon_clipping, aoj_line_hull_intersection" in ambiguous.stderr
+        assert not (scratch / "ambiguous").exists()
+        unknown = run("check", "https://other.example/problem/unionfind")
+        assert unknown.returncode != 0 and "no submission for" in unknown.stderr
         interactive = scratch / "interactive"
         created = run("init", "cses_colored_chairs", str(interactive))
         assert created.returncode == 0, created.stderr
@@ -112,6 +118,21 @@ def main():
             check = run("check", "unionfind", "--source", str(overflow), "--sanitize", "--output", str(standalone))
             assert check.returncode != 0 and "signed integer overflow" in check.stderr, check.stderr
             assert not standalone.exists()
+        angled = scratch / "angled.cpp"
+        angled.write_text('#include <data-structures/disjoint_set.hpp> // maintained path\n'
+                          '#include <iostream>\n'
+                          'int main() { cp::DisjointSet ds(1); std::cout << ds.find(0) << "\\n"; }\n')
+        data = scratch / "empty.in"
+        data.write_text("")
+        expected = scratch / "zero.out"
+        expected.write_text("0\n")
+        angled_output = scratch / "angled-submit.cpp"
+        check = run("check", "--source", str(angled), "--case", str(data), str(expected),
+                    "--output", str(angled_output))
+        assert check.returncode == 0, check.stderr
+        assert "#include <data-structures/disjoint_set.hpp>" not in angled_output.read_text()
+        assert "#include <iostream>" in angled_output.read_text()
+
         check = run("check", "unionfind", "--output", str(standalone))
         assert check.returncode == 0, check.stderr
         assert "PASS unionfind.in" in check.stdout
@@ -140,6 +161,13 @@ def main():
         assert check.returncode != 0 and "requires a submission ID" in check.stderr
 
         alternate = scratch / "alternate_teams.cpp"
+        custom_oracle = run("check", school_dance, "--oracle", "--oracle-seed", "2017", "--oracle-cases", "3")
+        assert custom_oracle.returncode == 0 and "3 semantic oracle cases passed" in custom_oracle.stdout
+        no_oracle = run("check", school_dance, "--oracle-seed", "2017")
+        assert no_oracle.returncode != 0 and "require --oracle" in no_oracle.stderr
+        no_cases = run("check", school_dance, "--oracle", "--oracle-cases", "0")
+        assert no_cases.returncode != 0 and "must be positive" in no_cases.stderr
+
         adapter = root / "examples/judges/cses_building_teams.cpp"
         alternate.write_text(adapter.read_text().replace("(*colors)[i] + 1", "2 - (*colors)[i]"))
         check = run("check", "cses_building_teams", "--source", str(alternate))

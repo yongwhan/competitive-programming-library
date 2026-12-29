@@ -75,6 +75,21 @@ def find(catalog, terms, upstream_only, portable, json_output):
             print(f"  Related problem: {url}")
 
 
+def submission_id(catalog, identifier):
+    submissions = catalog["submissions"]
+    if identifier in submissions:
+        return identifier
+    key = problem_url_key(identifier)
+    if not key:
+        raise ValueError(f"unknown submission ID: {identifier}")
+    matches = sorted(name for name, spec in submissions.items() if problem_url_key(judge_link(name, spec)) == key)
+    if not matches:
+        raise ValueError(f"no submission for {identifier!r}")
+    if len(matches) > 1:
+        raise ValueError(f"multiple submissions for {identifier!r}; choose an ID: {', '.join(matches)}")
+    return matches[0]
+
+
 def catalog_cases(name):
     inputs = [FIXTURES / (name + ".in"), *sorted(FIXTURES.glob(name + ".*.in"))]
     return [(path, path.with_suffix(".out")) for path in inputs]
@@ -144,7 +159,8 @@ def init_workspace(catalog, name, directory, with_solution):
     print(f"Created {directory} with {len(fixtures) // 2} fixture pairs.")
 
 
-def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False, sanitize=False):
+def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False, sanitize=False,
+          oracle_seed=None, oracle_cases=None):
     from difflib import unified_diff
     from itertools import islice
     import subprocess
@@ -198,7 +214,12 @@ def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False,
                 raise ValueError(f"{case.name}: fixture mismatch\n{''.join(islice(diff, 60))}")
             print(f"PASS {case.name}")
         if oracle:
-            run_oracle(name, binary, timeout, [])
+            oracle_args = []
+            if oracle_seed is not None:
+                oracle_args += ["--seed", str(oracle_seed)]
+            if oracle_cases is not None:
+                oracle_args += ["--cases", str(oracle_cases)]
+            run_oracle(name, binary, timeout, oracle_args)
     if output is not None:
         output.write_text(text, encoding="utf-8")
         print(f"Wrote {output}")
@@ -332,11 +353,11 @@ def main():
     lookup.add_argument("--portable", action="store_true", help="show headers in the portable bundle")
     lookup.add_argument("--json", action="store_true", help="return search results as JSON")
     workspace = commands.add_parser("init", help="create a practice workspace for a catalog submission")
-    workspace.add_argument("name", help="submission ID shown by find or the verification catalog")
+    workspace.add_argument("name", help="submission ID or exact judge problem URL")
     workspace.add_argument("directory", type=Path, help="new directory with an existing parent")
     workspace.add_argument("--with-solution", action="store_true", help="start with the bundled reference solution")
     test = commands.add_parser("check", help="bundle, compile, and check a submission offline")
-    test.add_argument("name", nargs="?", help="submission ID shown by find or the verification catalog")
+    test.add_argument("name", nargs="?", help="submission ID or exact judge problem URL")
     test.add_argument("--source", type=Path, help="check your C++ source instead of the included adapter")
     test.add_argument("--case", action="append", nargs=2, type=Path, default=[], metavar=("INPUT", "EXPECTED"),
                       help="check a custom input and expected output pair (repeatable)")
@@ -345,8 +366,10 @@ def main():
     test.add_argument("--tokens", action="store_true", help="compare whitespace-delimited fixture tokens")
     test.add_argument("--oracle", action="store_true",
                       help="run the catalog's generated semantic cases in place of its fixed fixtures")
+    test.add_argument("--oracle-seed", type=int, help="seed for generated semantic cases")
+    test.add_argument("--oracle-cases", type=int, help="number of generated semantic cases (default: 48)")
     upstream = commands.add_parser("judge", help="verify with the Library Checker generators and checker")
-    upstream.add_argument("name", help="submission ID with upstream verification")
+    upstream.add_argument("name", help="submission ID or exact judge problem URL with upstream verification")
     upstream.add_argument("--upstream", type=Path, required=True, help="Library Checker problems checkout")
     upstream.add_argument("--source", type=Path, help="judge your C++ source instead of the included adapter")
     fuzz = commands.add_parser("stress", help="compare a solution against a reference on seeded inputs")
@@ -374,19 +397,28 @@ def main():
     try:
         if args.command in {"check", "stress"} and not 0 < args.timeout < float("inf"):
             raise ValueError("--timeout must be positive and finite")
+        if args.command == "check":
+            if (args.oracle_seed is not None or args.oracle_cases is not None) and not args.oracle:
+                raise ValueError("--oracle-seed and --oracle-cases require --oracle")
+            if args.oracle_cases is not None and args.oracle_cases < 1:
+                raise ValueError("--oracle-cases must be positive")
         if args.command == "stress":
             if args.cases < 1:
                 raise ValueError("--cases must be positive")
             stress(args)
         elif args.command == "find":
             find(load(), args.terms, args.upstream, args.portable, args.json)
-        elif args.command == "init":
-            init_workspace(load(), args.name, args.directory, args.with_solution)
-        elif args.command == "judge":
-            judge(load(), args.name, args.upstream, args.source)
         else:
-            check(load(), args.name, args.source, args.output, args.timeout, args.case, args.tokens,
-                  oracle=args.oracle, sanitize=args.sanitize)
+            catalog = load()
+            name = submission_id(catalog, args.name) if args.name is not None else None
+            if args.command == "init":
+                init_workspace(catalog, name, args.directory, args.with_solution)
+            elif args.command == "judge":
+                judge(catalog, name, args.upstream, args.source)
+            else:
+                check(catalog, name, args.source, args.output, args.timeout, args.case, args.tokens,
+                      oracle=args.oracle, sanitize=args.sanitize,
+                      oracle_seed=args.oracle_seed, oracle_cases=args.oracle_cases)
     except errors as error:
         parser.exit(1, f"contest: {error}\n")
 
