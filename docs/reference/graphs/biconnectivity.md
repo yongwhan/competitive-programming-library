@@ -12,7 +12,11 @@ Use on an undirected graph to find bridges, articulation vertices, vertex blocks
 
 ## Correctness sketch
 
-A DFS subtree's low-link value is the earliest entry time reachable from it through tree edges followed by a back edge. A child's tree edge is a bridge when the child's low-link value exceeds the parent's entry time. Equality still closes a vertex block, because the child's side can reconnect to the rest only through that parent. DFS roots need at least two children to be articulation vertices. A final traversal without bridges forms the edge components.
+**The invariant.** The DFS records when each vertex is first visited. After finishing a child, its low-link value is the minimum entry time reached by descending zero or more tree edges inside its subtree and then taking at most one back edge. Initialize the value to the child's own entry time, lower it on back edges, and propagate the minimum from each finished child.
+
+**Bridge versus block boundaries.** An edge from parent `p` to child `c` is a bridge when `low[c] > entry[p]`. Then no edge from the child's subtree reaches `p` or one of its ancestors. A vertex block closes when `low[c] >= entry[p]`. In the equality case, the subtree can return to `p`, but it still needs `p` to connect to any earlier ancestor. Two triangles joined at one vertex give that equality case. The vertex is an articulation point and none of the triangle edges is a bridge. A DFS root is an articulation point when it has at least two DFS children. Finally, traversing without bridges produces the edge components.
+
+**Cost.** Each adjacency entry is visited a constant number of times, each vertex enters and leaves its DFS stack once, and the final traversal is linear. Time and space are O(V+E).
 
 ## Runnable example
 

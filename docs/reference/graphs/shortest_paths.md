@@ -12,7 +12,11 @@ Use for single-source shortest paths with nonnegative edge weights.
 
 ## Correctness sketch
 
-The heap extracts a vertex with the smallest tentative distance. Once a fresh heap entry is extracted, no alternative route through an unsettled vertex can improve it, because all remaining edge weights are nonnegative. Relaxations maintain the best distance found, and stale heap entries are skipped. An overflowing extension cannot lead to a representable distance through later nonnegative edges.
+**Why the choice is safe.** Tentative distance is the length of the best representable route discovered so far. Each fresh heap minimum has the smallest tentative distance among unsettled vertices. Consider a shortest route to that vertex and let `x` be the first unsettled vertex on the route. Its settled predecessor already relaxed the edge to `x`. The tentative distance at `x` is at most the length of the route's prefix ending at `x`. Nonnegative weights make that prefix no longer than the whole route, so the heap minimum attains the true shortest distance.
+
+**A case that breaks the proof.** If edges from the source to `a` and `b` cost 2 and 3, the heap settles `a` first. An edge `b → a` of weight −4 makes the route through `b` cost −1, even though its prefix costs 3. Choose [Bellman–Ford](bellman_ford.md) or a DAG traversal for signed weights. For nonnegative weights, once an extension overflows the distance type, every continuation is also unrepresentable.
+
+**Cost.** Each outgoing edge of a settled vertex is considered once, and each successful relaxation inserts at most one heap entry. Skipping stale entries avoids rescanning vertices after a shorter route is found. Time is O(V + E log(E+1)) and auxiliary space is O(V+E) in the worst case.
 
 ## Runnable example
 

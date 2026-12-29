@@ -15,9 +15,11 @@ Use for point replacement and ordered range folds under an associative operation
 
 ## Correctness sketch
 
-Each node stores the ordered fold of its interval. A point replacement recomputes exactly the ancestors of the changed leaf. Range queries partition the target range into tree intervals. Left-side intervals are appended and right-side intervals are prepended, preserving input order even when the operation is noncommutative.
+**The invariant.** Each node stores the ordered fold of its interval. A point replacement changes only one leaf and its ancestors. A query appends its left intervals and prepends its right intervals before joining the two accumulators. Using concatenation makes the ordering failure visible. If the right cover discovers `E` before `CD`, appending yields `ECD` even though the contiguous range is `CDE`.
 
-A boundary search accepts whole nodes in fold order until a candidate fails. It then descends toward the first failing leaf, preserving operand order when appending on the right or prepending on the left.
+**Why the boundary search can skip a subtree.** For `max_right(l, pred)`, the accumulated fold covers exactly the accepted prefix beginning at `l`. Test the accumulated fold followed by the next whole node. A passing test advances to the end of that node. On failure, descend through that node in left-to-right order. Maintain the same invariant and return the index of the first leaf that would make the predicate false. For `min_left`, visit nodes right to left and prepend each candidate. An accepted range cannot become valid again after a failing extension. With sum at most 4 and values `[5,-5]`, the first extension fails but the second passes, so this predicate is unsuitable for signed inputs.
+
+**Cost.** The scan visits O(log(n+1)) whole nodes in the canonical interval cover and descends one search path of the same height. Point replacement and range fold also take O(log(n+1)) time. Construction and storage are O(n), assuming a constant-time combine.
 
 ## Runnable example
 

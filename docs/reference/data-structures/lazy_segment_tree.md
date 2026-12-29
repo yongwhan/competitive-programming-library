@@ -15,9 +15,11 @@ Use for range actions such as assignment or affine updates when the tree can tra
 
 ## Correctness sketch
 
-Every stored aggregate includes its node's pending action before that action reaches the children. Composition preserves chronological order. Before accessing a subinterval or leaf, the tree pushes the action to the children, and the map law preserves their combined aggregate.
+**The invariant.** A node's aggregate already reflects its pending action, even when that action has yet to reach its children. Before descending into a node, apply the pending action to both children and clear the parent tag. The aggregate stays correct because mapping the parent agrees with combining the separately mapped children. A point replacement pushes the tags on its path first, then replaces the leaf.
 
-A boundary search accepts whole nodes in fold order until a candidate fails. It then descends toward the first failing leaf, preserving operand order when appending on the right or prepending on the left.
+**Why composition order matters.** Suppose an older action adds 3 and a newer action doubles. The combined action is `2(x + 3) = 2x + 6`. Reversing the calls gives `2x + 3`. For an affine update `ax + b` on a segment of length `len`, map the stored sum to `a * sum + b * len`. When a new tag reaches a node that already has a tag, store `compose(newer, older)`. For example, applying both updates to `[1, 2]` gives `[8, 10]`. The parent sum is 18 before or after its tag is pushed.
+
+**Cost.** The tree visits O(log(n+1)) nodes on interval boundaries and covers the interior with whole subtrees. Each push, compose, and recompute is constant time under the callback contract. A boundary search tests whole nodes in fold order and pushes on a single descending failure path.
 
 ## Runnable example
 
