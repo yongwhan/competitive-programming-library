@@ -60,11 +60,16 @@ python3 -m zipfile -e /tmp/cp-library.zip /tmp/cp-codebook
 
 ## Practice choosing an algorithm
 
-Open **Algorithm practice** in the hosted or offline codebook. Twelve exercises across range queries,
-connectivity, shortest paths, strings, dynamic programming, and integer geometry ask you to choose an
+Open **Algorithm practice** in the hosted or offline codebook. Twenty-two exercises across range queries,
+connectivity, shortest paths, strings, dynamic programming, integer geometry, and trees ask you to choose an
 algorithm from the constraints. Each choice has feedback. The worked answer gives a correctness
 argument and links to the corresponding guide and checked judge problem. The reference solution is
 collapsed separately for a first attempt.
+
+In the core guides, read **When to choose it**, **Worked proof**, and **Counterexample** under
+**Correctness and edge cases**. Follow **Checked exercises** to apply the idea, then run the local
+check to test the fixed cases, including any `.lesson` examples from the guides, and any available
+generated cases.
 
 Solved counts are stored by the current browser when storage is available. The questions, feedback,
 and worked answers are in the HTML. Extract the full ZIP to open the fixture files and reference

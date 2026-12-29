@@ -3,6 +3,7 @@
 """Build a standalone, searchable HTML contest reference from maintained sources."""
 
 import argparse
+from collections import defaultdict
 from functools import partial
 from html import escape
 import json
@@ -235,6 +236,14 @@ def prose_block(text):
     return f'<pre class="api">{escape(text)}</pre>\n'
 
 
+def correctness_block(text):
+    intro, *sections = re.split(r"^### (.+)\n", text, flags=re.MULTILINE)
+    return (prose_block(intro) if intro.strip() else "") + "".join(
+        f"<h4>{escape(heading)}</h4>\n{prose_block(body)}"
+        for heading, body in zip(sections[::2], sections[1::2])
+    )
+
+
 def submission_paths(name):
     fixture = f"tests/fixtures/{name}"
     return f"submissions/{name}.cpp", f"{fixture}.in", f"{fixture}.out"
@@ -282,6 +291,11 @@ def problem_row(url, title, name=None, spec=None, *, downloads=False):
 
 def render(catalog, *, downloads=False, commit=None):
     pages = reference_pages()
+    practice = practice_codebook.load_exercises(catalog)
+    practice_by_header = defaultdict(list)
+    for exercises in practice.values():
+        for exercise in exercises:
+            practice_by_header[exercise["header"]].append(exercise)
     bundler = Bundler()
     bounds = dict(re.findall(r"\]\(reference/([^\n)]+)\.md\) \| (.+?) \|",
                              (ROOT / "docs/headers.md").read_text(encoding="utf-8")))
@@ -318,7 +332,7 @@ def render(catalog, *, downloads=False, commit=None):
                   f'<li><a href="{escape(guide_root)}docs/learning-path.md">Learning paths</a></li>'
                   f'<li><a href="{escape(guide_root)}docs/paper-practice.md">Paper drills</a></li>'
                   '</ul></nav>\n')
-    chunks.append(practice_codebook.render(catalog, partial(artifact_links, downloads=downloads)))
+    chunks.append(practice_codebook.render(practice, catalog, partial(artifact_links, downloads=downloads)))
     chunks.append('<nav aria-label="Topics"><ul>\n')
     topics = sorted({header.split("/", 1)[0] for header in pages})
     for topic in topics:
@@ -354,7 +368,13 @@ def render(catalog, *, downloads=False, commit=None):
                 f'<ul class="problems">{"".join(links)}</ul>\n'
             )
             chunks.append("<details><summary>Correctness and edge cases</summary>\n")
-            chunks.extend([prose_block(correctness), prose_block(edge_cases), "</details>\n"])
+            chunks.extend([correctness_block(correctness), prose_block(edge_cases), "</details>\n"])
+            if exercises := practice_by_header.get(header):
+                chunks.append('<details><summary>Checked exercises</summary><ul>\n')
+                for exercise in exercises:
+                    name, label = escape(exercise["submission"]), escape(exercise["title"])
+                    chunks.append(f'<li><a href="#practice-{name}" data-reference-exercise>{label}</a></li>\n')
+                chunks.append("</ul></details>\n")
             chunks.append(code_block("Example walkthrough", program))
             chunks.append(code_block("Standalone runnable example", standalone_example(header, program, bundler), copy=True))
             chunks.append(code_block("Expected output", expected))

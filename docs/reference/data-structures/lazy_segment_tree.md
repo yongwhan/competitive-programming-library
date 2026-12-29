@@ -15,11 +15,25 @@ Use for range actions such as assignment or affine updates when the tree can tra
 
 ## Correctness sketch
 
+### When to choose it
+
+Choose lazy propagation for updates over entire intervals when an action can transform an aggregate without visiting its elements and tags can be composed. Point replacement alone only needs the ordinary segment tree.
+
 **The invariant.** A node's aggregate already reflects its pending action, even when that action has yet to reach its children. Before descending into a node, apply the pending action to both children and clear the parent tag. The aggregate stays correct because mapping the parent agrees with combining the separately mapped children. A point replacement pushes the tags on its path first, then replaces the leaf.
 
 **Why composition order matters.** Suppose an older action adds 3 and a newer action doubles. The combined action is `2(x + 3) = 2x + 6`. Reversing the calls gives `2x + 3`. For an affine update `ax + b` on a segment of length `len`, map the stored sum to `a * sum + b * len`. When a new tag reaches a node that already has a tag, store `compose(newer, older)`. For example, applying both updates to `[1, 2]` gives `[8, 10]`. The parent sum is 18 before or after its tag is pushed.
 
 **Cost.** The tree visits O(log(n+1)) nodes on interval boundaries and covers the interior with whole subtrees. Each push, compose, and recompute is constant time under the callback contract. A boundary search tests whole nodes in fold order and pushes on a single descending failure path.
+
+### Worked proof
+
+Let a node represent three values [2,5,7], with sum 14. Adding 4 to all three gives sum 14+3·4=26. Overwriting them with 1 gives sum 3. Applying the same tag to two child sums gives the parent result because child sums and lengths both add. By induction over visited nodes, every fully covered interval receives the update exactly once. Before a partial update or query, pushing the old tag to the children restores their summaries for the current array, so recomputing the parent recovers its exact aggregate.
+
+Under addition and assignment, tags are affine maps with multiplier 1 or 0. Keep the time order explicit. After an addition of 4, an assignment to 1 leaves tag (0,1). After that assignment, a new addition of 4 leaves tag (0,5). The tag acts on the underlying element even if both children still hold values from before either update.
+
+### Counterexample
+
+An increment-only difference array can update two boundaries. Overwriting positions inside [2,5,7] with zeros also changes both internal differences. Also, using value zero as a sentinel for an absent set-tag makes assigning zero silently fail.
 
 ## Runnable example
 
@@ -70,3 +84,7 @@ int main() {
 [Range Set Range Composite](../../verification.md#range-set-range-composite) assigns a single affine function to every position in an interval. Its node value is that function composed with itself once per element. After padding to a power of two, precompute one repeated-squaring table per assignment. Lazy tags store its offset and each node looks up the value for its length. The newer assignment replaces any pending one.
 
 For [Range Affine Range Sum (Large Array)](../../verification.md#range-affine-range-sum-large-array), compress all query boundaries. Store each leaf’s original interval length beside its sum, so the constant part of an affine update is multiplied by the number of original positions.
+
+### Checked exercise
+
+Use [Range Updates and Sums](../../verification.md#cses-range-updates-and-sums). Set every value to 1, increment a strict subrange, then query the entire parent range and each child. When using the generic API, also test assigning zero.

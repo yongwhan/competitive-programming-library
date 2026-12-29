@@ -25,6 +25,45 @@
       "proof": "A node storing (sum,len) becomes (a·sum+b·len,len). If x→x+3 is followed by x→2x, the combined tag is 2x+6. Store the new tag composed after the old one. The node sum already includes its pending tag, and pushing preserves the sum of its two children.",
       "header": "data-structures/lazy_segment_tree.hpp",
       "submission": "range_affine_range_sum"
+    },
+    {
+      "title": "Find the current k-th live position",
+      "prompt": "You have 200,000 positions. Each operation removes the k-th surviving position from left to right. You need to process all removals online in O(log n) per operation. Pick the smallest structure here that meets the bound.",
+      "choices": [
+        ["A Fenwick tree of zero-one flags with rank selection", "Every survivor contributes one to the running count. A rank search locates the next survivor in logarithmic time."],
+        ["Prefix sums built once", "After removing the first position, the original prefix counts overstate every later count."],
+        ["Binary search with ordinary Fenwick prefix queries", "Each binary-search step costs O(log n) for a prefix query, so one removal takes O(log² n)."]
+      ],
+      "answer": 0,
+      "proof": "A rank search skips blocks whose total does not exceed the remaining zero-based rank. For active flags [0,1,0,1,1], rank 1 points to index 3 at zero-based indexing. Set that flag to zero with an add of −1. The skipped prefix never exhausts the occurrence because its count is at most the rank.",
+      "header": "data-structures/fenwick_tree.hpp",
+      "submission": "cses_list_removals"
+    },
+    {
+      "title": "Order changes the bracket answer",
+      "prompt": "A fixed string (up to one million brackets) receives arbitrary interval queries. Return the length of the longest balanced subsequence in each interval. Which segment summary answers a query in O(log n)?",
+      "choices": [
+        ["The number of opening and closing brackets", ")( and () have the same counts. Only the second string contains a balanced pair."],
+        ["Matched pairs plus unmatched opens and closes, combined in left-to-right order", "New pairs use only unmatched opens from the left and unmatched closes from the right."],
+        ["Matched-pair count alone", "Each individual character in () has zero pairs, but their concatenation has one."]
+      ],
+      "answer": 1,
+      "proof": "Remove internal pairs conceptually, leaving unmatched closes followed by unmatched opens in each fragment. If the left suffix has a opens and the right prefix has b closes, merge min(a,b) cross-boundary pairs. The merged summary depends only on the concatenation, which gives associativity.",
+      "header": "data-structures/segment_tree.hpp",
+      "submission": "codeforces_sereja_and_brackets"
+    },
+    {
+      "title": "Mix assignments and increments",
+      "prompt": "Online operations assign every entry in an interval to b, add d to every entry in an interval, or query its sum. Which representation keeps all operations logarithmic for 200,000 entries?",
+      "choices": [
+        ["A difference array with additive endpoint updates", "Addition changes only two differences. Overwriting an arbitrary interval can change every internal difference."],
+        ["A lazy tag holding the sum of all assignment and addition values", "On [1,3], assigning 7 then adding 2 gives [9,9]. Adding 2 then assigning 7 gives [7,7]."],
+        ["A lazy segment tree with affine tags", "Assignment is the map x→0x+b. Increment is x→x+d. Composition represents either order."]
+      ],
+      "answer": 2,
+      "proof": "If the stored old map is ax+b and the arriving map is cx+d, compose them as ca·x+(cb+d). A sum S over length L becomes a·S+b·L. Then pushing a tag to the children preserves the aggregate by distributivity. The assignment to zero is a real action with multiplier zero.",
+      "header": "data-structures/lazy_segment_tree.hpp",
+      "submission": "cses_range_updates_and_sums"
     }
   ],
   "Connectivity": [
@@ -53,6 +92,19 @@
       "proof": "At a leaf for time t, exactly the edge lifetimes covering t occur on its root-to-leaf path. Take a snapshot on entry to a node and roll back on exit so sibling time intervals start from the same state. Each edge lifetime appears in O(log q) nodes. Union by size without path compression lets each merge be undone.",
       "header": "graphs/offline_dynamic_connectivity.hpp",
       "submission": "cses_dynamic_connectivity"
+    },
+    {
+      "title": "How many components remain after each insertion?",
+      "prompt": "Roads arrive one at a time. A new road can repeat an old road or form a cycle. After each insertion you need both the number of components and the largest component size. What data lets you report both as you read each road?",
+      "choices": [
+        ["A spanning-forest traversal for every new road", "A traversal gives the correct count, but repeats O(V+E) work per insertion."],
+        ["Union-find with sizes and a successful-merge counter", "Only a union of two different roots changes the number of components or creates a new candidate for the largest size."],
+        ["Vertex degrees and the number of roads", "A triangle plus an isolated vertex and a four-vertex path both have three roads and different component counts."]
+      ],
+      "answer": 1,
+      "proof": "The connected components are the sets maintained by union-find. Adding an undirected road merges exactly the two endpoint sets when they differ. Decrement the count and consider their combined size only on successful unions. With four vertices, adding 1–2, 2–3, 1–3 reports (3,2), (2,3), (2,3).",
+      "header": "data-structures/disjoint_set.hpp",
+      "submission": "cses_road_construction"
     }
   ],
   "Shortest paths": [
@@ -81,6 +133,45 @@
       "proof": "Consider the first unsettled vertex on a shortest route to the heap minimum. Its settled predecessor already relaxed the incoming edge. The rest of that route cannot make the prefix cheaper. Save the predecessor on each strict improvement, skip stale entries, and reconstruct only if the target has a distance.",
       "header": "graphs/shortest_paths.hpp",
       "submission": "shortest_path"
+    },
+    {
+      "title": "A switch changes which roads exist",
+      "prompt": "A free switch reverses which roads are open. You pay one per road traversed. Two visits to the same city may have opposite switch parity. Which construction finds a minimum-cost route in linear time?",
+      "choices": [
+        ["Ordinary BFS with one visited flag per city", "A city may first be reached in a mode that blocks all exits needed later. The two modes require separate states."],
+        ["Two copies of each city with 0–1 BFS", "Roads stay within a layer and cost one. Toggles cross layers and cost zero."],
+        ["Ordinary BFS on two layers with every edge counted", "That counts toggles as road traversals. When a free toggle enables a shortcut, the minimum edge count can choose the wrong route."]
+      ],
+      "answer": 1,
+      "proof": "A state's city and the parity of prior toggles determine every legal action. Every route maps to the expanded graph at identical cost. Set the initial layer to the original road mode and accept either target layer. The graph has twice as many vertices and only one extra bidirectional link per switch.",
+      "header": "graphs/zero_one_bfs.hpp",
+      "submission": "atcoder_crystal_switches"
+    },
+    {
+      "title": "One flight can use a coupon",
+      "prompt": "Directed flights have positive integer prices up to one billion. Exactly one edge can be taken at half price, rounded down. Choose a method that handles 200,000 flights and finds the cheapest total fare.",
+      "choices": [
+        ["Find an ordinary shortest route and halve its highest fare", "A route costing 12 as three edges of 4 discounts to 10. An alternative route costing 13 as one edge discounts to 6. Optimizing before applying the coupon loses the better route."],
+        ["Layered Dijkstra with separate unused and used states", "The coupon becomes a one-way transition to the used layer. Every transition still has a nonnegative cost."],
+        ["Run 0–1 BFS on coupon status", "The state has two layers, but road fares still span more than zero and one."]
+      ],
+      "answer": 1,
+      "proof": "For a route using the coupon, stay in the unused layer until its discounted edge, then stay in the used layer. Every path ending in the used layer has exactly one discounted traversal. Dijkstra settles these states in fare order. The two distance arrays from forward and reverse Dijkstra give an equivalent split at the discounted edge, as in the checked adapter.",
+      "header": "graphs/shortest_paths.hpp",
+      "submission": "cses_flight_discount"
+    },
+    {
+      "title": "Which targets inherit a negative cycle?",
+      "prompt": "A directed graph has signed weights, V ≤ 1,000, and at most 5,000 edges. One source is fixed. For each target report a finite distance, Impossible, or −Infinity. Which method distinguishes all three within the limits?",
+      "choices": [
+        ["Dijkstra with signed heap keys", "Signed keys do not restore the settlement proof. A later negative edge can improve a settled distance."],
+        ["Mark every target −Infinity if any negative cycle exists", "Cycles unreachable from the source and cycles that cannot reach the target cannot lower that target's distance."],
+        ["Bellman–Ford then propagate from reachable relaxable edges", "A reachable improvement after V−1 passes identifies an affected region. Forward reachability finds precisely the targets that inherit it."]
+      ],
+      "answer": 2,
+      "proof": "A finite optimum can be simplified to a path with at most V−1 edges. A further improvement must involve a reachable negative cycle. Propagate the mark only along outgoing edges. In a graph with s→a, a→a of weight −1, a→b, and s→c, only a and b have unboundedly low costs if no edges lead from them to s or c.",
+      "header": "graphs/bellman_ford.hpp",
+      "submission": "kattis_shortestpath3"
     }
   ],
   "String processing": [
@@ -109,6 +200,32 @@
       "proof": "For a child with label pc, every proper suffix longer than one character starts with a proper suffix of p. Start at the longest trie-prefix suffix of p and follow its transition on c. Missing transitions already fall back through shorter states because BFS visits them first. Children of the root link back to the root. A dense transition table takes O(alphabet size × trie nodes) time and space.",
       "header": "strings/aho_corasick.hpp",
       "submission": "aho_corasick"
+    },
+    {
+      "title": "Count occurrences of every border",
+      "prompt": "A string of length 100,000 is given. For every nonempty prefix that is also a suffix, print its number of occurrences anywhere in the string, counting overlaps. Which method gets every count in linear time?",
+      "choices": [
+        ["Run a separate KMP search for each border", "A repeated-character string has n borders. n full scans take quadratic time."],
+        ["Use the prefix function and propagate counts down its border links", "A prefix matching up to an end position implies one match for each prefix along its proper-border chain."],
+        ["Count only the longest proper border reported at each position", "An end position can contribute to several borders. In AAAA, the third position ends A, AA, and AAA."]
+      ],
+      "answer": 1,
+      "proof": "Seed each prefix length with one match ending at that prefix's last character. Pass counts from length L to its longest proper border, processing decreasing lengths. This assigns every prefix occurrence once by following a chain from its ending position. The chain from the full length selects which counts to print.",
+      "header": "strings/pattern_matching.hpp",
+      "submission": "codeforces_prefixes_and_suffixes"
+    },
+    {
+      "title": "Split one text into dictionary words",
+      "prompt": "Count decompositions of one lowercase text into words from a fixed dictionary. Process the text left to right. Which mechanism supplies every valid last word for each prefix so that the DP can add its predecessor count?",
+      "choices": [
+        ["Only the longest matching dictionary word at each end", "With text aba and words a, ba, and aba, both aba and a+ba are valid decompositions."],
+        ["Aho–Corasick transitions and terminal states on the failure chain", "At each end position, the failure chain lists every trie-prefix suffix. Each terminal on it supplies one possible last word."],
+        ["Global occurrence counts from Aho–Corasick", "Global totals forget where each match ended, which determines which earlier DP entry to use."]
+      ],
+      "answer": 1,
+      "proof": "ways[0]=1. At position i, each word of length L ending there contributes ways[i−L]. Each decomposition has exactly one last word, so adding over all matching terminals counts each decomposition once. The checked adapter walks all failure ancestors at each end, including nonterminals.",
+      "header": "strings/aho_corasick.hpp",
+      "submission": "cses_word_combinations"
     }
   ],
   "Dynamic programming": [
@@ -165,6 +282,21 @@
       "proof": "After the two recursive calls, a better cross-half pair must lie in the strip within the current distance of the split. In the strip's y order, packing bounds the number of neighbors to check. Merge the y order in linear time per level. A coincident pair gives squared distance zero.",
       "header": "geometry/closest_pair.hpp",
       "submission": "cses_minimum_euclidean_distance"
+    }
+  ],
+  "Tree queries": [
+    {
+      "title": "Distances for many arbitrary pairs",
+      "prompt": "A fixed unweighted tree has 200,000 vertices and 200,000 arbitrary distance queries. Preprocess in O(n log n) and answer online in O(log n). Which data determines the path length for every pair?",
+      "choices": [
+        ["The absolute difference of the two rooted depths", "Two siblings have the same depth and a distance of two edges."],
+        ["Depth and the binary-lifting lowest common ancestor", "Both root paths share exactly the chain up through their deepest common ancestor."],
+        ["A fresh BFS from the first endpoint", "Correct per query, but a full traversal per pair can require quadratic total work."]
+      ],
+      "answer": 1,
+      "proof": "For LCA w, the unique path has d(u)−d(w) edges going up and d(v)−d(w) going down. Align depths by lifting the deeper vertex, then make largest safe equal jumps with both vertices until their parents coincide. The upward-jump table takes O(n log n) space.",
+      "header": "trees/lowest_common_ancestor.hpp",
+      "submission": "cses_distance_queries"
     }
   ]
 }

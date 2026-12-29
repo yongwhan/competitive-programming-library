@@ -38,4 +38,17 @@
 
   progress.textContent = `${solved.size} of ${forms.length} solved`;
   progress.hidden = false;
+
+  function revealExercise(hash) {
+    if (!hash.startsWith("#practice-")) return;
+    const exercise = document.getElementById(hash.slice(1));
+    const topic = exercise?.closest(".practice-topic");
+    if (topic) topic.open = true;
+  }
+
+  for (const link of document.querySelectorAll("[data-reference-exercise]")) {
+    link.addEventListener("click", () => revealExercise(link.hash));
+  }
+  window.addEventListener("hashchange", () => revealExercise(window.location.hash));
+  revealExercise(window.location.hash);
 })();
