@@ -30,3 +30,5 @@ int main() {
 ## Contest edge cases
 
 Coordinates must lie in `[-1e9,1e9]` so the signed 64-bit operations stay in range.
+
+Sort by a half-plane test followed by orientation to order vectors by polar angle using integer arithmetic. Treat the origin as angle zero. See the [Library Checker adapter](../../../examples/library-checker/sort_points_by_argument.cpp).

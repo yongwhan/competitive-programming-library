@@ -33,6 +33,24 @@ public:
         return std::move(values_);
     }
 
+    Coefficients interpolate(const Coefficients& values) {
+        build(0, points_.size());
+        const auto& product = nodes_.front().product;
+        Coefficients derivative(points_.size());
+        for (std::size_t i = 1; i < product.size(); ++i) {
+            derivative[i - 1] = std::uint64_t{i} * product[i] % modulus;
+        }
+        evaluate_node(0, 0, points_.size(), derivative);
+        for (std::size_t i = 0; i < values_.size(); ++i) {
+            if (values_[i] == 0) {
+                throw std::invalid_argument("interpolation points must be distinct modulo 998244353");
+            }
+            values_[i] = ntt_multiply<modulus>(values[i] % modulus,
+                modular_power<modulus>(values_[i], modulus - 2));
+        }
+        return interpolate_node(0, 0, points_.size());
+    }
+
 private:
     struct Node {
         Coefficients product;
@@ -127,6 +145,31 @@ private:
         }
     }
 
+    Coefficients interpolate_node(std::size_t node, std::size_t begin, std::size_t end) const {
+        if (end - begin <= leaf_size) {
+            const auto& product = nodes_[node].product;
+            Coefficients result(end - begin);
+            for (auto i = begin; i < end; ++i) {
+                const auto point = points_[i] % modulus;
+                // Synthetic division by (x - point), weighted by y / P'(point).
+                std::uint32_t quotient = 1;
+                for (auto j = result.size(); j-- > 0;) {
+                    result[j] = (result[j] + ntt_multiply<modulus>(values_[i], quotient)) % modulus;
+                    quotient = (product[j] + ntt_multiply<modulus>(point, quotient)) % modulus;
+                }
+            }
+            return result;
+        }
+        const auto middle = begin + (end - begin) / 2;
+        const auto right = nodes_[node].right_child;
+        auto result = convolve_mod(interpolate_node(node + 1, begin, middle), nodes_[right].product);
+        const auto other = convolve_mod(interpolate_node(right, middle, end), nodes_[node + 1].product);
+        for (std::size_t i = 0; i < result.size(); ++i) {
+            result[i] = (result[i] + other[i]) % modulus;
+        }
+        return result;
+    }
+
     const Coefficients& points_;
     Coefficients values_;
     std::vector<Node> nodes_;
@@ -152,6 +195,22 @@ inline std::vector<std::uint32_t> multipoint_evaluation(
         polynomial.pop_back();
     }
     return detail::MultipointEvaluation(points).evaluate(polynomial);
+}
+
+// Interpolate at distinct points modulo 998244353. Return exactly points.size()
+// coefficients in ascending degree order, including any trailing zeros.
+inline std::vector<std::uint32_t> polynomial_interpolation(
+    const std::vector<std::uint32_t>& points, const std::vector<std::uint32_t>& values) {
+    if (points.size() != values.size()) {
+        throw std::invalid_argument("interpolation needs one value per point");
+    }
+    if (points.empty()) {
+        return {};
+    }
+    if (points.size() > detail::ntt_max_length / 2) {
+        throw std::length_error("polynomial interpolation exceeds 2^22 points");
+    }
+    return detail::MultipointEvaluation(points).interpolate(values);
 }
 
 }  // namespace cp

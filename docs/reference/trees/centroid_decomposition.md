@@ -47,3 +47,5 @@ int main() {
 - Pass a connected undirected tree with valid indices, or an empty adjacency list. Each undirected edge appears once in each direction.
 - Two centroids may tie. Root choice and callback order can vary with adjacency order, while the path count is invariant.
 - Decomposition and both path counters take `O(n log n)` time and `O(n)` extra space, excluding custom callback work. Counting returns a 64-bit result and handles deep paths with iterative traversals. Zero-length paths are excluded. [Exact distance adapter](../../../examples/judges/fixed_length_paths.cpp) · [Distance range adapter](../../../examples/judges/cses_fixed_length_paths_ii.cpp)
+
+For an exact histogram of unordered pair distances, subtract the within-branch self-convolutions and add the self-convolution of all depths at each centroid. Divide positive-distance counts by two. See the [Library Checker adapter](../../../examples/library-checker/frequency_table_of_tree_distance.cpp).

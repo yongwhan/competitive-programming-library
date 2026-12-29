@@ -47,3 +47,5 @@ int main() {
 - [System of equations adapter](../../../examples/library-checker/system_of_linear_equations.cpp) · [Rank adapter](../../../examples/library-checker/matrix_rank.cpp) · [Determinant adapter](../../../examples/library-checker/matrix_det_arbitrary_mod.cpp)
 
 A Laplacian cofactor counts spanning trees. For trees directed away from a chosen root, put incoming edges on the destination row and omit the root row and column. Parallel edges contribute individually. See the [directed adapter](../../../examples/library-checker/counting_spanning_tree_directed.cpp) and [undirected adapter](../../../examples/library-checker/counting_spanning_tree_undirected.cpp).
+
+For a balanced directed graph, count in-arborescences rooted at the source of edge zero, ignoring isolated vertices. The BEST theorem multiplies this cofactor by the product of \`(outdegree - 1)!\` over active vertices. See the [Library Checker adapter](../../../examples/library-checker/counting_eulerian_circuits.cpp).
