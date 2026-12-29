@@ -220,6 +220,12 @@ def check_contest_search(index, catalog, html, node):
         "https://cses.fi/problemset/task/1696/?source=practice#statement":
             ["graphs/bipartite_right_matching.hpp"],
         "https://judge.yosupo.jp/problem/bipartitematching": ["graphs/hopcroft_karp.hpp"],
+        "https://atcoder.jp/contests/dp/tasks/dp_q": ["data-structures/segment_tree.hpp"],
+        "https://atcoder.jp/contests/abc277/tasks/abc277_e": ["graphs/zero_one_bfs.hpp"],
+        "https://codeforces.com/problemset/problem/380/C": ["data-structures/segment_tree.hpp"],
+        "https://codeforces.com/problemset/problem/432/D": ["strings/pattern_matching.hpp"],
+        "https://open.kattis.com/problems/turbo": ["data-structures/fenwick_tree.hpp"],
+        "https://open.kattis.com/problems/shortestpath3": ["graphs/bellman_ford.hpp"],
         "http://judge.u-aizu.ac.jp/onlinejudge/description.jsp?lang=en&id=GRL_1_B":
             ["graphs/bellman_ford.hpp"],
         "https://unknown.example/problem/1696": [],

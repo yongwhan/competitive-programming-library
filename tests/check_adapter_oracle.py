@@ -143,6 +143,12 @@ def steiner_case(rng):
 
 
 GENERATORS = {
+    "atcoder_crystal_switches": graphs.atcoder_crystal_switches,
+    "atcoder_dp_flowers": arrays.atcoder_dp_flowers,
+    "codeforces_prefixes_and_suffixes": strings.codeforces_prefixes_and_suffixes,
+    "codeforces_sereja_and_brackets": strings.codeforces_sereja_and_brackets,
+    "kattis_shortestpath3": graphs.kattis_shortestpath3,
+    "kattis_turbo": arrays.kattis_turbo,
     "atcoder_decayed_bridges": graphs.atcoder_decayed_bridges,
     "atcoder_dp_subtree": trees.atcoder_dp_subtree,
     "atcoder_minimum_steiner_tree": lambda rng, _: steiner_case(rng),

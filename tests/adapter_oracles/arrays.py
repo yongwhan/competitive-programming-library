@@ -202,3 +202,31 @@ def range_add_range_sum(rng, index):
             for i in range(left - 1, right):
                 values[i] += delta
     return lines((size, len(operations)), *operations), expected
+
+
+def atcoder_dp_flowers(rng, index):
+    count = rng.randint(1, 9)
+    heights = rng.sample(range(1, count + 1), count)
+    beauty = [rng.randint(1, 10**9) for _ in heights]
+    if index % 4 == 0:
+        heights.sort(reverse=True)
+    best = max(sum(beauty[i] for i in group)
+               for length in range(1, count + 1)
+               for group in combinations(range(count), length)
+               if all(heights[a] < heights[b] for a, b in zip(group, group[1:])))
+    return lines(count, heights, beauty), [best]
+
+
+def kattis_turbo(rng, index):
+    count = rng.randint(1, 20)
+    permutation = rng.sample(range(1, count + 1), count)
+    if index % 4 == 0:
+        permutation.sort(reverse=True)
+    active = permutation.copy()
+    swaps = []
+    for phase in range(count):
+        value = min(active) if phase % 2 == 0 else max(active)
+        position = active.index(value)
+        swaps.append(position if phase % 2 == 0 else len(active) - 1 - position)
+        active.pop(position)
+    return lines(count, *permutation), swaps

@@ -66,3 +66,14 @@ The doubling-based suffix sort takes `O(n log(n+1))` and the LCP scan takes `O(n
 At each append, only the longest palindromic suffix can be new. Every shorter palindromic suffix of that palindrome also occurs as its prefix. Insert nodes for new distinct palindromes and count them after each append. [Checked adapter](../verification.md#timus-palindromes)
 
 </details>
+
+### Advanced transfer
+
+**Attempt.** Count overlaps in a repeated string such as `AAAA`. Decide how a match of a longer prefix contributes to a shorter prefix. [Prefixes and Suffixes](https://codeforces.com/problemset/problem/432/D)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Give each prefix one count for its occurrence at the start of the text. Process prefix lengths from longest to shortest and add each count to its longest proper border. At any given end position, this chain visits every prefix that ends there exactly once. Follow the chain from the entire string to select just the borders, then print those lengths in ascending order. Both passes are linear. [Checked adapter](../verification.md#codeforces-prefixes-and-suffixes)
+
+</details>
