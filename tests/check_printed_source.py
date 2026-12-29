@@ -5,6 +5,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -18,7 +19,7 @@ from catalog import FIXTURES, booklet_source, load, local_includes, source
 from icpc_reference import MARGIN, MAX_PAGES, PROFILE, read_profile, render_source
 
 
-def check_pdf(path, article_count):
+def check_pdf(path, entries):
     result = subprocess.run(["pdftotext", "-bbox", str(path), "-"], capture_output=True, check=True)
     pages = ElementTree.fromstring(result.stdout).findall(".//{*}page")
     if not 1 <= len(pages) <= MAX_PAGES:
@@ -35,9 +36,18 @@ def check_pdf(path, article_count):
                     and 12 <= top <= bottom <= height - 8):
                 raise ValueError(f"{path}: page {number} text exceeds margins: {word.text!r}")
     index = " ".join(word.text for word in pages[0].findall(".//{*}word"))
-    for text in (f"{article_count} implementations", "Algorithm index", "Shared preamble", "MIT license"):
+    for text in (f"{len(entries)} implementations", "Algorithm index", "Shared preamble", "MIT license"):
         if text not in index:
             raise ValueError(f"{path}: index is missing {text!r}")
+    raw = subprocess.check_output(["pdftotext", "-raw", str(path), "-"], text=True)
+    index_text, listing_text = raw.split("\f", 1)
+    listings = " ".join(listing_text.split())
+    titles = {entry.path: entry.title for entry in entries}
+    for dependency in {name for entry in entries for name in entry.dependencies}:
+        title = titles[dependency]
+        match = re.search(r"^" + re.escape(title) + r"(?: \*)? (\d+)$", index_text, re.MULTILINE)
+        if match is None or f"{title} p.{int(match[1]):02d}" not in listings:
+            raise ValueError(f"{path}: missing dependency page reference for {title}")
     print(f"{path.name}: {len(pages)} pages and text within print margins.")
 
 
@@ -145,7 +155,7 @@ def main():
     if header.read_bytes() != render_source(entries).encode("utf-8"):
         parser.exit(1, "printed header differs from the booklet source\n")
     for pdf in args.pdf:
-        check_pdf(pdf, len(entries))
+        check_pdf(pdf, entries)
 
     with tempfile.TemporaryDirectory(prefix="cp-print-check-") as temp:
         driver = Path(temp) / "adapter.cpp"

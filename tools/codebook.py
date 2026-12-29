@@ -233,6 +233,12 @@ def render(catalog, *, downloads=False, commit=None):
   </ul>
 </nav>
 ''')
+    guide_root = (f"https://github.com/yongwhan/competitive-programming-library/blob/{commit or 'master'}/"
+                  if downloads else "")
+    chunks.append(f'<nav aria-label="Practice"><ul>'
+                  f'<li><a href="{escape(guide_root)}docs/learning-path.md">Learning paths</a></li>'
+                  f'<li><a href="{escape(guide_root)}docs/paper-practice.md">Paper drills</a></li>'
+                  '</ul></nav>\n')
     chunks.append('<nav aria-label="Topics"><ul>\n')
     topics = sorted({header.split("/", 1)[0] for header in pages})
     for topic in topics:

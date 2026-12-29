@@ -4,6 +4,9 @@ Use the [learning paths and self-checks](learning-path.md) to choose a starting 
 
 | Track | Apply | Choose | Combine |
 | --- | --- | --- | --- |
+| [Prefix sums and two pointers](practice-tracks/prefix-sums.md) | Static prefix sums | Positive subarray sums | Signed subarray sums |
+| [Greedy interval scheduling](practice-tracks/scheduling.md) | Select movies | Allocate rooms | Schedule multiple viewers |
+| [Directed cycles and components](practice-tracks/directed-components.md) | Recover a cycle | Find SCCs | Optimize on the component DAG |
 | [Range queries](practice-tracks/range-queries.md) | Static minimum | Point updates and range sums | Affine updates and range sums |
 | [Static range order and frequency](practice-tracks/static-order.md) | Range minimum | Count occurrences | Kth smallest |
 | [Connectivity](practice-tracks/connectivity.md) | Component queries | Minimum spanning tree | Rollback across versions |
@@ -21,7 +24,7 @@ Use the [learning paths and self-checks](learning-path.md) to choose a starting 
 | [Advanced DP optimizations](practice-tracks/optimized-dp.md) | Monotone partition splits | Knuth interval splits | Affine DP transitions |
 | [Exploiting symmetry and repeated states](practice-tracks/state-and-symmetry.md) | Palindrome radii | Exact-length walks | All-root distance sums |
 
-Each track starts with a prerequisite check and ends with a blind transfer exercise and a worked answer.
+Each track starts with a prerequisite check. Worked solutions are collapsed so you can attempt the three problems first. Use the final transfer exercise to test whether you can recognize the same technique in a different setting.
 
 ## Run a submission
 

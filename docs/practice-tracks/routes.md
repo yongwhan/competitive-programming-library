@@ -8,25 +8,40 @@ Recover an unweighted route, generalize it to nonnegative costs, and then comput
 
 **Submission** [`message_route`](../verification.md#message-route)
 
-**Worked solution.** Use [BFS distances](../reference/graphs/unweighted_graph.md), then walk from the target to a neighbor one layer closer to the source. Reverse the resulting vertex list. In a graph with routes `1–2–5` and `1–3–4–5`, vertex 5 is in layer 2, and backtracking through 2 yields the three vertices `1 2 5`. Each step removes exactly one edge from a shortest route, so the backtrack reaches the source in the minimum number of edges.
+<details>
+<summary>Worked solution</summary>
+
+Use [BFS distances](../reference/graphs/unweighted_graph.md), then walk from the target to a neighbor one layer closer to the source. Reverse the resulting vertex list. In a graph with routes `1–2–5` and `1–3–4–5`, vertex 5 is in layer 2, and backtracking through 2 yields the three vertices `1 2 5`. Each step removes exactly one edge from a shortest route, so the backtrack reaches the source in the minimum number of edges.
 
 Time and space are `O(n + m)`. Print `IMPOSSIBLE` if the target lacks a distance. Report the number of vertices in the route.
+
+</details>
 
 ## 2. Choose — Shortest Path
 
 **Submission** [`shortest_path`](../verification.md#shortest-path)
 
-**Worked solution.** Use [Dijkstra](../reference/graphs/shortest_paths.md) when edges have different nonnegative costs. With costs 2 on `s→a`, 3 on `a→t`, and 9 on `s→t`, the two-edge route costs 5. Call `shortest_paths_with_predecessors` and use `result.path_to(target)`. The witness must begin at the source, end at the target, use only existing directed edges, and have the reported total cost. Compare the cost with an independently computed optimum when testing. Parallel edges can have different weights, so check that a real edge realizes each distance difference.
+<details>
+<summary>Worked solution</summary>
+
+Use [Dijkstra](../reference/graphs/shortest_paths.md) when edges have different nonnegative costs. With costs 2 on `s→a`, 3 on `a→t`, and 9 on `s→t`, the two-edge route costs 5. Call `shortest_paths_with_predecessors` and use `result.path_to(target)`. The witness must begin at the source, end at the target, use only existing directed edges, and have the reported total cost. Compare the cost with an independently computed optimum when testing. Parallel edges can have different weights, so check that a real edge realizes each distance difference.
 
 Dijkstra takes `O(n + m log(m + 1))` time with stale heap entries. Recovery takes time proportional to the path length. Output `-1` for an unreachable target.
+
+</details>
 
 ## 3. Combine — Investigation
 
 **Submission** [`investigation`](../verification.md#investigation)
 
-**Worked solution.** After Dijkstra, process reachable vertices by increasing distance. The strictly positive flight costs make each tight edge go forward in this order. Along a tight edge add the predecessor’s route count and update the minimum and maximum number of flights with its corresponding value plus one. For `1→5` of cost 4, `1→2→5` of costs 1 and 3, and `1→2→3→5` of costs 1, 1, and 2, the answer is `4 3 1 3`. Every shortest route has one last tight edge, so the transitions count all such routes and preserve both extrema.
+<details>
+<summary>Worked solution</summary>
+
+After Dijkstra, process reachable vertices by increasing distance. The strictly positive flight costs make each tight edge go forward in this order. Along a tight edge add the predecessor’s route count and update the minimum and maximum number of flights with its corresponding value plus one. For `1→5` of cost 4, `1→2→5` of costs 1 and 3, and `1→2→3→5` of costs 1, 1, and 2, the answer is `4 3 1 3`. Every shortest route has one last tight edge, so the transitions count all such routes and preserve both extrema.
 
 Sorting costs `O(n log n)` and the extra scan costs `O(m)`. Count parallel flights separately and reduce only the route count modulo 1,000,000,007. A zero count modulo that number says nothing about reachability.
+
+</details>
 
 ### Choose by the cost model
 

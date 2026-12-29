@@ -161,6 +161,7 @@ jobs:
           cp "$RUNNER_TEMP/geometry-a4.hpp" "$output/icpc-geometry-source.hpp"
           /usr/bin/python3 "$RUNNER_TEMP/print-source/tests/check_printed_source.py" "$output/icpc-geometry-source.hpp" \
             --profile "$geometry" --pdf "$output/icpc-geometry-a4.pdf" --pdf "$output/icpc-geometry-letter.pdf"
+          python3 "$RUNNER_TEMP/print-source/tests/check_paper_drill.py"
           python3 "$RUNNER_TEMP/print-source/tests/check_printed_source.py" "$output/icpc-source.hpp" \
             --pdf "$output/icpc-reference-a4.pdf" --pdf "$output/icpc-reference-letter.pdf"
           python3 "$RUNNER_TEMP/print-source/benchmarks/booklet_workflow.py" \

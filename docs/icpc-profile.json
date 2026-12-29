@@ -5,7 +5,8 @@
       "judges": [
         "unionfind"
       ],
-      "note": "Union by size, path compression. O(alpha(n)) amortized. Sizes fit int."
+      "note": "Union by size, path compression. O(alpha(n)) amortized. Sizes fit int.",
+      "typing_first": true
     },
     {
       "header": "rollback_union_find",
@@ -155,22 +156,21 @@
     {
       "header": "min_cost_max_flow",
       "source": "maintained",
-      "typing_first": true,
       "judges": [],
       "note": "Successive shortest paths. Requires no negative residual cycle. Capacities and costs fit int64."
     },
     {
       "header": "bipartite_right_matching",
-      "source": "maintained",
       "judges": [],
-      "note": "Maximum matching by unit-network Dinic, with one mate per right vertex."
+      "note": "Iterative Hopcroft–Karp. Right mates; n means unmatched. Counts and IDs fit int."
     },
     {
       "header": "hopcroft_karp",
+      "test": "bipartite_matching",
       "judges": [
         "bipartitematching"
       ],
-      "note": "Stack-safe matching by unit-network Dinic. Unmatched mate equals opposite partition size."
+      "note": "Both mate arrays via iterative Hopcroft–Karp. Unmatched equals opposite partition size."
     },
     {
       "header": "blossom_matching",
@@ -258,7 +258,7 @@
     },
     {
       "header": "heavy_path_layout",
-      "judges": ["lca"],
+      "judges": ["vertex_set_path_composite"],
       "test": "heavy_path_layout",
       "title": "Heavy-path layout and LCA",
       "note": "O(n) layout, O(log n) LCA and path ranges, and O(1) subtree intervals."
