@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally. **Interactive judge** means fixtures and seeded tests use a live local protocol judge to check messages, query limits, and the final result.
 
-Coverage across 550 submissions includes 111 pinned Library Checker adapters, 416 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 556 submissions includes 117 pinned Library Checker adapters, 416 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -150,7 +150,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`mathematics/binomial.hpp`](../include/mathematics/binomial.hpp) · [Guide](reference/mathematics/binomial.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_binomial`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_binomial_pascal`) | [`combinations`](#combinations) |
 | [`mathematics/combinatorial_distributions.hpp`](../include/mathematics/combinatorial_distributions.hpp) · [Guide](reference/mathematics/combinatorial_distributions.md) | [cses_counting.cpp](../tests/cses_counting.cpp) (`test_combinatorial_distributions`) | [`cses_tournament_graph_distribution`](#cses-tournament-graph-distribution), [`cses_functional_graph_distribution`](#cses-functional-graph-distribution) |
 | [`mathematics/decimal_digit_removal.hpp`](../include/mathematics/decimal_digit_removal.hpp) · [Guide](reference/mathematics/decimal_digit_removal.md) | [cses_additional_ii.cpp](../tests/cses_additional_ii.cpp) (`test_decimal_digit_removal`) | [`cses_removing_digits_ii`](#cses-removing-digits-ii) |
-| [`mathematics/divisibility_counts.hpp`](../include/mathematics/divisibility_counts.hpp) · [Guide](reference/mathematics/divisibility_counts.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_divisibility_counts`) | [`cses_common_divisors`](#cses-common-divisors), [`cses_prime_multiples`](#cses-prime-multiples), [`cses_sum_of_divisors`](#cses-sum-of-divisors) |
+| [`mathematics/divisibility_counts.hpp`](../include/mathematics/divisibility_counts.hpp) · [Guide](reference/mathematics/divisibility_counts.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_divisibility_counts`, `test_divisibility_convolution`) | [`cses_common_divisors`](#cses-common-divisors), [`cses_prime_multiples`](#cses-prime-multiples), [`cses_sum_of_divisors`](#cses-sum-of-divisors), [`gcd_convolution`](#gcd-convolution), [`lcm_convolution`](#lcm-convolution) |
 | [`mathematics/exact_decimal_ratio.hpp`](../include/mathematics/exact_decimal_ratio.hpp) · [Guide](reference/mathematics/exact_decimal_ratio.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_exact_decimal_ratio`) | [`cses_candy_lottery`](#cses-candy-lottery), [`cses_dice_probability`](#cses-dice-probability), [`cses_inversion_probability`](#cses-inversion-probability) |
 | [`mathematics/fixed_walk_cost.hpp`](../include/mathematics/fixed_walk_cost.hpp) · [Guide](reference/mathematics/fixed_walk_cost.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_fixed_walk_cost`) | [`cses_graph_paths_ii`](#cses-graph-paths-ii) |
 | [`mathematics/four_squares.hpp`](../include/mathematics/four_squares.hpp) · [Guide](reference/mathematics/four_squares.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_four_squares`) | [`cses_sum_of_four_squares`](#cses-sum-of-four-squares) |
@@ -160,10 +160,10 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`mathematics/modular_combinatorics.hpp`](../include/mathematics/modular_combinatorics.hpp) · [Guide](reference/mathematics/modular_combinatorics.md) | [cses_counting.cpp](../tests/cses_counting.cpp) (`test_modular_combinatorics`) | [`cses_counting_sequences`](#cses-counting-sequences) |
 | [`mathematics/modular_elimination.hpp`](../include/mathematics/modular_elimination.hpp) · [Guide](reference/mathematics/modular_elimination.md) | [modular_elimination.cpp](../tests/modular_elimination.cpp) (`test_modular_system`, `test_modular_determinants`, `test_modular_inversion`) | [`system_of_linear_equations`](#system-of-linear-equations), [`matrix_rank`](#matrix-rank), [`matrix_det`](#matrix-det), [`matrix_det_arbitrary_mod`](#matrix-det-arbitrary-mod), [`inverse_matrix`](#inverse-matrix), [`cses_system_of_linear_equations`](#cses-system-of-linear-equations), [`counting_spanning_tree_directed`](#counting-spanning-tree-directed), [`counting_spanning_tree_undirected`](#counting-spanning-tree-undirected), [`counting_eulerian_circuits`](#counting-eulerian-circuits) |
 | [`mathematics/modular_matrix.hpp`](../include/mathematics/modular_matrix.hpp) · [Guide](reference/mathematics/modular_matrix.md) | [core_contest_patterns.cpp](../tests/core_contest_patterns.cpp) (`test_modular_matrix`) | [`pow_of_matrix`](#pow-of-matrix), [`cses_graph_paths_i`](#cses-graph-paths-i), [`cses_fibonacci_numbers`](#cses-fibonacci-numbers), [`cses_throwing_dice`](#cses-throwing-dice) |
-| [`mathematics/modular_power.hpp`](../include/mathematics/modular_power.hpp) · [Guide](reference/mathematics/modular_power.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`cses_counting_grids`](#cses-counting-grids), [`cses_counting_necklaces`](#cses-counting-necklaces), [`cses_divisor_analysis`](#cses-divisor-analysis), [`cses_exponentiation`](#cses-exponentiation), [`cses_exponentiation_ii`](#cses-exponentiation-ii), [`cses_permutation_rounds`](#cses-permutation-rounds), [`cses_bit_strings`](#cses-bit-strings), [`cses_eulerian_subgraphs`](#cses-eulerian-subgraphs) |
+| [`mathematics/modular_power.hpp`](../include/mathematics/modular_power.hpp) · [Guide](reference/mathematics/modular_power.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`cses_counting_grids`](#cses-counting-grids), [`cses_counting_necklaces`](#cses-counting-necklaces), [`cses_divisor_analysis`](#cses-divisor-analysis), [`cses_exponentiation`](#cses-exponentiation), [`cses_exponentiation_ii`](#cses-exponentiation-ii), [`cses_permutation_rounds`](#cses-permutation-rounds), [`cses_bit_strings`](#cses-bit-strings), [`cses_eulerian_subgraphs`](#cses-eulerian-subgraphs), [`stirling_number_of_the_second_kind`](#stirling-number-of-the-second-kind) |
 | [`mathematics/permutation_counting.hpp`](../include/mathematics/permutation_counting.hpp) · [Guide](reference/mathematics/permutation_counting.md) | [cses_counting.cpp](../tests/cses_counting.cpp) (`test_permutation_counting`) | [`cses_raab_game_ii`](#cses-raab-game-ii), [`cses_permutation_inversions`](#cses-permutation-inversions), [`cses_counting_permutations`](#cses-counting-permutations), [`cses_counting_reorders`](#cses-counting-reorders), [`cses_collecting_numbers_distribution`](#cses-collecting-numbers-distribution) |
 | [`mathematics/permutation_index.hpp`](../include/mathematics/permutation_index.hpp) · [Guide](reference/mathematics/permutation_index.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_permutation_index`) | [`cses_christmas_party`](#cses-christmas-party), [`cses_josephus_queries`](#cses-josephus-queries), [`cses_permutation_order`](#cses-permutation-order) |
-| [`mathematics/prime_binomial.hpp`](../include/mathematics/prime_binomial.hpp) · [Guide](reference/mathematics/prime_binomial.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_binomial`) | [`binomial_coefficient_prime_mod`](#binomial-coefficient-prime-mod), [`cses_binomial_coefficients`](#cses-binomial-coefficients), [`cses_bracket_sequences_i`](#cses-bracket-sequences-i), [`cses_bracket_sequences_ii`](#cses-bracket-sequences-ii), [`cses_creating_strings_ii`](#cses-creating-strings-ii), [`cses_distributing_apples`](#cses-distributing-apples) |
+| [`mathematics/prime_binomial.hpp`](../include/mathematics/prime_binomial.hpp) · [Guide](reference/mathematics/prime_binomial.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_binomial`) | [`binomial_coefficient_prime_mod`](#binomial-coefficient-prime-mod), [`cses_binomial_coefficients`](#cses-binomial-coefficients), [`cses_bracket_sequences_i`](#cses-bracket-sequences-i), [`cses_bracket_sequences_ii`](#cses-bracket-sequences-ii), [`cses_creating_strings_ii`](#cses-creating-strings-ii), [`cses_distributing_apples`](#cses-distributing-apples), [`bell_number`](#bell-number), [`stirling_number_of_the_second_kind`](#stirling-number-of-the-second-kind) |
 | [`mathematics/prime_sieve.hpp`](../include/mathematics/prime_sieve.hpp) · [Guide](reference/mathematics/prime_sieve.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_sieve`) | [`cses_counting_divisors`](#cses-counting-divisors), [`cses_counting_coprime_pairs`](#cses-counting-coprime-pairs), [`cses_counting_necklaces`](#cses-counting-necklaces), [`cses_inversion_probability`](#cses-inversion-probability), [`cses_next_prime`](#cses-next-prime), [`cses_permutation_rounds`](#cses-permutation-rounds), [`cses_triangle_number_sums`](#cses-triangle-number-sums) |
 | [`mathematics/random_walk_occupancy.hpp`](../include/mathematics/random_walk_occupancy.hpp) · [Guide](reference/mathematics/random_walk_occupancy.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_random_walk_occupancy`) | [`cses_moving_robots`](#cses-moving-robots) |
 | [`mathematics/real_linear_system.hpp`](../include/mathematics/real_linear_system.hpp) · [Guide](reference/mathematics/real_linear_system.md) | [real_linear_programs.cpp](../tests/real_linear_programs.cpp) (`test_real_systems`) | [`road_times`](#road-times) |
@@ -173,11 +173,11 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`numerical-algorithms/bitwise_convolution.hpp`](../include/numerical-algorithms/bitwise_convolution.hpp) · [Guide](reference/numerical-algorithms/bitwise_convolution.md) | [search_and_transforms.cpp](../tests/search_and_transforms.cpp) (`test_bitwise_convolution`) | [`bitwise_and_convolution`](#bitwise-and-convolution), [`bitwise_xor_convolution`](#bitwise-xor-convolution) |
 | [`numerical-algorithms/convolution.hpp`](../include/numerical-algorithms/convolution.hpp) · [Guide](reference/numerical-algorithms/convolution.md) | [algorithms.cpp](../tests/algorithms.cpp) (`test_convolution`)<br>[catalog_references.cpp](../tests/catalog_references.cpp) (`test_fft_judge_scale`) | [`fft_polynomial_product`](#fft-polynomial-product) |
 | [`numerical-algorithms/convolution_998244353.hpp`](../include/numerical-algorithms/convolution_998244353.hpp) · [Guide](reference/numerical-algorithms/convolution_998244353.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_convolution_998244353`) | [`convolution_mod`](#convolution-mod) |
-| [`numerical-algorithms/formal_power_series.hpp`](../include/numerical-algorithms/formal_power_series.hpp) · [Guide](reference/numerical-algorithms/formal_power_series.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_series_inverse`)<br>[formal_power_series.cpp](../tests/formal_power_series.cpp) (`test_formal_series_operations`)<br>[advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_series_square_root`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`log_of_formal_power_series`](#log-of-formal-power-series), [`exp_of_formal_power_series`](#exp-of-formal-power-series), [`pow_of_formal_power_series`](#pow-of-formal-power-series), [`sqrt_of_formal_power_series`](#sqrt-of-formal-power-series) |
+| [`numerical-algorithms/formal_power_series.hpp`](../include/numerical-algorithms/formal_power_series.hpp) · [Guide](reference/numerical-algorithms/formal_power_series.md) | [geometry_series_palindromes.cpp](../tests/geometry_series_palindromes.cpp) (`test_series_inverse`)<br>[formal_power_series.cpp](../tests/formal_power_series.cpp) (`test_formal_series_operations`)<br>[advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_series_square_root`) | [`inv_of_formal_power_series`](#inv-of-formal-power-series), [`log_of_formal_power_series`](#log-of-formal-power-series), [`exp_of_formal_power_series`](#exp-of-formal-power-series), [`pow_of_formal_power_series`](#pow-of-formal-power-series), [`sqrt_of_formal_power_series`](#sqrt-of-formal-power-series), [`partition_function`](#partition-function), [`bell_number`](#bell-number) |
 | [`numerical-algorithms/formal_series_composition.hpp`](../include/numerical-algorithms/formal_series_composition.hpp) · [Guide](reference/numerical-algorithms/formal_series_composition.md) | [advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_series_composition`) | [`composition_of_formal_power_series_large`](#composition-of-formal-power-series-large), [`compositional_inverse_of_formal_power_series_large`](#compositional-inverse-of-formal-power-series-large) |
 | [`numerical-algorithms/linear_recurrence.hpp`](../include/numerical-algorithms/linear_recurrence.hpp) · [Guide](reference/numerical-algorithms/linear_recurrence.md) | [linear_recurrence.cpp](../tests/linear_recurrence.cpp) (`test_linear_recurrence`, `test_linear_recurrence_against_dp`) | [`find_linear_recurrence`](#find-linear-recurrence), [`kth_term_of_linearly_recurrent_sequence`](#kth-term-of-linearly-recurrent-sequence) |
 | [`numerical-algorithms/mask_transforms.hpp`](../include/numerical-algorithms/mask_transforms.hpp) · [Guide](reference/numerical-algorithms/mask_transforms.md) | [cses_bitwise_structures.cpp](../tests/cses_bitwise_structures.cpp) (`test_mask_transforms`) | [`cses_and_subset_count`](#cses-and-subset-count), [`cses_counting_bits`](#cses-counting-bits), [`cses_sos_bit_problem`](#cses-sos-bit-problem) |
-| [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`)<br>[cses_advanced_structures.cpp](../tests/cses_advanced_structures.cpp) (`test_bounded_exact_convolution`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007), [`cses_apples_and_bananas`](#cses-apples-and-bananas), [`cses_one_bit_positions`](#cses-one-bit-positions), [`cses_signal_processing`](#cses-signal-processing), [`product_of_polynomial_sequence`](#product-of-polynomial-sequence), [`frequency_table_of_tree_distance`](#frequency-table-of-tree-distance) |
+| [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`)<br>[cses_advanced_structures.cpp](../tests/cses_advanced_structures.cpp) (`test_bounded_exact_convolution`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007), [`cses_apples_and_bananas`](#cses-apples-and-bananas), [`cses_one_bit_positions`](#cses-one-bit-positions), [`cses_signal_processing`](#cses-signal-processing), [`product_of_polynomial_sequence`](#product-of-polynomial-sequence), [`frequency_table_of_tree_distance`](#frequency-table-of-tree-distance), [`stirling_number_of_the_second_kind`](#stirling-number-of-the-second-kind), [`wildcard_pattern_matching`](#wildcard-pattern-matching) |
 | [`numerical-algorithms/multipoint_evaluation.hpp`](../include/numerical-algorithms/multipoint_evaluation.hpp) · [Guide](reference/numerical-algorithms/multipoint_evaluation.md) | [multipoint_evaluation.cpp](../tests/multipoint_evaluation.cpp) (`test_multipoint_against_horner`, `test_multipoint_sparse_at_scale`, `test_interpolation_against_horner`) | [`multipoint_evaluation`](#multipoint-evaluation), [`polynomial_interpolation`](#polynomial-interpolation) |
 | [`numerical-algorithms/packed_counts.hpp`](../include/numerical-algorithms/packed_counts.hpp) · [Guide](reference/numerical-algorithms/packed_counts.md) | [cses_advanced_structures.cpp](../tests/cses_advanced_structures.cpp) (`test_packed_counts`) | [`cses_corner_subgrid_check`](#cses-corner-subgrid-check), [`cses_corner_subgrid_count`](#cses-corner-subgrid-count), [`cses_hamming_distance`](#cses-hamming-distance) |
 | [`numerical-algorithms/polynomial_arithmetic.hpp`](../include/numerical-algorithms/polynomial_arithmetic.hpp) · [Guide](reference/numerical-algorithms/polynomial_arithmetic.md) | [advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_polynomial_arithmetic`) | [`polynomial_taylor_shift`](#polynomial-taylor-shift), [`division_of_polynomials`](#division-of-polynomials) |
@@ -327,6 +327,10 @@ Semantic oracle and local fixtures. [AtCoder Segment Tree](https://atcoder.jp/co
 ### atcoder-wizard-in-maze
 
 Semantic oracle and local fixtures. [Wizard in Maze](https://atcoder.jp/contests/abc176/tasks/abc176_d?lang=en) · [Adapter source](../examples/judges/atcoder_wizard_in_maze.cpp)
+
+### bell-number
+
+Upstream Library Checker and local fixtures. [Bell Number](https://judge.yosupo.jp/problem/bell_number) · [Adapter source](../examples/library-checker/bell_number.cpp)
 
 ### biconnected-components
 
@@ -2060,6 +2064,10 @@ Upstream Library Checker and local fixtures. [Frequency Table of Tree Distance](
 
 Upstream Library Checker and local fixtures. [Furthest Pair](https://judge.yosupo.jp/problem/furthest_pair) · [Adapter source](../examples/library-checker/furthest_pair.cpp)
 
+### gcd-convolution
+
+Upstream Library Checker and local fixtures. [Gcd Convolution](https://judge.yosupo.jp/problem/gcd_convolution) · [Adapter source](../examples/library-checker/gcd_convolution.cpp)
+
 ### general-matching
 
 Upstream Library Checker and local fixtures. [Matching on General Graph](https://judge.yosupo.jp/problem/general_matching) · [Adapter source](../examples/library-checker/general_matching.cpp)
@@ -2103,6 +2111,10 @@ Upstream Library Checker and local fixtures. [Kth Term of Linearly Recurrent Seq
 ### lca
 
 Upstream Library Checker and local fixtures. [Lowest Common Ancestor](https://judge.yosupo.jp/problem/lca) · [Adapter source](../examples/library-checker/lca.cpp) · [Booklet adapter](../print/adapters/lca.cpp)
+
+### lcm-convolution
+
+Upstream Library Checker and local fixtures. [Lcm Convolution](https://judge.yosupo.jp/problem/lcm_convolution) · [Adapter source](../examples/library-checker/lcm_convolution.cpp)
 
 ### line-add-get-min
 
@@ -2191,6 +2203,10 @@ Published judge data and local fixtures. [Omnicircumnavigation](https://github.c
 ### ordered-set
 
 Upstream Library Checker and local fixtures. [Ordered Set](https://judge.yosupo.jp/problem/ordered_set) · [Adapter source](../examples/library-checker/ordered_set.cpp)
+
+### partition-function
+
+Upstream Library Checker and local fixtures. [Partition Function](https://judge.yosupo.jp/problem/partition_function) · [Adapter source](../examples/library-checker/partition_function.cpp)
 
 ### persistent-range-affine-range-sum
 
@@ -2364,6 +2380,10 @@ Upstream Library Checker and local fixtures. [Static Range Sum with Upper Bound]
 
 Upstream Library Checker and local fixtures. [Static RMQ](https://judge.yosupo.jp/problem/staticrmq) · [Adapter source](../examples/library-checker/staticrmq.cpp) · [Booklet adapter](../print/adapters/staticrmq.cpp)
 
+### stirling-number-of-the-second-kind
+
+Upstream Library Checker and local fixtures. [Stirling Number of the Second Kind](https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind) · [Adapter source](../examples/library-checker/stirling_number_of_the_second_kind.cpp)
+
 ### string-matching
 
 Semantic oracle and local fixtures. [CSES String Matching](https://cses.fi/problemset/task/1753/) · [Adapter source](../examples/judges/string_matching.cpp)
@@ -2427,6 +2447,10 @@ Upstream Library Checker and local fixtures. [Vertex Add Subtree Sum](https://ju
 ### vertex-set-path-composite
 
 Upstream Library Checker and local fixtures. [Vertex Set Path Composite](https://judge.yosupo.jp/problem/vertex_set_path_composite) · [Adapter source](../examples/library-checker/vertex_set_path_composite.cpp)
+
+### wildcard-pattern-matching
+
+Upstream Library Checker and local fixtures. [Wildcard Pattern Matching](https://judge.yosupo.jp/problem/wildcard_pattern_matching) · [Adapter source](../examples/library-checker/wildcard_pattern_matching.cpp)
 
 ### zalgorithm
 
