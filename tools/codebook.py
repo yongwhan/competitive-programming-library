@@ -3,6 +3,7 @@
 """Build a standalone, searchable HTML contest reference from maintained sources."""
 
 import argparse
+from functools import partial
 from html import escape
 import json
 from pathlib import Path
@@ -10,6 +11,7 @@ import re
 import subprocess
 from zipfile import BadZipFile, ZipFile
 
+import practice_codebook
 from build_identity import COMMIT_FILE, COMMIT_META, source_commit
 from bundle import ROOT, WIDE_INTEGER_HEADERS, Bundler
 from catalog import cses_task_id, judge_link, load, verification_label
@@ -66,6 +68,13 @@ PAGE_START = """<!doctype html>
   .problems { padding-left: 1.3rem; }
   .problems li { margin: .45rem 0; overflow-wrap: anywhere; }
   .evidence { display: block; font-size: .9rem; }
+  #practice { margin-block: 2rem; }
+  .practice-topic { background: #fff; padding: .65rem 1rem; border: 1px solid #cddbd5; border-radius: .4rem; }
+  .exercise { margin-top: 1rem; border-top: 1px solid #cddbd5; padding-top: .85rem; }
+  .exercise fieldset { margin: 0; border: 1px solid #cddbd5; }
+  .exercise label { display: block; margin: .3rem 0; padding: .15rem; }
+  .exercise [role=status] { display: block; margin-block: .45rem; }
+  .practice-answer { margin-block: .8rem; }
   button { font: inherit; margin: .5rem 0 0; padding: .15rem .6rem; }
   @media print {
     :root, article, pre { background: white; color: black; }
@@ -73,7 +82,7 @@ PAGE_START = """<!doctype html>
     header { border: 0; }
     h1 { font-size: 22pt; }
     h2, h3, summary { break-after: avoid; }
-    #search-area, button { display: none; }
+    #search-area, #practice, button { display: none; }
     article { border: 0; border-bottom: 1px solid #bbb; padding: .25rem 0; }
     pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   }
@@ -167,6 +176,17 @@ portable.addEventListener("change", filter);
 upstream.addEventListener("change", filter);
 filter();
 
+for (const link of document.querySelectorAll("[data-practice-reference]")) {
+  link.addEventListener("click", () => {
+    const card = document.getElementById(link.hash.slice(1));
+    if (card?.hidden) {
+      query.value = "";
+      portable.checked = upstream.checked = false;
+      filter();
+    }
+  });
+}
+
 for (const button of document.querySelectorAll("button[data-copy]")) {
   button.hidden = false;
   button.addEventListener("click", async () => {
@@ -235,23 +255,28 @@ def stage_downloads(catalog, archive_path, destination, commit):
             output.write_bytes(archive.read(entry))
 
 
+def artifact_links(name, spec, *, downloads):
+    prefix = "downloads/" if downloads else ""
+    attributes = 'class="artifact" download' if downloads else 'class="artifact" target="_blank" rel="noopener"'
+    input_label, output_label = ("Judge data", "Expected outcome") if spec.get("interactive") else (
+        "Fixture input", "Fixture output")
+    return tuple(
+        f'<a {attributes} href="{prefix}{path}">{label}</a>'
+        for path, label in zip(submission_paths(name), ("Standalone C++", input_label, output_label))
+    )
+
+
 def problem_row(url, title, name=None, spec=None, *, downloads=False):
     row = (f'<li data-problem-url="{escape(problem_url_key(url))}"'
            f' data-upstream="{str(spec is not None and "upstream" in spec).lower()}">\n'
            f'<a href="{escape(url)}">{escape(title)}</a>')
     if spec is None:
         return row + ' (Related problem)</li>\n'
-    prefix = "downloads/" if downloads else ""
-    link_attrs = 'class="artifact" download' if downloads else 'class="artifact" target="_blank" rel="noopener"'
-    source, input_path, output_path = submission_paths(name)
-    input_label, output_label = ("Judge data", "Expected outcome") if spec.get("interactive") else (
-        "Fixture input", "Fixture output")
+    artifacts = " · ".join(artifact_links(name, spec, downloads=downloads))
     return (
         row + f' <code>{escape(name)}</code>\n'
         f'<span class="evidence">{escape(verification_label(spec))}</span>\n'
-        f'<a {link_attrs} href="{prefix}{source}">Standalone C++</a> · '
-        f'<a {link_attrs} href="{prefix}{input_path}">{input_label}</a> · '
-        f'<a {link_attrs} href="{prefix}{output_path}">{output_label}</a></li>\n'
+        f'{artifacts}</li>\n'
     )
 
 
@@ -287,11 +312,13 @@ def render(catalog, *, downloads=False, commit=None):
     guide_root = (f"https://github.com/yongwhan/competitive-programming-library/blob/{commit or 'master'}/"
                   if downloads else "")
     chunks.append(f'<nav aria-label="Practice"><ul>'
+                  '<li><a href="#practice">Algorithm practice</a></li>'
                   f'<li><a href="{escape(guide_root)}docs/compare.md">Compare algorithms</a></li>'
                   f'<li><a href="{escape(guide_root)}docs/practice-tracks.md">Practice tracks</a></li>'
                   f'<li><a href="{escape(guide_root)}docs/learning-path.md">Learning paths</a></li>'
                   f'<li><a href="{escape(guide_root)}docs/paper-practice.md">Paper drills</a></li>'
                   '</ul></nav>\n')
+    chunks.append(practice_codebook.render(catalog, partial(artifact_links, downloads=downloads)))
     chunks.append('<nav aria-label="Topics"><ul>\n')
     topics = sorted({header.split("/", 1)[0] for header in pages})
     for topic in topics:
@@ -334,7 +361,9 @@ def render(catalog, *, downloads=False, commit=None):
             chunks.append(code_block("Standalone header", bundler.bundle([header], None), copy=True))
             chunks.append("</article>\n")
         chunks.append("</section>\n")
-    chunks.extend(["</main>\n", PAGE_END.replace("SEARCH_IMPLEMENTATION", search_script())])
+    page_end = PAGE_END.replace("SEARCH_IMPLEMENTATION", search_script())
+    page_end = page_end.replace("</body>", f"<script>\n{practice_codebook.script()}</script>\n</body>")
+    chunks.extend(["</main>\n", page_end])
     return "".join(chunks)
 
 

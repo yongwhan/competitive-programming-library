@@ -2,6 +2,9 @@
 
 Use the [learning paths and self-checks](learning-path.md) to choose a starting point. Pick a topic and solve its three problems in order. Read the judge statement and try the problem first. Use the worked solution to check your approach, then run the standalone submission against its fixture. Each step links to the judge, adapter source, and test evidence through the submission catalog.
 
+Start with **Algorithm practice** in the [codebook](https://yongwhan.github.io/competitive-programming-library/).
+Its six topics give feedback on the technique you choose before you open the corresponding checked problem.
+
 | Track | Apply | Choose | Combine |
 | --- | --- | --- | --- |
 | [Prefix sums and two pointers](practice-tracks/prefix-sums.md) | Static prefix sums | Positive subarray sums | Signed subarray sums |

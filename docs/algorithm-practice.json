@@ -1,0 +1,170 @@
+{
+  "Range queries": [
+    {
+      "title": "An array with no updates",
+      "prompt": "An immutable array of 200,000 values receives 200,000 nonempty interval-minimum queries. You can afford O(n log n) memory and want constant-time queries. What should you build?",
+      "choices": [
+        ["Prefix minima", "A minimum has no inverse. A small value before the interval can mask the answer in both prefixes."],
+        ["Sparse table", "Minimum is idempotent, so two overlapping power-of-two blocks can cover each interval."],
+        ["Point-update segment tree", "The tree fits the space budget and answers these queries, but each query takes logarithmic time."]
+      ],
+      "answer": 1,
+      "proof": "For [l,r), choose k so 2^k is the largest power of two at most r-l. The first and last blocks of length 2^k stay inside the query and cover it. Taking the minimum twice over the overlap has the same effect as taking it once. Preprocessing takes O(n log n) time and space.",
+      "header": "data-structures/sparse_table.hpp",
+      "submission": "cses_static_range_minimum"
+    },
+    {
+      "title": "Updates over whole intervals",
+      "prompt": "Operations alternately replace each x in [l,r) by ax+b and query an interval sum. Input values and answers use a fixed modulus. There are 200,000 values and 200,000 online operations. Which structure handles both operations in logarithmic time?",
+      "choices": [
+        ["Two Fenwick trees for range addition", "A uniform increment can be represented by endpoint differences. Scaling each element also depends on its current value."],
+        ["Point-update segment tree", "Updating each affected leaf can take linear time for a single long interval."],
+        ["Lazy segment tree with affine tags", "The sum and segment length are enough to apply an affine action to an entire covered node."]
+      ],
+      "answer": 2,
+      "proof": "A node storing (sum,len) becomes (a·sum+b·len,len). If x→x+3 is followed by x→2x, the combined tag is 2x+6. Store the new tag composed after the old one. The node sum already includes its pending tag, and pushing preserves the sum of its two children.",
+      "header": "data-structures/lazy_segment_tree.hpp",
+      "submission": "range_affine_range_sum"
+    }
+  ],
+  "Connectivity": [
+    {
+      "title": "Bridges disappear once",
+      "prompt": "All bridges start present. You know the order in which they will disappear, and no bridge returns. After each deletion, how many unordered pairs of islands are disconnected? Which approach gives essentially linear total time?",
+      "choices": [
+        ["Process in reverse with size-aware union-find", "In reverse, every deletion becomes an insertion. A merge of sizes a and b connects a·b previously disconnected pairs."],
+        ["Unlink an endpoint in forward union-find", "A union-find parent is an internal representation. It need not be either endpoint of the bridge being removed."],
+        ["Traverse the graph again after each deletion", "This finds the exact components, but repeated full traversals can exceed the time limit."]
+      ],
+      "answer": 0,
+      "proof": "Start from the empty graph with n(n-1)/2 disconnected pairs. Record the current count before restoring each bridge in reverse. If its endpoints already share a component, the count stays the same. Otherwise exactly the cross-component pairs become connected. Use 64-bit arithmetic for the count and the product.",
+      "header": "data-structures/disjoint_set.hpp",
+      "submission": "atcoder_decayed_bridges"
+    },
+    {
+      "title": "Roads open and close repeatedly",
+      "prompt": "A known sequence of events can insert and delete arbitrary undirected edges, including edges that return later. You need the number of connected components after every event. How can you reuse union-find without deleting edges from it directly?",
+      "choices": [
+        ["Reverse the event list and use ordinary union-find", "Reversing an insertion creates a deletion, so the reverse timeline still has both kinds of event."],
+        ["Traverse edge lifetimes with rollback union-find", "Place each active interval into a segment tree over time and apply unions while visiting its nodes."],
+        ["Keep one permanent set for each edge ever seen", "An edge that has already closed would still join its old components."]
+      ],
+      "answer": 1,
+      "proof": "At a leaf for time t, exactly the edge lifetimes covering t occur on its root-to-leaf path. Take a snapshot on entry to a node and roll back on exit so sibling time intervals start from the same state. Each edge lifetime appears in O(log q) nodes. Union by size without path compression lets each merge be undone.",
+      "header": "graphs/offline_dynamic_connectivity.hpp",
+      "submission": "cses_dynamic_connectivity"
+    }
+  ],
+  "Shortest paths": [
+    {
+      "title": "Free moves and paid moves",
+      "prompt": "A grid has free steps and special jumps that each cost one token. You need the minimum token count from one cell to another. Each cell has a constant number of outgoing choices. Which method runs in linear time?",
+      "choices": [
+        ["Ordinary BFS", "BFS counts edges. A two-step free route can beat a one-jump route that costs a token."],
+        ["Binary-heap Dijkstra", "Dijkstra gives the right answer, but the heap adds a logarithmic factor that weights zero and one let you avoid."],
+        ["0–1 BFS with a deque", "Zero-cost relaxations go to the front and one-cost relaxations go to the back."]
+      ],
+      "answer": 2,
+      "proof": "When processing distance d, an improved neighboring distance is d or d+1. The deque keeps those two layers in distance order. Generate neighbors on demand. Handle unreachable cells separately from any number of paid moves.",
+      "header": "graphs/zero_one_bfs.hpp",
+      "submission": "atcoder_wizard_in_maze"
+    },
+    {
+      "title": "Arbitrary nonnegative fares",
+      "prompt": "Road fares vary from zero to one billion. A sparse directed graph may contain cycles and parallel roads. Find a minimum-cost route from one source to one target and return the actual path. Which approach scales to 200,000 roads?",
+      "choices": [
+        ["0–1 BFS", "A relaxation may jump several distance layers, so a deque ordered by just two layers is insufficient."],
+        ["Dijkstra with predecessors", "A fresh heap minimum is settled because every continuation has nonnegative cost."],
+        ["Topological relaxation", "A directed graph with cycles may have no topological order."]
+      ],
+      "answer": 1,
+      "proof": "Consider the first unsettled vertex on a shortest route to the heap minimum. Its settled predecessor already relaxed the incoming edge. The rest of that route cannot make the prefix cheaper. Save the predecessor on each strict improvement, skip stale entries, and reconstruct only if the target has a distance.",
+      "header": "graphs/shortest_paths.hpp",
+      "submission": "shortest_path"
+    }
+  ],
+  "String processing": [
+    {
+      "title": "One pattern, including overlaps",
+      "prompt": "Count all occurrences of one pattern in a text of length 200,000. Overlaps count, so aa occurs three times in aaaa. You need exact comparisons and linear time in the total length. What state should you maintain?",
+      "choices": [
+        ["The length of the current matched prefix and its failure links", "KMP reuses the longest suffix that is also a pattern prefix after a mismatch or a full match."],
+        ["The start of each possible match, with comparisons restarted", "A text and pattern made of repeated a's can make each alignment cost the full pattern length."],
+        ["A prefix length that resets to zero after every match", "Resetting discards a valid proper border and loses matches that overlap."]
+      ],
+      "answer": 0,
+      "proof": "After processing a text prefix, the state records its longest suffix matching a prefix of the pattern. Failure links try shorter borders in decreasing length. A successful character increases the state by at most one, and a failed comparison strictly decreases it, so all fallback steps total O(n+m).",
+      "header": "strings/pattern_occurrences.hpp",
+      "submission": "string_matching"
+    },
+    {
+      "title": "Many patterns, one scan",
+      "prompt": "You have a fixed dictionary of many lowercase patterns whose total length is 200,000. Report every pattern's occurrence count in one 200,000-character text. Patterns may be prefixes or suffixes of one another. Which approach avoids scanning the text once per pattern?",
+      "choices": [
+        ["Run the single-pattern matcher for every pattern", "Sharing the text does not share the work. A large dictionary can require too many complete scans."],
+        ["Walk a trie and reset to the root on every missing edge", "A failed longer prefix can still have a suffix that is a useful trie prefix."],
+        ["Aho–Corasick with counts propagated along failure links", "Record visits during one scan and add each state's total to its failure parent in reverse BFS order."]
+      ],
+      "answer": 2,
+      "proof": "The automaton state records the longest suffix of the scanned prefix that is a dictionary prefix. Shorter matches ending there appear along its failure chain. Counting state visits and propagating them from longer states to shorter ones counts suffix matches without listing them one at a time.",
+      "header": "strings/aho_corasick.hpp",
+      "submission": "aho_corasick"
+    }
+  ],
+  "Dynamic programming": [
+    {
+      "title": "Coins may be reused",
+      "prompt": "Positive denominations can be used any number of times. Find the fewest coins making exactly a target sum, or report that the sum is unreachable. Which transition permits repeated use while retaining a one-dimensional table?",
+      "choices": [
+        ["Process amounts in increasing order for each denomination", "Current-denomination states computed earlier in the pass are available for another copy."],
+        ["Process amounts in decreasing order for each denomination", "This reads the state before the current denomination was used, so each denomination contributes at most one coin."],
+        ["Always take the largest denomination still affordable", "For denominations 1, 3, and 4, greedy uses three coins for 6 while 3+3 uses two."]
+      ],
+      "answer": 0,
+      "proof": "Initialize only sum zero with cost zero. For coin c, improve dp[s] from dp[s-c]+1. When s increases, dp[s-c] may already use c, exactly as the problem permits. Never extend an unreachable state. Time is O(number of denominations × target) and space is O(target).",
+      "header": "dynamic-programming/knapsack.hpp",
+      "submission": "cses_minimizing_coins"
+    },
+    {
+      "title": "Each book can be bought once",
+      "prompt": "Each book has a price and a page count. You may buy each book at most once and want the most pages within a total budget. What direction should a one-dimensional budget loop use for each book?",
+      "choices": [
+        ["Increasing budgets", "An improved low-budget state can feed a later update in the same pass and count the book twice."],
+        ["Decreasing budgets", "A transition reads a smaller budget whose state still comes from earlier books."],
+        ["Sort by pages per dollar and fill greedily", "Integral choices cannot take fractions of the next book. A cheaper pair can beat a better-ratio single book."]
+      ],
+      "answer": 1,
+      "proof": "Before the pass for a book, dp[b] is optimal over the processed books at budget b. Preserve that choice or take the new book and read dp[b-price]. Descending b keeps that predecessor from the old pass. With one book costing 2 and worth 5 pages, budget 4 must still return 5.",
+      "header": "dynamic-programming/knapsack.hpp",
+      "submission": "cses_book_shop"
+    }
+  ],
+  "Integer geometry": [
+    {
+      "title": "Touching counts as intersection",
+      "prompt": "Two closed line segments have integer endpoints. Decide whether they intersect, including shared endpoints and collinear overlap. You want exact decisions, with no tolerance parameter. Which predicate should you use?",
+      "choices": [
+        ["Compare endpoint coordinates only", "Segments can cross at an interior point without sharing either endpoint."],
+        ["Compute the intersection of the infinite lines with division", "A unique line intersection does not guarantee that it lies on both segments. Collinear overlap has no unique intersection."],
+        ["Use orientation signs and bounding checks for zero orientations", "Opposite signs detect proper crossings. A zero orientation also needs the point to lie in the segment's bounding box."]
+      ],
+      "answer": 2,
+      "proof": "For a proper crossing, each segment straddles the other segment's supporting line. If an orientation is zero, check whether that endpoint is on the other closed segment. Collinear but disjoint pairs fail all endpoint checks. Widen the cross product when coordinate bounds require it.",
+      "header": "geometry/segment_intersection.hpp",
+      "submission": "cses_segment_intersection"
+    },
+    {
+      "title": "Closest pair among all points",
+      "prompt": "Find the minimum squared distance between any two of 200,000 integer points. The nearest pair may include interior points, and points can coincide. Which O(n log n) method applies?",
+      "choices": [
+        ["Compute the convex hull, then compare its extreme points", "A closest pair can lie strictly inside the hull. The hull reduction is useful for farthest pairs."],
+        ["Closest pair by divide and conquer", "Solve both x-sorted halves, then compare only nearby y-ordered points near the dividing line."],
+        ["Sort by x and compare adjacent points only", "An intervening point can have a distant y coordinate, so the closest pair need not be adjacent in x order."]
+      ],
+      "answer": 1,
+      "proof": "After the two recursive calls, a better cross-half pair must lie in the strip within the current distance of the split. In the strip's y order, packing bounds the number of neighbors to check. Merge the y order in linear time per level. A coincident pair gives squared distance zero.",
+      "header": "geometry/closest_pair.hpp",
+      "submission": "cses_minimum_euclidean_distance"
+    }
+  ]
+}
