@@ -118,7 +118,30 @@ void test_sparse_formal_power_series() {
     }
 }
 
+void test_sparse_series_powers_and_roots() {
+    assert(cp::pow_sparse_formal_power_series({}, 0, 3) == Series({1, 0, 0}));
+    assert(cp::pow_sparse_formal_power_series({{1, 2}}, 1'000'000'000'000'000'000ULL, 8) == Series(8));
+    assert(cp::sqrt_sparse_formal_power_series({}, 10) == Series(10));
+    assert(!cp::sqrt_sparse_formal_power_series({{1, 1}}, 8));
+    assert(!cp::sqrt_sparse_formal_power_series({{2, 3}}, 8));
+    for (std::size_t count : {1, 2, 17, 64, 129}) {
+        for (std::size_t shift : {0, 2, 4}) {
+            const cp::SparseSeries terms{{shift, 9}, {shift + 1, mod - 2}, {shift + 7, 11}};
+            Series dense(count);
+            for (const auto& [degree, coefficient] : terms) {
+                if (degree < count) dense[degree] = coefficient;
+            }
+            assert(cp::sqrt_sparse_formal_power_series(terms, count) == cp::sqrt_formal_power_series(dense, count));
+            for (auto exponent : {0ULL, 1ULL, 7ULL, 1'000'000'000'000'000'000ULL}) {
+                assert(cp::pow_sparse_formal_power_series(terms, exponent, count) ==
+                       cp::pow_formal_power_series(dense, exponent, count));
+            }
+        }
+    }
+}
+
 int main() {
     test_formal_series_operations();
     test_sparse_formal_power_series();
+    test_sparse_series_powers_and_roots();
 }

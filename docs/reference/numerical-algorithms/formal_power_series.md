@@ -54,3 +54,5 @@ int main() {
 The [Partition Function](../../verification.md#partition-function) adapter inverts Euler's pentagonal series to count integer partitions. The [Bell Number](../../verification.md#bell-number) adapter exponentiates the nonempty-block series and multiplies each coefficient by its factorial to count set partitions.
 
 Use the [sparse-series routines](sparse_formal_power_series.md) when a long prefix has few nonzero input coefficients.
+
+The [first-kind](../../verification.md#stirling-number-of-the-first-kind-fixed-k) and [second-kind](../../verification.md#stirling-number-of-the-second-kind-fixed-k) fixed-column adapters raise normalized exponential generating functions to the requested power and restore the factorial scale of each coefficient.

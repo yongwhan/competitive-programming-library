@@ -44,3 +44,5 @@ int main() {
 - A vertex is its own LCA with itself and the edge distance is zero.
 - Preprocessing assumes one connected tree. Handle each component separately in a forest.
 - Distances count edges, so weighted path lengths require a separate root-to-vertex distance array.
+
+The [Persistent Queue](../../verification.md#persistent-queue) adapter records each append as a child of that version’s old tail. A queue version keeps a tail and length. To remove its front, look up the ancestor at distance length minus one, then shorten the version’s suffix.
