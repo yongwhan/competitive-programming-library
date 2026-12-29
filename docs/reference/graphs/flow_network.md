@@ -49,3 +49,5 @@ int main() {
 - A call ending at its limit can leave an augmenting path. Check that the sink is unreachable before reading a cut.
 - Parallel arcs are separate capacity contributions. Self-loops do not affect source-to-sink flow and are ignored.
 - If you sum results from multiple calls, the cumulative value must fit the type you use. For unit-capacity matching, see the [bipartite example](../../../examples/bipartite_matching.cpp).
+
+Recover a maximum bipartite independent set by taking reachable left vertices and unreachable right vertices after max flow. Give left-to-right graph arcs capacity above the largest possible matching. See the [bipartite independent-set adapter](../../../examples/library-checker/bipartite_independent_set.cpp).

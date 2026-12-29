@@ -818,7 +818,8 @@
       "submissions": [
         "distinct_routes",
         "download_speed",
-        "police_chase"
+        "police_chase",
+        "bipartite_independent_set"
       ],
       "keywords": [
         "maximum flow minimum cut capacity network"
@@ -826,6 +827,9 @@
       "concepts": [
         "cut_objective",
         "terminal_separation"
+      ],
+      "intents": [
+        "find a maximum independent set in a bipartite graph"
       ]
     },
     "graphs/gomory_hu_tree.hpp": {
@@ -1156,7 +1160,11 @@
         "convolution_mod_1000000007",
         "cses_apples_and_bananas",
         "cses_one_bit_positions",
-        "cses_signal_processing"
+        "cses_signal_processing",
+        "product_of_polynomial_sequence"
+      ],
+      "intents": [
+        "multiply many polynomials modulo 998244353"
       ]
     },
     "strings/aho_corasick.hpp": {
@@ -1253,7 +1261,11 @@
         ]
       },
       "submissions": [
-        "cses_distinct_subsequences"
+        "cses_distinct_subsequences",
+        "number_of_subsequences"
+      ],
+      "intents": [
+        "count distinct subsequences of an integer array"
       ]
     },
     "strings/inverse_burrows_wheeler.hpp": {
@@ -1623,11 +1635,15 @@
         "matrix_det",
         "matrix_det_arbitrary_mod",
         "inverse_matrix",
-        "cses_system_of_linear_equations"
+        "cses_system_of_linear_equations",
+        "counting_spanning_tree_directed",
+        "counting_spanning_tree_undirected"
       ],
       "intents": [
         "matrix determinant for a composite modulus",
-        "solve linear equations over a finite prime field"
+        "solve linear equations over a finite prime field",
+        "count directed spanning arborescences rooted at a vertex",
+        "count spanning trees with a Laplacian determinant"
       ],
       "concepts": [
         "determinant",
@@ -1645,7 +1661,11 @@
       "submissions": [
         "inverse_matrix_mod_2",
         "matrix_rank_mod_2",
-        "system_of_linear_equations_mod_2"
+        "system_of_linear_equations_mod_2",
+        "matrix_det_mod_2"
+      ],
+      "intents": [
+        "compute a binary matrix determinant over F2"
       ]
     },
     "mathematics/real_linear_system.hpp": {
@@ -5985,6 +6005,30 @@
     "tree_path_composite_sum": {
       "title": "Tree Path Composite Sum",
       "upstream": "tree/tree_path_composite_sum"
+    },
+    "bipartite_independent_set": {
+      "title": "Maximum Independent Set in a Bipartite Graph",
+      "upstream": "graph/bipartite_independent_set"
+    },
+    "counting_spanning_tree_directed": {
+      "title": "Counting Spanning Trees (Directed)",
+      "upstream": "graph/counting_spanning_tree_directed"
+    },
+    "counting_spanning_tree_undirected": {
+      "title": "Counting Spanning Trees (Undirected)",
+      "upstream": "graph/counting_spanning_tree_undirected"
+    },
+    "matrix_det_mod_2": {
+      "title": "Determinant of Matrix (Mod 2)",
+      "upstream": "linear_algebra/matrix_det_mod_2"
+    },
+    "product_of_polynomial_sequence": {
+      "title": "Product of Polynomial Sequence",
+      "upstream": "polynomial/product_of_polynomial_sequence"
+    },
+    "number_of_subsequences": {
+      "title": "Number of Subsequences",
+      "upstream": "enumerative_combinatorics/number_of_subsequences"
     }
   }
 }

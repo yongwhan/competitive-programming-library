@@ -42,3 +42,5 @@ int main() {
 - The output can have at most 2²³ coefficients. Larger products throw `std::length_error`.
 - Convert signed coefficients to nonnegative residues before calling, such as `modulus - 1` for −1.
 - A single transform residue is too small for high multiplicities in frequency tables. [CSES Apples and Bananas](https://cses.fi/problemset/task/2111/)
+
+For a product of many polynomials, multiply constant factors separately and merge the two shortest remaining factors at each step. See the [polynomial product adapter](../../../examples/library-checker/product_of_polynomial_sequence.cpp).

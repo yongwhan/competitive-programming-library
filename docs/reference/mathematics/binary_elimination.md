@@ -42,3 +42,5 @@ int main() {
 - For `R` rows and `C` stored columns, reduction uses `O(RC + R min(R,C) ceil(C/64))` operations and stores `R ceil(C/64)` words. With `d` free variables the system routine also writes a packed basis and checks up to `C(d+1)` bits. Inversion uses `O(n² + n³/64)` operations.
 - Packed storage handles dimensions that fall on either side of word boundaries. The row count times the packed row stride must fit in `std::size_t`. Empty matrices have rank zero. A system with no equations has every variable free. An empty square matrix has an empty inverse.
 - [System adapter](../../../examples/library-checker/system_of_linear_equations_mod_2.cpp) · [Rank adapter](../../../examples/library-checker/matrix_rank_mod_2.cpp) · [Inverse adapter](../../../examples/library-checker/inverse_matrix_mod_2.cpp)
+
+The determinant of a square binary matrix over F2 is one exactly when its rank equals its dimension. See the [binary determinant adapter](../../../examples/library-checker/matrix_det_mod_2.cpp).
