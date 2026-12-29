@@ -36,6 +36,19 @@ int main() {
                 ++count;
             }
             assert(count == match.size);
+            const auto [flow_size, right_mates] = cp::bipartite_right_matching(graph,right);
+            assert(flow_size == match.size);
+            std::vector<bool> used(left);
+            count = 0;
+            for (int v = 0; v < right; ++v) {
+                auto u = right_mates[v];
+                if (u == graph.size()) continue;
+                assert(u < graph.size() && !used[u]);
+                assert(std::find(graph[u].begin(),graph[u].end(),v) != graph[u].end());
+                used[u] = true;
+                ++count;
+            }
+            assert(count == flow_size);
         }
     }
     constexpr std::size_t size = 100'000;
@@ -44,4 +57,6 @@ int main() {
     chain.back() = {0};
     const auto match = cp::hopcroft_karp(chain, size);
     assert(match.size == size && match.left_to_right.back() == 0);
+    const auto [flow_size, right_mates] = cp::bipartite_right_matching(chain,size);
+    assert(flow_size == size && right_mates[0] == size-1);
 }

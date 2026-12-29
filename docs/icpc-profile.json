@@ -130,13 +130,11 @@
     },
     {
       "header": "solve_two_sat",
-      "source": "maintained",
       "judges": ["two_sat"],
       "note": "O(V+E) batch clauses. Encode x[v] as 2*v and its negation as 2*v+1."
     },
     {
       "header": "dinic_flow",
-      "source": "maintained",
       "judges": [],
       "note": "Iterative Dinic. Vertex and paired arc IDs fit int; capacities and total flow fit uint64."
     },
@@ -162,7 +160,7 @@
     {
       "header": "bipartite_right_matching",
       "judges": [],
-      "note": "Iterative Hopcroft–Karp. Right mates; n means unmatched. Counts and IDs fit int."
+      "note": "Unit-network Dinic. Right mates; n means unmatched. Vertex and residual arc IDs fit int."
     },
     {
       "header": "hopcroft_karp",
@@ -170,7 +168,7 @@
       "judges": [
         "bipartitematching"
       ],
-      "note": "Both mate arrays via iterative Hopcroft–Karp. Unmatched equals opposite partition size."
+      "note": "Standalone iterative Hopcroft–Karp. Both mate arrays; unmatched equals opposite partition size."
     },
     {
       "header": "blossom_matching",
@@ -208,7 +206,7 @@
     },
     {
       "header": "vertex_blocks",
-      "source": "maintained",
+      "test": "vertex_blocks",
       "judges": [],
       "note": "O(V+E) vertex blocks with original vertex IDs, including singletons and bridges."
     },
@@ -317,7 +315,7 @@
     },
     {
       "header": "suffix_index",
-      "source": "maintained",
+      "test": "suffix_index",
       "judges": [
         "suffixarray",
         "number_of_substrings"

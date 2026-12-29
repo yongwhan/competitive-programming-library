@@ -234,6 +234,8 @@ def main():
     parser.add_argument("--after", nargs=2, type=Path, required=True, metavar=("PDF", "SOURCE"))
     parser.add_argument("--before-v140", action="store_true", help="use the published v1.40.0 dependency map")
     parser.add_argument("--kactl", type=Path, help="optional local KACTL checkout")
+    parser.add_argument("--require-shorter-than-kactl", action="store_true",
+                        help="require fewer characters than KACTL and retain every baseline listing")
     parser.add_argument("--workload", choices=("original", "expanded"),
                         help="expanded by default; v1.40.0 supports the original workload only")
     parser.add_argument("--json", type=Path, help="save per-task measurements and common-workload totals")
@@ -241,6 +243,8 @@ def main():
     args = parser.parse_args()
     if not 0 < args.chars_per_second < float("inf"):
         parser.error("--chars-per-second must be positive and finite")
+    if args.require_shorter_than_kactl and not args.kactl:
+        parser.error("--require-shorter-than-kactl requires --kactl")
     workload = args.workload or ("original" if args.before_v140 else "expanded")
     if args.before_v140 and workload == "expanded":
         parser.error("v1.40.0 lacks complete dependency data for the expanded workload")
@@ -252,6 +256,14 @@ def main():
     if args.kactl:
         editions.append(probe(args.kactl / "kactl.pdf", args.kactl, True, args.chars_per_second, tasks))
     totals = compare(editions, args.chars_per_second, tasks)
+    if args.require_shorter_than_kactl:
+        before_entries = exported_entries(args.before[1].read_text(encoding="utf-8"))
+        after_entries = exported_entries(args.after[1].read_text(encoding="utf-8"))
+        lost = before_entries.keys() - after_entries.keys()
+        if lost:
+            parser.exit(1, f"candidate lost listings: {', '.join(sorted(lost))}\n")
+        if not totals or totals[1]["with_dependencies_and_setup"] >= totals[2]["with_dependencies_and_setup"]:
+            parser.exit(1, "candidate must use fewer characters than KACTL on the common workload\n")
     if args.json:
         data = {"workload": workload, "editions": [
             {"pdf": label, "tasks": stats, "common_totals": totals[i] if totals else None}
