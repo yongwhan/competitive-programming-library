@@ -2,7 +2,7 @@
 
 [Header source](../../../include/mathematics/binary_elimination.hpp) · [All reference guides](../../headers.md)
 
-Find rank, solve linear systems, and invert matrices over the two-element field. A row operation XORs 64 coefficients at a time.
+Find rank, solve linear systems, invert matrices, and multiply matrices over the two-element field. A row operation XORs 64 coefficients at a time.
 
 ## API
 
@@ -11,9 +11,15 @@ Find rank, solve linear systems, and invert matrices over the two-element field.
 - `cp::binary_rank(a)` returns the rank. `cp::solve_binary_system(a)` expects the final column to be the right-hand side. It returns an empty optional if inconsistent. In a successful result, row zero is one solution and the remaining rows form a basis for the kernel. The rank and system routines accept a matrix by value.
 - `cp::binary_inverse(a)` takes a square binary matrix and returns its inverse, or an empty optional if singular.
 
+- \`cp::binary_product(a, b)\` returns the packed product over F2. The inner dimensions must agree. For an \`R × M\` and an \`M × C\` input, it uses \`O(ceil(M/8) (R + 256) ceil(C/64))\` word operations and up to \`256 ceil(C/64)\` scratch words.
+
 ## Correctness sketch
 
 A nonzero binary pivot is already one. Swapping its row into place and XORing it into rows with a one in that column clears the column without changing the system. The reduced rows expose pivot variables in terms of the free variables. Assigning zero to every free variable gives one solution, and turning on one free variable at a time gives the kernel basis for the homogeneous equations. To invert, row operations that turn the left side of `[A | I]` into `I` turn the right side into the inverse.
+
+Multiplication precomputes subset XORs of eight rows of the right matrix at a time. A block of eight bits of a left row selects the corresponding subtotal. XOR all blocks to obtain the product row.
+
+For independent input bases \`X\` and \`Y\`, reduce a matrix with rows \`[x | x]\` for \`x\` in \`X\` and \`[y | 0]\` for \`y\` in \`Y\`, pivoting only on the left. The zero-left rows encode equal combinations of both bases. Their right sides form a basis of the intersection.
 
 ## Runnable example
 
@@ -44,3 +50,5 @@ int main() {
 - [System adapter](../../../examples/library-checker/system_of_linear_equations_mod_2.cpp) · [Rank adapter](../../../examples/library-checker/matrix_rank_mod_2.cpp) · [Inverse adapter](../../../examples/library-checker/inverse_matrix_mod_2.cpp)
 
 The determinant of a square binary matrix over F2 is one exactly when its rank equals its dimension. See the [binary determinant adapter](../../../examples/library-checker/matrix_det_mod_2.cpp).
+
+Practice with [Matrix Product Mod 2](../../verification.md#matrix-product-mod-2) and [Intersection of F2 Vector Spaces](../../verification.md#intersection-of-f2-vector-spaces).

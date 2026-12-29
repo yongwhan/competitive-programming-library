@@ -88,9 +88,34 @@ void test_binary_word_boundaries() {
     assert(!cp::binary_inverse(cp::BinaryMatrix(65, 65)));
 }
 
+void test_binary_product() {
+    const auto zero = cp::binary_product(cp::BinaryMatrix(3, 0), cp::BinaryMatrix(0, 9));
+    assert(zero.rows() == 3 && zero.cols() == 9 && !zero.test(2, 8));
+    std::mt19937 random(107194);
+    for (std::size_t inner : {1, 7, 8, 9, 63, 64, 65, 127, 128, 129}) {
+        cp::BinaryMatrix a(11, inner), b(inner, 67);
+        for (std::size_t i = 0; i < a.rows(); ++i) {
+            for (std::size_t k = 0; k < inner; ++k) if (random() & 1U) a.set(i, k);
+        }
+        for (std::size_t k = 0; k < inner; ++k) {
+            for (std::size_t j = 0; j < b.cols(); ++j) if (random() & 1U) b.set(k, j);
+        }
+        const auto product = cp::binary_product(a, b);
+        assert(product.rows() == a.rows() && product.cols() == b.cols());
+        for (std::size_t i = 0; i < a.rows(); ++i) {
+            for (std::size_t j = 0; j < b.cols(); ++j) {
+                bool expected = false;
+                for (std::size_t k = 0; k < inner; ++k) expected ^= a.test(i, k) && b.test(k, j);
+                assert(product.test(i, j) == expected);
+            }
+        }
+    }
+}
+
 } // namespace
 
 int main() {
     test_binary_systems();
     test_binary_word_boundaries();
+    test_binary_product();
 }

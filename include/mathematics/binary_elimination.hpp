@@ -13,6 +13,8 @@ class BinaryMatrix {
     std::size_t r, c, words;
     std::vector<std::uint64_t> data;
 
+    friend BinaryMatrix binary_product(const BinaryMatrix& left, const BinaryMatrix& right);
+
 public:
     BinaryMatrix(std::size_t rows, std::size_t cols)
         : r(rows), c(cols), words(cols/64 + (cols%64 != 0)), data(r*words) {}
@@ -45,6 +47,37 @@ public:
         return pivots;
     }
 };
+
+// Multiply packed binary matrices. The inner dimensions must agree.
+inline BinaryMatrix binary_product(const BinaryMatrix& left, const BinaryMatrix& right) {
+    assert(left.c == right.r);
+    BinaryMatrix result(left.r, right.c);
+    if (left.r == 0 || right.words == 0) return result;
+
+    constexpr std::size_t block = 8;
+    std::vector<std::uint64_t> combinations((std::size_t{1} << block) * right.words);
+    for (std::size_t begin = 0; begin < left.c; begin += block) {
+        const auto width = std::min(block, left.c - begin);
+        // Tabulate the xor of every subset of these right-hand rows.
+        for (std::size_t bit = 0; bit < width; ++bit) {
+            const auto row = right.data.begin() + (begin + bit) * right.words;
+            const auto top = std::size_t{1} << bit;
+            for (std::size_t mask = 0; mask < top; ++mask) {
+                const auto previous = combinations.begin() + mask * right.words;
+                auto next = combinations.begin() + (mask + top) * right.words;
+                for (std::size_t w = 0; w < right.words; ++w) next[w] = previous[w] ^ row[w];
+            }
+        }
+        const auto mask = (std::uint64_t{1} << width) - 1;
+        for (std::size_t i = 0; i < left.r; ++i) {
+            const auto code = (left.data[i * left.words + begin / 64] >> (begin % 64)) & mask;
+            const auto add = combinations.begin() + code * right.words;
+            auto out = result.data.begin() + i * right.words;
+            for (std::size_t w = 0; w < right.words; ++w) out[w] ^= add[w];
+        }
+    }
+    return result;
+}
 
 inline std::size_t binary_rank(BinaryMatrix a) {
     return a.reduce(a.cols()).size();

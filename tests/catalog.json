@@ -232,7 +232,8 @@
         "range_add_range_min",
         "range_affine_point_get",
         "cses_increasing_array_queries",
-        "cses_range_updates_and_sums"
+        "cses_range_updates_and_sums",
+        "range_set_range_composite"
       ],
       "keywords": [
         "range update max right min left boundary search"
@@ -1108,7 +1109,8 @@
         "cses_creating_strings_ii",
         "cses_distributing_apples",
         "bell_number",
-        "stirling_number_of_the_second_kind"
+        "stirling_number_of_the_second_kind",
+        "shift_of_sampling_points_of_polynomial"
       ]
     },
     "mathematics/prime_sieve.hpp": {
@@ -1169,7 +1171,8 @@
         "product_of_polynomial_sequence",
         "frequency_table_of_tree_distance",
         "stirling_number_of_the_second_kind",
-        "wildcard_pattern_matching"
+        "wildcard_pattern_matching",
+        "shift_of_sampling_points_of_polynomial"
       ],
       "intents": [
         "multiply many polynomials modulo 998244353"
@@ -1667,14 +1670,17 @@
       "tests": {
         "binary_elimination.cpp": [
           "test_binary_systems",
-          "test_binary_word_boundaries"
+          "test_binary_word_boundaries",
+          "test_binary_product"
         ]
       },
       "submissions": [
         "inverse_matrix_mod_2",
         "matrix_rank_mod_2",
         "system_of_linear_equations_mod_2",
-        "matrix_det_mod_2"
+        "matrix_det_mod_2",
+        "intersection_of_f2_vector_spaces",
+        "matrix_product_mod_2"
       ],
       "intents": [
         "compute a binary matrix determinant over F2"
@@ -2056,12 +2062,15 @@
         "multipoint_evaluation.cpp": [
           "test_multipoint_against_horner",
           "test_multipoint_sparse_at_scale",
-          "test_interpolation_against_horner"
+          "test_interpolation_against_horner",
+          "test_geometric_points"
         ]
       },
       "submissions": [
         "multipoint_evaluation",
-        "polynomial_interpolation"
+        "polynomial_interpolation",
+        "multipoint_evaluation_on_geometric_sequence",
+        "polynomial_interpolation_on_geometric_sequence"
       ],
       "keywords": [
         "polynomial multipoint evaluate many points values remainder tree subproduct tree horner"
@@ -6096,6 +6105,30 @@
     "wildcard_pattern_matching": {
       "title": "Wildcard Pattern Matching",
       "upstream": "string/wildcard_pattern_matching"
+    },
+    "range_set_range_composite": {
+      "title": "Range Set Range Composite",
+      "upstream": "data_structure/range_set_range_composite"
+    },
+    "intersection_of_f2_vector_spaces": {
+      "title": "Intersection of F2 Vector Spaces",
+      "upstream": "linear_algebra/intersection_of_f2_vector_spaces"
+    },
+    "matrix_product_mod_2": {
+      "title": "Matrix Product (Mod 2)",
+      "upstream": "linear_algebra/matrix_product_mod_2"
+    },
+    "multipoint_evaluation_on_geometric_sequence": {
+      "title": "Multipoint Evaluation (Geometric Sequence)",
+      "upstream": "polynomial/multipoint_evaluation_on_geometric_sequence"
+    },
+    "polynomial_interpolation_on_geometric_sequence": {
+      "title": "Polynomial Interpolation (Geometric Sequence)",
+      "upstream": "polynomial/polynomial_interpolation_on_geometric_sequence"
+    },
+    "shift_of_sampling_points_of_polynomial": {
+      "title": "Shift of Sampling Points of Polynomial",
+      "upstream": "polynomial/shift_of_sampling_points_of_polynomial"
     }
   }
 }
