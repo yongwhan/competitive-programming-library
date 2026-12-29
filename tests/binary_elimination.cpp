@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "mathematics/binary_elimination.hpp"
+#include "mathematics/binary_matrix_operations.hpp"
 
 namespace {
 
@@ -112,10 +113,19 @@ void test_binary_product() {
     }
 }
 
+void test_binary_basis_intersection() {
+    assert(cp::binary_basis_intersection({}, {1, 2}).empty());
+    assert(cp::binary_basis_intersection({1, 2}, {4, 8}).empty());
+    assert((cp::binary_basis_intersection({3, 12}, {6, 9}) == std::vector<std::uint32_t>{15}));
+    constexpr std::uint32_t high = std::uint32_t{1} << 31;
+    assert((cp::binary_basis_intersection({high}, {1, high | 1}) == std::vector<std::uint32_t>{high}));
+}
+
 } // namespace
 
 int main() {
     test_binary_systems();
     test_binary_word_boundaries();
     test_binary_product();
+    test_binary_basis_intersection();
 }

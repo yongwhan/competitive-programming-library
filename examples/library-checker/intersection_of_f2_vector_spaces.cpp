@@ -1,62 +1,72 @@
 // SPDX-License-Identifier: MIT
+#include <array>
+#include <charconv>
 #include <cstddef>
 #include <cstdint>
-#include <iostream>
+#include <cstdio>
+#include <string>
 #include <vector>
 
-#include "mathematics/binary_elimination.hpp"
+#include "mathematics/binary_matrix_operations.hpp"
 
 namespace {
-std::vector<std::uint32_t> read_basis() {
-    std::size_t size;
-    std::cin >> size;
-    std::vector<std::uint32_t> basis(size);
-    for (auto& value : basis) std::cin >> value;
+class Input {
+public:
+    std::uint32_t next() {
+        int ch;
+        do {
+            ch = read();
+            if (ch == EOF) return 0;
+        } while (ch <= ' ');
+        std::uint32_t value = 0;
+        while ('0' <= ch && ch <= '9') {
+            value = value * 10 + static_cast<std::uint32_t>(ch - '0');
+            ch = read();
+        }
+        return value;
+    }
+
+private:
+    int read() {
+        if (position_ == size_) {
+            size_ = std::fread(buffer_.data(), 1, buffer_.size(), stdin);
+            position_ = 0;
+        }
+        return size_ == 0 ? EOF : buffer_[position_++];
+    }
+
+    std::array<unsigned char, 1 << 16> buffer_{};
+    std::size_t position_ = 0, size_ = 0;
+};
+
+std::vector<std::uint32_t> read_basis(Input& input) {
+    std::vector<std::uint32_t> basis(input.next());
+    for (auto& value : basis) value = input.next();
     return basis;
 }
 
-std::vector<std::uint32_t> intersection(const std::vector<std::uint32_t>& x,
-                                        const std::vector<std::uint32_t>& y) {
-    constexpr std::size_t bits = 30;
-    cp::BinaryMatrix combined(x.size() + y.size(), 2 * bits);
-    for (std::size_t i = 0; i < x.size(); ++i) {
-        for (std::size_t j = 0; j < bits; ++j) {
-            if (((x[i] >> j) & 1U) == 0) continue;
-            combined.set(i, j);
-            combined.set(i, bits + j);
-        }
-    }
-    for (std::size_t i = 0; i < y.size(); ++i) {
-        for (std::size_t j = 0; j < bits; ++j) {
-            if ((y[i] >> j) & 1U) combined.set(x.size() + i, j);
-        }
-    }
-
-    // The zero rows on the left encode equal sums from the two input bases.
-    // Their right halves form a basis since the input bases are independent.
-    const auto rank = combined.reduce(bits).size();
-    std::vector<std::uint32_t> result(combined.rows() - rank);
-    for (std::size_t i = rank; i < combined.rows(); ++i) {
-        for (std::size_t j = 0; j < bits; ++j) {
-            if (combined.test(i, bits + j)) result[i - rank] |= std::uint32_t{1} << j;
-        }
-    }
-    return result;
+void append_number(std::string& line, std::uint32_t value) {
+    char digits[10];
+    const auto result = std::to_chars(digits, digits + sizeof(digits), value);
+    line.append(digits, result.ptr);
 }
 }  // namespace
 
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    std::size_t cases;
-    if (!(std::cin >> cases)) return 0;
-    while (cases-- > 0) {
-        const auto x = read_basis();
-        const auto y = read_basis();
-        const auto basis = intersection(x, y);
-        std::cout << basis.size();
-        for (const auto value : basis) std::cout << ' ' << value;
-        std::cout << '\n';
+    Input input;
+    const auto cases = input.next();
+    std::string line;
+    for (std::uint32_t i = 0; i < cases; ++i) {
+        const auto x = read_basis(input);
+        const auto y = read_basis(input);
+        const auto basis = cp::binary_basis_intersection(x, y);
+        line.clear();
+        append_number(line, static_cast<std::uint32_t>(basis.size()));
+        for (const auto value : basis) {
+            line.push_back(' ');
+            append_number(line, value);
+        }
+        line.push_back('\n');
+        std::fwrite(line.data(), 1, line.size(), stdout);
     }
 }

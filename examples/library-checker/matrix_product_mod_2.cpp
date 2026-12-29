@@ -3,7 +3,7 @@
 #include <iostream>
 #include <string>
 
-#include "mathematics/binary_elimination.hpp"
+#include "mathematics/binary_matrix_operations.hpp"
 
 namespace {
 cp::BinaryMatrix read_matrix(std::size_t rows, std::size_t columns) {

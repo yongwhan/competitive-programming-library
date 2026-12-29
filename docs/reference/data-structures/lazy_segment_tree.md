@@ -65,4 +65,4 @@ int main() {
 - Assignment followed by addition differs from addition followed by assignment. Test overlapping updates where order matters.
 - Choose arithmetic that can hold values, aggregates, and composed updates. Use modular arithmetic in the callbacks if the problem requires it.
 
-[Range Set Range Composite](../../verification.md#range-set-range-composite) assigns a single affine function to every position in an interval. Its node value is that function composed with itself once per element. Padding to a power of two lets each node compute its assigned value by repeated squaring, and the newer assignment replaces any pending one.
+[Range Set Range Composite](../../verification.md#range-set-range-composite) assigns a single affine function to every position in an interval. Its node value is that function composed with itself once per element. After padding to a power of two, precompute one repeated-squaring table per assignment. Lazy tags store its offset and each node looks up the value for its length. The newer assignment replaces any pending one.

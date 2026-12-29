@@ -1666,21 +1666,30 @@
         "modular"
       ]
     },
+    "mathematics/binary_matrix_operations.hpp": {
+      "tests": {
+        "binary_elimination.cpp": [
+          "test_binary_product",
+          "test_binary_basis_intersection"
+        ]
+      },
+      "submissions": [
+        "intersection_of_f2_vector_spaces",
+        "matrix_product_mod_2"
+      ]
+    },
     "mathematics/binary_elimination.hpp": {
       "tests": {
         "binary_elimination.cpp": [
           "test_binary_systems",
-          "test_binary_word_boundaries",
-          "test_binary_product"
+          "test_binary_word_boundaries"
         ]
       },
       "submissions": [
         "inverse_matrix_mod_2",
         "matrix_rank_mod_2",
         "system_of_linear_equations_mod_2",
-        "matrix_det_mod_2",
-        "intersection_of_f2_vector_spaces",
-        "matrix_product_mod_2"
+        "matrix_det_mod_2"
       ],
       "intents": [
         "compute a binary matrix determinant over F2"
