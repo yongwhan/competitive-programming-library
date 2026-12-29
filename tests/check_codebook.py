@@ -106,7 +106,7 @@ process.stdout.write(JSON.stringify(output));
 
 def check_contest_search(index, catalog, html, node):
     prompts = {}
-    for filename in ("search_release_holdout.json", "search_contest_regressions.json"):
+    for filename in ("search_release_holdout.json", "search_contest_regressions.json", "search_post_publication.json"):
         groups = json.loads((ROOT / "benchmarks" / filename).read_text(encoding="utf-8"))
         prompts.update((query, expected) for group in groups.values() for query, expected in group.items())
     prompts.update({
