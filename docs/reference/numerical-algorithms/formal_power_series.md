@@ -56,3 +56,5 @@ The [Partition Function](../../verification.md#partition-function) adapter inver
 Use the [sparse-series routines](sparse_formal_power_series.md) when a long prefix has few nonzero input coefficients.
 
 The [first-kind](../../verification.md#stirling-number-of-the-first-kind-fixed-k) and [second-kind](../../verification.md#stirling-number-of-the-second-kind-fixed-k) fixed-column adapters raise normalized exponential generating functions to the requested power and restore the factorial scale of each coefficient.
+
+The [Subset Sum Counting](../../verification.md#sharp-p-subset-sum) adapter counts repeated weights, adds their contributions to the logarithm of the subset generating function, and exponentiates it once.

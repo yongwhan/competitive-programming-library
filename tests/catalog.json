@@ -56,7 +56,8 @@
         "cses_road_construction",
         "cses_eulerian_subgraphs",
         "cses_network_breakdown",
-        "connected_components_of_complement_graph"
+        "connected_components_of_complement_graph",
+        "range_parallel_unionfind"
       ],
       "concepts": [
         "connectivity"
@@ -129,7 +130,8 @@
         "cses_distinct_values_queries",
         "cses_increasing_subsequence_ii",
         "predecessor_problem",
-        "static_range_sum_with_upper_bound"
+        "static_range_sum_with_upper_bound",
+        "static_rectangle_add_rectangle_sum"
       ],
       "keywords": [
         "dynamic rank selection order statistic multiplicity frequency frequencies"
@@ -1116,7 +1118,9 @@
         "stirling_number_of_the_second_kind",
         "shift_of_sampling_points_of_polynomial",
         "stirling_number_of_the_first_kind_fixed_k",
-        "stirling_number_of_the_second_kind_fixed_k"
+        "stirling_number_of_the_second_kind_fixed_k",
+        "prefix_sum_of_binomial_coefficient",
+        "sharp_p_subset_sum"
       ]
     },
     "mathematics/prime_sieve.hpp": {
@@ -1133,7 +1137,8 @@
         "cses_next_prime",
         "cses_permutation_rounds",
         "cses_triangle_number_sums",
-        "enumerate_primes"
+        "enumerate_primes",
+        "sum_of_totient_function"
       ]
     },
     "numerical-algorithms/convolution.hpp": {
@@ -1601,7 +1606,8 @@
         "partition_function",
         "bell_number",
         "stirling_number_of_the_first_kind_fixed_k",
-        "stirling_number_of_the_second_kind_fixed_k"
+        "stirling_number_of_the_second_kind_fixed_k",
+        "sharp_p_subset_sum"
       ],
       "keywords": [
         "FPS polynomial generating function inverse reciprocal logarithm exponential integer power Newton",
@@ -2075,7 +2081,9 @@
       },
       "submissions": [
         "static_range_count_distinct",
-        "static_range_inversions_query"
+        "static_range_inversions_query",
+        "static_range_mode_query",
+        "prefix_sum_of_binomial_coefficient"
       ],
       "keywords": [
         "mo offline static range queries distinct frequency inversions square root window order"
@@ -2190,7 +2198,8 @@
         "cses_sum_of_divisors",
         "gcd_convolution",
         "lcm_convolution",
-        "enumerate_quotients"
+        "enumerate_quotients",
+        "sum_of_totient_function"
       ],
       "intents": [
         "count common divisors and prime multiples",
@@ -6300,6 +6309,30 @@
     "log_of_set_power_series": {
       "title": "Log of Set Power Series",
       "upstream": "set_power_series/log_of_set_power_series"
+    },
+    "static_range_mode_query": {
+      "title": "Static Range Mode Query",
+      "upstream": "data_structure/static_range_mode_query"
+    },
+    "range_parallel_unionfind": {
+      "title": "Range Parallel Unionfind",
+      "upstream": "data_structure/range_parallel_unionfind"
+    },
+    "static_rectangle_add_rectangle_sum": {
+      "title": "Static Rectangle Add Rectangle Sum",
+      "upstream": "data_structure/static_rectangle_add_rectangle_sum"
+    },
+    "prefix_sum_of_binomial_coefficient": {
+      "title": "Prefix Sum of Binomial Coefficient",
+      "upstream": "enumerative_combinatorics/prefix_sum_of_binomial_coefficient"
+    },
+    "sharp_p_subset_sum": {
+      "title": "Subset Sum Counting",
+      "upstream": "enumerative_combinatorics/sharp_p_subset_sum"
+    },
+    "sum_of_totient_function": {
+      "title": "Sum of Totient Function",
+      "upstream": "number_theory/sum_of_totient_function"
     }
   }
 }

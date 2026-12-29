@@ -48,3 +48,7 @@ int main() {
 - Practice with [Static Range Count Distinct](../../verification.md#static-range-count-distinct) and [Static Range Inversions Query](../../verification.md#static-range-inversions-query).
 
 [Background on square-root ordering and Mo’s algorithm](https://cp-algorithms.com/data_structures/sqrt_decomposition.html#mos-algorithm)
+
+The [Static Range Mode Query](../../verification.md#static-range-mode-query) adapter keeps one list of keys per positive frequency. A point entering or leaving the window changes one key by one, so both the frequency lists and the current maximum update in constant time per move.
+
+The [Prefix Sum of Binomial Coefficient](../../verification.md#prefix-sum-of-binomial-coefficient) adapter uses \`(k, n)\` as the window endpoints for \`S(n,k) = sum(C(n,i), i=0..k)\`. Pascal’s identity gives \`S(n+1,k) = 2S(n,k) - C(n,k)\`. Changing \`k\` adds or removes one coefficient.
