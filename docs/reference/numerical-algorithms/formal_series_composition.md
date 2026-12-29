@@ -46,3 +46,5 @@ int main() {
 - If the inner constant is nonzero and the outer function is a finite polynomial, shift the outer polynomial by that constant first. Then substitute the remainder of the inner series using this API.
 - A zero outer or inner series is allowed for composition. A zero linear coefficient prevents reversion.
 - Practice with [Composition of Formal Power Series (Large)](../../verification.md#composition-of-formal-power-series-large) and [Compositional Inverse of Formal Power Series (Large)](../../verification.md#compositional-inverse-of-formal-power-series-large).
+
+The standard [composition](../../verification.md#composition-of-formal-power-series) and [reversion](../../verification.md#compositional-inverse-of-formal-power-series) tasks share the same adapter sources as the large variants. Each task has its own pinned cases and local fixtures.

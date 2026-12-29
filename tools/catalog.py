@@ -28,7 +28,9 @@ def cses_task_id(url):
 
 def source(name, submission):
     directory = "library-checker" if "upstream" in submission else "judges"
-    return ROOT / "examples" / directory / (name + ".cpp")
+    stem = submission.get("adapter", name)
+    require(isinstance(stem, str) and NAME.fullmatch(stem), f"{name}: invalid adapter ID")
+    return ROOT / "examples" / directory / (stem + ".cpp")
 
 
 def exported_sources(catalog):
@@ -210,6 +212,12 @@ def check(catalog):
         else:
             require(url.startswith("https://"), f"{name}: provide an HTTPS judge URL")
         filename = source(name, submission)
+        if "adapter" in submission:
+            shared = submissions.get(submission["adapter"], {})
+            shared_upstream = shared.get("upstream")
+            require(upstream and shared_upstream and "adapter" not in shared
+                    and shared_upstream.split("/")[0] == upstream.split("/")[0],
+                    f"{name}: shared adapter must be a direct submission in the same judge category")
         require(filename.is_file(), f"missing submission source: {filename.relative_to(ROOT)}")
         listed_sources.add(filename)
         inputs = set(FIXTURES.glob(f"{name}.*.in"))

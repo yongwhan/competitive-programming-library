@@ -57,7 +57,8 @@
         "cses_eulerian_subgraphs",
         "cses_network_breakdown",
         "connected_components_of_complement_graph",
-        "range_parallel_unionfind"
+        "range_parallel_unionfind",
+        "incremental_minimum_spanning_forest"
       ],
       "concepts": [
         "connectivity"
@@ -131,7 +132,8 @@
         "cses_increasing_subsequence_ii",
         "predecessor_problem",
         "static_range_sum_with_upper_bound",
-        "static_rectangle_add_rectangle_sum"
+        "static_rectangle_add_rectangle_sum",
+        "set_xor_min"
       ],
       "keywords": [
         "dynamic rank selection order statistic multiplicity frequency frequencies"
@@ -1322,7 +1324,8 @@
         "cses_inverse_suffix_array",
         "cses_substring_order_i",
         "cses_substring_distribution",
-        "longest_common_substring"
+        "longest_common_substring",
+        "lyndon_factorization"
       ],
       "intents": [
         "find longest common substring with offsets in two strings"
@@ -1404,7 +1407,8 @@
         "dynamic_tree_vertex_add_path_sum",
         "heavy_snowfall",
         "tree_path_affine_sum",
-        "dynamic_tree_vertex_set_path_composite"
+        "dynamic_tree_vertex_set_path_composite",
+        "incremental_minimum_spanning_forest"
       ],
       "keywords": [
         "cut and link edges dynamic forest path queries"
@@ -2145,7 +2149,9 @@
       },
       "submissions": [
         "composition_of_formal_power_series_large",
-        "compositional_inverse_of_formal_power_series_large"
+        "compositional_inverse_of_formal_power_series_large",
+        "composition_of_formal_power_series",
+        "compositional_inverse_of_formal_power_series"
       ],
       "keywords": [
         "fps composition compose substitution reversion revert compositional inverse generating function"
@@ -2503,7 +2509,8 @@
       "submissions": [
         "cses_array_division",
         "cses_factory_machines",
-        "cses_nearest_smaller_values"
+        "cses_nearest_smaller_values",
+        "kth_root_integer"
       ],
       "intents": [
         "minimum time for periodic factory machines",
@@ -6333,6 +6340,32 @@
     "sum_of_totient_function": {
       "title": "Sum of Totient Function",
       "upstream": "number_theory/sum_of_totient_function"
+    },
+    "incremental_minimum_spanning_forest": {
+      "title": "Incremental Minimum Spanning Forest",
+      "upstream": "graph/incremental_minimum_spanning_forest"
+    },
+    "set_xor_min": {
+      "title": "Set Xor-Min",
+      "upstream": "data_structure/set_xor_min"
+    },
+    "lyndon_factorization": {
+      "title": "Lyndon Factorization",
+      "upstream": "string/lyndon_factorization"
+    },
+    "kth_root_integer": {
+      "title": "Kth Root (Integer)",
+      "upstream": "number_theory/kth_root_integer"
+    },
+    "composition_of_formal_power_series": {
+      "title": "Composition of Formal Power Series",
+      "upstream": "polynomial/composition_of_formal_power_series",
+      "adapter": "composition_of_formal_power_series_large"
+    },
+    "compositional_inverse_of_formal_power_series": {
+      "title": "Compositional Inverse of Formal Power Series",
+      "upstream": "polynomial/compositional_inverse_of_formal_power_series",
+      "adapter": "compositional_inverse_of_formal_power_series_large"
     }
   }
 }

@@ -45,3 +45,5 @@ int main() {
 - Use a range minimum over adjacent LCP values when querying the LCP of arbitrary suffix ranks.
 
 With a separator absent from both inputs, concatenate two strings and look for the largest adjacent LCP between suffixes from different inputs. See the [Longest Common Substring adapter](../../../examples/library-checker/longest_common_substring.cpp).
+
+For [Lyndon Factorization](../../verification.md#lyndon-factorization), the first smaller suffix to the right of a position marks the end of the longest Lyndon word starting there. Compute those boundaries with a monotone stack on suffix ranks, then follow them from offset zero.
