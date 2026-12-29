@@ -62,6 +62,9 @@ Use an idle host with matching OS, CPU, compiler and flags. The comparison check
 | `deep-flow` | 150,000 links with parallel forward edges and reverse edges | The middle cut has capacity five and its two sides are separated in the residual graph |
 | `long-shared-prefixes` | Two 200,000-byte runs of the same letter followed by distinct separators | Every suffix rank and adjacent common-prefix length follows a closed-form pattern |
 | `cocircular-grid` | 22,500 translated lattice points shuffled with seed 12809 | Euler counts match a grid triangulation and its unit edges contain a spanning tree |
+| `dominated-dijkstra` | 200,000 vertices with expensive direct routes and a cheaper unit-cost chain | All distances equal the vertex index after the heap discards obsolete routes |
+| `duplicate-matching` | 100,000 vertices per side and 200,000 parallel candidate edges targeting half of the right side | Matching saturates exactly the reachable half and every mate is a valid edge |
+| `persistent-histories` | 200,000 entries and 100,000 range edits branching from the same tagged root | Every root has the closed-form total and leaves the original and shared parent intact |
 
 ## Booklet lookup and transcription estimate
 

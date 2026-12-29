@@ -13,11 +13,14 @@
 #include <vector>
 
 #include "data-structures/disjoint_set.hpp"
+#include "data-structures/persistent_lazy_segment_tree.hpp"
 #include "data-structures/segment_tree.hpp"
 #include "data-structures/static_range_minimum.hpp"
 #include "geometry/convex_hull.hpp"
 #include "geometry/delaunay.hpp"
 #include "graphs/floyd_warshall.hpp"
+#include "graphs/hopcroft_karp.hpp"
+#include "graphs/shortest_paths.hpp"
 #include "graphs/unweighted_graph.hpp"
 #include "strings/suffix_array.hpp"
 #include "graphs/flow_network.hpp"
@@ -262,6 +265,64 @@ bool dense_apsp() {
     return true;
 }
 
+bool dominated_dijkstra() {
+    constexpr std::size_t vertices = 200'000;
+    std::vector<std::vector<cp::WeightedEdge>> graph(vertices);
+    for (std::size_t v = 1; v < vertices; ++v) {
+        graph[0].push_back({v,vertices+v});
+        graph[v-1].push_back({v,1});
+    }
+    const auto distance = cp::shortest_paths(graph,0);
+    for (std::size_t v = 0; v < vertices; ++v) {
+        if (distance[v] != v) return false;
+    }
+    return true;
+}
+
+bool duplicate_matching() {
+    constexpr std::size_t size = 100'000;
+    cp::AdjacencyList graph(size);
+    for (std::size_t u = 0; u < size; ++u) {
+        auto v = u % (size/2);
+        graph[u] = {v,v};
+    }
+    const auto matching = cp::hopcroft_karp(graph,size);
+    if (matching.size != size/2) return false;
+    for (std::size_t v = 0; v < size; ++v) {
+        auto u = matching.right_to_left[v];
+        if (v < size/2) {
+            if (u >= size || u % (size/2) != v || matching.left_to_right[u] != v) return false;
+        } else if (u != size) return false;
+    }
+    return true;
+}
+
+bool persistent_histories() {
+    constexpr std::size_t size = 200'000, versions = 100'000;
+    using Value = std::int64_t;
+    const auto combine = [](Value x, Value y) { return x+y; };
+    const auto map = [](Value add, Value sum, std::size_t length) {
+        return sum+add*static_cast<Value>(length);
+    };
+    const auto compose = [](Value newer, Value older) { return newer+older; };
+    cp::PersistentLazySegmentTree<Value,Value,decltype(combine),decltype(map),decltype(compose)>
+        tree(std::vector<Value>(size,0),0,combine,map,compose);
+    const auto original = tree.initial_root();
+    const auto parent = tree.apply(original,0,size,3);
+    constexpr std::size_t width = 301;
+    std::vector<std::size_t> roots;
+    roots.reserve(versions);
+    for (std::size_t v = 0; v < versions; ++v) {
+        auto start = 1 + v*127 % (size-width-1);
+        roots.push_back(tree.apply(parent,start,start+width,static_cast<Value>(v+1)));
+    }
+    for (std::size_t v = 0; v < versions; ++v) {
+        const Value expected = 3*static_cast<Value>(size) + static_cast<Value>(v+1)*static_cast<Value>(width);
+        if (tree.fold(roots[v],0,size) != expected || tree.fold(roots[v],0,1) != 3) return false;
+    }
+    return tree.fold(original,0,size) == 0 && tree.fold(parent,0,size) == 3*static_cast<Value>(size);
+}
+
 struct Workload {
     std::string_view name;
     bool (*check)();
@@ -275,7 +336,9 @@ int main(int argc, char** argv) {
                                {"wide-bfs", wide_bfs}, {"collinear-hull", collinear_hull},
                                {"periodic-suffixes", periodic_suffixes}, {"equal-rmq", equal_rmq},
                                {"deep-flow", deep_flow}, {"long-shared-prefixes", long_shared_prefixes},
-                               {"cocircular-grid", cocircular_grid}, {"dense-apsp", dense_apsp}};
+                               {"cocircular-grid", cocircular_grid}, {"dense-apsp", dense_apsp},
+                               {"dominated-dijkstra", dominated_dijkstra}, {"duplicate-matching", duplicate_matching},
+                               {"persistent-histories", persistent_histories}};
     if (argc > 2) {
         return 2;
     }
