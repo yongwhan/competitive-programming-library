@@ -44,3 +44,5 @@ int main() {
 - Operations take amortized `O(log n)` comparisons and rotations, with amortized allocation for insertions. A single search can take `O(n)`. Erased slots are reused, so space follows the largest live set.
 - Duplicate insertions and absent deletions do not change the keys. A key is equivalent when neither compares before the other.
 - Splaying changes the tree on lookup, so queries take a mutable set. The judge uses one-based selection, which the adapter converts to zero-based. [Library Checker adapter](../../../examples/library-checker/ordered_set.cpp)
+
+For point assignments and range frequency queries, store pairs of value and index. Subtract ranks at the two half-open boundaries for the queried value. See the [Point Set Range Frequency adapter](../../../examples/library-checker/point_set_range_frequency.cpp).

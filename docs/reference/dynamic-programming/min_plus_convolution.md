@@ -43,3 +43,5 @@ int main() {
 - The convex sequence can decrease before increasing. Convexity concerns differences, not the values themselves.
 - Use only finite feasible states with this interface. Arithmetic on a sentinel can change which column minimizes a row.
 - See [Min Plus Convolution (Convex and Arbitrary)](../../verification.md#min-plus-convolution-convex-arbitrary).
+
+The same routine accepts two convex inputs. See the [convex-convex adapter](../../../examples/library-checker/min_plus_convolution_convex_convex.cpp).

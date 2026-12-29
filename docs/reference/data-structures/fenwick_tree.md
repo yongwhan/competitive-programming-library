@@ -49,3 +49,7 @@ int main() {
 - Assignment needs a delta computed from the current value, which you can track separately.
 - Construction partial sums, block sums, query partial sums, and returned differences must fit in `int64_t`.
 - Keep every point multiplicity nonnegative when using rank selection. For example, values `[0, 2, 0, 1]` map ranks 0 and 1 to index 1 and rank 2 to index 3.
+
+Interpret a bit vector as multiplicities to find the next or previous present key by rank. See the [Predecessor Problem adapter](../../../examples/library-checker/predecessor_problem.cpp).
+
+For static range queries with inclusive value thresholds, sweep values in sorted order. Maintain one Fenwick tree for counts and another for sums over original indices. See the [bounded range sum adapter](../../../examples/library-checker/static_range_sum_with_upper_bound.cpp).
