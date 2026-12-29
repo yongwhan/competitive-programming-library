@@ -19,6 +19,11 @@ The [Chapter 3 headers](overleaf-upload-95-plus/course/reference) include:
 - [Signed blocks](overleaf-upload-95-plus/course/reference/signed_block_dp_reference.h) for affine candidates that expire.
 - [Signed partition layers](overleaf-upload-95-plus/course/reference/signed_exact_layers.h) for the exercise on invalid monotone pruning.
 
+[Cascaded range counts](overleaf-upload-95-plus/course/reference/cascaded_range_counts.h)
+implements Chapter 4’s static position and value interval queries. Both
+intervals are half-open. Build in O(n log(n+1)) time and space and
+answer each query in O(log(n+1)) time.
+
 The [library](library) also covers range queries, graph algorithms,
 geometry, number theory, formal series, and strings.
 
