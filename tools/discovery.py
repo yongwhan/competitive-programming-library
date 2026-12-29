@@ -9,16 +9,16 @@ import re
 from urllib.parse import parse_qs, urlsplit
 
 from bundle import ROOT
-from catalog import verification_label
+from catalog import judge_link, verification_label
 
 FILLER = frozenset(
     "a an the of for to from in on with and or by at is how when do i "
-    "after are as can could does each every many my number one several so than that "
+    "after are as can could does each every give many my number one several so than that "
     "their this until what which while yet you your".split()
 )
 WEIGHTS = (20, 16, 12, 9)
 NUMBERS = {"three": "3", "four": "4"}
-CONCEPT_GAPS = frozenset(("distinct", "given", "specified"))
+CONCEPT_GAPS = frozenset(("all", "distinct", "given", "specified"))
 REFERENCE_INDEX = ROOT / "tools/search_reference.json"
 WORD = re.compile(r"[^\W_]+")
 JUDGE_ID = (r"^(?:(?:cgl|alds|dsl|grl|dpl|itp|ntl)\d* \d+ [a-z]|"
@@ -27,6 +27,24 @@ EXACT_JUDGE_ID = re.compile(JUDGE_ID)
 
 # Names describe operation or constraint concepts that can appear across topics.
 CONCEPTS = {
+    "acyclic_graph": ["dag", "directed acyclic graph", "topological order", "topological relaxation"],
+    "cover": ["cover", "remove marked cells", "clear marked cells", "touch every edge", "hit every edge",
+              "clear coins", "remove coins"],
+    "grid_lines": ["row and column", "row column", "grid line", "horizontal or vertical line"],
+    "assignment": ["assignment", "assign jobs", "distinct job", "different job", "one to one", "worker"],
+    "minimize_cost": ["minimum cost", "minimize cost", "cheapest", "least cost", "lowest cost"],
+    "every_source": ["each vertex", "every vertex", "each node", "every node", "every source", "every start"],
+    "reachable": ["reachable", "reachability", "can reach", "can visit"],
+    "overlap": ["overlap", "overlapping", "overlaps"],
+    "lexicographic": ["lexicographic", "lexicographically", "dictionary order"],
+    "rotation": ["rotation", "cyclic shift", "rotate", "cyclic permutation"],
+    "interval_dp": ["interval", "split point", "partition recurrence", "cut point"],
+    "monotone_split": ["monotone split", "monotone optimum", "optimal split moves",
+                       "split point is monotonic", "optimal split index is nondecreasing"],
+    "tiling": ["tile", "tiling", "fill a board", "fill a rectangle"],
+    "domino": ["domino", "dominoes", "dominos", "two cell pieces"],
+    "increasing_subsequence": ["increasing subsequence", "subsequence with increasing values"],
+    "reconstruct_witness": ["recover", "reconstruct", "output indices", "return indices", "give positions"],
     "shortest_path": ["shortest", "fewest steps", "least distance", "minimum distance", "quickest route"],
     "negative_weights": ["negative", "signed weights", "below zero cost"],
     "nonnegative_weights": ["nonnegative", "positive weights", "nonnegative cost"],
@@ -53,10 +71,13 @@ CONCEPTS = {
                             "disconnect two terminals", "separate two terminals", "between two terminals",
                             "source to sink"],
     "tree_path": ["path", "forest path", "tree route", "between nodes"],
+    "walk_count": ["count walks", "count routes", "number of walks", "number of routes"],
+    "fixed_walk_length": ["fixed length", "exact length", "exactly k edges", "exactly k steps",
+                          "prescribed length"],
     "successor": ["successor", "next pointer", "teleport", "teleporter", "outgoing pointer", "functional graph"],
     "jump": ["jump", "k times", "steps", "doubling", "kth", "jump ahead", "move forward",
              "first visit", "reach target", "reaches target", "distance to target"],
-    "ancestor": ["ancestor", "lca", "toward root", "rooted tree", "parent above", "rooted vertices",
+    "ancestor": ["ancestor", "lca", "toward root", "rooted tree", "parent above", "rooted vertices", "rooted nodes",
                  "deepest common parent", "deepest shared parent"],
     "common_ancestor": ["common ancestor", "shared ancestor", "lca", "shared parent", "common parent"],
     "prefix_sum": ["prefix sum", "cumulative sum", "running total", "prefix count"],
@@ -99,6 +120,29 @@ def normalized_text(text):
 
 
 @lru_cache(maxsize=256)
+# Keep URL lookup exact even when two judges use the same numeric task ID.
+# AOJ's legacy statement route identifies the task in its id query parameter.
+def problem_url_key(text):
+    match = re.fullmatch(r"https?://([^/?#]+)(/[^?#]*)?(?:\?([^#]*))?(?:#.*)?",
+                         text.strip(), re.IGNORECASE)
+    if not match:
+        return ""
+    host, path, query = match.groups()
+    host = host.lower()
+    path = (path or "").rstrip("/")
+    suffix = ""
+    if host == "judge.u-aizu.ac.jp" and path == "/onlinejudge/description.jsp":
+        match = re.search(r"(?:^|&)id=([A-Za-z0-9_]+)(?:&|$)", query or "")
+        if match:
+            suffix = "?id=" + match[1]
+    return host + path + suffix
+
+
+def query_terms(text):
+    url = problem_url_key(text)
+    return ["url:" + url] if url else words(text)
+
+
 def public_problem_id(url):
     """Extract only judge identifiers from supported URL layouts."""
     parsed = urlsplit(url)
@@ -120,7 +164,7 @@ def public_problem_id(url):
     return ""
 
 
-def search_fields(header, title, row, submissions, context, *, upstream_only=False):
+def search_fields(header, title, row, submissions, context, *, upstream_only=False, include_urls=True):
     """Return normalized phrases, followed by curated descriptions of use cases."""
     identity = [header.rsplit("/", 1)[-1].removesuffix(".hpp"), title]
     problems = [text for name, spec in submissions
@@ -129,6 +173,11 @@ def search_fields(header, title, row, submissions, context, *, upstream_only=Fal
         problems.extend(filter(None, map(public_problem_id, row.get("related_problems", []))))
     metadata = [normalized_text(header), context,
                 *(normalized_text(verification_label(spec)) for _, spec in submissions)]
+    urls = []
+    if include_urls:
+        urls = [judge_link(name, spec) for name, spec in submissions]
+        if not upstream_only:
+            urls.extend(row.get("related_problems", []))
     return [
         list(map(normalized_text, identity)),
         list(map(normalized_text, row.get("keywords", []))),
@@ -136,6 +185,7 @@ def search_fields(header, title, row, submissions, context, *, upstream_only=Fal
         metadata,
         list(map(normalized_text, row.get("intents", []))),
         row.get("concepts", []),
+        sorted(set(map(problem_url_key, urls)) - {""}),
     ]
 
 
@@ -188,6 +238,8 @@ def has_prefix(ordered, term):
 
 
 def search_score(fields, terms):
+    if len(terms) == 1 and terms[0].startswith("url:"):
+        return 7000 if terms[0][4:] in fields[6] else None
     terms = tuple(terms)
     phrase, significant, normalized, query_set, judge_id = prepare_query(terms)
     if phrase and phrase in fields[0]:

@@ -11,6 +11,7 @@ Use the [learning paths and self-checks](learning-path.md) to choose a starting 
 | [Tree queries](practice-tracks/tree-queries.md) | Lowest common ancestor | Subtree sums | Path sums |
 | [String search and indexing](practice-tracks/strings.md) | Pattern matches | Prefix match lengths | Count distinct substrings |
 | [Network flow](practice-tracks/flow.md) | Maximum throughput | Costed flow with balances | Recover a minimum street cut |
+| [Matching and vertex covers](practice-tracks/matching.md) | Bipartite matching | General matching | Cover coins with rows or columns |
 | [Counting and convolution](practice-tracks/counting.md) | Binomial counts | Counts by summed price | Exact modular polynomial products |
 | [Polynomial substitution](practice-tracks/polynomials.md) | Taylor shift | Compose formal series | Undo a substitution |
 | [Integer geometry](practice-tracks/geometry.md) | Segment intersection | Point location | Closest pair |

@@ -2,6 +2,16 @@
 // The generated codebook supplies the same catalog fields and constants as discovery.py.
 
 const words = text => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+// Mirrors problem_url_key() in discovery.py.
+function queryTerms(text) {
+  const match = text.trim().match(/^https?:\/\/([^/?#]+)(\/[^?#]*)?(?:\?([^#]*))?(?:#.*)?$/i);
+  if (!match) return words(text);
+  const host = match[1].toLowerCase();
+  const path = (match[2] || "").replace(/\/+$/, "");
+  const id = host === "judge.u-aizu.ac.jp" && path === "/onlinejudge/description.jsp"
+    ? (match[3] || "").match(/(?:^|&)id=([A-Za-z0-9_]+)(?:&|$)/) : null;
+  return ["url:" + host + path + (id ? "?id=" + id[1] : "")];
+}
 const filler = new Set(SEARCH_FILLER);
 const weights = SEARCH_WEIGHTS;
 const numbers = SEARCH_NUMBERS;
@@ -83,6 +93,9 @@ function prepareQuery(terms) {
 
 function score(index, terms) {
   const { fields, vocabulary, inflected, ordered, intents } = index;
+  if (terms.length === 1 && terms[0].startsWith("url:")) {
+    return fields[6].includes(terms[0].slice(4)) ? 7000 : null;
+  }
   const { phrase, active, normalized, query, judgeId } = prepareQuery(terms);
   if (phrase && fields[0].includes(phrase)) return 6000;
   const exactProblem = phrase && fields[2].includes(phrase);

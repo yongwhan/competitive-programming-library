@@ -16,7 +16,7 @@ from build_identity import source_commit
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
 from catalog import load
 from codebook import render, search_script
-from discovery import PATTERNS, REFERENCE_INDEX, render_reference_index, search_score, words
+from discovery import PATTERNS, REFERENCE_INDEX, query_terms, render_reference_index, search_score, words
 from reference_examples import example, reference_pages, standalone_example
 
 
@@ -53,7 +53,7 @@ def check_search(index, catalog, html, node):
         "first shared parent above two rooted vertices": ["trees/lowest_common_ancestor.hpp"],
         "count the minimum edges whose removal separates the endpoints": ["graphs/flow_network.hpp"],
     })
-    phrases = [words(query) for query in queries]
+    phrases = [query_terms(query) for query in queries]
     headers = sorted(catalog["headers"])
     cards = [index.cards[header[:-4].replace("/", "-")] for header in headers]
     fields = [json.loads(card["data-search"]) for card in cards]
@@ -83,7 +83,7 @@ const [collections, queries] = JSON.parse(require("node:fs").readFileSync(0, "ut
 const output = collections.map(fields => {
   const indexes = fields.map(searchIndex);
   return queries.map(query => {
-    const terms = words(query);
+    const terms = queryTerms(query);
     return indexes.map(index => index === null ? null : score(index, terms));
   });
 });
@@ -96,9 +96,20 @@ process.stdout.write(JSON.stringify(output));
         assert json.loads(result.stdout) == [expected_scores, scores(upstream)], "CLI and browser search diverged"
 
 
-def check_release_holdout(index, catalog, html, node):
-    groups = json.loads((ROOT / "benchmarks/search_release_holdout.json").read_text(encoding="utf-8"))
-    prompts = {query: expected for group in groups.values() for query, expected in group.items()}
+def check_contest_search(index, catalog, html, node):
+    prompts = {}
+    for filename in ("search_release_holdout.json", "search_contest_regressions.json"):
+        groups = json.loads((ROOT / "benchmarks" / filename).read_text(encoding="utf-8"))
+        prompts.update((query, expected) for group in groups.values() for query, expected in group.items())
+    prompts.update({
+        "https://cses.fi/problemset/task/1696/?source=practice#statement":
+            ["graphs/bipartite_right_matching.hpp"],
+        "https://judge.yosupo.jp/problem/bipartitematching": ["graphs/hopcroft_karp.hpp"],
+        "http://judge.u-aizu.ac.jp/onlinejudge/description.jsp?lang=en&id=GRL_1_B":
+            ["graphs/bellman_ford.hpp"],
+        "https://unknown.example/problem/1696": [],
+        "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_0_Z": [],
+    })
     modes = [[], ["--portable"], ["--upstream"], ["--portable", "--upstream"]]
     headers = sorted(catalog["headers"])
     cards = [index.cards[header[:-4].replace("/", "-")] for header in headers]
@@ -158,9 +169,10 @@ process.stdout.write(JSON.stringify(result));
             if not expected:
                 assert not ranked, (flags, query, ranked)
             elif not flags:
-                relevance += bool(set(expected) & set(ranked[:3]))
+                assert set(expected) & set(ranked[:3]), (query, ranked[:3])
+                relevance += 1
     positive = sum(bool(expected) for expected in prompts.values())
-    print(f"CLI and offline codebook agree on {len(prompts)} holdout prompts in {len(modes)} filter modes. "
+    print(f"CLI and offline codebook agree on {len(prompts)} regression prompts in {len(modes)} filter modes. "
           f"Top-three relevance is {relevance}/{positive}.")
 
 
@@ -201,7 +213,7 @@ def main():
     assert json.loads(index.cards["data-structures-static_range_minimum"]["data-upstream"])
     check_search(index, catalog, html, node)
     if node:
-        check_release_holdout(index, catalog, html, node)
+        check_contest_search(index, catalog, html, node)
     print(f"Offline codebook matches {len(index.cards)} standalone headers.")
 
 

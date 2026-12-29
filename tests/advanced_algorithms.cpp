@@ -219,6 +219,17 @@ void test_hopcroft_karp() {
                     }
                 }
                 assert(matched == optimal);
+
+                const auto cover = cp::minimum_bipartite_vertex_cover(graph, right_count);
+                assert(cover.left.size() + cover.right.size() == optimal);
+                assert(std::is_sorted(cover.left.begin(), cover.left.end()));
+                assert(std::is_sorted(cover.right.begin(), cover.right.end()));
+                for (std::size_t left = 0; left < left_count; ++left) {
+                    for (const auto right : graph[left]) {
+                        assert(std::binary_search(cover.left.begin(), cover.left.end(), left)
+                               || std::binary_search(cover.right.begin(), cover.right.end(), right));
+                    }
+                }
             }
         }
     }

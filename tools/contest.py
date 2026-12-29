@@ -10,13 +10,17 @@ import sys
 
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
 from catalog import FIXTURES, judge_link, load, source, verification_label
-from discovery import REFERENCE_INDEX, guide_path, reference_title_and_context, search_fields, search_score, words
+from discovery import (
+    REFERENCE_INDEX, guide_path, problem_url_key, query_terms, reference_title_and_context,
+    search_fields, search_score,
+)
 
 
 def find(catalog, terms, upstream_only, portable, json_output):
-    tokens = words(" ".join(terms))
+    tokens = query_terms(" ".join(terms))
     if not tokens:
         raise ValueError("enter at least one search term")
+    query_url = tokens[0][4:] if tokens[0].startswith("url:") else None
     references = json.loads(REFERENCE_INDEX.read_text(encoding="utf-8"))
     ranked = []
     for header, row in catalog["headers"].items():
@@ -29,10 +33,11 @@ def find(catalog, terms, upstream_only, portable, json_output):
         if not submissions:
             continue
         title, context = references.get(header) or reference_title_and_context(header)
-        fields = search_fields(header, title, row, submissions, context, upstream_only=upstream_only)
+        fields = search_fields(header, title, row, submissions, context, upstream_only=upstream_only,
+                               include_urls=query_url is not None)
         score = search_score(fields, tokens)
         if score is not None:
-            ranked.append((score, header, {
+            match = {
                 "header": header,
                 "guide": guide_path(header),
                 "title": title,
@@ -45,8 +50,13 @@ def find(catalog, terms, upstream_only, portable, json_output):
                         "verification": verification_label(spec),
                     }
                     for name, spec in submissions
+                    if query_url is None or problem_url_key(judge_link(name, spec)) == query_url
                 ],
-            }))
+            }
+            if query_url is not None and not match["submissions"]:
+                match["related_problems"] = [url for url in row.get("related_problems", [])
+                                             if problem_url_key(url) == query_url]
+            ranked.append((score, header, match))
     matches = [match for _, _, match in sorted(ranked, key=lambda entry: (-entry[0], entry[1]))]
     if json_output:
         print(json.dumps(matches, indent=2))
@@ -61,9 +71,80 @@ def find(catalog, terms, upstream_only, portable, json_output):
         for submission in match["submissions"]:
             print(f"  {submission['id']}: {submission['title']} ({submission['url']})")
             print(f"    {submission['verification']}")
+        for url in match.get("related_problems", []):
+            print(f"  Related problem: {url}")
 
 
-def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False):
+def catalog_cases(name):
+    inputs = [FIXTURES / (name + ".in"), *sorted(FIXTURES.glob(name + ".*.in"))]
+    return [(path, path.with_suffix(".out")) for path in inputs]
+
+
+STARTER = """#include <iostream>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+}
+"""
+
+
+def init_workspace(catalog, name, directory, with_solution):
+    spec = catalog["submissions"].get(name)
+    if spec is None:
+        raise ValueError(f"unknown submission ID: {name}")
+
+    program = bundle([], source(name, spec)) if with_solution else STARTER
+    fixtures = [(file.name, file.read_bytes()) for pair in catalog_cases(name) for file in pair]
+    instructions = [
+        f"# {spec['title']}",
+        "",
+        f"[Problem statement]({judge_link(name, spec)}) · {verification_label(spec)}",
+        "",
+    ]
+    if spec.get("interactive"):
+        instructions.extend([
+            "The fixture files contain hidden judge data. Use the live local judge to replay them.",
+            "",
+        ])
+    instructions.extend([
+        "From the library checkout or extracted ZIP, replace `PATH` with this directory.",
+        "",
+        "```sh",
+        f'python3 tools/contest.py check {name} --source "PATH/main.cpp" --output "PATH/submit.cpp"',
+        "```",
+        "",
+    ])
+    if spec.get("oracle"):
+        instructions.extend(["Add `--oracle` to run generated cases with an independent validator.", ""])
+    if "upstream" in spec:
+        instructions.extend([
+            "For the official generated cases, point `--upstream` at a Library Checker problems checkout.",
+            "",
+            "```sh",
+            f'python3 tools/contest.py judge {name} --upstream "UPSTREAM" --source "PATH/main.cpp"',
+            "```",
+            "",
+        ])
+    files = [("main.cpp", program.encode("utf-8")),
+             ("README.md", "\n".join(instructions).encode("utf-8")), *fixtures]
+    directory.mkdir()
+    created = []
+    try:
+        for filename, content in files:
+            path = directory / filename
+            with path.open("xb") as file:
+                created.append(path)
+                file.write(content)
+    except OSError:
+        for path in created:
+            path.unlink()
+        directory.rmdir()
+        raise
+    print(f"Created {directory} with {len(fixtures) // 2} fixture pairs.")
+
+
+def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False, sanitize=False):
     from difflib import unified_diff
     from itertools import islice
     import subprocess
@@ -81,8 +162,7 @@ def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False)
         solution = solution or source(name, spec)
         if oracle and not spec.get("oracle"):
             raise ValueError(f"{name} has no semantic oracle")
-        inputs = [FIXTURES / (name + ".in"), *sorted(FIXTURES.glob(name + ".*.in"))]
-        catalog_fixtures = [(path, path.with_suffix(".out")) for path in inputs]
+        catalog_fixtures = catalog_cases(name)
     elif solution is None or not cases:
         raise ValueError("provide a submission ID or use --source with at least one --case")
     fixtures = cases if oracle else [*catalog_fixtures, *cases]
@@ -96,7 +176,7 @@ def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False)
 
     text = bundle([], solution)
     with tempfile.TemporaryDirectory(prefix="cp-contest-") as temp:
-        binary = compile_submission(text, Path(temp), "submission")
+        binary = compile_submission(text, Path(temp), "submission", sanitize=sanitize)
         if interactive and fixtures:
             fixture_args = [arg for case, expected in fixtures for arg in ("--fixture", str(case), str(expected))]
             run_oracle(name, binary, timeout, fixture_args)
@@ -137,15 +217,20 @@ def run_oracle(name, binary, timeout, args):
     print(result.stdout, end="")
 
 
-def compile_submission(text, directory, name):
+def compile_submission(text, directory, name, *, sanitize=False):
     import subprocess
 
     source_file = directory / (name + ".cpp")
     binary = directory / name
     source_file.write_text(text, encoding="utf-8")
+    flags = ["-std=c++17"]
+    if sanitize:
+        flags.extend(["-O1", "-g", "-fsanitize=address,undefined",
+                      "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"])
+    else:
+        flags.extend(["-O2", "-DNDEBUG"])
     subprocess.run(
-        [os.environ.get("CXX", "c++"), "-std=c++17", "-O2", "-DNDEBUG",
-         str(source_file), "-o", str(binary)],
+        [os.environ.get("CXX", "c++"), *flags, str(source_file), "-o", str(binary)],
         check=True,
     )
     return binary
@@ -188,8 +273,8 @@ def stress(args):
     compare = bytes.split if args.tokens else bytes
     with tempfile.TemporaryDirectory(prefix="cp-stress-") as temp:
         path = Path(temp)
-        candidate = compile_submission(bundle([], args.source), path, "candidate")
-        reference = compile_submission(bundle([], args.reference), path, "reference")
+        candidate = compile_submission(bundle([], args.source), path, "candidate", sanitize=args.sanitize)
+        reference = compile_submission(bundle([], args.reference), path, "reference", sanitize=args.sanitize)
         for seed in range(args.seed, args.seed + args.cases):
             data, generator_err, error = stress_process(
                 [sys.executable, str(args.generator.resolve()), str(seed)], b"", args.timeout,
@@ -241,11 +326,15 @@ def judge(catalog, name, upstream, solution):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    lookup = commands.add_parser("find", help="search header and submission names")
+    lookup = commands.add_parser("find", help="search algorithms and submissions by name, operation, or judge URL")
     lookup.add_argument("terms", nargs="+")
     lookup.add_argument("--upstream", action="store_true", help="show only pinned Library Checker adapters")
     lookup.add_argument("--portable", action="store_true", help="show headers in the portable bundle")
     lookup.add_argument("--json", action="store_true", help="return search results as JSON")
+    workspace = commands.add_parser("init", help="create a practice workspace for a catalog submission")
+    workspace.add_argument("name", help="submission ID shown by find or the verification catalog")
+    workspace.add_argument("directory", type=Path, help="new directory with an existing parent")
+    workspace.add_argument("--with-solution", action="store_true", help="start with the bundled reference solution")
     test = commands.add_parser("check", help="bundle, compile, and check a submission offline")
     test.add_argument("name", nargs="?", help="submission ID shown by find or the verification catalog")
     test.add_argument("--source", type=Path, help="check your C++ source instead of the included adapter")
@@ -273,6 +362,9 @@ def main():
                             help="validate candidates with a Python checker given input, actual and expected paths")
     fuzz.add_argument("--failure-dir", type=Path, default=Path("stress-failure"),
                      help="new directory for the first failure (default: stress-failure)")
+    for mode in (test, fuzz):
+        mode.add_argument("--sanitize", action="store_true",
+                          help="build with assertions, AddressSanitizer and UndefinedBehaviorSanitizer")
     args = parser.parse_args()
     errors = (OSError, ValueError)
     if args.command != "find":
@@ -288,11 +380,13 @@ def main():
             stress(args)
         elif args.command == "find":
             find(load(), args.terms, args.upstream, args.portable, args.json)
+        elif args.command == "init":
+            init_workspace(load(), args.name, args.directory, args.with_solution)
         elif args.command == "judge":
             judge(load(), args.name, args.upstream, args.source)
         else:
             check(load(), args.name, args.source, args.output, args.timeout, args.case, args.tokens,
-                  oracle=args.oracle)
+                  oracle=args.oracle, sanitize=args.sanitize)
     except errors as error:
         parser.exit(1, f"contest: {error}\n")
 

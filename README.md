@@ -13,15 +13,15 @@ Browse the [searchable C++17 codebook](https://yongwhan.github.io/competitive-pr
 1. Find a header from the [selection guide](docs/choose.md), [API reference](docs/headers.md), or CLI. For a single-file submission, run these commands from a checkout or extracted release ZIP.
 
    ```sh
-   python3 tools/contest.py find palindrome
-   python3 tools/contest.py check enumerate_palindromes --output /tmp/submit.cpp
+   python3 tools/contest.py find https://cses.fi/problemset/task/1696/
+   python3 tools/contest.py init cses_school_dance /tmp/school-dance
    ```
 
-2. Check your own solution against samples, then [stress-test it against a slow reference](docs/contest.md#stress-test-against-a-slow-solution) or [run the upstream judge checker](docs/contest.md#verify-with-a-judge-checker).
+2. Write your solution in the workspace, check it against samples or a catalog oracle, then [stress-test it against a slow reference](docs/contest.md#stress-test-against-a-slow-solution) or [run the upstream judge checker](docs/contest.md#verify-with-a-judge-checker).
 
    ```sh
-   python3 tools/contest.py check --source main.cpp --case sample.in sample.out --output /tmp/submit.cpp
-   python3 tools/contest.py stress --source main.cpp --reference brute.cpp --generator gen.py
+   python3 tools/contest.py check cses_school_dance --source /tmp/school-dance/main.cpp \
+     --oracle --output /tmp/school-dance/submit.cpp
    ```
 
 3. Get the [verified ZIP and PDFs from the codebook](https://yongwhan.github.io/competitive-programming-library/) for offline use. The ZIP includes searchable `codebook.html`, full and portable single-header builds, and prebundled judge solutions. The [print guide](docs/codebook.md#compact-icpc-booklet) covers the A4 and US Letter references. [Tagged versions](https://github.com/yongwhan/competitive-programming-library/releases)

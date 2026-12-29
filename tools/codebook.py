@@ -81,7 +81,7 @@ PAGE_START = """<!doctype html>
 <p>Find an algorithm, check its API, and copy its C++ header with dependencies.</p>
 BUILD_SUMMARY
 <div id="search-area" hidden>
-<label for="query">Search algorithms, problems, or operations</label>
+<label for="query">Search algorithms, problems, judge URLs, or operations</label>
 <input type="search" id="query" placeholder="e.g. rotating calipers" autocomplete="off">
 <div class="search-options">
 <label><input type="checkbox" id="portable"> Portable C++17</label>
@@ -111,7 +111,7 @@ const cardSections = cards.map(card => card.parentElement);
 let upstreamIndexes;
 
 function filter() {
-  const terms = words(query.value);
+  const terms = queryTerms(query.value);
   const matches = [];
   const visibleSections = new Set();
   if (upstream.checked && !upstreamIndexes) {
@@ -259,7 +259,8 @@ def render(catalog, *, downloads=False, commit=None):
             links = []
             for name, spec in submissions:
                 label = verification_label(spec)
-                links.append(f'<a href="{escape(judge_link(name, spec))}">{escape(spec["title"])}</a> ({escape(label)})')
+                links.append(f'<a href="{escape(judge_link(name, spec))}">{escape(spec["title"])}</a> '
+                             f'<code>{escape(name)}</code> ({escape(label)})')
             for url in row.get("related_problems", []):
                 links.append(f'<a href="{escape(url)}">{escape(public_problem_id(url))}</a> (Related problem)')
             card_id = header[:-4].replace("/", "-")

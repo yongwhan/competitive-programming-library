@@ -28,29 +28,8 @@ inline GridCover minimum_grid_line_cover(const std::vector<std::string>& grid, c
     for (std::size_t i = 0; i < n; ++i) for (std::size_t j = 0; j < m; ++j) {
         if (grid[i][j] == marked) adjacency[i].push_back(j);
     }
-    const auto matching = hopcroft_karp(adjacency, m);
-    std::vector<bool> reached_rows(n), reached_cols(m);
-    std::vector<std::size_t> queue;
-    for (std::size_t i = 0; i < n; ++i) if (matching.left_to_right[i] == m) {
-        reached_rows[i] = true;
-        queue.push_back(i);
-    }
-    for (std::size_t i = 0; i < queue.size(); ++i) {
-        const auto row = queue[i];
-        for (auto col : adjacency[row]) {
-            if (col == matching.left_to_right[row] || reached_cols[col]) continue;
-            reached_cols[col] = true;
-            const auto next = matching.right_to_left[col];
-            if (next != n && !reached_rows[next]) {
-                reached_rows[next] = true;
-                queue.push_back(next);
-            }
-        }
-    }
-    GridCover cover;
-    for (std::size_t i = 0; i < n; ++i) if (!reached_rows[i]) cover.rows.push_back(i);
-    for (std::size_t i = 0; i < m; ++i) if (reached_cols[i]) cover.columns.push_back(i);
-    return cover;
+    auto cover = minimum_bipartite_vertex_cover(adjacency, m);
+    return {std::move(cover.left), std::move(cover.right)};
 }
 
 // An original cell and every orthogonally adjacent output cell must differ.

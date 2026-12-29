@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -7,6 +8,9 @@ import tempfile
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sanitize", action="store_true", help="exercise sanitizer-enabled builds")
+    args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     tool = [sys.executable, str(root / "tools/contest.py")]
 
@@ -67,9 +71,47 @@ def main():
     assert lookup.returncode == 0 and json.loads(lookup.stdout) == []
     lookup = run("find", "--json", "--portable", "wavelet")
     assert lookup.returncode == 0 and not json.loads(lookup.stdout)[0]["requires_int128"]
+    school_dance = "https://cses.fi/problemset/task/1696/?source=practice#statement"
+    lookup = run("find", "--json", school_dance)
+    card, = json.loads(lookup.stdout)
+    assert card["header"] == "graphs/bipartite_right_matching.hpp"
+    assert [entry["id"] for entry in card["submissions"]] == ["cses_school_dance"]
+    lookup = run("find", "--json", "--upstream", school_dance)
+    assert json.loads(lookup.stdout) == []
     with tempfile.TemporaryDirectory(prefix="cp-cli-test-") as temporary:
         scratch = Path(temporary)
         standalone = scratch / "standalone.cpp"
+        practice = scratch / "my practice"
+        created = run("init", "unionfind", str(practice))
+        assert created.returncode == 0, created.stderr
+        starter = practice / "main.cpp"
+        assert "int main()" in starter.read_text() and "DisjointSet" not in starter.read_text()
+        assert (practice / "unionfind.in").read_bytes() == (root / "tests/fixtures/unionfind.in").read_bytes()
+        assert "judge.yosupo.jp/problem/unionfind" in (practice / "README.md").read_text()
+        previous = starter.read_bytes()
+        assert run("init", "unionfind", str(practice), "--with-solution").returncode != 0
+        assert starter.read_bytes() == previous
+        assert run("init", "missing", str(scratch / "missing")).returncode != 0
+        assert not (scratch / "missing").exists()
+
+        replay = scratch / "replay"
+        created = run("init", "unionfind", str(replay), "--with-solution")
+        assert created.returncode == 0, created.stderr
+        check = run("check", "unionfind", "--source", str(replay / "main.cpp"))
+        assert check.returncode == 0 and "PASS unionfind.in" in check.stdout, check.stderr
+        interactive = scratch / "interactive"
+        created = run("init", "cses_colored_chairs", str(interactive))
+        assert created.returncode == 0, created.stderr
+        assert "hidden judge data" in (interactive / "README.md").read_text()
+
+        if args.sanitize:
+            overflow = scratch / "overflow.cpp"
+            overflow.write_text(
+                '#include <climits>\nint main() { volatile int max = INT_MAX; return (max + 1) > 0; }\n'
+            )
+            check = run("check", "unionfind", "--source", str(overflow), "--sanitize", "--output", str(standalone))
+            assert check.returncode != 0 and "signed integer overflow" in check.stderr, check.stderr
+            assert not standalone.exists()
         check = run("check", "unionfind", "--output", str(standalone))
         assert check.returncode == 0, check.stderr
         assert "PASS unionfind.in" in check.stdout
@@ -215,6 +257,13 @@ def main():
         check = run(*stress, "--failure-dir", str(crash))
         assert check.returncode != 0 and "candidate exited with status 7" in check.stderr
         assert (crash / "expected.out").is_file()
+
+        if args.sanitize:
+            sanitizer_failure = scratch / "sanitizer-failure"
+            check = run("stress", "--sanitize", "--source", str(overflow), "--reference", str(reference),
+                        "--generator", str(generator), "--cases", "1", "--failure-dir", str(sanitizer_failure))
+            assert check.returncode != 0 and "candidate exited with status" in check.stderr, check.stderr
+            assert "signed integer overflow" in (sanitizer_failure / "candidate.err").read_text()
 
         timeout = scratch / "timeout"
         generator.write_text("import time\ntime.sleep(10)\n")

@@ -22,8 +22,31 @@ Add `--portable` to limit results to headers in the portable bundle. Add `--json
 | `first shared parent above two rooted vertices` | [Lowest common ancestor](reference/trees/lowest_common_ancestor.md) | Choose the root before building the structure. A query endpoint can be the answer. |
 | `fewest edges to remove to separate source and sink` | [Flow network](reference/graphs/flow_network.md) | Use unit capacities for the edge count and recover the cut from source-side residual reachability. |
 
+Paste a full problem URL into CLI or browser search to match its catalog entry.
+The CLI lists only the adapters for that URL. A related problem can link to a
+header guide without providing an adapter.
+
+```sh
+python3 tools/contest.py find 'https://cses.fi/problemset/task/1696/'
+```
+
 You can also look up a known judge problem ID directly. For example, `find CGL_7_C` opens the circumcircle entry. Recognized judge-ID formats require an exact catalog match. If the problem specifies a compiler constraint, add `--portable` before choosing a result. The [algorithm comparison guide](compare.md) has more examples of constraints that change the choice.
 
+
+## Start a practice workspace
+
+```sh
+python3 tools/contest.py init cses_school_dance /tmp/school-dance
+python3 tools/contest.py check cses_school_dance --source /tmp/school-dance/main.cpp \
+  --oracle --output /tmp/school-dance/submit.cpp
+```
+
+Edit `main.cpp` before running the check. The new directory contains a C++17
+starter, copies of the catalog fixtures, and judge links and commands in its
+README. Use `--with-solution` to start with the bundled reference adapter.
+The destination must be a new directory. For interactive problems, the copied
+fixtures describe the judge's hidden data and expected outcome. Run them through
+the protocol judge with the submission ID.
 
 ## Build and check a standalone submission
 
@@ -32,6 +55,10 @@ python3 tools/contest.py check static_range_frequency --output /tmp/submit.cpp
 ```
 
 The tool bundles the chosen adapter, builds it with C++17 and release flags, runs its checked-in fixtures, and writes the standalone source once every fixture passes. Use `--source main.cpp` to check your own solution against the same fixtures. Use `--timeout 20` to change the time allowance per fixture from the default of ten seconds.
+
+Add `--sanitize` to `check` or `stress` to enable assertions, AddressSanitizer,
+and UndefinedBehaviorSanitizer on a compiler with the sanitizer runtimes installed.
+The standalone C++ source is the same for both builds.
 
 Fixture comparison is exact by default. Add `--tokens` to ignore differences in whitespace. For problems with multiple valid outputs, use the catalog oracle when available. CI runs pinned Library Checker cases for the submissions marked **Upstream**. [Verification and submission catalog](verification.md)
 
