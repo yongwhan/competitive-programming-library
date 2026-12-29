@@ -62,6 +62,9 @@ Use an idle host with matching OS, CPU, compiler and flags. The comparison check
 | `deep-flow` | 150,000 links with parallel forward edges and reverse edges | The middle cut has capacity five and its two sides are separated in the residual graph |
 | `long-shared-prefixes` | Two 200,000-byte runs of the same letter followed by distinct separators | Every suffix rank and adjacent common-prefix length follows a closed-form pattern |
 | `cocircular-grid` | 22,500 translated lattice points shuffled with seed 12809 | Euler counts match a grid triangulation and its unit edges contain a spanning tree |
+| `dominated-dijkstra` | 200,000 vertices with expensive direct routes and a cheaper unit-cost chain | All distances equal the vertex index after the heap discards obsolete routes |
+| `duplicate-matching` | 100,000 vertices per side and 200,000 parallel candidate edges targeting half of the right side | Matching saturates exactly the reachable half and every mate is a valid edge |
+| `persistent-histories` | 200,000 entries and 100,000 range edits branching from the same tagged root | Every root has the closed-form total and leaves the original and shared parent intact |
 
 ## Booklet lookup and transcription estimate
 
@@ -74,6 +77,8 @@ python3 benchmarks/booklet_workflow.py \
 ```
 
 Use `--before-v140` when the baseline is the published v1.40.0 general booklet. Current printed source records each listing's dependencies in comments. The KACTL option follows local includes from the provided checkout.
+
+Add `--require-shorter-than-kactl` to require a strict win on the common workload and preserve every listing in the baseline source. Against KACTL at `9e037d40fb003cc5cf3d2db6c54c13bca2ff83e4`, the compact general booklet keeps 98 listings and 30 of 31 tasks. Its 28 shared tasks take 18,079 code characters including setup and deduplicated dependencies, down from 18,793 at `acebbe5`. KACTL takes 18,136. The matching measurement uses the right-mate routine that shares Dinic with max flow. The booklet also retains standalone Hopcroft–Karp for a matching-only submission.
 
 The default workload covers 31 tasks in range queries, graphs, trees, strings, geometry, numerical algorithms, and DP. Use `--workload original` to reproduce the starter comparison. The script reads the general booklet's index and KACTL's body listing headings. Quoted include references do not count as listings. The candidate must retain the baseline's task coverage.
 
@@ -89,6 +94,8 @@ python3 benchmarks/search_relevance.py --baseline /path/to/earlier-checkout \
 
 The main set contains the prior evaluation queries, contest descriptions, incomplete names and typos, and unrelated searches. It can be used when tuning the catalog. The holdout was written after the first ranking pass. It exposed misses that led to the concept-matching fallback. The final evaluation was written after that fallback was frozen. Read its per-query results with `--verbose`. Empty expected lists are negative controls and should return no matches. The median and p95 include starting the Python process and loading the index. Use `--repetitions 5` for paired latency samples. The benchmark alternates which edition runs first. This measures lookup behavior. A timed trial would need contestants.
 
+
+Use `--queries benchmarks/search_post_publication.json` to reproduce the fresh operation and exact-URL check. Score the fixed prompts before tuning; use the existing regression sets for subsequent iteration. The [paper and digital trial protocol](../docs/paper-practice.md#compare-paper-and-digital-lookup) measures contestant timings separately.
 
 The release holdout in `search_release_holdout.json` was frozen before the six-miss
 lookup fix. Run `python3 tests/check_codebook.py --require-node` to compare the

@@ -21,23 +21,22 @@ struct StrongComponents {
 };
 
 // Iterative Tarjan. Component IDs are in topological order.
-inline StrongComponents strongly_connected_components(const AdjacencyList& graph) {
-    auto n = graph.size();
+inline StrongComponents strongly_connected_components(const AdjacencyList& g) {
+    auto n = g.size();
     // A nonactive ID is at least n. Slot n is the DFS parent of each root.
     Indices next(n), id(n,n), low(n+1), parent(n,n), active;
     size_t count = 0;
-    REP(s,n) for (auto u = id[s] == n ? s : n; u < n;) {
+    REP(s,n) if (id[s] == n) for (auto u = s; u < n;) {
         if (id[u] == n) {
             id[u] = low[u] = active.size();
             active.push_back(u);
         }
-        if (next[u] < graph[u].size()) {
-            auto v = graph[u][next[u]++];
-            if (id[v] != n) low[u] = min(low[u],id[v]);
-            else {
+        if (next[u] < g[u].size()) {
+            auto v = g[u][next[u]++];
+            if (id[v] == n) {
                 parent[v] = u;
                 u = v;
-            }
+            } else low[u] = min(low[u],id[v]);
         } else {
             if (low[u] == id[u]) {
                 ++count;

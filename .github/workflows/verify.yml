@@ -135,6 +135,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: kth-competitive-programming/kactl
+          ref: 9e037d40fb003cc5cf3d2db6c54c13bca2ff83e4
+          path: kactl-peer
+          persist-credentials: false
       - name: Install PDF renderer and inspection tools
         run: |
           sudo apt-get update
@@ -167,6 +173,7 @@ jobs:
           python3 "$RUNNER_TEMP/print-source/benchmarks/booklet_workflow.py" \
             --before "$output/icpc-reference-a4.pdf" "$output/icpc-source.hpp" \
             --after "$output/icpc-reference-letter.pdf" "$output/icpc-source.hpp" \
+            --kactl "$GITHUB_WORKSPACE/kactl-peer" --require-shorter-than-kactl \
             --json "$output/booklet-workload.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

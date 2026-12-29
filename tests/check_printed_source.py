@@ -132,11 +132,13 @@ def main():
             model = ROOT / "tests/print" / (entry.test + ".cpp")
             if model.is_file():
                 model_tests.append((model, False))
-                continue
-            model = ROOT / "tests" / (entry.test + ".cpp")
-            if not local_includes(model) <= headers:
-                parser.exit(1, f"{model}: model requires headers outside the print profile\n")
-            model_tests.append((model, True))
+                if not entry.judges:
+                    continue
+            else:
+                model = ROOT / "tests" / (entry.test + ".cpp")
+                if not local_includes(model) <= headers:
+                    parser.exit(1, f"{model}: model requires headers outside the print profile\n")
+                model_tests.append((model, True))
         names = [name for name in manifest["headers"][entry.path]["submissions"] if name in eligible]
         if not names:
             parser.exit(1, f"{entry.path}: no submission can be checked with the printed preamble and code\n")

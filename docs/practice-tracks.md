@@ -24,7 +24,8 @@ Use the [learning paths and self-checks](learning-path.md) to choose a starting 
 | [Advanced DP optimizations](practice-tracks/optimized-dp.md) | Monotone partition splits | Knuth interval splits | Affine DP transitions |
 | [Exploiting symmetry and repeated states](practice-tracks/state-and-symmetry.md) | Palindrome radii | Exact-length walks | All-root distance sums |
 
-Each track starts with a prerequisite check. Worked solutions are collapsed so you can attempt the three problems first. Use the final transfer exercise to test whether you can recognize the same technique in a different setting.
+Each track starts with a prerequisite check. Worked solutions are collapsed so you can attempt the three problems first. Use the final transfer exercise to test whether you can recognize the technique in a different setting.
+All six core tracks also include a problem from another judge. Open the statement and choose your approach before expanding the model solution and its checked adapter.
 
 ## Run a submission
 

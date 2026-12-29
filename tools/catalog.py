@@ -161,7 +161,11 @@ def check_practice_tracks(submissions):
         r"\(\.\./verification\.md#([a-z0-9-]+)\)$",
         re.MULTILINE,
     )
-    steps = 0
+    adapter_by_anchor = {name.replace("_", "-"): spec for name, spec in submissions.items()}
+    core_tracks = {"range-queries", "connectivity", "routes", "strings", "dp-state", "geometry"}
+    external = re.compile(r"^### (?:Transfer to another judge|Advanced transfer)\n(.*?)(?=^### |\Z)",
+                          re.MULTILINE | re.DOTALL)
+    steps = transfers = 0
     for page in pages:
         body = page.read_text(encoding="utf-8")
         sections = re.split(r"^## ([^\n]+)\n", body, flags=re.MULTILINE)
@@ -184,7 +188,19 @@ def check_practice_tracks(submissions):
             steps += 1
         for link in re.findall(r"\]\((\.\./reference/[^)]+\.md)\)", body):
             require((page.parent / link).is_file(), f"{page.name}: missing reference guide {link}")
-    print(f"Practice tracks cover {steps} tested steps across {len(pages)} topics.")
+        exercises = external.findall(body)
+        if page.stem in core_tracks:
+            require(exercises, f"{page.name}: add a checked problem from another judge")
+        for exercise in exercises:
+            links = re.findall(r"\[Checked adapter\]\(\.\./verification\.md#([a-z0-9-]+)\)", exercise)
+            spec = adapter_by_anchor.get(links[0]) if len(links) == 1 else None
+            require(spec and "upstream" not in spec and not cses_task_id(spec["url"]),
+                    f"{page.name}: external exercise needs a catalog adapter outside CSES and Library Checker")
+            require(f"]({spec['url']})" in exercise.split("<details>", 1)[0]
+                    and re.search(r"<details>\s*<summary>Model solution and verification</summary>", exercise),
+                    f"{page.name}: link the judge statement before the collapsed solution")
+            transfers += 1
+    print(f"Practice tracks cover {steps} tested steps across {len(pages)} topics and {transfers} external exercises.")
 
 
 def check(catalog):

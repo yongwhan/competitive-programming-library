@@ -23,6 +23,15 @@ Start with the operations and bounds from the problem. For runnable examples and
 | Match through sparse allowed pairs with capacities or costs | [Min-cost max-flow](reference/graphs/min_cost_max_flow.md) | Compare the returned flow with the demanded cardinality before using the cost. |
 | Maximize total edge weight in a general graph | [General weighted matching](reference/graphs/general_weighted_matching.md) | Cardinality and total weight are different objectives. One edge of weight 3 beats two edges of weight 1. |
 
+A matching returns pairs. A flow can also certify a minimum cut, split capacity among multiple routes, or enforce prescribed balances.
+
+| Required result | Choose | Checked problem |
+| --- | --- | --- |
+| Maximum number of pairs and their endpoints | [Hopcroft–Karp](reference/graphs/hopcroft_karp.md). Use two vertex partitions and one unit per endpoint. | [Bipartite Matching](verification.md#bipartitematching) |
+| Assign every row a distinct column at minimum total cost | [Hungarian assignment](reference/graphs/hungarian_assignment.md). O(N²M) time and O(N+M) auxiliary space for N rows and M columns. | [Assignment](verification.md#assignment) |
+| Minimum number of physical links to remove | [Maximum flow and residual reachability](reference/graphs/flow_network.md). Give each removable link unit capacity and recover crossing links from the source side. | [Police Chase](verification.md#police-chase) |
+| Costed shipment with lower bounds or required supply and demand | [Minimum-cost b-flow](reference/graphs/min_cost_flow.md). Check feasibility after accounting for every lower bound. | [Minimum Cost b-flow](verification.md#min-cost-b-flow) |
+
 ## Static ranges
 
 | Operation | Choose | Bounds and failure case |
@@ -32,6 +41,25 @@ Start with the operations and bounds from the problem. For runnable examples and
 | GCD, bitwise OR, or another idempotent fold | [Sparse table](reference/data-structures/sparse_table.md) | O(n log n) storage, O(1) query. A sum over overlapping blocks counts shared values twice. |
 | Associative order-sensitive fold | [Disjoint sparse table](reference/data-structures/disjoint_sparse_table.md) | O(n log n) storage, O(1) query. Reverse the operand order in a function-composition example to check your comparator convention. |
 | Range rank and frequency | [Wavelet matrix](reference/data-structures/wavelet_matrix.md) | Logarithmic in the number of distinct values per query. Range endpoints and the requested rank are zero-based. |
+
+## Mutable ranges and versions
+
+| Update model | Choose | Space and contract | Checked problem |
+| --- | --- | --- | --- |
+| Fixed array with range assignments, additions, or affine actions | [Lazy segment tree](reference/data-structures/lazy_segment_tree.md) | O(n) storage. Each action maps directly to an aggregate and composes in chronological order. | [Range Affine Range Sum](verification.md#range-affine-range-sum) |
+| Fixed indices with branching histories and range copies | [Persistent lazy segment tree](reference/data-structures/persistent_lazy_segment_tree.md) | O(n + q log(n+1)) storage after q updates or copies. Keep root handles for versions that must remain queryable. | [Persistent Range Affine Range Sum](verification.md#persistent-range-affine-range-sum) |
+| Clamp values and also query sums | [Segment tree beats](reference/data-structures/segment_tree_beats.md) | O(n) storage. Sum alone cannot absorb a clamp. The tree descends where several distinct values would change, so use the sequence bound. | [Range Chmin Chmax Add Range Sum](verification.md#range-chmin-chmax-add-range-sum) |
+| Insertions, removals, or reversals change positions | [Implicit treap](reference/data-structures/implicit_treap.md) | O(n) node storage for one sequence, with expected logarithmic edits and folds. Randomized priorities govern height. | [Dynamic Sequence Range Affine Range Sum](verification.md#dynamic-sequence-range-affine-range-sum) |
+
+## Tree queries
+
+| Required operation | Choose | Time and space | Checked problem |
+| --- | --- | --- | --- |
+| Ancestors or jumps on a fixed tree | [Binary-lifting LCA](reference/trees/lowest_common_ancestor.md) | O(n log(n+1)) preprocessing and storage, and O(log(n+1)) per query. Establish the root first. | [Lowest Common Ancestor](verification.md#lca) |
+| Aggregate over a fixed rooted subtree | [Heavy-light layout](reference/trees/heavy_light.md) with a range structure | One interval per subtree and O(n) layout storage. A point update or subtree sum takes O(log(n+1)) with a Fenwick tree. | [Vertex Add Subtree Sum](verification.md#vertex-add-subtree-sum) |
+| Aggregate over an ordered path in a fixed tree | [Heavy-light layout](reference/trees/heavy_light.md) with ordered segment tree folds | O(log(n+1)) intervals per path. A logarithmic range query on each yields O(log²(n+1)) time. Reverse segments traversed upward. | [Vertex Set Path Composite](verification.md#vertex-set-path-composite) |
+| Link and cut edges online, then query paths | [Link-cut tree](reference/trees/link_cut_tree.md) | O(n) storage and amortized O(log(n+1)) operations. Check connectivity after cuts. | [Dynamic Tree Vertex Add Path Sum](verification.md#dynamic-tree-vertex-add-path-sum) |
+| Update weights and sum within a distance band on a fixed tree | [Centroid distance sums](reference/trees/tree_distance_sums.md) | O(n log(n+1)) storage and O(log²(n+1)) operations. A distance band can cross many subtree intervals. | [Vertex Add Range Contour Sum on Tree](verification.md#vertex-add-range-contour-sum-on-tree) |
 
 ## Changing ranks and windows
 

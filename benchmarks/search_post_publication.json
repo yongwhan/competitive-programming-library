@@ -1,0 +1,21 @@
+{
+  "fresh operation descriptions": {
+    "count pairs of islands that can no longer reach each other after each bridge falls": ["data-structures/disjoint_set.hpp"],
+    "assign every machine a different worker with least total cost": ["graphs/hungarian_assignment.hpp", "graphs/assignment_matching.hpp"],
+    "find the cheapest route on directed roads with no negative cost": ["graphs/shortest_paths.hpp"],
+    "look up a range sum in an earlier version and branch from that version": ["data-structures/persistent_lazy_segment_tree.hpp"],
+    "count distinct palindromes after each letter is appended": ["strings/palindromic_tree.hpp"],
+    "sum vertex weights between two given distances from a node": ["trees/tree_distance_sums.hpp"],
+    "merge two convex polygons by adding all pairs of points": ["geometry/minkowski_sum.hpp"],
+    "how many colors are present between two array indices without updates": ["data-structures/mo_algorithm.hpp"]
+  },
+  "fresh judge URLs": {
+    "https://atcoder.jp/contests/abc120/tasks/abc120_d?lang=en": ["data-structures/disjoint_set.hpp"],
+    "https://judge.yosupo.jp/problem/number_of_substrings": ["strings/suffix_array.hpp", "strings/suffix_index.hpp", "strings/suffix_automaton.hpp"],
+    "https://cses.fi/problemset/task/1192/": ["data-structures/disjoint_set.hpp"]
+  },
+  "negative controls": {
+    "find the publication date of a memoir about bridge maintenance": [],
+    "https://example.org/problem/3191": []
+  }
+}

@@ -67,3 +67,14 @@ For [Shortest Routes II](../verification.md#cses-shortest-routes-ii), spend cubi
 Use 0–1 BFS and generate neighbors on demand. Push free moves to the front and paid moves to the back. Validate the returned route by simulating each legal move and counting the paid ones. Then try [Monsters](../verification.md#cses-monsters). Here movement takes one turn, and the extra constraint is a strict arrival deadline. Compute the earliest monster time for every cell with multi-source BFS, then reject any player step arriving at or after that time. Play back each move in a candidate witness and check the boundary, walls, and deadline at every step.
 
 </details>
+
+### Transfer to another judge
+
+**Attempt.** Work out which moves consume the resource the judge minimizes. Include a route with many free moves in your tests. [Wizard in Maze](https://atcoder.jp/contests/abc176/tasks/abc176_d?lang=en)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Orthogonal steps have cost zero and allowed warps cost one. Generate neighbors on demand and place zero-cost relaxations at the front of the deque. Leaving both kinds of step at the back would optimize the number of moves. [Checked adapter](../verification.md#atcoder-wizard-in-maze)
+
+</details>

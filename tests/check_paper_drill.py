@@ -37,6 +37,10 @@ def main():
         result = subprocess.run([*command, "check", "point_add_range_sum", str(transcript)],
                                 capture_output=True, text=True)
         assert result.returncode != 0 and "fixture mismatch" in result.stderr, result.stderr
+        transcript.write_text("#include <data-structures/fenwick_tree.hpp>\n", encoding="utf-8")
+        result = subprocess.run([*command, "check", "point_add_range_sum", str(transcript)],
+                                capture_output=True, text=True)
+        assert result.returncode != 0 and "type the listings" in result.stderr, result.stderr
     print(f"{len(DRILLS)} paper drills passed with their exact dependency closures.")
 
 

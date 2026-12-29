@@ -8,6 +8,10 @@
       },
       "submissions": [
         "codeforces_mogohu_rea"
+      ],
+      "intents": [
+        "merge two convex polygons by adding pairs of points",
+        "form the convex hull of all pointwise sums of two convex polygons"
       ]
     },
     "geometry/convex_polygon_distance.hpp": {
@@ -56,12 +60,17 @@
         "cses_road_construction",
         "cses_eulerian_subgraphs",
         "cses_network_breakdown",
+        "atcoder_decayed_bridges",
         "connected_components_of_complement_graph",
         "range_parallel_unionfind",
         "incremental_minimum_spanning_forest"
       ],
       "concepts": [
         "connectivity"
+      ],
+      "intents": [
+        "count pairs of islands that can no longer reach after each bridge falls",
+        "count disconnected vertex pairs after removing edges in known order"
       ]
     },
     "data-structures/disjoint_sparse_table.hpp": {
@@ -928,6 +937,10 @@
       "concepts": [
         "assignment",
         "minimize_cost"
+      ],
+      "intents": [
+        "assign machines different workers with least total cost",
+        "minimum cost complete assignment choosing a different column for every row"
       ]
     },
     "graphs/general_weighted_matching.hpp": {
@@ -1016,6 +1029,10 @@
       "concepts": [
         "shortest_path",
         "nonnegative_weights"
+      ],
+      "intents": [
+        "cheapest route on directed roads with no negative cost",
+        "shortest distance from one start using nonnegative weights"
       ]
     },
     "graphs/solve_two_sat.hpp": {
@@ -1555,6 +1572,10 @@
       "keywords": [
         "branching historical versions",
         "copy array range from another version"
+      ],
+      "intents": [
+        "look up a range sum in an earlier version and branch from that version",
+        "branch an array update from a historical snapshot and keep both versions"
       ]
     },
     "graphs/dag_shortest_paths.hpp": {
@@ -1602,6 +1623,10 @@
         "weights within a distance band",
         "active vertices at distance",
         "centroid point update"
+      ],
+      "intents": [
+        "sum vertex weights between two given distances from a node",
+        "sum updated tree weights inside a distance interval around a vertex"
       ]
     },
     "geometry/furthest_pair.hpp": {
@@ -1688,6 +1713,10 @@
         "eertree",
         "distinct palindromes",
         "online distinct palindrome count"
+      ],
+      "intents": [
+        "count distinct palindromes after each appended letter",
+        "list distinct palindromic substrings as characters arrive online"
       ]
     },
     "numerical-algorithms/linear_recurrence.hpp": {
@@ -2140,6 +2169,10 @@
       ],
       "keywords": [
         "mo offline static range queries distinct frequency inversions square root window order"
+      ],
+      "intents": [
+        "how many colors are present between two array indices without updates",
+        "count distinct colors in many static subarray queries"
       ]
     },
     "numerical-algorithms/multipoint_evaluation.hpp": {
@@ -4233,6 +4266,11 @@
     "zalgorithm": {
       "title": "Z Algorithm",
       "upstream": "string/zalgorithm"
+    },
+    "atcoder_decayed_bridges": {
+      "title": "AtCoder Decayed Bridges",
+      "url": "https://atcoder.jp/contests/abc120/tasks/abc120_d?lang=en",
+      "oracle": true
     },
     "atcoder_peddler": {
       "title": "AtCoder Peddler",

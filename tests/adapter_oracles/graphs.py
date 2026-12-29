@@ -229,6 +229,19 @@ def components(count, edges):
     return total
 
 
+def atcoder_decayed_bridges(rng, _):
+    n = rng.randint(2, 9)
+    tree = {(rng.randrange(v), v) for v in range(1, n)}
+    extra = [edge for edge in combinations(range(n), 2) if edge not in tree]
+    edges = sorted(tree) + rng.sample(extra, rng.randrange(len(extra) + 1))
+    rng.shuffle(edges)
+    result = []
+    for deleted in range(1, len(edges) + 1):
+        graph = adjacency(n, edges[deleted:])
+        result.append(sum(n - len(parents_from(graph, u)) for u in range(n)) // 2)
+    return lines((n, len(edges)), *one_based(edges)), result
+
+
 def cses_dynamic_connectivity(rng, _):
     count = rng.randint(2, 12)
     possible = list(combinations(range(count), 2))

@@ -28,6 +28,7 @@ The matching `icpc-source.hpp` contains the printed implementations with depende
 - The paper circle returns approximate center and radius using a recursion bounded by three support points and calculations relative to the first support point. Use the geometry booklet or maintained header for exact integer boundary classification. CI compares the rendered approximation with the maintained exact-support implementation on seeded and targeted degeneracy cases.
 - Strongly connected components has a standalone listing. Its IDs are in topological order, and 2-SAT uses the same listing.
 - The paper flow network uses iterative Dinic with per-call limits and source-side cut reachability. The maintained API also exposes original arc handles.
+- If you already typed Dinic, the right-mate listing solves matching on a unit network and extracts the saturated left-to-right arcs. It uses O(V+E) extra residual storage and O((V+E) sqrt(V)) time. For a matching-only submission, the standalone iterative Hopcroft–Karp listing gives both mate arrays without building the residual network.
 - Use successive shortest paths for source-to-sink min-cost flow. The separate cost-scaling listing handles supplies, lower bounds, and negative-cost circulations.
 - The paper closest-pair routine sweeps in x order and keeps the original point indices. Both variants handle duplicate points.
 

@@ -40,11 +40,10 @@ public:
 
     // Insert all patterns before this single build.
     void build() {
-        for (auto u : nodes[0].next) if (u) order.push_back(u);
-        for (size_t i = 1; i < order.size(); ++i) {
+        REP(i,order.size()) {
             auto v = order[i];
             REP(c,26) {
-                State fallback = nodes[nodes[v].failure].next[c];
+                State fallback = v ? nodes[nodes[v].failure].next[c] : 0;
                 auto& to = nodes[v].next[c];
                 if (to) {
                     nodes[to].failure = fallback;
