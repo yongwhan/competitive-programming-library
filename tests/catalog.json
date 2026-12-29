@@ -55,7 +55,8 @@
         "cses_building_roads",
         "cses_road_construction",
         "cses_eulerian_subgraphs",
-        "cses_network_breakdown"
+        "cses_network_breakdown",
+        "connected_components_of_complement_graph"
       ],
       "concepts": [
         "connectivity"
@@ -1126,7 +1127,8 @@
         "cses_inversion_probability",
         "cses_next_prime",
         "cses_permutation_rounds",
-        "cses_triangle_number_sums"
+        "cses_triangle_number_sums",
+        "enumerate_primes"
       ]
     },
     "numerical-algorithms/convolution.hpp": {
@@ -2072,14 +2074,16 @@
           "test_multipoint_against_horner",
           "test_multipoint_sparse_at_scale",
           "test_interpolation_against_horner",
-          "test_geometric_points"
+          "test_geometric_points",
+          "test_newton_basis"
         ]
       },
       "submissions": [
         "multipoint_evaluation",
         "polynomial_interpolation",
         "multipoint_evaluation_on_geometric_sequence",
-        "polynomial_interpolation_on_geometric_sequence"
+        "polynomial_interpolation_on_geometric_sequence",
+        "conversion_from_monomial_basis_to_newton_basis"
       ],
       "keywords": [
         "polynomial multipoint evaluate many points values remainder tree subproduct tree horner"
@@ -3441,6 +3445,21 @@
       "intents": [
         "recover the longest weighted path in a tree",
         "find farthest endpoints and reconstruct the tree diameter"
+      ]
+    },
+    "numerical-algorithms/sparse_formal_power_series.hpp": {
+      "tests": {
+        "formal_power_series.cpp": [
+          "test_sparse_formal_power_series"
+        ]
+      },
+      "submissions": [
+        "inv_of_formal_power_series_sparse",
+        "log_of_formal_power_series_sparse",
+        "exp_of_formal_power_series_sparse"
+      ],
+      "intents": [
+        "sparse power series inverse logarithm exponential with few nonzero coefficients"
       ]
     }
   },
@@ -6138,6 +6157,30 @@
     "shift_of_sampling_points_of_polynomial": {
       "title": "Shift of Sampling Points of Polynomial",
       "upstream": "polynomial/shift_of_sampling_points_of_polynomial"
+    },
+    "inv_of_formal_power_series_sparse": {
+      "title": "Inv of Formal Power Series (Sparse)",
+      "upstream": "polynomial/inv_of_formal_power_series_sparse"
+    },
+    "log_of_formal_power_series_sparse": {
+      "title": "Log of Formal Power Series (Sparse)",
+      "upstream": "polynomial/log_of_formal_power_series_sparse"
+    },
+    "exp_of_formal_power_series_sparse": {
+      "title": "Exp of Formal Power Series (Sparse)",
+      "upstream": "polynomial/exp_of_formal_power_series_sparse"
+    },
+    "conversion_from_monomial_basis_to_newton_basis": {
+      "title": "Conversion from Monomial Basis to Newton Basis",
+      "upstream": "polynomial/conversion_from_monomial_basis_to_newton_basis"
+    },
+    "connected_components_of_complement_graph": {
+      "title": "Connected Components of Complement Graph",
+      "upstream": "graph/connected_components_of_complement_graph"
+    },
+    "enumerate_primes": {
+      "title": "Enumerate Primes",
+      "upstream": "number_theory/enumerate_primes"
     }
   }
 }

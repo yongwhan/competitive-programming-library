@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally. **Interactive judge** means fixtures and seeded tests use a live local protocol judge to check messages, query limits, and the final result.
 
-Coverage across 562 submissions includes 123 pinned Library Checker adapters, 416 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 568 submissions includes 129 pinned Library Checker adapters, 416 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -13,7 +13,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`data-structures/aggregate_deque.hpp`](../include/data-structures/aggregate_deque.hpp) · [Guide](reference/data-structures/aggregate_deque.md) | [compact_sequence_algorithms.cpp](../tests/compact_sequence_algorithms.cpp) (`test_aggregate_deque`) | [`deque_operate_all_composite`](#deque-operate-all-composite) |
 | [`data-structures/aggregate_queue.hpp`](../include/data-structures/aggregate_queue.hpp) · [Guide](reference/data-structures/aggregate_queue.md) | [data_structures.cpp](../tests/data_structures.cpp) (`test_aggregate_queue`) | [`queue_operate_all_composite`](#queue-operate-all-composite) |
 | [`data-structures/dense_fenwick_tree_2d.hpp`](../include/data-structures/dense_fenwick_tree_2d.hpp) · [Guide](reference/data-structures/dense_fenwick_tree_2d.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_fenwick_tree_2d`, `test_fenwick_tree_2d_at_scale`) | [`point_add_rectangle_sum`](#point-add-rectangle-sum) |
-| [`data-structures/disjoint_set.hpp`](../include/data-structures/disjoint_set.hpp) · [Guide](reference/data-structures/disjoint_set.md) | [data_structures.cpp](../tests/data_structures.cpp) (`test_known_cases`, `test_against_reference_models`) | [`unionfind`](#unionfind), [`cses_counting_rooms`](#cses-counting-rooms), [`cses_building_roads`](#cses-building-roads), [`cses_road_construction`](#cses-road-construction), [`cses_eulerian_subgraphs`](#cses-eulerian-subgraphs), [`cses_network_breakdown`](#cses-network-breakdown) |
+| [`data-structures/disjoint_set.hpp`](../include/data-structures/disjoint_set.hpp) · [Guide](reference/data-structures/disjoint_set.md) | [data_structures.cpp](../tests/data_structures.cpp) (`test_known_cases`, `test_against_reference_models`) | [`unionfind`](#unionfind), [`cses_counting_rooms`](#cses-counting-rooms), [`cses_building_roads`](#cses-building-roads), [`cses_road_construction`](#cses-road-construction), [`cses_eulerian_subgraphs`](#cses-eulerian-subgraphs), [`cses_network_breakdown`](#cses-network-breakdown), [`connected_components_of_complement_graph`](#connected-components-of-complement-graph) |
 | [`data-structures/disjoint_sparse_table.hpp`](../include/data-structures/disjoint_sparse_table.hpp) · [Guide](reference/data-structures/disjoint_sparse_table.md) | [dynamic_trees_and_static_ranges.cpp](../tests/dynamic_trees_and_static_ranges.cpp) (`test_disjoint_sparse_table`, `test_disjoint_sparse_table_at_scale`) | [`static_range_sum`](#static-range-sum), [`cses_subarray_sum_queries_ii`](#cses-subarray-sum-queries-ii) |
 | [`data-structures/fenwick_tree.hpp`](../include/data-structures/fenwick_tree.hpp) · [Guide](reference/data-structures/fenwick_tree.md) | [data_structures.cpp](../tests/data_structures.cpp) (`test_known_cases`, `test_against_reference_models`, `test_fenwick_build_and_order`) | [`point_add_range_sum`](#point-add-range-sum), [`cses_list_removals`](#cses-list-removals), [`cses_subtree_queries`](#cses-subtree-queries), [`cses_path_queries`](#cses-path-queries), [`cses_distinct_colors`](#cses-distinct-colors), [`cses_dynamic_range_sum`](#cses-dynamic-range-sum), [`cses_range_update_queries`](#cses-range-update-queries), [`cses_salary_queries`](#cses-salary-queries), [`cses_visible_buildings_queries`](#cses-visible-buildings-queries), [`cses_distinct_values_queries`](#cses-distinct-values-queries), [`cses_increasing_subsequence_ii`](#cses-increasing-subsequence-ii), [`predecessor_problem`](#predecessor-problem), [`static_range_sum_with_upper_bound`](#static-range-sum-with-upper-bound) |
 | [`data-structures/fenwick_tree_2d.hpp`](../include/data-structures/fenwick_tree_2d.hpp) · [Guide](reference/data-structures/fenwick_tree_2d.md) | [fenwick_treap_dominators.cpp](../tests/fenwick_treap_dominators.cpp) (`test_fenwick_tree_2d`, `test_fenwick_tree_2d_at_scale`) | [`point_add_rectangle_sum`](#point-add-rectangle-sum), [`rectangle_add_point_get`](#rectangle-add-point-get) |
@@ -165,7 +165,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`mathematics/permutation_counting.hpp`](../include/mathematics/permutation_counting.hpp) · [Guide](reference/mathematics/permutation_counting.md) | [cses_counting.cpp](../tests/cses_counting.cpp) (`test_permutation_counting`) | [`cses_raab_game_ii`](#cses-raab-game-ii), [`cses_permutation_inversions`](#cses-permutation-inversions), [`cses_counting_permutations`](#cses-counting-permutations), [`cses_counting_reorders`](#cses-counting-reorders), [`cses_collecting_numbers_distribution`](#cses-collecting-numbers-distribution) |
 | [`mathematics/permutation_index.hpp`](../include/mathematics/permutation_index.hpp) · [Guide](reference/mathematics/permutation_index.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_permutation_index`) | [`cses_christmas_party`](#cses-christmas-party), [`cses_josephus_queries`](#cses-josephus-queries), [`cses_permutation_order`](#cses-permutation-order) |
 | [`mathematics/prime_binomial.hpp`](../include/mathematics/prime_binomial.hpp) · [Guide](reference/mathematics/prime_binomial.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_binomial`) | [`binomial_coefficient_prime_mod`](#binomial-coefficient-prime-mod), [`cses_binomial_coefficients`](#cses-binomial-coefficients), [`cses_bracket_sequences_i`](#cses-bracket-sequences-i), [`cses_bracket_sequences_ii`](#cses-bracket-sequences-ii), [`cses_creating_strings_ii`](#cses-creating-strings-ii), [`cses_distributing_apples`](#cses-distributing-apples), [`bell_number`](#bell-number), [`stirling_number_of_the_second_kind`](#stirling-number-of-the-second-kind), [`shift_of_sampling_points_of_polynomial`](#shift-of-sampling-points-of-polynomial) |
-| [`mathematics/prime_sieve.hpp`](../include/mathematics/prime_sieve.hpp) · [Guide](reference/mathematics/prime_sieve.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_sieve`) | [`cses_counting_divisors`](#cses-counting-divisors), [`cses_counting_coprime_pairs`](#cses-counting-coprime-pairs), [`cses_counting_necklaces`](#cses-counting-necklaces), [`cses_inversion_probability`](#cses-inversion-probability), [`cses_next_prime`](#cses-next-prime), [`cses_permutation_rounds`](#cses-permutation-rounds), [`cses_triangle_number_sums`](#cses-triangle-number-sums) |
+| [`mathematics/prime_sieve.hpp`](../include/mathematics/prime_sieve.hpp) · [Guide](reference/mathematics/prime_sieve.md) | [coverage_gaps.cpp](../tests/coverage_gaps.cpp) (`test_prime_sieve`) | [`cses_counting_divisors`](#cses-counting-divisors), [`cses_counting_coprime_pairs`](#cses-counting-coprime-pairs), [`cses_counting_necklaces`](#cses-counting-necklaces), [`cses_inversion_probability`](#cses-inversion-probability), [`cses_next_prime`](#cses-next-prime), [`cses_permutation_rounds`](#cses-permutation-rounds), [`cses_triangle_number_sums`](#cses-triangle-number-sums), [`enumerate_primes`](#enumerate-primes) |
 | [`mathematics/random_walk_occupancy.hpp`](../include/mathematics/random_walk_occupancy.hpp) · [Guide](reference/mathematics/random_walk_occupancy.md) | [cses_mathematics_structures.cpp](../tests/cses_mathematics_structures.cpp) (`test_random_walk_occupancy`) | [`cses_moving_robots`](#cses-moving-robots) |
 | [`mathematics/real_linear_system.hpp`](../include/mathematics/real_linear_system.hpp) · [Guide](reference/mathematics/real_linear_system.md) | [real_linear_programs.cpp](../tests/real_linear_programs.cpp) (`test_real_systems`) | [`road_times`](#road-times) |
 | [`mathematics/simplex.hpp`](../include/mathematics/simplex.hpp) · [Guide](reference/mathematics/simplex.md) | [real_linear_programs.cpp](../tests/real_linear_programs.cpp) (`test_simplex_statuses`, `test_simplex_against_vertices`) | [`cheese_if_you_please`](#cheese-if-you-please), [`road_times`](#road-times) |
@@ -179,9 +179,10 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`numerical-algorithms/linear_recurrence.hpp`](../include/numerical-algorithms/linear_recurrence.hpp) · [Guide](reference/numerical-algorithms/linear_recurrence.md) | [linear_recurrence.cpp](../tests/linear_recurrence.cpp) (`test_linear_recurrence`, `test_linear_recurrence_against_dp`) | [`find_linear_recurrence`](#find-linear-recurrence), [`kth_term_of_linearly_recurrent_sequence`](#kth-term-of-linearly-recurrent-sequence) |
 | [`numerical-algorithms/mask_transforms.hpp`](../include/numerical-algorithms/mask_transforms.hpp) · [Guide](reference/numerical-algorithms/mask_transforms.md) | [cses_bitwise_structures.cpp](../tests/cses_bitwise_structures.cpp) (`test_mask_transforms`) | [`cses_and_subset_count`](#cses-and-subset-count), [`cses_counting_bits`](#cses-counting-bits), [`cses_sos_bit_problem`](#cses-sos-bit-problem) |
 | [`numerical-algorithms/modular_convolution.hpp`](../include/numerical-algorithms/modular_convolution.hpp) · [Guide](reference/numerical-algorithms/modular_convolution.md) | [lazy_and_convolution.cpp](../tests/lazy_and_convolution.cpp) (`test_modular_convolution_small`, `test_modular_convolution_constraint_scale`)<br>[cses_advanced_structures.cpp](../tests/cses_advanced_structures.cpp) (`test_bounded_exact_convolution`) | [`convolution_mod`](#convolution-mod), [`convolution_mod_1000000007`](#convolution-mod-1000000007), [`cses_apples_and_bananas`](#cses-apples-and-bananas), [`cses_one_bit_positions`](#cses-one-bit-positions), [`cses_signal_processing`](#cses-signal-processing), [`product_of_polynomial_sequence`](#product-of-polynomial-sequence), [`frequency_table_of_tree_distance`](#frequency-table-of-tree-distance), [`stirling_number_of_the_second_kind`](#stirling-number-of-the-second-kind), [`wildcard_pattern_matching`](#wildcard-pattern-matching), [`shift_of_sampling_points_of_polynomial`](#shift-of-sampling-points-of-polynomial) |
-| [`numerical-algorithms/multipoint_evaluation.hpp`](../include/numerical-algorithms/multipoint_evaluation.hpp) · [Guide](reference/numerical-algorithms/multipoint_evaluation.md) | [multipoint_evaluation.cpp](../tests/multipoint_evaluation.cpp) (`test_multipoint_against_horner`, `test_multipoint_sparse_at_scale`, `test_interpolation_against_horner`, `test_geometric_points`) | [`multipoint_evaluation`](#multipoint-evaluation), [`polynomial_interpolation`](#polynomial-interpolation), [`multipoint_evaluation_on_geometric_sequence`](#multipoint-evaluation-on-geometric-sequence), [`polynomial_interpolation_on_geometric_sequence`](#polynomial-interpolation-on-geometric-sequence) |
+| [`numerical-algorithms/multipoint_evaluation.hpp`](../include/numerical-algorithms/multipoint_evaluation.hpp) · [Guide](reference/numerical-algorithms/multipoint_evaluation.md) | [multipoint_evaluation.cpp](../tests/multipoint_evaluation.cpp) (`test_multipoint_against_horner`, `test_multipoint_sparse_at_scale`, `test_interpolation_against_horner`, `test_geometric_points`, `test_newton_basis`) | [`multipoint_evaluation`](#multipoint-evaluation), [`polynomial_interpolation`](#polynomial-interpolation), [`multipoint_evaluation_on_geometric_sequence`](#multipoint-evaluation-on-geometric-sequence), [`polynomial_interpolation_on_geometric_sequence`](#polynomial-interpolation-on-geometric-sequence), [`conversion_from_monomial_basis_to_newton_basis`](#conversion-from-monomial-basis-to-newton-basis) |
 | [`numerical-algorithms/packed_counts.hpp`](../include/numerical-algorithms/packed_counts.hpp) · [Guide](reference/numerical-algorithms/packed_counts.md) | [cses_advanced_structures.cpp](../tests/cses_advanced_structures.cpp) (`test_packed_counts`) | [`cses_corner_subgrid_check`](#cses-corner-subgrid-check), [`cses_corner_subgrid_count`](#cses-corner-subgrid-count), [`cses_hamming_distance`](#cses-hamming-distance) |
 | [`numerical-algorithms/polynomial_arithmetic.hpp`](../include/numerical-algorithms/polynomial_arithmetic.hpp) · [Guide](reference/numerical-algorithms/polynomial_arithmetic.md) | [advanced_polynomials.cpp](../tests/advanced_polynomials.cpp) (`test_polynomial_arithmetic`) | [`polynomial_taylor_shift`](#polynomial-taylor-shift), [`division_of_polynomials`](#division-of-polynomials) |
+| [`numerical-algorithms/sparse_formal_power_series.hpp`](../include/numerical-algorithms/sparse_formal_power_series.hpp) · [Guide](reference/numerical-algorithms/sparse_formal_power_series.md) | [formal_power_series.cpp](../tests/formal_power_series.cpp) (`test_sparse_formal_power_series`) | [`inv_of_formal_power_series_sparse`](#inv-of-formal-power-series-sparse), [`log_of_formal_power_series_sparse`](#log-of-formal-power-series-sparse), [`exp_of_formal_power_series_sparse`](#exp-of-formal-power-series-sparse) |
 | [`numerical-algorithms/subset_and_substring_distributions.hpp`](../include/numerical-algorithms/subset_and_substring_distributions.hpp) · [Guide](reference/numerical-algorithms/subset_and_substring_distributions.md) | [cses_additional_ii.cpp](../tests/cses_additional_ii.cpp) (`test_subset_and_substring_distributions`) | [`cses_bit_substrings`](#cses-bit-substrings), [`cses_gcd_subsets`](#cses-gcd-subsets) |
 | [`numerical-algorithms/subset_convolution.hpp`](../include/numerical-algorithms/subset_convolution.hpp) · [Guide](reference/numerical-algorithms/subset_convolution.md) | [range_clamps_and_subset_convolution.cpp](../tests/range_clamps_and_subset_convolution.cpp) (`test_subset_convolution`) | [`subset_convolution`](#subset-convolution) |
 | [`numerical-algorithms/xor_pyramid.hpp`](../include/numerical-algorithms/xor_pyramid.hpp) · [Guide](reference/numerical-algorithms/xor_pyramid.md) | [cses_bitwise_structures.cpp](../tests/cses_bitwise_structures.cpp) (`test_xor_pyramid`) | [`cses_xor_pyramid_diagonal`](#cses-xor-pyramid-diagonal), [`cses_xor_pyramid_peak`](#cses-xor-pyramid-peak), [`cses_xor_pyramid_row`](#cses-xor-pyramid-row) |
@@ -388,6 +389,14 @@ Upstream Library Checker and local fixtures. [Composition of Formal Power Series
 ### compositional-inverse-of-formal-power-series-large
 
 Upstream Library Checker and local fixtures. [Compositional Inverse of Formal Power Series (Large)](https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series_large) · [Adapter source](../examples/library-checker/compositional_inverse_of_formal_power_series_large.cpp)
+
+### connected-components-of-complement-graph
+
+Upstream Library Checker and local fixtures. [Connected Components of Complement Graph](https://judge.yosupo.jp/problem/connected_components_of_complement_graph) · [Adapter source](../examples/library-checker/connected_components_of_complement_graph.cpp)
+
+### conversion-from-monomial-basis-to-newton-basis
+
+Upstream Library Checker and local fixtures. [Conversion from Monomial Basis to Newton Basis](https://judge.yosupo.jp/problem/conversion_from_monomial_basis_to_newton_basis) · [Adapter source](../examples/library-checker/conversion_from_monomial_basis_to_newton_basis.cpp)
 
 ### convolution-mod
 
@@ -2029,6 +2038,10 @@ Upstream Library Checker and local fixtures. [Eertree](https://judge.yosupo.jp/p
 
 Upstream Library Checker and local fixtures. [Enumerate Palindromes](https://judge.yosupo.jp/problem/enumerate_palindromes) · [Adapter source](../examples/library-checker/enumerate_palindromes.cpp) · [Booklet adapter](../print/adapters/enumerate_palindromes.cpp)
 
+### enumerate-primes
+
+Upstream Library Checker and local fixtures. [Enumerate Primes](https://judge.yosupo.jp/problem/enumerate_primes) · [Adapter source](../examples/library-checker/enumerate_primes.cpp)
+
 ### euclidean-mst
 
 Upstream Library Checker and local fixtures. [Euclidean MST](https://judge.yosupo.jp/problem/euclidean_mst) · [Adapter source](../examples/library-checker/euclidean_mst.cpp)
@@ -2044,6 +2057,10 @@ Upstream Library Checker and local fixtures. [Undirected Eulerian Trail](https:/
 ### exp-of-formal-power-series
 
 Upstream Library Checker and local fixtures. [Exp of Formal Power Series](https://judge.yosupo.jp/problem/exp_of_formal_power_series) · [Adapter source](../examples/library-checker/exp_of_formal_power_series.cpp)
+
+### exp-of-formal-power-series-sparse
+
+Upstream Library Checker and local fixtures. [Exp of Formal Power Series (Sparse)](https://judge.yosupo.jp/problem/exp_of_formal_power_series_sparse) · [Adapter source](../examples/library-checker/exp_of_formal_power_series_sparse.cpp)
 
 ### fft-polynomial-product
 
@@ -2093,6 +2110,10 @@ Upstream Library Checker and local fixtures. [Intersection of F2 Vector Spaces](
 
 Upstream Library Checker and local fixtures. [Inverse of Formal Power Series](https://judge.yosupo.jp/problem/inv_of_formal_power_series) · [Adapter source](../examples/library-checker/inv_of_formal_power_series.cpp)
 
+### inv-of-formal-power-series-sparse
+
+Upstream Library Checker and local fixtures. [Inv of Formal Power Series (Sparse)](https://judge.yosupo.jp/problem/inv_of_formal_power_series_sparse) · [Adapter source](../examples/library-checker/inv_of_formal_power_series_sparse.cpp)
+
 ### inverse-matrix
 
 Upstream Library Checker and local fixtures. [Inverse Matrix](https://judge.yosupo.jp/problem/inverse_matrix) · [Adapter source](../examples/library-checker/inverse_matrix.cpp)
@@ -2128,6 +2149,10 @@ Upstream Library Checker and local fixtures. [Line Add Get Min](https://judge.yo
 ### log-of-formal-power-series
 
 Upstream Library Checker and local fixtures. [Log of Formal Power Series](https://judge.yosupo.jp/problem/log_of_formal_power_series) · [Adapter source](../examples/library-checker/log_of_formal_power_series.cpp)
+
+### log-of-formal-power-series-sparse
+
+Upstream Library Checker and local fixtures. [Log of Formal Power Series (Sparse)](https://judge.yosupo.jp/problem/log_of_formal_power_series_sparse) · [Adapter source](../examples/library-checker/log_of_formal_power_series_sparse.cpp)
 
 ### longest-common-subsequence
 

@@ -38,3 +38,5 @@ int main() {
 - One has one divisor. Zero is outside the divisor-count domain.
 - For sparse queries with targets too large for the table, use methods that do not allocate by the maximum target.
 - See [Counting Divisors](../../verification.md#cses-counting-divisors).
+
+The [Enumerate Primes](../../verification.md#enumerate-primes) adapter precomputes primes up to the square root of the limit. It uses those primes to mark odd composites in bounded blocks and samples the resulting prime indices.

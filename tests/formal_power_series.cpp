@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "numerical-algorithms/formal_power_series.hpp"
+#include "numerical-algorithms/sparse_formal_power_series.hpp"
 
 namespace {
 constexpr std::uint32_t mod = 998244353;
@@ -94,6 +95,30 @@ void test_formal_series_operations() {
     }
 }
 
+void test_sparse_formal_power_series() {
+    assert(cp::invert_sparse_formal_power_series({}, 0).empty());
+    assert(cp::log_sparse_formal_power_series({{0, 1}}, 8) == Series(8));
+    assert(cp::exp_sparse_formal_power_series({{0, mod}, {12, 1}}, 2) == Series({1, 0}));
+    for (std::size_t n : {1, 2, 15, 16, 17, 35, 67, 129}) {
+        cp::SparseSeries terms{{0, mod + 1}, {1, mod - 1}, {9, 13}, {24, 0}, {64, mod + 23}};
+        Series dense(n);
+        for (const auto& [degree, coefficient] : terms) {
+            if (degree < n) dense[degree] = coefficient;
+        }
+        assert(cp::invert_sparse_formal_power_series(terms, n) == cp::invert_formal_power_series(dense, n));
+        assert(cp::log_sparse_formal_power_series(terms, n) == cp::log_formal_power_series(dense, n));
+        terms.erase(terms.begin());
+        dense[0] = 0;
+        assert(cp::exp_sparse_formal_power_series(terms, n) == cp::exp_formal_power_series(dense, n));
+    }
+    try {
+        cp::exp_sparse_formal_power_series({{2, 1}, {2, 3}}, 10);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+}
+
 int main() {
     test_formal_series_operations();
+    test_sparse_formal_power_series();
 }

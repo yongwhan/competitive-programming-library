@@ -45,3 +45,5 @@ int main() {
 - A self-merge or duplicate edge returns false. Use that return value when counting components.
 - A representative may change on a later union. Query it again before storing data at the current root.
 - Use [rollback disjoint set](rollback_disjoint_set.md) when you need to undo merges in reverse order.
+
+For [complement components](../../verification.md#connected-components-of-complement-graph), union the non-neighbors of a minimum-degree pivot with that pivot. Only its neighbors require pairwise checks. The square of the minimum degree is at most twice the edge count.
