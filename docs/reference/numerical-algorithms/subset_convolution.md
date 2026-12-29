@@ -37,3 +37,5 @@ int main() {
 - Budget about 168 MiB for the two rank tables alone at 20 bits.
 - Use [bitwise OR convolution](bitwise_convolution.md) if overlapping pairs should also contribute.
 - Practice with [Subset Convolution](https://judge.yosupo.jp/problem/subset_convolution).
+
+`cp::exp_set_power_series(f)` and `cp::log_set_power_series(f)` use the same mask indexing, modulo 998244353, with constants zero and one respectively. A nonempty input must have power-of-two length. For `k` variables, both take `O(k² 2^k)` time and `O(k 2^k)` space. Splitting off a square-zero variable `x` gives `exp(a + xb) = exp(a) + xb exp(a)` and `log(a + xb) = log(a) + xb/a`. See [Set Exponential](../../verification.md#exp-of-set-power-series) and [Set Logarithm](../../verification.md#log-of-set-power-series).

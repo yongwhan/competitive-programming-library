@@ -96,5 +96,46 @@ std::vector<std::uint32_t> subset_convolution(const std::vector<std::uint32_t>& 
     return result;
 }
 
+// Exponential in the square-zero variable algebra over F_998244353.
+inline std::vector<std::uint32_t> exp_set_power_series(const std::vector<std::uint32_t>& input) {
+    constexpr std::uint32_t mod = 998244353;
+    if (input.empty()) return {};
+    const auto n = input.size();
+    if ((n & (n - 1)) != 0 || input.front() % mod != 0) {
+        throw std::invalid_argument("set exponential requires a power-of-two size and zero constant");
+    }
+    std::vector<std::uint32_t> result{1};
+    result.reserve(n);
+    for (std::size_t half = 1; half < n; half *= 2) {
+        const std::vector<std::uint32_t> high(input.begin() + half, input.begin() + 2 * half);
+        // exp(a + x*b) = exp(a) + x*b*exp(a), since x*x = 0.
+        const auto next = subset_convolution(high, result);
+        result.insert(result.end(), next.begin(), next.end());
+    }
+    return result;
+}
+
+// Logarithm in the same algebra, with constant coefficient one.
+inline std::vector<std::uint32_t> log_set_power_series(const std::vector<std::uint32_t>& input) {
+    constexpr std::uint32_t mod = 998244353;
+    if (input.empty()) return {};
+    const auto n = input.size();
+    if ((n & (n - 1)) != 0 || input.front() % mod != 1) {
+        throw std::invalid_argument("set logarithm requires a power-of-two size and unit constant");
+    }
+    std::vector<std::uint32_t> result(n), inverse{1};
+    for (std::size_t half = 1; half < n; half *= 2) {
+        const std::vector<std::uint32_t> high(input.begin() + half, input.begin() + 2 * half);
+        // log(a + x*b) = log(a) + x*b/a. Track 1/a for the next variable.
+        const auto next = subset_convolution(high, inverse);
+        std::copy(next.begin(), next.end(), result.begin() + half);
+        if (2 * half < n) {
+            const auto inverse_high = subset_convolution(next, inverse);
+            for (auto value : inverse_high) inverse.push_back(value == 0 ? 0 : mod - value);
+        }
+    }
+    return result;
+}
+
 }  // namespace cp
 #endif
