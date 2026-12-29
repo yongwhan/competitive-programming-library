@@ -49,3 +49,14 @@ The sweep advances in slabs of constant coverage. The [rectangle union helper](.
 Sweep x while tracking covered y length and the number of covered runs. Runs account for horizontal boundary over each x gap. Vertical boundary comes from changes in covered length, with starts before ends at a common x so shared seams cancel.
 
 </details>
+
+### Transfer to another judge
+
+**Attempt.** Distinguish the amount of paint applied from the amount of canvas covered. [Abstract Art](https://open.kattis.com/problems/abstractart)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Sum individual polygon areas for paint. For covered area, integrate the exposed polygon boundary. Split edges at relevant intersections and discard subsegments that are interior to another polygon. [Checked adapter](../verification.md#abstract-art)
+
+</details>

@@ -56,6 +56,7 @@
         "cses_road_construction",
         "cses_eulerian_subgraphs",
         "cses_network_breakdown",
+        "atcoder_decayed_bridges",
         "connected_components_of_complement_graph",
         "range_parallel_unionfind",
         "incremental_minimum_spanning_forest"
@@ -4233,6 +4234,11 @@
     "zalgorithm": {
       "title": "Z Algorithm",
       "upstream": "string/zalgorithm"
+    },
+    "atcoder_decayed_bridges": {
+      "title": "AtCoder Decayed Bridges",
+      "url": "https://atcoder.jp/contests/abc120/tasks/abc120_d?lang=en",
+      "oracle": true
     },
     "atcoder_peddler": {
       "title": "AtCoder Peddler",

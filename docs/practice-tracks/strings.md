@@ -55,3 +55,14 @@ The doubling-based suffix sort takes `O(n log(n+1))` and the LCP scan takes `O(n
 - **1 point for the proof.** Prefix matches form one lexicographic interval. The suffix order depends on characters after the matching prefix, while the requested minimum depends on original text offsets.
 
 </details>
+
+### Transfer to another judge
+
+**Attempt.** For each appended byte from the input alphabet, determine what can change about the set of substrings. Try a repeated-character string. [Palindromes and Super Abilities](https://acm.timus.ru/problem.aspx?num=1960&space=1)
+
+<details>
+<summary>Model solution and verification</summary>
+
+At each append, only the longest palindromic suffix can be new. Every shorter palindromic suffix of that palindrome also occurs as its prefix. Insert nodes for new distinct palindromes and count them after each append. [Checked adapter](../verification.md#timus-palindromes)
+
+</details>

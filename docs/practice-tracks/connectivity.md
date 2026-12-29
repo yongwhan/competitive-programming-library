@@ -53,3 +53,14 @@ With `q` operations the traversal takes `O(n + q log n)` time and `O(n + q)` spa
 Record each active interval in a segment tree over time. Traverse it with a rollback DSU, undoing each node's changes on exit. Each interval is stored in O(log q) nodes. Ordinary path compression makes rollback more involved. Process every query in the leaf's current state.
 
 </details>
+
+### Transfer to another judge
+
+**Attempt.** Read the removal order before choosing what to maintain. Explain why a 32-bit count of disconnected pairs can overflow. [Decayed Bridges](https://atcoder.jp/contests/abc120/tasks/abc120_d?lang=en)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Process the removals backward, starting with no edges and all pairs disconnected. Joining components of sizes a and b reconnects exactly a*b pairs. Record the count before restoring each bridge. A redundant bridge reconnects zero pairs. [Checked adapter](../verification.md#atcoder-decayed-bridges)
+
+</details>

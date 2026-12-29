@@ -49,3 +49,14 @@ A budget alone cannot distinguish which cities have been visited. Record their s
 Give duration zero reward zero and keep other states unreachable initially. Iterate capacities downward for each activity, extending only reachable predecessors. An at-most-capacity table initialized with zeros would incorrectly make many exact durations reachable.
 
 </details>
+
+### Transfer to another judge
+
+**Attempt.** Choose a state for two changing prefixes. Test whether a position may be skipped in only one sequence. [Longest Common Subsequence](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_10_C)
+
+<details>
+<summary>Model solution and verification</summary>
+
+At state (i,j), equal final characters can extend a best solution for (i-1,j-1). Otherwise skip one of them and take the maximum of the two shorter-prefix states. Iterate both prefix lengths in increasing order. [Checked adapter](../verification.md#longest-common-subsequence)
+
+</details>

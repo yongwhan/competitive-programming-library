@@ -143,6 +143,7 @@ def steiner_case(rng):
 
 
 GENERATORS = {
+    "atcoder_decayed_bridges": graphs.atcoder_decayed_bridges,
     "atcoder_dp_subtree": trees.atcoder_dp_subtree,
     "atcoder_minimum_steiner_tree": lambda rng, _: steiner_case(rng),
     "atcoder_peddler": graphs.peddler,

@@ -49,3 +49,25 @@ Split the x-sorted points into halves, find the best distances recursively, then
 Check collinearity and coordinate bounds together for boundary. Use a half-open ray-crossing convention so that a shared vertex can be counted once. An orientation of zero alone accepts points strictly beyond an endpoint.
 
 </details>
+
+### Transfer to another judge
+
+**Attempt.** Use the coordinate and input limits to decide which pairs need explicit comparison. [Closest Pair Distance](https://onlinejudge.u-aizu.ac.jp/problems/CGL_5_A)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Sort by x. Keep an active set ordered by y and remove points whose horizontal distance exceeds the current best. Only candidates inside the resulting y window can improve the answer. Equal points make the answer zero. [Checked adapter](../verification.md#aoj-closest-points)
+
+</details>
+
+### Advanced transfer
+
+**Attempt.** Express the set of all feasible points before deciding how to answer each query. [Mogohu-Rea Idol](https://codeforces.com/problemset/problem/87/E)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Multiply each query point by three and test membership in the Minkowski sum of the three convex polygons. Work with integer coordinates and widen the membership predicate for the summed coordinate bounds. [Checked adapter](../verification.md#codeforces-mogohu-rea)
+
+</details>

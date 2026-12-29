@@ -55,3 +55,14 @@ Build in `O(n)` and take `O(log n)` per operation. Reduce sums and action coeffi
 - **1 point for the proof.** An edit allocates the changed path and shares untouched subtrees. A shared node is immutable. Query both roots over the changed point to check isolation.
 
 </details>
+
+### Transfer to another judge
+
+**Attempt.** Find a representation that answers the three query types. Explain what to report when the search has no answer. [Segment Tree](https://atcoder.jp/contests/practice2/tasks/practice2_j)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Store the maximum. On a suffix starting at l, the predicate “maximum < target” stays false after the first qualifying value enters the range. Use max_right and convert the returned position to the judge’s indexing. [Checked adapter](../verification.md#atcoder-segment-tree)
+
+</details>
