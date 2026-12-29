@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <limits>
+#include <numeric>
 #include <utility>
 #include <vector>
 
@@ -98,17 +99,32 @@ inline std::vector<std::size_t> maximum_separated_tree_vertices(
         const AdjacencyList& tree, std::size_t separation) {
     const auto n = tree.size();
     if (n == 0) return {};
+    if (separation <= 1) {
+        std::vector<std::size_t> result(n);
+        std::iota(result.begin(), result.end(), 0);
+        return result;
+    }
+    if (separation >= n) return {0};
+
     struct Entry { std::size_t vertex, parent, distance; };
-    std::vector<std::vector<std::pair<std::size_t, std::size_t>>> ancestors(n);
+    struct Ancestor { std::size_t centroid, distance; };
+    std::size_t width = 1;
+    for (auto size = n; size > 1; size /= 2) ++width;
+    std::vector<Ancestor> ancestors(n * width);
+    std::vector<std::size_t> count(n);
     std::vector<Entry> queue;
+    queue.reserve(n);
     centroid_decomposition(tree, [&](std::size_t centroid, const std::vector<bool>& removed) {
         queue.clear();
         queue.push_back({centroid, n, 0});
         for (std::size_t i = 0; i < queue.size(); ++i) {
             const auto [v, parent, distance] = queue[i];
-            ancestors[v].emplace_back(centroid, distance);
-            for (auto to : tree[v]) if (to != parent && !removed[to]) {
-                queue.push_back({to, v, distance + 1});
+            ancestors[v * width + count[v]++] = {centroid, distance};
+            // An office this far from the centroid cannot conflict with
+            // any vertex on a path through that centroid.
+            if (distance + 1 == separation) continue;
+            for (auto to : tree[v]) {
+                if (to != parent && !removed[to]) queue.push_back({to, v, distance + 1});
             }
         }
     });
@@ -118,20 +134,18 @@ inline std::vector<std::size_t> maximum_separated_tree_vertices(
         const auto [v, parent, distance] = queue[i];
         for (auto to : tree[v]) if (to != parent) queue.push_back({to, v, distance + 1});
     }
-    std::vector<std::size_t> closest(n, std::numeric_limits<std::size_t>::max() / 2), result;
+    std::vector<std::size_t> closest(n, separation), result;
     for (auto it = queue.rbegin(); it != queue.rend(); ++it) {
         const auto vertex = it->vertex;
-        bool allowed = true;
-        for (const auto& [centroid, distance] : ancestors[vertex]) {
-            if (closest[centroid] + distance < separation) {
-                allowed = false;
-                break;
-            }
-        }
-        if (!allowed) continue;
+        const auto first = ancestors.begin() + vertex * width;
+        const auto last = first + count[vertex];
+        if (std::any_of(first, last, [&](const Ancestor& ancestor) {
+            return closest[ancestor.centroid] < separation - ancestor.distance;
+        })) continue;
         result.push_back(vertex);
-        for (const auto& [centroid, distance] : ancestors[vertex]) {
-            closest[centroid] = std::min(closest[centroid], distance);
+        for (auto ancestor = first; ancestor != last; ++ancestor) {
+            auto& best = closest[ancestor->centroid];
+            best = std::min(best, ancestor->distance);
         }
     }
     return result;

@@ -14,6 +14,8 @@ int main() {
     while (q-- > 0) {
         std::uint64_t x, y;
         std::cin >> x >> y;
-        std::cout << cp::infinite_knight_distance(x - 1, y - 1) << '\n';
+        // The (2, 2) two-move routes cross the top or left edge.
+        const auto distance = x == 2 && y == 2 ? 4 : cp::infinite_knight_distance(x - 1, y - 1);
+        std::cout << distance << '\n';
     }
 }

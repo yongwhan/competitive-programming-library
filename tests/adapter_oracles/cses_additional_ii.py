@@ -40,7 +40,7 @@ def knight_distances(radius):
         x, y = pending.popleft()
         for dx, dy in offsets:
             cell = x + dx, y + dy
-            if max(map(abs, cell)) <= radius and cell not in distance:
+            if 0 <= cell[0] <= radius and 0 <= cell[1] <= radius and cell not in distance:
                 distance[cell] = distance[x, y] + 1
                 pending.append(cell)
     return distance
