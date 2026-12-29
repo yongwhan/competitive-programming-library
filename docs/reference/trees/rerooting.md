@@ -42,3 +42,5 @@ int main() {
 - The graph must be a connected tree. Each edge appears once in the input vector.
 - Associativity is required. Commutativity is optional. Keep the documented neighbor order if your operation is order-sensitive.
 - See [Subtree](../../verification.md#atcoder-dp-subtree) for modular products and [Tree Distances II](../../verification.md#cses-tree-distances-ii) for additive distance state.
+
+For an affine map on each edge, carry the pair (sum, count). Crossing an edge with map x ↦ bx+c sends the sum to b·sum+c·count. See the [Tree Path Composite Sum adapter](../../../examples/library-checker/tree_path_composite_sum.cpp).

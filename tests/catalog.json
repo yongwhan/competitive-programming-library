@@ -126,7 +126,9 @@
         "cses_salary_queries",
         "cses_visible_buildings_queries",
         "cses_distinct_values_queries",
-        "cses_increasing_subsequence_ii"
+        "cses_increasing_subsequence_ii",
+        "predecessor_problem",
+        "static_range_sum_with_upper_bound"
       ],
       "keywords": [
         "dynamic rank selection order statistic multiplicity frequency frequencies"
@@ -135,6 +137,10 @@
         "aggregate",
         "prefix_sum",
         "threshold_search"
+      ],
+      "intents": [
+        "updates membership predecessor successor in a bounded set",
+        "count and sum subarray values at most a threshold"
       ]
     },
     "data-structures/dense_fenwick_tree_2d.hpp": {
@@ -353,7 +359,11 @@
         ]
       },
       "submissions": [
-        "ordered_set"
+        "ordered_set",
+        "point_set_range_frequency"
+      ],
+      "intents": [
+        "count occurrences in a subarray with point assignments"
       ]
     },
     "data-structures/wavelet_matrix.hpp": {
@@ -471,7 +481,8 @@
         ]
       },
       "submissions": [
-        "min_plus_convolution_convex_arbitrary"
+        "min_plus_convolution_convex_arbitrary",
+        "min_plus_convolution_convex_convex"
       ]
     },
     "geometry/closest_points.hpp": {
@@ -1274,7 +1285,11 @@
         "cses_repeating_substring",
         "cses_inverse_suffix_array",
         "cses_substring_order_i",
-        "cses_substring_distribution"
+        "cses_substring_distribution",
+        "longest_common_substring"
+      ],
+      "intents": [
+        "find longest common substring with offsets in two strings"
       ]
     },
     "trees/centroid_decomposition.hpp": {
@@ -1402,7 +1417,11 @@
       "submissions": [
         "atcoder_dp_subtree",
         "cses_tree_distances_ii",
-        "cses_tree_distances_i"
+        "cses_tree_distances_i",
+        "tree_path_composite_sum"
+      ],
+      "intents": [
+        "sum affine path compositions from each tree root"
       ]
     },
     "strings/suffix_automaton.hpp": {
@@ -5942,6 +5961,30 @@
     "rooted_tree_isomorphism_classification": {
       "title": "Rooted Tree Isomorphism Classification",
       "upstream": "tree/rooted_tree_isomorphism_classification"
+    },
+    "predecessor_problem": {
+      "title": "Predecessor Problem",
+      "upstream": "data_structure/predecessor_problem"
+    },
+    "point_set_range_frequency": {
+      "title": "Point Set Range Frequency",
+      "upstream": "data_structure/point_set_range_frequency"
+    },
+    "static_range_sum_with_upper_bound": {
+      "title": "Static Range Sum with Upper Bound",
+      "upstream": "data_structure/static_range_sum_with_upper_bound"
+    },
+    "longest_common_substring": {
+      "title": "Longest Common Substring",
+      "upstream": "string/longest_common_substring"
+    },
+    "min_plus_convolution_convex_convex": {
+      "title": "Min Plus Convolution (Convex and Convex)",
+      "upstream": "convolution/min_plus_convolution_convex_convex"
+    },
+    "tree_path_composite_sum": {
+      "title": "Tree Path Composite Sum",
+      "upstream": "tree/tree_path_composite_sum"
     }
   }
 }

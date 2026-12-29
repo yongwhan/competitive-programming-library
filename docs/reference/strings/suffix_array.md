@@ -43,3 +43,5 @@ int main() {
 - Both APIs return empty vectors for empty text. A one-byte string has one suffix and no adjacent pair.
 - The suffix array has no sentinel entry. High bytes are ordered as unsigned values.
 - Use a range minimum over adjacent LCP values when querying the LCP of arbitrary suffix ranks.
+
+With a separator absent from both inputs, concatenate two strings and look for the largest adjacent LCP between suffixes from different inputs. See the [Longest Common Substring adapter](../../../examples/library-checker/longest_common_substring.cpp).
