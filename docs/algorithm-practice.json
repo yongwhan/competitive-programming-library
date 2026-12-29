@@ -99,14 +99,14 @@
     },
     {
       "title": "Many patterns, one scan",
-      "prompt": "You have a fixed dictionary of many lowercase patterns whose total length is 200,000. Report every pattern's occurrence count in one 200,000-character text. Patterns may be prefixes or suffixes of one another. Which approach avoids scanning the text once per pattern?",
+      "prompt": "Your fixed dictionary contains many lowercase patterns. Before scanning any text, build a trie and give each node a link to its longest proper suffix that is also a trie prefix. Which construction lets you reuse those links while processing the trie?",
       "choices": [
-        ["Run the single-pattern matcher for every pattern", "Sharing the text does not share the work. A large dictionary can require too many complete scans."],
+        ["Build a separate prefix table for every pattern", "A fallback suffix can be the prefix of a different dictionary word. One word's prefix table cannot see it."],
         ["Walk a trie and reset to the root on every missing edge", "A failed longer prefix can still have a suffix that is a useful trie prefix."],
-        ["Aho–Corasick with counts propagated along failure links", "Record visits during one scan and add each state's total to its failure parent in reverse BFS order."]
+        ["Build Aho–Corasick failure links in BFS order", "Shorter states are ready first. Extend the parent's failure state by the edge character to get the child's failure state."]
       ],
       "answer": 2,
-      "proof": "The automaton state records the longest suffix of the scanned prefix that is a dictionary prefix. Shorter matches ending there appear along its failure chain. Counting state visits and propagating them from longer states to shorter ones counts suffix matches without listing them one at a time.",
+      "proof": "For a child with label pc, every proper suffix longer than one character starts with a proper suffix of p. Start at the longest trie-prefix suffix of p and follow its transition on c. Missing transitions already fall back through shorter states because BFS visits them first. Children of the root link back to the root. A dense transition table takes O(alphabet size × trie nodes) time and space.",
       "header": "strings/aho_corasick.hpp",
       "submission": "aho_corasick"
     }
