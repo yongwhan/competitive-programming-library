@@ -1093,7 +1093,8 @@
         "pow_of_matrix",
         "cses_graph_paths_i",
         "cses_fibonacci_numbers",
-        "cses_throwing_dice"
+        "cses_throwing_dice",
+        "matrix_product"
       ]
     },
     "mathematics/prime_binomial.hpp": {
@@ -2182,7 +2183,8 @@
         "cses_prime_multiples",
         "cses_sum_of_divisors",
         "gcd_convolution",
-        "lcm_convolution"
+        "lcm_convolution",
+        "enumerate_quotients"
       ],
       "intents": [
         "count common divisors and prime multiples",
@@ -2261,7 +2263,8 @@
       "submissions": [
         "cses_christmas_party",
         "cses_josephus_queries",
-        "cses_permutation_order"
+        "cses_permutation_order",
+        "montmort_number_mod"
       ],
       "intents": [
         "rank and unrank lexicographic permutations",
@@ -2858,7 +2861,8 @@
         "cses_course_schedule_ii",
         "cses_graph_girth",
         "cses_fixed_length_walk_queries",
-        "cses_split_into_two_paths"
+        "cses_split_into_two_paths",
+        "enumerate_triangles"
       ],
       "intents": [
         "nearest other source distance",
@@ -3469,6 +3473,20 @@
       ],
       "intents": [
         "sparse power series inverse logarithm exponential with few nonzero coefficients"
+      ]
+    },
+    "data-structures/potential_constraints.hpp": {
+      "tests": {
+        "data_structures.cpp": [
+          "test_potential_constraints"
+        ]
+      },
+      "submissions": [
+        "unionfind_with_potential",
+        "unionfind_with_potential_non_commutative_group"
+      ],
+      "intents": [
+        "union find with group potentials and difference constraints"
       ]
     }
   },
@@ -6214,6 +6232,30 @@
     "stirling_number_of_the_second_kind_fixed_k": {
       "title": "Stirling Number of the Second Kind (Fixed K)",
       "upstream": "enumerative_combinatorics/stirling_number_of_the_second_kind_fixed_k"
+    },
+    "unionfind_with_potential": {
+      "title": "Unionfind with Potential",
+      "upstream": "data_structure/unionfind_with_potential"
+    },
+    "unionfind_with_potential_non_commutative_group": {
+      "title": "Unionfind with Potential (Non-Commutative Group)",
+      "upstream": "data_structure/unionfind_with_potential_non_commutative_group"
+    },
+    "enumerate_triangles": {
+      "title": "Enumerate Triangles",
+      "upstream": "graph/enumerate_triangles"
+    },
+    "matrix_product": {
+      "title": "Matrix Product",
+      "upstream": "linear_algebra/matrix_product"
+    },
+    "montmort_number_mod": {
+      "title": "Montmort Number",
+      "upstream": "enumerative_combinatorics/montmort_number_mod"
+    },
+    "enumerate_quotients": {
+      "title": "Enumerate Quotients",
+      "upstream": "number_theory/enumerate_quotients"
     }
   }
 }

@@ -38,3 +38,5 @@ int main() {
 - Matrix order matters. With a row-to-column adjacency matrix, entry `(u,v)` of the kth power counts exactly k-edge walks from u to v.
 - Use the sum of edge multiplicities for parallel edges. Composite moduli are supported because multiplication and exponentiation use no inverses.
 - See [Pow of Matrix](../../verification.md#pow-of-matrix) and [Graph Paths I](../../verification.md#cses-graph-paths-i).
+
+The [Matrix Product](../../verification.md#matrix-product) adapter partitions rectangular inputs into tiles, pads each tile with zeros, and adds the square tile products into the corresponding output region.
