@@ -3,6 +3,7 @@
 #define CP_TREE_ISOMORPHISM_HPP
 
 #include <algorithm>
+#include <cassert>
 #include <cstddef>
 #include <map>
 #include <utility>
@@ -15,7 +16,9 @@ namespace tree_isomorphism_detail {
 
 using Signatures = std::map<std::vector<std::size_t>, std::size_t>;
 
-inline std::size_t classify(const AdjacencyList& tree, std::size_t root, Signatures& signatures) {
+inline std::vector<std::size_t> classify(
+        const AdjacencyList& tree, std::size_t root, Signatures& signatures) {
+    assert(root < tree.size());
     const auto n = tree.size();
     std::vector<std::size_t> order{root}, parent(n, n), shape(n);
     parent[root] = root;
@@ -34,7 +37,7 @@ inline std::size_t classify(const AdjacencyList& tree, std::size_t root, Signatu
         std::sort(children.begin(), children.end());
         shape[v] = signatures.try_emplace(children, signatures.size()).first->second;
     }
-    return shape[root];
+    return shape;
 }
 
 inline std::vector<std::size_t> centers(const AdjacencyList& tree) {
@@ -57,12 +60,25 @@ inline std::vector<std::size_t> centers(const AdjacencyList& tree) {
 
 }  // namespace tree_isomorphism_detail
 
+struct RootedSubtreeClasses {
+    std::size_t count;
+    std::vector<std::size_t> class_id;
+};
+
+// Labels are dense within one classification. The input is an undirected tree.
+inline RootedSubtreeClasses classify_rooted_subtrees(const AdjacencyList& tree, std::size_t root) {
+    if (tree.empty()) return {0, {}};
+    tree_isomorphism_detail::Signatures signatures;
+    auto classes = tree_isomorphism_detail::classify(tree, root, signatures);
+    return {signatures.size(), std::move(classes)};
+}
+
 inline bool rooted_tree_isomorphic(
         const AdjacencyList& a, std::size_t a_root, const AdjacencyList& b, std::size_t b_root) {
     if (a.size() != b.size()) return false;
     tree_isomorphism_detail::Signatures signatures;
-    const auto first = tree_isomorphism_detail::classify(a, a_root, signatures);
-    return first == tree_isomorphism_detail::classify(b, b_root, signatures);
+    const auto first = tree_isomorphism_detail::classify(a, a_root, signatures)[a_root];
+    return first == tree_isomorphism_detail::classify(b, b_root, signatures)[b_root];
 }
 
 inline bool tree_isomorphic(const AdjacencyList& a, const AdjacencyList& b) {
@@ -72,9 +88,9 @@ inline bool tree_isomorphic(const AdjacencyList& a, const AdjacencyList& b) {
     const auto second = tree_isomorphism_detail::centers(b);
     if (first.size() != second.size()) return false;
     tree_isomorphism_detail::Signatures signatures;
-    const auto shape = tree_isomorphism_detail::classify(a, first.front(), signatures);
+    const auto shape = tree_isomorphism_detail::classify(a, first.front(), signatures)[first.front()];
     for (auto root : second) {
-        if (tree_isomorphism_detail::classify(b, root, signatures) == shape) return true;
+        if (tree_isomorphism_detail::classify(b, root, signatures)[root] == shape) return true;
     }
     return false;
 }

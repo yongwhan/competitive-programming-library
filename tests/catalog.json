@@ -2884,15 +2884,20 @@
       "tests": {
         "cses_advanced_graph.cpp": [
           "test_tree_isomorphism"
+        ],
+        "library_checker_cycle_tree.cpp": [
+          "test_rooted_subtree_classification"
         ]
       },
       "submissions": [
         "cses_tree_isomorphism_i",
-        "cses_tree_isomorphism_ii"
+        "cses_tree_isomorphism_ii",
+        "rooted_tree_isomorphism_classification"
       ],
       "intents": [
         "rooted tree isomorphism",
-        "unrooted tree isomorphism"
+        "unrooted tree isomorphism",
+        "classify all rooted subtrees by isomorphism"
       ]
     },
     "trees/tree_reconstruction.hpp": {
@@ -3331,6 +3336,35 @@
       ],
       "intents": [
         "shortest binary word with prescribed distinct subsequences"
+      ]
+    },
+    "graphs/edge_indexed_cycle.hpp": {
+      "tests": {
+        "library_checker_cycle_tree.cpp": [
+          "test_edge_indexed_cycle"
+        ]
+      },
+      "submissions": [
+        "cycle_detection",
+        "cycle_detection_undirected"
+      ],
+      "intents": [
+        "find directed cycle by input edge identifiers",
+        "find undirected multigraph cycle with parallel edges"
+      ]
+    },
+    "trees/weighted_tree_diameter.hpp": {
+      "tests": {
+        "library_checker_cycle_tree.cpp": [
+          "test_weighted_tree_diameter"
+        ]
+      },
+      "submissions": [
+        "tree_diameter"
+      ],
+      "intents": [
+        "recover the longest weighted path in a tree",
+        "find farthest endpoints and reconstruct the tree diameter"
       ]
     }
   },
@@ -5892,6 +5926,22 @@
       "title": "Two Stacks Sorting",
       "url": "https://cses.fi/problemset/task/2402/",
       "oracle": true
+    },
+    "cycle_detection": {
+      "title": "Cycle Detection (Directed)",
+      "upstream": "graph/cycle_detection"
+    },
+    "cycle_detection_undirected": {
+      "title": "Cycle Detection (Undirected)",
+      "upstream": "graph/cycle_detection_undirected"
+    },
+    "tree_diameter": {
+      "title": "Tree Diameter",
+      "upstream": "tree/tree_diameter"
+    },
+    "rooted_tree_isomorphism_classification": {
+      "title": "Rooted Tree Isomorphism Classification",
+      "upstream": "tree/rooted_tree_isomorphism_classification"
     }
   }
 }
