@@ -120,6 +120,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Mathematics | [Modular square matrices](reference/mathematics/modular_matrix.md) | O(n³) multiplication, O(n³ log(k+1) + n²) power |
 | Mathematics | [Gaussian elimination and determinants](reference/mathematics/modular_elimination.md) | O(RC min(R,C)) field elimination, O(n³ log(m+1)) determinant modulo m |
 | Mathematics | [Packed binary Gaussian elimination](reference/mathematics/binary_elimination.md) | O(R min(R,C) ceil(C/64) + RC) binary-field reduction, rank, systems, and inversion |
+| Mathematics | [Packed binary matrix operations](reference/mathematics/binary_matrix_operations.md) | Packed matrix products and intersections of binary bases |
 | Mathematics | [Real linear systems](reference/mathematics/real_linear_system.md) | O(RC min(R,C)) partial-pivot elimination with a nullspace basis |
 | Mathematics | [Counting with divisibility](reference/mathematics/divisibility_counts.md) | O(L log L) divisor scan, O(2^k) prime coverage after sorting, O(sqrt(n)) divisor sum |
 | Mathematics | [Exact decimal rounding of count ratios](reference/mathematics/exact_decimal_ratio.md) | O(L log(bound * 10⁶ + 1)) time, O(L) space for L limbs |

@@ -44,3 +44,5 @@ int main() {
 - [System adapter](../../../examples/library-checker/system_of_linear_equations_mod_2.cpp) · [Rank adapter](../../../examples/library-checker/matrix_rank_mod_2.cpp) · [Inverse adapter](../../../examples/library-checker/inverse_matrix_mod_2.cpp)
 
 The determinant of a square binary matrix over F2 is one exactly when its rank equals its dimension. See the [binary determinant adapter](../../../examples/library-checker/matrix_det_mod_2.cpp).
+
+See [Packed binary matrix operations](binary_matrix_operations.md) for multiplication and XOR-basis intersection.

@@ -46,3 +46,5 @@ int main() {
 For a product of many polynomials, multiply constant factors separately and merge the two shortest remaining factors at each step. See the [polynomial product adapter](../../../examples/library-checker/product_of_polynomial_sequence.cpp).
 
 [Stirling numbers of the second kind](../../verification.md#stirling-number-of-the-second-kind) reduce inclusion-exclusion over empty blocks to one convolution. [Wildcard Pattern Matching](../../verification.md#wildcard-pattern-matching) uses three exact convolutions to compute a nonnegative mismatch sum, using code zero for wildcards in either input.
+
+[Shift of Sampling Points of Polynomial](../../verification.md#shift-of-sampling-points-of-polynomial) uses inverse factorials for the Lagrange weights of consecutive samples, then convolves with reciprocal distances. Copy points already present in the input and split at field wraparound to avoid zero denominators.

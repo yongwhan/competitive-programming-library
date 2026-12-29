@@ -10,21 +10,37 @@
 
 namespace cp {
 
+namespace xor_basis_detail {
+
+// The low word selects the pivot. Higher bits, when present, track the same XOR operations.
+template<class Word>
+bool insert_pivot(Word& value, std::array<Word, 32>& pivots) {
+    while (const auto low = static_cast<std::uint32_t>(value)) {
+#if defined(__GNUC__) || defined(__clang__)
+        const auto bit = 31 - __builtin_clz(low);
+#else
+        unsigned bit = 0;
+        for (auto remaining = low; remaining > 1; remaining >>= 1) ++bit;
+#endif
+        if (pivots[bit] == 0) {
+            pivots[bit] = value;
+            return true;
+        }
+        value ^= pivots[bit];
+    }
+    return false;
+}
+
+}  // namespace xor_basis_detail
+
 // A basis for the subset xors of indexed 32-bit values.
 class XorBasis {
 public:
     bool insert(std::uint32_t value) {
         ++insertions_;
-        for (int bit = 31; bit >= 0 && value != 0; --bit) {
-            if ((value >> bit & 1u) == 0) continue;
-            if (pivot_[bit] == 0) {
-                pivot_[bit] = value;
-                ++rank_;
-                return true;
-            }
-            value ^= pivot_[bit];
-        }
-        return false;
+        if (!xor_basis_detail::insert_pivot(value, pivot_)) return false;
+        ++rank_;
+        return true;
     }
 
     std::uint64_t distinct_count() const { return std::uint64_t{1} << rank_; }

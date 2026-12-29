@@ -85,6 +85,44 @@ void test_interpolation_against_horner() {
     }
 }
 
+void test_geometric_points() {
+    assert(cp::multipoint_evaluation_geometric({1, 2}, 4, 5, 0).empty());
+    assert((cp::multipoint_evaluation_geometric({}, 4, 5, 2) == std::vector<std::uint32_t>{0, 0}));
+    assert((cp::multipoint_evaluation_geometric({2, 3}, 4, 0, 3) ==
+            std::vector<std::uint32_t>{14, 2, 2}));
+    assert((cp::multipoint_evaluation_geometric({2, 3}, 0, 5, 3) ==
+            std::vector<std::uint32_t>{2, 2, 2}));
+    assert((cp::multipoint_evaluation_geometric({2, 3}, 4, 1, 3) ==
+            std::vector<std::uint32_t>{14, 14, 14}));
+    assert(cp::polynomial_interpolation_geometric({}, 0, 0).empty());
+    assert((cp::polynomial_interpolation_geometric({14, 2}, 4, 0) ==
+            std::vector<std::uint32_t>{2, 3}));
+
+    bool rejected = false;
+    try {
+        cp::polynomial_interpolation_geometric({1, 2, 3}, 4, modulus - 1);
+    } catch (const std::invalid_argument&) {
+        rejected = true;
+    }
+    assert(rejected);
+
+    std::mt19937 random(23319);
+    for (std::size_t n : {1, 2, 15, 16, 17, 63, 64, 65, 259}) {
+        const auto first = static_cast<std::uint32_t>(1 + random() % (modulus - 1));
+        constexpr std::uint32_t ratio = 3;
+        std::vector<std::uint32_t> coefficients(n), expected(n + 5);
+        for (auto& value : coefficients) value = random() % modulus;
+        auto point = first;
+        for (auto& value : expected) {
+            value = horner(coefficients, point);
+            point = point * std::uint64_t{ratio} % modulus;
+        }
+        assert(cp::multipoint_evaluation_geometric(coefficients, first, ratio, expected.size()) == expected);
+        expected.resize(n);
+        assert(cp::polynomial_interpolation_geometric(expected, first, ratio) == coefficients);
+    }
+}
+
 std::uint64_t power(std::uint64_t base, std::size_t exponent) {
     std::uint64_t value = 1;
     for (; exponent > 0; exponent /= 2) {
@@ -119,4 +157,5 @@ int main() {
     test_multipoint_against_horner();
     test_multipoint_sparse_at_scale();
     test_interpolation_against_horner();
+    test_geometric_points();
 }

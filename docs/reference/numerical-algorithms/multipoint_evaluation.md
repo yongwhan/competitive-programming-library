@@ -14,6 +14,9 @@ Evaluate one polynomial at many points or interpolate it from point-value pairs 
 - \`cp::polynomial_interpolation(points, values)\` returns exactly one coefficient per point, in ascending degree order, including trailing zeros. Both vectors are reduced modulo 998244353 and must have equal lengths. Duplicate point residues and unequal lengths throw \`std::invalid_argument\`. Empty inputs give an empty vector. The \`2^22\` point limit and \`std::length_error\` also apply.
 - Interpolation uses \`O(m log²(m+1))\` time and \`O(m log(m+1))\` space for \`m\` points.
 
+- \`cp::multipoint_evaluation_geometric(coefficients, first, ratio, count)\` returns evaluations at \`first * ratio^i\` for \`0 <= i < count\`. It supports repeated points and zero ratios. Each input count is capped at \`2^21\`. Its time is \`O((n + count) log(n + count + 1))\` with \`O(n + count)\` space.
+- \`cp::polynomial_interpolation_geometric(values, first, ratio)\` returns exactly one coefficient per sample at these geometric points, in ascending degree order. Points must be distinct modulo 998244353. Repeated points throw \`std::invalid_argument\`. It supports up to \`2^22\` samples in \`O(n log(n+1))\` time and \`O(n)\` space. Both routines reduce inputs modulo 998244353, and oversize inputs throw \`std::length_error\`.
+
 ## Correctness sketch
 
 Each node of a balanced product tree stores the product of `(x - point)` over its points. Replacing the polynomial by its remainder modulo a node product preserves its value at every point in that node. Pass these remainders down the tree and use Horner evaluation for the small leaf groups.
@@ -21,6 +24,10 @@ Each node of a balanced product tree stores the product of `(x - point)` over it
 To compute a large remainder, reverse the high coefficients of the dividend and the monic divisor. Dividing the reversed series and truncating to the quotient length gives the reversed quotient because the original remainder has degree below the divisor. Reverse the quotient, multiply it by the divisor, and subtract the low coefficients. The implementation uses the existing [series inverse](formal_power_series.md) and [modular convolution](modular_convolution.md).
 
 For interpolation, let \`P(x)\` be the root product. Scale each value by \`1 / P'(point)\` to obtain its Lagrange weight. Interpolating a leaf group sums its weighted quotients by \`(x - point)\`. At each internal node, multiply each child's sum by the sibling product and add. At the root, each weighted quotient is zero at every other point and gives its supplied value at its own point.
+
+For geometric evaluation, write \`r^(ij)\` as \`h[i+j]/(h[i] h[j])\` with \`h[k] = r^(k(k-1)/2)\`. Reversing the weighted coefficients turns this sum into a convolution. A zero ratio gives the first point followed by zeros.
+
+Geometric interpolation first normalizes the points to \`r^i\`. Use the products of \`(1-r^j)\` to factor the denominators in each Newton divided difference, then compute every divided difference with one convolution. The finite q-binomial formula gives the coefficients of the geometric Newton basis and turns the expansion into a second convolution. Rescale each monomial by \`first^(-i)\` to recover the original polynomial.
 
 ## Runnable example
 
@@ -47,3 +54,5 @@ int main() {
 - Practice with [Library Checker Multipoint Evaluation](../../verification.md#multipoint-evaluation) and [Polynomial Interpolation](../../verification.md#polynomial-interpolation).
 
 [Background on product trees and multipoint evaluation](https://cp-algorithms.com/algebra/polynomial.html#multi-point-evaluation)
+
+Practice with [Geometric Evaluation](../../verification.md#multipoint-evaluation-on-geometric-sequence) and [Geometric Interpolation](../../verification.md#polynomial-interpolation-on-geometric-sequence).
