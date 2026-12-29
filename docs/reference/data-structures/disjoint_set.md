@@ -47,3 +47,5 @@ int main() {
 - Use [rollback disjoint set](rollback_disjoint_set.md) when you need to undo merges in reverse order.
 
 For [complement components](../../verification.md#connected-components-of-complement-graph), union the non-neighbors of a minimum-degree pivot with that pivot. Only its neighbors require pairwise checks. The square of the minimum degree is at most twice the edge count.
+
+Use [offline potential constraints](potential_constraints.md) for group-valued relationships with consistency and relative-potential queries.

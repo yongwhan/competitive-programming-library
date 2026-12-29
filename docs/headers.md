@@ -6,6 +6,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | --- | --- | --- |
 | Data structures | [Ranked weight comparisons and bit flips](reference/data-structures/order_update_metrics.md) | Track certain stack comparisons or the longest equal-bit run after a point update |
 | Data structures | [Disjoint set](reference/data-structures/disjoint_set.md) | Amortized near-constant union and find |
+| Data structures | [Offline potential constraints](reference/data-structures/potential_constraints.md) | Group-valued equality constraints and relative-potential queries |
 | Data structures | [Deque with ordered aggregation](reference/data-structures/aggregate_deque.md) | Amortized O(1) updates at both ends, O(1) ordered fold for constant-time operations |
 | Data structures | [Queue with ordered aggregation](reference/data-structures/aggregate_queue.md) | Amortized O(1) push and pop, O(1) ordered fold for constant-time operations |
 | Data structures | [Generated sliding window folds](reference/data-structures/sliding_window_folds.md) | O(n) time and O(1) or O(k) working space depending on the fold |

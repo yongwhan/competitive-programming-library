@@ -96,22 +96,31 @@ inline std::int64_t count_prime_multiples(std::int64_t bound, std::vector<std::i
     return divisibility_detail::covered(primes, 0, bound);
 }
 
+// Emit inclusive positive-index ranges [left, right] with constant floor(n / i).
+template<class Emit>
+void for_each_floor_quotient_range(std::uint64_t n, Emit emit) {
+    for (std::uint64_t left = 1; left <= n;) {
+        const auto quotient = n / left;
+        const auto right = n / quotient;
+        emit(left, right, quotient);
+        if (right == n) break;
+        left = right + 1;
+    }
+}
+
 // Sum of the positive divisors of all integers in [1,n], modulo mod.
 inline std::int64_t summatory_divisors_mod(std::int64_t n, std::int64_t mod) {
     assert(0 <= n && n <= 1'000'000'000'000'000'000LL);
     assert(0 < mod && mod <= 3'000'000'000LL);
     std::int64_t answer = 0;
-    for (std::int64_t left = 1; left <= n;) {
-        const auto quotient = n / left;
-        const auto right = n / quotient;
-        auto count = right - left + 1;
-        auto endpoints = left + right;
+    for_each_floor_quotient_range(n, [&](std::uint64_t left, std::uint64_t right, std::uint64_t quotient) {
+        auto count = static_cast<std::int64_t>(right - left + 1);
+        auto endpoints = static_cast<std::int64_t>(left + right);
         if (count % 2 == 0) count /= 2;
         else endpoints /= 2;
         const auto sum = (count % mod) * (endpoints % mod) % mod;
-        answer = (answer + sum * (quotient % mod)) % mod;
-        left = right + 1;
-    }
+        answer = (answer + sum * (static_cast<std::int64_t>(quotient) % mod)) % mod;
+    });
     return answer;
 }
 

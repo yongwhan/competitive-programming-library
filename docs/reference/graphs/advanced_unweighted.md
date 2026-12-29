@@ -37,3 +37,5 @@ int main() {
 ## Contest edge cases
 
 Source-aware distances and two-path covers take O(n+m) time. The priority order takes O(m+n log(n+1)). Girth and walk queries take O(n(n+m)) in the worst case, plus O(q) for walk queries. A disconnected or isolated vertex still allows its own zero-length walk.
+
+`for_each_triangle(graph, emit)` calls `emit(u, v, w)` once per triangle of a simple undirected graph. It orients edges by degree, breaking ties by vertex index, and intersects forward neighborhoods. For `n` vertices and `m` edges it uses `O(n + m sqrt(m))` time and `O(n + m)` auxiliary space. See [Enumerate Triangles](../../verification.md#enumerate-triangles).

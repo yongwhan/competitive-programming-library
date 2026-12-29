@@ -31,3 +31,5 @@ int main() {
 ## Contest edge cases
 
 Both indexing functions take O(n²), including the empty permutation at rank one. Elimination takes O(log n) time and stack space. Derangements take O(n) time and O(1) extra space; the empty case counts one permutation. [CSES task](https://cses.fi/problemset/task/3397/)
+
+`for_each_derangement_count_mod(n, mod, emit)` calls `emit(size, residue)` for each size from zero to `n`, using constant extra space. [Montmort Number](../../verification.md#montmort-number-mod) prints the positive-size entries.
