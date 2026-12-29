@@ -2,7 +2,7 @@
 
 [Header source](../../../include/numerical-algorithms/multipoint_evaluation.hpp) · [All reference guides](../../headers.md)
 
-Evaluate one polynomial at many points over the field modulo 998244353.
+Evaluate one polynomial at many points or interpolate it from point-value pairs over the field modulo 998244353.
 
 ## API
 
@@ -11,11 +11,16 @@ Evaluate one polynomial at many points over the field modulo 998244353.
 - For a nonempty point list, each input may have up to `2^22` entries. Larger inputs throw `std::length_error`.
 - With `n` coefficients and `m` points, time is `O(n log(n+1) + m log²(m+1))` and auxiliary space is `O(n + m log(m+1))`. Small inputs use Horner evaluation directly.
 
+- \`cp::polynomial_interpolation(points, values)\` returns exactly one coefficient per point, in ascending degree order, including trailing zeros. Both vectors are reduced modulo 998244353 and must have equal lengths. Duplicate point residues and unequal lengths throw \`std::invalid_argument\`. Empty inputs give an empty vector. The \`2^22\` point limit and \`std::length_error\` also apply.
+- Interpolation uses \`O(m log²(m+1))\` time and \`O(m log(m+1))\` space for \`m\` points.
+
 ## Correctness sketch
 
 Each node of a balanced product tree stores the product of `(x - point)` over its points. Replacing the polynomial by its remainder modulo a node product preserves its value at every point in that node. Pass these remainders down the tree and use Horner evaluation for the small leaf groups.
 
 To compute a large remainder, reverse the high coefficients of the dividend and the monic divisor. Dividing the reversed series and truncating to the quotient length gives the reversed quotient because the original remainder has degree below the divisor. Reverse the quotient, multiply it by the divisor, and subtract the low coefficients. The implementation uses the existing [series inverse](formal_power_series.md) and [modular convolution](modular_convolution.md).
+
+For interpolation, let \`P(x)\` be the root product. Scale each value by \`1 / P'(point)\` to obtain its Lagrange weight. Interpolating a leaf group sums its weighted quotients by \`(x - point)\`. At each internal node, multiply each child's sum by the sibling product and add. At the root, each weighted quotient is zero at every other point and gives its supplied value at its own point.
 
 ## Runnable example
 
@@ -39,6 +44,6 @@ int main() {
 - Normalize negative inputs before forming the unsigned input vectors.
 - Repeated points yield repeated values. No divisions by point differences are needed.
 - Budget memory for the product tree. When you need only a handful of evaluations, Horner's rule is sufficient.
-- Practice with [Library Checker Multipoint Evaluation](../../verification.md#multipoint-evaluation).
+- Practice with [Library Checker Multipoint Evaluation](../../verification.md#multipoint-evaluation) and [Polynomial Interpolation](../../verification.md#polynomial-interpolation).
 
 [Background on product trees and multipoint evaluation](https://cp-algorithms.com/algebra/polynomial.html#multi-point-evaluation)

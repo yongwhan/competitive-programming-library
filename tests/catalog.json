@@ -162,7 +162,8 @@
         ]
       },
       "submissions": [
-        "point_add_rectangle_sum"
+        "point_add_rectangle_sum",
+        "rectangle_add_point_get"
       ]
     },
     "data-structures/implicit_treap.hpp": {
@@ -328,7 +329,8 @@
         "cses_subarray_sum_queries",
         "cses_distinct_values_queries_ii",
         "cses_palindrome_queries",
-        "cses_mountain_range"
+        "cses_mountain_range",
+        "point_set_range_composite_large_array"
       ],
       "keywords": [
         "first value at least",
@@ -549,7 +551,8 @@
       },
       "submissions": [
         "static_convex_hull",
-        "cses_point_location_test"
+        "cses_point_location_test",
+        "sort_points_by_argument"
       ]
     },
     "geometry/orthogonal_intersections.hpp": {
@@ -1161,7 +1164,8 @@
         "cses_apples_and_bananas",
         "cses_one_bit_positions",
         "cses_signal_processing",
-        "product_of_polynomial_sequence"
+        "product_of_polynomial_sequence",
+        "frequency_table_of_tree_distance"
       ],
       "intents": [
         "multiply many polynomials modulo 998244353"
@@ -1313,7 +1317,8 @@
       },
       "submissions": [
         "fixed_length_paths",
-        "cses_fixed_length_paths_ii"
+        "cses_fixed_length_paths_ii",
+        "frequency_table_of_tree_distance"
       ]
     },
     "trees/heavy_light.hpp": {
@@ -1637,7 +1642,8 @@
         "inverse_matrix",
         "cses_system_of_linear_equations",
         "counting_spanning_tree_directed",
-        "counting_spanning_tree_undirected"
+        "counting_spanning_tree_undirected",
+        "counting_eulerian_circuits"
       ],
       "intents": [
         "matrix determinant for a composite modulus",
@@ -2042,11 +2048,13 @@
       "tests": {
         "multipoint_evaluation.cpp": [
           "test_multipoint_against_horner",
-          "test_multipoint_sparse_at_scale"
+          "test_multipoint_sparse_at_scale",
+          "test_interpolation_against_horner"
         ]
       },
       "submissions": [
-        "multipoint_evaluation"
+        "multipoint_evaluation",
+        "polynomial_interpolation"
       ],
       "keywords": [
         "polynomial multipoint evaluate many points values remainder tree subproduct tree horner"
@@ -6029,6 +6037,30 @@
     "number_of_subsequences": {
       "title": "Number of Subsequences",
       "upstream": "enumerative_combinatorics/number_of_subsequences"
+    },
+    "polynomial_interpolation": {
+      "title": "Polynomial Interpolation",
+      "upstream": "polynomial/polynomial_interpolation"
+    },
+    "frequency_table_of_tree_distance": {
+      "title": "Frequency Table of Tree Distance",
+      "upstream": "tree/frequency_table_of_tree_distance"
+    },
+    "point_set_range_composite_large_array": {
+      "title": "Point Set Range Composite (Large Array)",
+      "upstream": "data_structure/point_set_range_composite_large_array"
+    },
+    "rectangle_add_point_get": {
+      "title": "Rectangle Add Point Get",
+      "upstream": "data_structure/rectangle_add_point_get"
+    },
+    "sort_points_by_argument": {
+      "title": "Sort Points by Argument",
+      "upstream": "geo/sort_points_by_argument"
+    },
+    "counting_eulerian_circuits": {
+      "title": "Counting Eulerian Circuits",
+      "upstream": "graph/counting_eulerian_circuits"
     }
   }
 }

@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: MIT
+#include <algorithm>
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
 #include <random>
+#include <stdexcept>
 #include <vector>
 
 #include "numerical-algorithms/multipoint_evaluation.hpp"
@@ -54,6 +56,35 @@ void test_multipoint_against_horner() {
     }
 }
 
+void test_interpolation_against_horner() {
+    assert(cp::polynomial_interpolation({}, {}).empty());
+    assert((cp::polynomial_interpolation({2, 0, 1}, {9, 3, 6}) ==
+            std::vector<std::uint32_t>{3, 3, 0}));
+    for (const auto& points : {std::vector<std::uint32_t>{1},
+                               std::vector<std::uint32_t>{4, 998244357}}) {
+        bool rejected = false;
+        try {
+            cp::polynomial_interpolation(points, {1, 2});
+        } catch (const std::invalid_argument&) {
+            rejected = true;
+        }
+        assert(rejected);
+    }
+
+    std::mt19937 rng(48422);
+    for (std::size_t n : {1, 15, 16, 17, 31, 32, 33, 259, 1025}) {
+        std::vector<std::uint32_t> coefficients(n), points(n), values(n);
+        for (std::size_t i = 0; i < n; ++i) {
+            coefficients[i] = rng() % modulus;
+            points[i] = static_cast<std::uint32_t>(4 * modulus - n + i);
+        }
+        if (n > 1) coefficients.back() = 0;
+        std::shuffle(points.begin(), points.end(), rng);
+        for (std::size_t i = 0; i < n; ++i) values[i] = horner(coefficients, points[i]);
+        assert(cp::polynomial_interpolation(points, values) == coefficients);
+    }
+}
+
 std::uint64_t power(std::uint64_t base, std::size_t exponent) {
     std::uint64_t value = 1;
     for (; exponent > 0; exponent /= 2) {
@@ -87,4 +118,5 @@ void test_multipoint_sparse_at_scale() {
 int main() {
     test_multipoint_against_horner();
     test_multipoint_sparse_at_scale();
+    test_interpolation_against_horner();
 }

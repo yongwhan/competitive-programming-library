@@ -53,3 +53,5 @@ BxD
 - Minimum over signed data needs an upper-bound identity. Zero would incorrectly dominate positive values.
 - The usual complexity assumes constant-time `combine`. String concatenation is for illustration and costs time proportional to the strings involved.
 - See the [AtCoder Segment Tree adapter](../../../examples/judges/atcoder_segment_tree.cpp) for locating the first value at least a threshold.
+
+For a large array that starts at the identity, register all assignment indices up front and fold the compressed half-open range in index order. See the [Library Checker adapter](../../../examples/library-checker/point_set_range_composite_large_array.cpp).
