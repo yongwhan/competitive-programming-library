@@ -1,0 +1,30 @@
+{
+  "problem URLs": {
+    "https://cses.fi/problemset/task/1709/": ["graphs/grid_assignment.hpp"],
+    "https://cses.fi/problemset/task/1682": ["graphs/unweighted_graph.hpp", "graphs/strongly_connected_components.hpp", "graphs/route_connectivity.hpp"],
+    "https://judge.yosupo.jp/problem/persistent_unionfind#statement": ["data-structures/rollback_disjoint_set.hpp", "data-structures/rollback_union_find.hpp"],
+    "http://judge.u-aizu.ac.jp/onlinejudge/description.jsp?lang=en&id=DSL_2_G": ["data-structures/range_add_sum.hpp"]
+  },
+  "contest descriptions": {
+    "minimum number of rows and columns to remove all marked cells": ["graphs/grid_assignment.hpp", "graphs/hopcroft_karp.hpp"],
+    "choose one distinct job per worker with the cheapest total cost": ["graphs/assignment_matching.hpp", "graphs/hungarian_assignment.hpp"],
+    "directed acyclic graph with negative weights": ["graphs/dag_shortest_paths.hpp"],
+    "add edges then undo to an earlier component snapshot": ["data-structures/rollback_union_find.hpp", "data-structures/rollback_disjoint_set.hpp", "graphs/offline_dynamic_connectivity.hpp"],
+    "for every vertex count how many others are reachable": ["graphs/blocked_reachability.hpp"],
+    "count repetitions of a pattern with overlaps": ["strings/pattern_matching.hpp", "strings/pattern_occurrences.hpp", "strings/suffix_automaton.hpp", "strings/aho_corasick.hpp"],
+    "lexicographically smallest rotation of a string": ["strings/minimum_rotation.hpp"],
+    "quadratic interval transitions with monotone split indices": ["dynamic-programming/knuth_optimization.hpp", "dynamic-programming/divide_conquer_dp.hpp"],
+    "path sum with point updates on a fixed tree": ["trees/heavy_light.hpp", "trees/heavy_path_layout.hpp"],
+    "number of ways to tile a narrow rectangle with dominoes": ["dynamic-programming/domino_tilings.hpp"],
+    "compute union area of axis aligned rectangles": ["geometry/rectangle_union.hpp"],
+    "recover which indices form a strictly increasing subsequence of greatest length": ["dynamic-programming/longest_increasing_subsequence.hpp"],
+    "common ancestor of two vertices nearest the leaves": ["trees/lowest_common_ancestor.hpp"],
+    "number of walks from one vertex to another in exactly k steps": ["mathematics/modular_matrix.hpp", "graphs/advanced_unweighted.hpp"]
+  },
+  "negative controls": {
+    "https://example.org/task/1709": [],
+    "https://judge.yosupo.jp/problem/unused_fake_task": [],
+    "convert teaspoons to fluid ounces": [],
+    "where to book an outdoor swimming lane": []
+  }
+}

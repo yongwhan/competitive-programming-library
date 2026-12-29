@@ -406,6 +406,10 @@
       "submissions": [
         "cses_subarray_squares",
         "cses_houses_and_schools"
+      ],
+      "concepts": [
+        "interval_dp",
+        "monotone_split"
       ]
     },
     "dynamic-programming/edit_distance.hpp": {
@@ -447,6 +451,10 @@
       },
       "submissions": [
         "cses_knuth_division"
+      ],
+      "concepts": [
+        "interval_dp",
+        "monotone_split"
       ]
     },
     "dynamic-programming/longest_common_subsequence.hpp": {
@@ -482,6 +490,10 @@
       "intents": [
         "reconstruct longest increasing subsequence and output indices",
         "reconstruct an increasing subsequence of maximum length with positions or indices"
+      ],
+      "concepts": [
+        "increasing_subsequence",
+        "reconstruct_witness"
       ]
     },
     "dynamic-programming/min_plus_convolution.hpp": {
@@ -879,6 +891,9 @@
       ],
       "intents": [
         "fewest vertices to touch every bipartite edge"
+      ],
+      "concepts": [
+        "cover"
       ]
     },
     "graphs/assignment_matching.hpp": {
@@ -909,6 +924,10 @@
       "submissions": [
         "assignment",
         "cses_task_assignment"
+      ],
+      "concepts": [
+        "assignment",
+        "minimize_cost"
       ]
     },
     "graphs/general_weighted_matching.hpp": {
@@ -1255,7 +1274,8 @@
         "string_matching"
       ],
       "concepts": [
-        "pattern_matching"
+        "pattern_matching",
+        "overlap"
       ]
     },
     "strings/pattern_matching.hpp": {
@@ -1271,7 +1291,8 @@
         "cses_string_functions"
       ],
       "concepts": [
-        "pattern_matching"
+        "pattern_matching",
+        "overlap"
       ]
     },
     "strings/z_function.hpp": {
@@ -1369,6 +1390,9 @@
       "concepts": [
         "tree_path",
         "aggregate"
+      ],
+      "intents": [
+        "point updates and path sums in a fixed tree"
       ]
     },
     "trees/heavy_path_layout.hpp": {
@@ -1496,6 +1520,10 @@
       "keywords": [
         "fixed text overlapping occurrences",
         "distinct substrings"
+      ],
+      "concepts": [
+        "pattern_matching",
+        "overlap"
       ]
     },
     "numerical-algorithms/bitwise_convolution.hpp": {
@@ -1538,7 +1566,14 @@
       "submissions": [
         "atcoder_peddler"
       ],
-      "keywords": ["DAG shortest paths negative weights topological relaxation"]
+      "keywords": [
+        "DAG shortest paths negative weights topological relaxation"
+      ],
+      "concepts": [
+        "acyclic_graph",
+        "negative_weights",
+        "shortest_path"
+      ]
     },
     "graphs/directed_arborescence.hpp": {
       "tests": {
@@ -2022,6 +2057,10 @@
       ],
       "keywords": [
         "minimum cyclic rotation linear string periodic"
+      ],
+      "concepts": [
+        "rotation",
+        "lexicographic"
       ]
     },
     "trees/cartesian_tree.hpp": {
@@ -2360,6 +2399,10 @@
       ],
       "intents": [
         "count grid tilings with domino profile masks"
+      ],
+      "concepts": [
+        "tiling",
+        "domino"
       ]
     },
     "dynamic-programming/grid_path_dp.hpp": {
@@ -2650,6 +2693,10 @@
       "intents": [
         "count reachable nodes in a directed acyclic graph",
         "answer offline reachability queries after SCC contraction"
+      ],
+      "concepts": [
+        "reachable",
+        "every_source"
       ]
     },
     "graphs/connection_history.hpp": {
@@ -3340,8 +3387,13 @@
       ],
       "intents": [
         "minimum grid row column cover",
+        "remove marked cells with the fewest rows and columns",
         "three letter grid recoloring",
         "weighted row column quota selection"
+      ],
+      "concepts": [
+        "cover",
+        "grid_lines"
       ]
     },
     "mathematics/decimal_digit_removal.hpp": {

@@ -27,6 +27,24 @@ EXACT_JUDGE_ID = re.compile(JUDGE_ID)
 
 # Names describe operation or constraint concepts that can appear across topics.
 CONCEPTS = {
+    "acyclic_graph": ["dag", "directed acyclic graph", "topological order", "topological relaxation"],
+    "cover": ["cover", "remove marked cells", "clear marked cells", "touch every edge", "hit every edge",
+              "clear coins", "remove coins"],
+    "grid_lines": ["row and column", "row column", "grid line", "horizontal or vertical line"],
+    "assignment": ["assignment", "assign jobs", "distinct job", "different job", "one to one", "worker"],
+    "minimize_cost": ["minimum cost", "minimize cost", "cheapest", "least cost", "lowest cost"],
+    "every_source": ["each vertex", "every vertex", "each node", "every node", "every source", "every start"],
+    "reachable": ["reachable", "reachability", "can reach", "can visit"],
+    "overlap": ["overlap", "overlapping", "overlaps"],
+    "lexicographic": ["lexicographic", "lexicographically", "dictionary order"],
+    "rotation": ["rotation", "cyclic shift", "rotate", "cyclic permutation"],
+    "interval_dp": ["interval", "split point", "partition recurrence", "cut point"],
+    "monotone_split": ["monotone split", "monotone optimum", "optimal split moves",
+                       "split point is monotonic", "optimal split index is nondecreasing"],
+    "tiling": ["tile", "tiling", "fill a board", "fill a rectangle"],
+    "domino": ["domino", "dominoes", "dominos", "two cell pieces"],
+    "increasing_subsequence": ["increasing subsequence", "subsequence with increasing values"],
+    "reconstruct_witness": ["recover", "reconstruct", "output indices", "return indices", "give positions"],
     "shortest_path": ["shortest", "fewest steps", "least distance", "minimum distance", "quickest route"],
     "negative_weights": ["negative", "signed weights", "below zero cost"],
     "nonnegative_weights": ["nonnegative", "positive weights", "nonnegative cost"],
@@ -146,7 +164,7 @@ def public_problem_id(url):
     return ""
 
 
-def search_fields(header, title, row, submissions, context, *, upstream_only=False):
+def search_fields(header, title, row, submissions, context, *, upstream_only=False, include_urls=True):
     """Return normalized phrases, followed by curated descriptions of use cases."""
     identity = [header.rsplit("/", 1)[-1].removesuffix(".hpp"), title]
     problems = [text for name, spec in submissions
@@ -155,9 +173,11 @@ def search_fields(header, title, row, submissions, context, *, upstream_only=Fal
         problems.extend(filter(None, map(public_problem_id, row.get("related_problems", []))))
     metadata = [normalized_text(header), context,
                 *(normalized_text(verification_label(spec)) for _, spec in submissions)]
-    urls = [judge_link(name, spec) for name, spec in submissions]
-    if not upstream_only:
-        urls.extend(row.get("related_problems", []))
+    urls = []
+    if include_urls:
+        urls = [judge_link(name, spec) for name, spec in submissions]
+        if not upstream_only:
+            urls.extend(row.get("related_problems", []))
     return [
         list(map(normalized_text, identity)),
         list(map(normalized_text, row.get("keywords", []))),

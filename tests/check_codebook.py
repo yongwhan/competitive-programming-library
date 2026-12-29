@@ -96,9 +96,11 @@ process.stdout.write(JSON.stringify(output));
         assert json.loads(result.stdout) == [expected_scores, scores(upstream)], "CLI and browser search diverged"
 
 
-def check_release_holdout(index, catalog, html, node):
-    groups = json.loads((ROOT / "benchmarks/search_release_holdout.json").read_text(encoding="utf-8"))
-    prompts = {query: expected for group in groups.values() for query, expected in group.items()}
+def check_contest_search(index, catalog, html, node):
+    prompts = {}
+    for filename in ("search_release_holdout.json", "search_contest_regressions.json"):
+        groups = json.loads((ROOT / "benchmarks" / filename).read_text(encoding="utf-8"))
+        prompts.update((query, expected) for group in groups.values() for query, expected in group.items())
     prompts.update({
         "https://cses.fi/problemset/task/1696/?source=practice#statement":
             ["graphs/bipartite_right_matching.hpp"],
@@ -167,9 +169,10 @@ process.stdout.write(JSON.stringify(result));
             if not expected:
                 assert not ranked, (flags, query, ranked)
             elif not flags:
-                relevance += bool(set(expected) & set(ranked[:3]))
+                assert set(expected) & set(ranked[:3]), (query, ranked[:3])
+                relevance += 1
     positive = sum(bool(expected) for expected in prompts.values())
-    print(f"CLI and offline codebook agree on {len(prompts)} holdout prompts in {len(modes)} filter modes. "
+    print(f"CLI and offline codebook agree on {len(prompts)} regression prompts in {len(modes)} filter modes. "
           f"Top-three relevance is {relevance}/{positive}.")
 
 
@@ -210,7 +213,7 @@ def main():
     assert json.loads(index.cards["data-structures-static_range_minimum"]["data-upstream"])
     check_search(index, catalog, html, node)
     if node:
-        check_release_holdout(index, catalog, html, node)
+        check_contest_search(index, catalog, html, node)
     print(f"Offline codebook matches {len(index.cards)} standalone headers.")
 
 

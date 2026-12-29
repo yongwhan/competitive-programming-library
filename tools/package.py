@@ -40,6 +40,7 @@ def main():
             "tools/build_identity.py", "tools/bundle.py", "tools/catalog.py", "tools/package.py", "tools/reference_examples.py",
             "tools/verify_judge.sh", "tools/editor_snippets.py", "tools/contest.py", "tools/codebook.py",
             "tools/discovery.py", "tools/discovery.js", "tools/search_reference.json",
+            "benchmarks/search_contest_regressions.json",
             "benchmarks/search_release_holdout.json", "benchmarks/search_fresh_evaluation.json", "benchmarks/search_fresh_holdout.json", "benchmarks/search_queries.json", "benchmarks/search_holdout.json", "benchmarks/search_final_evaluation.json",
             "tools/icpc_reference.py", "tools/release_bundle.py",
             "tests/run.sh", "tests/cmake_consumer.sh", "tests/portability.cpp.in", "tests/cmake/CMakeLists.txt",

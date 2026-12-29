@@ -94,7 +94,9 @@ The release holdout in `search_release_holdout.json` was frozen before the six-m
 lookup fix. Run `python3 tests/check_codebook.py --require-node` to compare the
 CLI with the generated codebook's visible and ranked results in all four
 portable and upstream filter combinations. The check reports top-three relevance
-separately from parity.
+separately from parity. The contest regression set in
+`search_contest_regressions.json` adds problem URLs, operation descriptions,
+and negative controls discovered during the library audit.
 
 ## Advanced polynomial operations
 

@@ -33,7 +33,8 @@ def find(catalog, terms, upstream_only, portable, json_output):
         if not submissions:
             continue
         title, context = references.get(header) or reference_title_and_context(header)
-        fields = search_fields(header, title, row, submissions, context, upstream_only=upstream_only)
+        fields = search_fields(header, title, row, submissions, context, upstream_only=upstream_only,
+                               include_urls=query_url is not None)
         score = search_score(fields, tokens)
         if score is not None:
             match = {
