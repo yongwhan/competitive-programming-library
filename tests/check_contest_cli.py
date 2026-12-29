@@ -77,6 +77,14 @@ def main():
         if (root / "submissions").is_dir():
             assert standalone.read_bytes() == (root / "submissions/unionfind.cpp").read_bytes()
 
+        for name in ("composition_of_formal_power_series", "compositional_inverse_of_formal_power_series"):
+            shared = scratch / "shared.cpp"
+            check = run("check", name, "--output", str(standalone))
+            assert check.returncode == 0 and f"PASS {name}.in" in check.stdout, check.stderr
+            check = run("check", name + "_large", "--output", str(shared))
+            assert check.returncode == 0, check.stderr
+            assert shared.read_bytes() == standalone.read_bytes()
+
         incorrect = scratch / "incorrect.cpp"
         incorrect.write_text("int main() {}\n", encoding="utf-8")
         previous = standalone.read_bytes()

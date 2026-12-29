@@ -80,3 +80,5 @@ int main() {
 - Queries can change the auxiliary trees. Use a sufficiently wide value type for sums with repeated updates. [Library Checker path-sum adapter](../../../examples/library-checker/dynamic_tree_vertex_add_path_sum.cpp) · [SPOJ DYNALCA adapter](../../../examples/judges/dynamic_lca.cpp)
 - An enabled path update takes amortized `O(log n)` time with constant-time callbacks. Each vertex on the path is updated once, including on a singleton path. [Luogu Tree II adapter](../../../examples/judges/tree_path_affine_sum.cpp)
 - A singleton path gets just the first term. Swapping endpoints reverses which vertices receive the terms. [IPSC 2016 Heavy Snowfall adapter](../../../examples/judges/heavy_snowfall.cpp)
+
+The [Incremental Minimum Spanning Forest](../../verification.md#incremental-minimum-spanning-forest) adapter stores each active edge as a weighted vertex. An insertion that creates a cycle compares its weight with the maximum edge on that path, then reuses the removed edge’s vertex when a replacement is needed.

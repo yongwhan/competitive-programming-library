@@ -55,3 +55,5 @@ Interpret a bit vector as multiplicities to find the next or previous present ke
 For static range queries with inclusive value thresholds, sweep values in sorted order. Maintain one Fenwick tree for counts and another for sums over original indices. See the [bounded range sum adapter](../../../examples/library-checker/static_range_sum_with_upper_bound.cpp).
 
 The [Static Rectangle Add Rectangle Sum](../../verification.md#static-rectangle-add-rectangle-sum) adapter sweeps rectangle corners by x-coordinate. Four Fenwick trees store the moments of corner weights by y-coordinate. These moments evaluate the area-weighted prefix from the identity \`w*(x-a)*(y-b)\` for a corner at \`(a,b)\`.
+
+[Set Xor-Min](../../verification.md#set-xor-min) compresses update keys into a binary radix tree. Fenwick prefix counts determine whether the preferred child contains a live key, including after deletions and repeated updates.
