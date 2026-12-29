@@ -6,7 +6,7 @@ From an extracted release or checkout of Competitive Programming Library.
 
 Get the A4 or US Letter booklet and its matching C++ source from the [online codebook](https://yongwhan.github.io/competitive-programming-library/). Downloads publish after the full verification run on the default branch passes. [Tagged releases](https://github.com/yongwhan/competitive-programming-library/releases) contain earlier snapshots.
 
-The general booklet fits 85 implementations and an index into 25 pages. Page 2 groups Fenwick, static minimum, lowest common ancestor, and minimum enclosing circle as typing starters. It includes 0–1 BFS and knapsack alongside the graph, matching, range, string, and geometry routines. Use the [geometry profile](icpc-geometry-profile.json) for exact minimum-circle boundary predicates, Delaunay triangulation, 3D convex hull, polyhedron volume, spherical distance, Minkowski sum, convex polygon distance, and the supporting numerical routines. Both profiles have their own exact printed source. The index shows the first page of each listing, and an asterisk marks general-profile listings checked by pinned Library Checker cases.
+The general booklet fits 98 implementations and an index into 25 pages. Page 2 groups Fenwick, static minimum, lowest common ancestor, and minimum enclosing circle as typing starters. It includes 0–1 BFS and knapsack alongside the graph, matching, range, string, and geometry routines. Use the [geometry profile](icpc-geometry-profile.json) for exact minimum-circle boundary predicates, Delaunay triangulation, 3D convex hull, polyhedron volume, spherical distance, Minkowski sum, convex polygon distance, and the supporting numerical routines. Both profiles have their own exact printed source. The index shows the first page of each listing, and an asterisk marks general-profile listings checked by pinned Library Checker cases.
 
 To build locally, install ReportLab in a Python environment and run:
 
@@ -36,8 +36,8 @@ Copy [the profile](icpc-profile.json) and pass `--profile path/to/profile.json` 
 ## Searchable offline codebook
 
 The library ZIP built from a checkout includes `codebook.html`. Open it in a browser to search by
-algorithm name, operation, or judge problem. The best matches appear above the topic sections. You can also enter a supported judge problem ID, such as CGL_7_C. Try a specific operation such as “circle through three points,” or an algorithm name with an incomplete word or a single typo.
-Filter to portable headers or to entries with Library Checker evidence. Each entry includes the API,
+algorithm name, operation, or judge problem. The best matches appear above the topic sections. You can also paste a problem URL or enter a supported judge problem ID, such as CGL_7_C. Try a specific operation such as “circle through three points,” or an algorithm name with an incomplete word or a single typo.
+Filter to portable headers or to entries with Library Checker evidence. Use an adapter ID from the judge links with [the contest CLI](contest.md). Each entry includes the API,
 a short example, a standalone copy of that example, and a standalone header. Compile the standalone
 example directly with `c++ -std=c++17 example.cpp` and compare its output to the displayed result.
 Search and copy work offline. To print a subset, filter

@@ -12,6 +12,17 @@ Start with the operations and bounds from the problem. For runnable examples and
 | Many arbitrary source and target pairs on a small graph | [Floyd–Warshall](reference/graphs/floyd_warshall.md) | O(V³ + E) preprocessing, O(V²) space and O(1) queries. Check for pair-specific negative cycles. |
 | Negative costs or reachable negative cycles | [Bellman–Ford](reference/graphs/bellman_ford.md) | O(VE+V). A graph with 200,000 vertices and edges can make full relaxation too slow. Check if the graph is a DAG before choosing. |
 
+## Matching and assignment
+
+| Objective and graph | Choose | Constraint that changes the choice |
+| --- | --- | --- |
+| Match as many disjoint pairs as possible between two known sides | [Hopcroft–Karp](reference/graphs/hopcroft_karp.md) | Represent each edge once, from left to right. Each side has its own index range. |
+| Cover every edge by selecting as few vertices as possible in a bipartite graph | [Minimum bipartite vertex cover](reference/graphs/hopcroft_karp.md) | The answer has one vertex per edge of a maximum matching. The alternating reachability pass chooses which endpoints. |
+| Match as many disjoint pairs as possible in an undirected graph with odd cycles | [Blossom matching](reference/graphs/blossom_matching.md) | Add both directions to the adjacency list. Budget cubic time on a simple graph. |
+| Assign every row to a different column in a complete cost matrix | [Hungarian assignment](reference/graphs/hungarian_assignment.md) | N workers and M jobs require M ≥ N. The batch cost is O(N²M). |
+| Match through sparse allowed pairs with capacities or costs | [Min-cost max-flow](reference/graphs/min_cost_max_flow.md) | Compare the returned flow with the demanded cardinality before using the cost. |
+| Maximize total edge weight in a general graph | [General weighted matching](reference/graphs/general_weighted_matching.md) | Cardinality and total weight are different objectives. One edge of weight 3 beats two edges of weight 1. |
+
 ## Static ranges
 
 | Operation | Choose | Bounds and failure case |

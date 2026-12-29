@@ -5,7 +5,7 @@ Try the prompt before opening the corresponding track. Use the check to diagnose
 | Path | Prerequisites | Sequence |
 | --- | --- | --- |
 | Arrays and order statistics | Prefix sums and binary search | [Range queries](practice-tracks/range-queries.md), then [static range order and frequency](practice-tracks/static-order.md) |
-| Graph modeling | Graph traversal and basic sorting | [Connectivity](practice-tracks/connectivity.md), [shortest paths](practice-tracks/routes.md), [functional graphs](reference/graphs/functional_graph.md), then [tree queries](practice-tracks/tree-queries.md) or [network flow](practice-tracks/flow.md) |
+| Graph modeling | Graph traversal and basic sorting | [Connectivity](practice-tracks/connectivity.md), [shortest paths](practice-tracks/routes.md), [functional graphs](reference/graphs/functional_graph.md), then [tree queries](practice-tracks/tree-queries.md) or [network flow](practice-tracks/flow.md), then [matching and vertex covers](practice-tracks/matching.md) |
 | String processing | Index ranges and linear scans | [String search and indexing](practice-tracks/strings.md), [palindrome radii](reference/strings/palindrome_radii.md), then [distinct palindromes](reference/strings/palindromic_tree.md) |
 | Geometric queries | Sorting and integer arithmetic | [Integer geometry](practice-tracks/geometry.md), then [sweep lines](practice-tracks/sweep-line.md) or [rotating calipers](reference/geometry/furthest_pair.md) |
 | Dynamic programming | State and transition design | [Basic DP transitions](practice-tracks/dp-state.md), [advanced DP](practice-tracks/optimized-dp.md), then [matrix powers](reference/mathematics/modular_matrix.md) or [rerooting](reference/trees/rerooting.md) |

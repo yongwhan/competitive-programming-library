@@ -96,6 +96,54 @@ inline BipartiteMatching hopcroft_karp(const AdjacencyList& adjacency, std::size
     }
 }
 
+struct BipartiteVertexCover {
+    std::vector<std::size_t> left;
+    std::vector<std::size_t> right;
+};
+
+// Returns the zero-based vertices of a minimum cover in ascending order on each side.
+inline BipartiteVertexCover minimum_bipartite_vertex_cover(
+    const AdjacencyList& adjacency, std::size_t right_count) {
+    const auto left_count = adjacency.size();
+    const auto matching = hopcroft_karp(adjacency, right_count);
+    std::vector<bool> reached_left(left_count), reached_right(right_count);
+    std::vector<std::size_t> queue;
+    queue.reserve(left_count);
+    for (std::size_t left = 0; left < left_count; ++left) {
+        if (matching.left_to_right[left] == right_count) {
+            reached_left[left] = true;
+            queue.push_back(left);
+        }
+    }
+    // Walk unmatched edges left to right and matched edges right to left.
+    for (std::size_t i = 0; i < queue.size(); ++i) {
+        const auto left = queue[i];
+        for (const auto right : adjacency[left]) {
+            if (right == matching.left_to_right[left] || reached_right[right]) {
+                continue;
+            }
+            reached_right[right] = true;
+            const auto mate = matching.right_to_left[right];
+            if (mate != left_count && !reached_left[mate]) {
+                reached_left[mate] = true;
+                queue.push_back(mate);
+            }
+        }
+    }
+    BipartiteVertexCover cover;
+    for (std::size_t left = 0; left < left_count; ++left) {
+        if (!reached_left[left]) {
+            cover.left.push_back(left);
+        }
+    }
+    for (std::size_t right = 0; right < right_count; ++right) {
+        if (reached_right[right]) {
+            cover.right.push_back(right);
+        }
+    }
+    return cover;
+}
+
 }  // namespace cp
 
 #endif

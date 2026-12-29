@@ -481,7 +481,7 @@
       ],
       "intents": [
         "reconstruct longest increasing subsequence and output indices",
-        "reconstruct an increasing subsequence of maximum length with positions"
+        "reconstruct an increasing subsequence of maximum length with positions or indices"
       ]
     },
     "dynamic-programming/min_plus_convolution.hpp": {
@@ -873,6 +873,12 @@
       },
       "submissions": [
         "bipartitematching"
+      ],
+      "keywords": [
+        "Konig theorem minimum bipartite vertex cover"
+      ],
+      "intents": [
+        "fewest vertices to touch every bipartite edge"
       ]
     },
     "graphs/assignment_matching.hpp": {
@@ -1090,6 +1096,10 @@
       ]
     },
     "mathematics/modular_matrix.hpp": {
+      "concepts": [
+        "walk_count",
+        "fixed_walk_length"
+      ],
       "tests": {
         "core_contest_patterns.cpp": [
           "test_modular_matrix"
