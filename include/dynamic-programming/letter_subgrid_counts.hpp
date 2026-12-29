@@ -7,13 +7,15 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
-#include <functional>
 #include <limits>
 #include <string>
 #include <utility>
 #include <vector>
 
-#include "data-structures/aggregate_queue.hpp"
+#if defined(__SSE2__)
+#include <emmintrin.h>
+#endif
+
 #include "data-structures/fenwick_tree.hpp"
 #include "numerical-algorithms/packed_counts.hpp"
 
@@ -104,6 +106,51 @@ std::uint64_t all_letter_squares(const std::vector<std::string>& grid, unsigned 
     return total;
 }
 
+#if defined(__SSE2__)
+template<std::size_t Blocks>
+std::uint64_t all_letter_squares_sse2(const std::vector<std::string>& grid, unsigned letters) {
+    struct Cell { __m128i block[Blocks]; };
+    const auto width = grid.front().size();
+    std::vector<Cell> previous(width + 1), current(width + 1);
+    std::array<Cell, 26> keep{};
+    for (unsigned value = 0; value < keep.size(); ++value) {
+        for (unsigned block = 0; block < Blocks; ++block) {
+            alignas(16) std::int16_t lanes[8];
+            for (unsigned lane = 0; lane < 8; ++lane) {
+                const unsigned letter = 8 * block + lane;
+                lanes[lane] = letter < letters && letter != value ? -1 : 0;
+            }
+            keep[value].block[block] = _mm_load_si128(reinterpret_cast<const __m128i*>(lanes));
+        }
+    }
+
+    const auto one = _mm_set1_epi16(1);
+    std::uint64_t total = 0;
+    for (std::size_t r = 0; r < grid.size(); ++r) {
+        for (std::size_t c = 0; c < width; ++c) {
+            const auto& mask = keep[grid[r][c] - 'A'];
+            auto missing = _mm_setzero_si128();
+            for (std::size_t block = 0; block < Blocks; ++block) {
+                // Each lane is the largest square ending here that omits one letter.
+                const auto up = previous[c + 1].block[block];
+                const auto diagonal = previous[c].block[block];
+                const auto left = current[c].block[block];
+                const auto side = _mm_add_epi16(_mm_min_epi16(_mm_min_epi16(up, diagonal), left), one);
+                const auto here = _mm_and_si128(side, mask.block[block]);
+                current[c + 1].block[block] = here;
+                missing = _mm_max_epi16(missing, here);
+            }
+            missing = _mm_max_epi16(missing, _mm_srli_si128(missing, 8));
+            missing = _mm_max_epi16(missing, _mm_srli_si128(missing, 4));
+            missing = _mm_max_epi16(missing, _mm_srli_si128(missing, 2));
+            total += std::min(r, c) + 1 - _mm_extract_epi16(missing, 0);
+        }
+        previous.swap(current);
+    }
+    return total;
+}
+#endif
+
 inline std::uint32_t letter_bit(char value) {
     return std::uint32_t{1} << (value - 'A');
 }
@@ -123,6 +170,13 @@ inline std::uint64_t all_letter_subgrid_squares(const std::vector<std::string>& 
         if (seen == full) break;
     }
     if (seen != full) return 0;
+#if defined(__SSE2__)
+    if (std::min(grid.size(), grid.front().size()) <= std::numeric_limits<std::int16_t>::max()) {
+        if (letters <= 8) return letter_subgrid_detail::all_letter_squares_sse2<1>(grid, letters);
+        if (letters <= 16) return letter_subgrid_detail::all_letter_squares_sse2<2>(grid, letters);
+        return letter_subgrid_detail::all_letter_squares_sse2<4>(grid, letters);
+    }
+#endif
     if (letters <= 4) return letter_subgrid_detail::all_letter_squares<4>(grid, letters);
     if (letters <= 8) return letter_subgrid_detail::all_letter_squares<8>(grid, letters);
     if (letters <= 16) return letter_subgrid_detail::all_letter_squares<16>(grid, letters);
@@ -139,27 +193,37 @@ inline std::uint64_t all_letter_subgrid_rectangles(const std::vector<std::string
         for (std::size_t c = 0; c < width; ++c) masks[r][c] = letter_subgrid_detail::letter_bit(grid[r][c]);
     }
     std::vector<std::uint32_t> column(width);
-    AggregateQueue<std::uint32_t, std::bit_or<std::uint32_t>> window(0, {});
+    std::vector<std::uint32_t> suffix(width + 1);
     std::uint64_t total = 0;
     for (std::size_t top = 0; top < grid.size(); ++top) {
         std::fill(column.begin(), column.end(), 0);
         for (std::size_t bottom = top; bottom < grid.size(); ++bottom) {
-            std::uint32_t present = 0;
-            for (std::size_t c = 0; c < width; ++c) {
-                column[c] |= masks[bottom][c];
-                present |= column[c];
-            }
-            if (present != full) continue;
-            std::size_t starts = 0;
-            for (auto mask : column) {
-                window.push(mask);
-                while (window.fold() == full) {
-                    window.pop();
-                    ++starts;
+            std::size_t start = 0, boundary = 0;
+            std::uint32_t tail = 0;
+            suffix[0] = 0;
+            for (std::size_t end = 0; end < width; ++end) {
+                const auto mask = column[end] |= masks[bottom][end];
+                if (mask == full) {
+                    // Every start up to this column is valid.
+                    start = boundary = end + 1;
+                    suffix[boundary] = tail = 0;
+                } else {
+                    tail |= mask;
+                    while ((suffix[start] | tail) == full) {
+                        if (start == boundary) {
+                            // The head is exhausted. Cache suffix ORs of the tail.
+                            boundary = end + 1;
+                            suffix[boundary] = 0;
+                            for (auto i = boundary; i > start; --i) {
+                                suffix[i - 1] = suffix[i] | column[i - 1];
+                            }
+                            tail = 0;
+                        }
+                        ++start;
+                    }
                 }
-                total += starts;
+                total += start;
             }
-            while (!window.empty()) window.pop();
         }
     }
     return total;
