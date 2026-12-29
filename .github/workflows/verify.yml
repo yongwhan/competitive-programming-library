@@ -176,7 +176,8 @@ jobs:
   library-checker:
     needs: judge-matrix
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    # This shard generates and runs the largest group of pinned cases.
+    timeout-minutes: ${{ matrix.category == 'data_structure' && 16 || 12 }}
     strategy:
       fail-fast: false
       matrix:
