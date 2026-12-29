@@ -49,3 +49,5 @@ int main() {
 For [complement components](../../verification.md#connected-components-of-complement-graph), union the non-neighbors of a minimum-degree pivot with that pivot. Only its neighbors require pairwise checks. The square of the minimum degree is at most twice the edge count.
 
 Use [offline potential constraints](potential_constraints.md) for group-valued relationships with consistency and relative-potential queries.
+
+The [Range Parallel Unionfind](../../verification.md#range-parallel-unionfind) adapter keeps one disjoint set per power-of-two block length. A new block join propagates to both halves, while a block already connected needs no further work. Each vertex-level merge contributes the product of the two component weight sums.

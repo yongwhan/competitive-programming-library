@@ -39,3 +39,5 @@ The frequency table uses indices from 1 to its largest value. Repeated values co
 Practice with [GCD Convolution](../../verification.md#gcd-convolution) and [LCM Convolution](../../verification.md#lcm-convolution).
 
 `for_each_floor_quotient_range(n, emit)` calls `emit(left, right, quotient)` for consecutive inclusive positive divisor ranges with equal floor division. It produces a decreasing list of quotients in `O(sqrt(n))` time and uses constant extra space. See [Enumerate Quotients](../../verification.md#enumerate-quotients).
+
+The [Sum of Totient Function](../../verification.md#sum-of-totient-function) adapter uses \`sum(phi(d), d divides i) = i\`. Group the repeated floor quotients in the resulting recurrence and memoize bounds above the sieve cutoff.
