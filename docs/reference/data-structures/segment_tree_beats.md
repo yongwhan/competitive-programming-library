@@ -9,7 +9,7 @@ Maintain exact range sums under mixed range addition, upper caps, and lower floo
 - Construct `cp::SegmentTreeBeats(values)` from a vector of `std::int64_t` values. `size()` returns the number of entries.
 - `range_add(l, r, x)` adds `x`. `range_chmin(l, r, x)` replaces each entry with `min(entry, x)`. `range_chmax(l, r, x)` replaces each entry with `max(entry, x)`.
 - `range_sum(l, r)` returns the sum and can push deferred updates. All ranges are zero-based and half-open. An empty update does nothing and an empty sum is zero.
-- Build and space are `O(n)`. Add and sum take `O(log(n+1))) per call. A sequence of `q` mixed operations takes `O((n+q) log²(n+1))` time.
+- Build and space are `O(n)`. Add and sum take `O(log(n+1))` per call. A sequence of `q` mixed operations takes `O((n+q) log²(n+1))` time.
 
 ## Correctness sketch
 
