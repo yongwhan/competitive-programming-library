@@ -26,11 +26,16 @@ void test_distinct_subsequences() {
             }
             expected.insert(piece);
         }
+        std::vector<std::size_t> symbols;
+        for (char ch : text) symbols.push_back(static_cast<std::size_t>(ch - 'a') * 257);
         for (const auto mod : {1u, 7u, 1'000'000'007u}) {
             assert(cp::count_distinct_nonempty_subsequences(text, mod) == expected.size() % mod);
+            assert(cp::count_distinct_nonempty_subsequences(symbols, 772, mod) == expected.size() % mod);
         }
     }
     assert(cp::count_distinct_nonempty_subsequences("", 7) == 0);
+    assert(cp::count_distinct_nonempty_subsequences({}, 0, 7) == 0);
+    assert(cp::count_distinct_nonempty_subsequences("\x80\xff\x80", 7) == 6);
 }
 
 void test_inverse_burrows_wheeler() {

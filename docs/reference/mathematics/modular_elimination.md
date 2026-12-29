@@ -45,3 +45,5 @@ int main() {
 - The determinant costs `O(n³ log(mod+1))` time and `O(n²)` storage for the working matrix. It uses unsigned 64-bit products so the full 32-bit modulus range fits.
 - Elimination requires exact residues in a prime field. For composite moduli use the determinant routine when only the determinant is needed.
 - [System of equations adapter](../../../examples/library-checker/system_of_linear_equations.cpp) · [Rank adapter](../../../examples/library-checker/matrix_rank.cpp) · [Determinant adapter](../../../examples/library-checker/matrix_det_arbitrary_mod.cpp)
+
+A Laplacian cofactor counts spanning trees. For trees directed away from a chosen root, put incoming edges on the destination row and omit the root row and column. Parallel edges contribute individually. See the [directed adapter](../../../examples/library-checker/counting_spanning_tree_directed.cpp) and [undirected adapter](../../../examples/library-checker/counting_spanning_tree_undirected.cpp).
