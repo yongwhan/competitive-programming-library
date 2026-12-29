@@ -10,19 +10,34 @@ Decide what each state means and what updates may read before choosing an iterat
 
 **Submission** [`cses_minimizing_coins`](../verification.md#cses-minimizing-coins)
 
-**Worked solution.** Let `best[s]` be the fewest coins making exactly `s`. For each denomination `c`, sweep sums upward and extend every reachable `s-c` by one coin. With `{4, 6}`, this yields two coins for 8 while 5 stays unreachable. The upward scan allows reuse. See [minimum coin counts](../reference/dynamic-programming/knapsack.md).
+<details>
+<summary>Worked solution</summary>
+
+Let `best[s]` be the fewest coins making exactly `s`. For each denomination `c`, sweep sums upward and extend every reachable `s-c` by one coin. With `{4, 6}`, this yields two coins for 8 while 5 stays unreachable. The upward scan allows reuse. See [minimum coin counts](../reference/dynamic-programming/knapsack.md).
+
+</details>
 
 ## 2. Choose — Book Shop
 
 **Submission** [`cses_book_shop`](../verification.md#cses-book-shop)
 
-**Worked solution.** Now each book can be used once and capacity is an upper bound. Sweep capacities downward so the previous cell still describes choices before adding the current book. With one book that costs 3, a budget of 6 can still buy only one copy. See [0/1 knapsack](../reference/dynamic-programming/knapsack.md).
+<details>
+<summary>Worked solution</summary>
+
+Now each book can be used once and capacity is an upper bound. Sweep capacities downward so the previous cell still describes choices before adding the current book. With one book that costs 3, a budget of 6 can still buy only one copy. See [0/1 knapsack](../reference/dynamic-programming/knapsack.md).
+
+</details>
 
 ## 3. Combine — Hamiltonian Flights
 
 **Submission** [`cses_hamiltonian_flights`](../verification.md#cses-hamiltonian-flights)
 
-**Worked solution.** A budget alone cannot distinguish which cities have been visited. Record their subset and the last city. Removing the last city’s bit gives a strictly smaller mask, so all predecessor states have already been computed. The [Hamiltonian path counter](../reference/dynamic-programming/hamiltonian_paths.md) fixes the endpoints outside the mask and counts transitions to the destination after every intermediate city is visited.
+<details>
+<summary>Worked solution</summary>
+
+A budget alone cannot distinguish which cities have been visited. Record their subset and the last city. Removing the last city’s bit gives a strictly smaller mask, so all predecessor states have already been computed. The [Hamiltonian path counter](../reference/dynamic-programming/hamiltonian_paths.md) fixes the endpoints outside the mask and counts transitions to the destination after every intermediate city is visited.
+
+</details>
 
 ### Transfer exercise
 

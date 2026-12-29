@@ -351,6 +351,14 @@ def render(output, paper, entries):
 
     titles = {entry.path: entry.title for entry in entries}
 
+    def listing_notes(entry, column_width, targets):
+        note = entry.complexity
+        if entry.dependencies:
+            needs = ", ".join(f"{titles[path]} p.{targets.get(path, 0):02d}"
+                              for path in entry.dependencies)
+            note = f"{note.rstrip('.')}. Deps: {needs}."
+        return wrap(note, column_width, "Helvetica", 7.5)
+
     def prepare(section, columns, tight=False):
         column_width = (width - 2 * MARGIN - (columns - 1) * GUTTER) / columns
         code_width = int((column_width - CODE_GUTTER) / stringWidth("M", "Courier", CODE_SIZE))
@@ -358,11 +366,8 @@ def render(output, paper, entries):
         frames = []
         for entry in section:
             title = wrap(entry.title, column_width, "Helvetica-Bold", 11)
-            note = entry.complexity
-            if entry.dependencies:
-                needs = ", ".join(titles[path] for path in entry.dependencies)
-                note = f"{note.rstrip('.')}. Requires {needs}."
-            notes = wrap(note, column_width, "Helvetica", 7.5)
+            # Reserve the same width for every page number before pagination.
+            notes = listing_notes(entry, column_width, {})
             article = Article(entry, title, notes, 11 * len(title) + 9 * len(notes) + 2)
             # Preserve readable token boundaries on the page meant for transcription.
             rows = [code_rows(line, code_width, tight and not entry.typing_first) for line in entry.lines]
@@ -402,7 +407,7 @@ def render(output, paper, entries):
         protected = matching | {"geometry/convex_hull_3d.hpp"}
         typing = {entry.path for entry in entries if entry.typing_first}
         for preferred in (protected | {"geometry/delaunay.hpp"} | typing,
-                          protected | typing, matching | typing, matching):
+                          protected | typing, matching | typing, matching, typing, set()):
             compact = mixed_pages(compact_layouts, capacity, preferred)
             if compact:
                 pages = compact
@@ -565,7 +570,10 @@ def render(output, paper, entries):
                     pdf.addOutlineEntry(entry.title, entry.path)
                     for i, line in enumerate(article.title):
                         label(x, y - i * 11, line, "Helvetica-Bold", 11, blue)
-                    for i, note in enumerate(article.notes):
+                    notes = listing_notes(entry, column_width, targets)
+                    if len(notes) != len(article.notes):
+                        raise ValueError(f"{entry.path}: dependency page numbers changed layout")
+                    for i, note in enumerate(notes):
                         label(x, y - 11 * len(article.title) - i * 9, note, size=7.5, color=muted)
                     y -= article.height
                 for i, rows in enumerate(block.lines, start=entry.first_line + block.start):

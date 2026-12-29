@@ -178,8 +178,8 @@ def check_practice_tracks(submissions):
             name, anchor = matches[0]
             require(name in submissions and anchor == name.replace("_", "-"),
                     f"{page.name}: invalid catalog link for {name}")
-            require(re.search(r"^\*\*Worked solution\.\*\* \S", step, re.MULTILINE),
-                    f"{page.name}: {heading} needs a worked solution")
+            require(re.search(r"<details>\s*<summary>Worked solution</summary>\s+\S", step),
+                    f"{page.name}: {heading} needs a collapsed worked solution")
             steps += 1
         for link in re.findall(r"\]\((\.\./reference/[^)]+\.md)\)", body):
             require((page.parent / link).is_file(), f"{page.name}: missing reference guide {link}")

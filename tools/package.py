@@ -42,7 +42,7 @@ def main():
             "tools/discovery.py", "tools/discovery.js", "tools/search_reference.json",
             "benchmarks/search_contest_regressions.json",
             "benchmarks/search_release_holdout.json", "benchmarks/search_fresh_evaluation.json", "benchmarks/search_fresh_holdout.json", "benchmarks/search_queries.json", "benchmarks/search_holdout.json", "benchmarks/search_final_evaluation.json",
-            "tools/icpc_reference.py", "tools/release_bundle.py",
+            "docs/paper-practice.md", "tools/paper_drill.py", "tools/icpc_reference.py", "tools/release_bundle.py",
             "tests/run.sh", "tests/cmake_consumer.sh", "tests/portability.cpp.in", "tests/cmake/CMakeLists.txt",
             "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
         )),
@@ -74,6 +74,7 @@ def main():
         "- [CMake integration](docs/cmake.md) with the `cp::library` target\n"
         "- [Header reference](docs/headers.md)\n"
         "- [Printable C++17 reference](docs/codebook.md)\n"
+        "- [Paper transcription drills](docs/paper-practice.md)\n"
         "- [Offline searchable contest reference](codebook.html)\n"
         "- [Contest CLI](docs/contest.md)\n"
         "- [Learning paths and self-checks](docs/learning-path.md)\n"

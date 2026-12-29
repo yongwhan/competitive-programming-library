@@ -2,6 +2,32 @@
 
 Try the prompt before opening the corresponding track. Use the check to diagnose your model, then choose an implementation and run the linked submission. Use the [contest CLI](contest.md) to compile and check fixtures.
 
+## Choose a starting level
+
+These levels describe prerequisites within this library. Suggested session lengths are practice budgets. Start with the first level whose exit check you cannot yet complete without opening a worked solution.
+
+| Level | What to know first | Track sequence | Exit check |
+| --- | --- | --- | --- |
+| Foundations | Arrays, sorting, and a C++17 compile-run loop | [Prefix sums and two pointers](practice-tracks/prefix-sums.md), then [interval scheduling](practice-tracks/scheduling.md) | In 45 minutes, solve [Subarray Divisibility](verification.md#cses-subarray-divisibility) and explain how negative values affect prefix residues. |
+| Core contest algorithms | Foundations, queues, and basic graph traversal | [Range queries](practice-tracks/range-queries.md), [connectivity](practice-tracks/connectivity.md), [shortest paths](practice-tracks/routes.md), [strings](practice-tracks/strings.md), [DP transitions](practice-tracks/dp-state.md), and [integer geometry](practice-tracks/geometry.md) | In 60 minutes, choose and defend implementations for [Building Teams](verification.md#cses-building-teams) and [Static Range Minimum Queries](verification.md#cses-static-range-minimum). Run both adapters or check your own solutions. |
+| Combining techniques | Core algorithms and a proof of the data structure's invariant | [Static range order](practice-tracks/static-order.md), [tree queries](practice-tracks/tree-queries.md), [directed components](practice-tracks/directed-components.md), [matching](practice-tracks/matching.md), [number theory](practice-tracks/number-theory.md), and [counting and convolution](practice-tracks/counting.md) | In 75 minutes, solve [Planets Cycles](verification.md#cses-planets-cycles) and either [Coin Grid](verification.md#cses-coin-grid) or [Path Queries II](verification.md#cses-path-queries-ii). |
+| Advanced reductions | Composition, asymptotic budgets, and independent checks for complex outputs | [Network flow](practice-tracks/flow.md), [sweep lines](practice-tracks/sweep-line.md), [advanced DP](practice-tracks/optimized-dp.md), [state and symmetry](practice-tracks/state-and-symmetry.md), and [polynomial substitution](practice-tracks/polynomials.md) | In 90 minutes, plan [Rectangle Union](verification.md#area-of-union-of-rectangles) and [Subarray Squares](verification.md#cses-subarray-squares). Implement one and test the boundary case that would break your model. |
+
+### Run a checkpoint
+
+Try the statement first. Write down the model, complexity, and one edge case before coding. If you can explain all three after solving, move on. If you get a working answer by trial and error, replay a related track and retry the checkpoint on a later day.
+
+For CSES problems, start from an empty workspace and use the checked-in semantic oracle. Some tasks accept many valid outputs.
+
+```sh
+python3 tools/contest.py init cses_subarray_divisibility /tmp/subarray-divisibility
+python3 tools/contest.py check cses_subarray_divisibility --source /tmp/subarray-divisibility/main.cpp --oracle
+```
+
+Complete one round with the [printed reference drills](paper-practice.md) before using the booklet in a mock contest. Record how long lookup and transcription took separately.
+
+## Choose by topic
+
 | Path | Prerequisites | Sequence |
 | --- | --- | --- |
 | Arrays and order statistics | Prefix sums and binary search | [Range queries](practice-tracks/range-queries.md), then [static range order and frequency](practice-tracks/static-order.md) |
