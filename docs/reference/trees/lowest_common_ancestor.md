@@ -13,9 +13,23 @@ Use for common ancestors, ancestor jumps, and edge distances in a fixed rooted t
 
 ## Correctness sketch
 
+### When to choose it
+
+Choose binary lifting for repeated ancestor jumps, lowest common ancestor, or distances on a fixed rooted tree. If edges can change, use a dynamic tree structure. If you only need one ancestor query, walking parent chains avoids preprocessing.
+
 The table entry at level `j` jumps up `2^j` edges, obtained by applying the previous level twice. Binary digits combine these jumps for an arbitrary distance. To find an LCA, align depths, then take the largest jumps that keep the vertices distinct. The parent they reach next is their first common ancestor.
 
 A path jump up to the LCA starts at the source. A jump past the LCA is an ancestor query from the destination, counting backward from the full path length. [Jump on Tree](../../verification.md#jump-on-tree)
+
+### Worked proof
+
+The jump table is exact by induction. Two jumps of 2^(j−1) edges form a jump of 2^j. To find the LCA, lift the deeper vertex until the depths agree. This cannot move it above the LCA because the aligned depth is the original shallower depth. If the vertices now agree, that vertex is the answer.
+
+Otherwise let r be the common distance from the two vertices to their LCA. Equal-length jumps land at distinct vertices exactly when their length is less than r. A larger jump reaches the shared ancestor chain. Taking powers in descending order therefore advances r−1 edges toward the LCA, and the next parent is exactly the LCA. In a tree with edges 0–1, 1–2, 1–3, 3–4 and root 0, lift 4 to 3 to align it with 2. Their parents agree at 1, so the path from 2 to 4 has (2−1)+(3−1)=3 edges.
+
+### Counterexample
+
+Vertices 2 and 3 in that example have equal depth but are two edges apart. Distances using only the absolute depth difference work when one query vertex is an ancestor of the other and fail for sibling branches.
 
 ## Runnable example
 
@@ -46,3 +60,7 @@ int main() {
 - Distances count edges, so weighted path lengths require a separate root-to-vertex distance array.
 
 The [Persistent Queue](../../verification.md#persistent-queue) adapter records each append as a child of that version’s old tail. A queue version keeps a tail and length. To remove its front, look up the ancestor at distance length minus one, then shorten the version’s suffix.
+
+### Checked exercise
+
+Use [Distance Queries](../../verification.md#cses-distance-queries). Try a same-vertex query, an ancestor-to-descendant query, and a query crossing two branches.

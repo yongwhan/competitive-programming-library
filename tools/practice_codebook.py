@@ -39,9 +39,10 @@ def render_exercise(exercise, spec, artifacts):
     reference = exercise["header"].removesuffix(".hpp").replace("/", "-")
     href = escape(judge_link(name, spec))
     source, sample, expected = artifacts
-    check_mode = " --oracle" if spec.get("oracle") else ""
-    command = (f"python3 tools/contest.py init {name} /tmp/{name}\n"
-               f"python3 tools/contest.py check {name} --source /tmp/{name}/main.cpp{check_mode}")
+    check = f"python3 tools/contest.py check {name} --source /tmp/{name}/main.cpp"
+    command = f"python3 tools/contest.py init {name} /tmp/{name}\n{check}"
+    if spec.get("oracle"):
+        command += f"\n{check} --oracle"
     choices = "".join(
         f'<label><input type="radio" name="choice" value="{i}" data-feedback="{escape(feedback)}" required>'
         f' {escape(label)}</label>\n'
@@ -65,8 +66,7 @@ def render_exercise(exercise, spec, artifacts):
     )
 
 
-def render(catalog, artifact_links):
-    groups = load_exercises(catalog)
+def render(groups, catalog, artifact_links):
     parts = [
         '<section id="practice" aria-labelledby="practice-title">',
         '<h2 id="practice-title">Algorithm practice</h2>',

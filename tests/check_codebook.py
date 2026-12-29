@@ -30,6 +30,7 @@ class Index(HTMLParser):
         self.cards = {}
         self.anchors = set()
         self.problems = {}
+        self.practice_links = {}
         self.active_card = None
 
     def handle_starttag(self, tag, attrs):
@@ -43,10 +44,13 @@ class Index(HTMLParser):
                 self.cards[element_id] = attrs
                 self.active_card = element_id
                 self.problems[element_id] = []
+                self.practice_links[element_id] = set()
         if tag == "li" and "data-problem-url" in attrs:
             self.problems[self.active_card].append(attrs)
         if tag == "a" and attrs["href"].startswith("#"):
             self.anchors.add(attrs["href"][1:])
+            if "data-reference-exercise" in attrs:
+                self.practice_links[self.active_card].add(attrs["href"][1:])
         assert not (tag in {"script", "iframe", "img", "link"} and
                     ("src" in attrs or "href" in attrs)), attrs
 
@@ -85,10 +89,21 @@ def check_practice(catalog, html, node):
 
     groups = load_exercises(catalog)
     exercises = {exercise["submission"]: exercise for group in groups.values() for exercise in group}
+    hosted_html = render(catalog, downloads=True)
     offline = PracticeIndex(html).exercises
-    hosted = PracticeIndex(render(catalog, downloads=True)).exercises
-    assert len(groups) >= 6 and len(exercises) >= 12
+    hosted = PracticeIndex(hosted_html).exercises
+    assert len(groups) >= 7 and len(exercises) >= 22
     assert offline.keys() == hosted.keys() == {"practice-" + name for name in exercises}
+    expected_links = {}
+    for name, exercise in exercises.items():
+        card = exercise["header"].removesuffix(".hpp").replace("/", "-")
+        expected_links.setdefault(card, set()).add("practice-" + name)
+    for page in (html, hosted_html):
+        index = Index()
+        index.feed(page)
+        assert {card: links for card, links in index.practice_links.items() if links} == expected_links
+        assert page.count("<h4>Worked proof</h4>") >= 12
+        assert page.count("<h4>Counterexample</h4>") >= 12
     for name, exercise in exercises.items():
         spec = catalog["submissions"][name]
         header = "#" + exercise["header"].removesuffix(".hpp").replace("/", "-")
@@ -127,8 +142,24 @@ function load(localStorage) {
     querySelector: selector => selector === "input:checked" ? choice : status,
     addEventListener(type, listener) { this.submit = listener; },
   };
-  const document = {querySelectorAll: () => [form], getElementById: () => progress};
-  vm.runInNewContext(source, {document, localStorage});
+  const topic = {open: false};
+  const exercise = {closest: () => topic};
+  const link = {hash: "#practice-example", addEventListener(type, listener) { this.click = listener; }};
+  const document = {
+    querySelectorAll: selector => selector === "form[data-practice]" ? [form] : [link],
+    getElementById: id => id === "practice-example" ? exercise : progress,
+  };
+  const window = {location: {hash: "#practice-example"}, addEventListener(type, listener) {
+    this.hashchange = listener;
+  }};
+  vm.runInNewContext(source, {document, localStorage, window});
+  assert.equal(topic.open, true);
+  topic.open = false;
+  link.click();
+  assert.equal(topic.open, true);
+  topic.open = false;
+  window.hashchange();
+  assert.equal(topic.open, true);
   return {progress, status, answer, choose(value) {
     choice = {value, dataset: {feedback: "Feedback for " + value}};
     form.submit({preventDefault() {}});
