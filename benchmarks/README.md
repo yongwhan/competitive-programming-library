@@ -95,6 +95,8 @@ python3 benchmarks/search_relevance.py --baseline /path/to/earlier-checkout \
 The main set contains the prior evaluation queries, contest descriptions, incomplete names and typos, and unrelated searches. It can be used when tuning the catalog. The holdout was written after the first ranking pass. It exposed misses that led to the concept-matching fallback. The final evaluation was written after that fallback was frozen. Read its per-query results with `--verbose`. Empty expected lists are negative controls and should return no matches. The median and p95 include starting the Python process and loading the index. Use `--repetitions 5` for paired latency samples. The benchmark alternates which edition runs first. This measures lookup behavior. A timed trial would need contestants.
 
 
+Use `--queries benchmarks/search_post_publication.json` to reproduce the fresh operation and exact-URL check. Score the fixed prompts before tuning; use the existing regression sets for subsequent iteration. The [paper and digital trial protocol](../docs/paper-practice.md#compare-paper-and-digital-lookup) measures contestant timings separately.
+
 The release holdout in `search_release_holdout.json` was frozen before the six-miss
 lookup fix. Run `python3 tests/check_codebook.py --require-node` to compare the
 CLI with the generated codebook's visible and ranked results in all four

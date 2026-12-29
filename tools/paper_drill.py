@@ -7,7 +7,7 @@ from pathlib import Path
 from subprocess import CalledProcessError
 from tempfile import TemporaryDirectory
 
-from bundle import LOCAL_INCLUDE
+from bundle import ANGLE_INCLUDE, INCLUDE, LOCAL_INCLUDE
 from catalog import booklet_source, judge_link, load, local_includes, source
 from contest import check, judge
 from icpc_reference import GEOMETRY_PROFILE, PROFILE, read_profile
@@ -17,6 +17,9 @@ DRILLS = {
     "point_add_range_sum": PROFILE,
     "staticrmq": PROFILE,
     "lca": PROFILE,
+    "scc": PROFILE,
+    "bipartitematching": PROFILE,
+    "suffixarray": PROFILE,
     "shortest_path": PROFILE,
     "cses_school_dance": PROFILE,
     "minimum_enclosing_circle": GEOMETRY_PROFILE,
@@ -42,6 +45,11 @@ def drill(name, spec):
     for header in sorted(local_includes(adapter)):
         collect(header)
     return profile, adapter, list(selected.values())
+
+
+def uses_local_header(line):
+    angle = ANGLE_INCLUDE.fullmatch(line)
+    return LOCAL_INCLUDE.fullmatch(line) or (angle and (INCLUDE / angle[1]).is_file())
 
 
 def main():
@@ -77,7 +85,7 @@ def main():
             print("Close namespace cp in the transcript. The checker supplies main().")
             return
         transcript = args.transcript.read_text(encoding="utf-8")
-        if any(LOCAL_INCLUDE.fullmatch(line) for line in transcript.splitlines()):
+        if any(map(uses_local_header, transcript.splitlines())):
             raise ValueError("type the listings into the transcript and use only standard includes")
         driver = "\n".join(line for line in adapter.read_text(encoding="utf-8").splitlines()
                            if not LOCAL_INCLUDE.fullmatch(line))
