@@ -78,3 +78,25 @@ Use 0–1 BFS and generate neighbors on demand. Push free moves to the front and
 Orthogonal steps have cost zero and allowed warps cost one. Generate neighbors on demand and place zero-cost relaxations at the front of the deque. Leaving both kinds of step at the back would optimize the number of moves. [Checked adapter](../verification.md#atcoder-wizard-in-maze)
 
 </details>
+
+### Advanced transfer
+
+**Attempt.** Decide whether reaching a vertex with one switch setting lets you skip a second visit with the other setting. [Crystal Switches](https://atcoder.jp/contests/abc277/tasks/abc277_e)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Track the vertex and the parity of all toggles so far. A switch connects the two copies of its vertex at zero cost. Traversing an open road stays in the current layer and costs one. Every physical action corresponds to one edge in this graph, so the better distance to the two target states minimizes road traversals. The two-layer 0–1 BFS takes linear time and space. [Checked adapter](../verification.md#atcoder-crystal-switches)
+
+</details>
+
+### Advanced transfer
+
+**Attempt.** Draw a graph with a negative cycle reachable from the source and a target whose best distance is still finite. [Single source shortest path, negative weights](https://open.kattis.com/problems/shortestpath3)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Run Bellman–Ford from the specified source. A relaxation still possible after the usual passes identifies a vertex affected by a reachable negative cycle. Anything reachable from such an improvement has arbitrarily low path costs. Test a reachable cycle with a downstream query, a branch the cycle cannot reach, and an unreachable cycle. Return each result as a finite distance, `-Infinity`, or `Impossible`. [Checked adapter](../verification.md#kattis-shortestpath3)
+
+</details>

@@ -66,3 +66,25 @@ Build in `O(n)` and take `O(log n)` per operation. Reduce sums and action coeffi
 Store the maximum. On a suffix starting at l, the predicate “maximum < target” stays false after the first qualifying value enters the range. Use max_right and convert the returned position to the judge’s indexing. [Checked adapter](../verification.md#atcoder-segment-tree)
 
 </details>
+
+### Advanced transfer
+
+**Attempt.** Find the smallest summary that lets you concatenate two bracket ranges in order. Check what happens when you reverse the two ranges. [Sereja and Brackets](https://codeforces.com/problemset/problem/380/C)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Store the matched pairs and the unmatched opens and closes. When merging two reduced ranges, only opens from the left can pair with closes from the right. Take the smaller of those counts, add it to the pair total, and subtract it from both unmatched counts. The summary is defined by reducing the concatenated string, so the merge is associative and depends on order. Build in linear time and query in logarithmic time. [Checked adapter](../verification.md#codeforces-sereja-and-brackets)
+
+</details>
+
+### Advanced transfer
+
+**Attempt.** As values are placed at either end, decide which positions can still contribute to the next swap count. [Turbo](https://open.kattis.com/problems/turbo)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Keep a one at each original index whose value is still active. Moving the smallest value left costs one swap for each active index before it. Moving the largest right costs one per active index after it. Removing the moved value preserves the relative order of everything still active, so the remaining values can keep their original indices. Use a Fenwick tree for both counts and deletions in logarithmic time. [Checked adapter](../verification.md#kattis-turbo)
+
+</details>

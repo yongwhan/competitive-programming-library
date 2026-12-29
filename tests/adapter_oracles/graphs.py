@@ -527,3 +527,65 @@ def mail_delivery(rng, case):
             raise ValueError("circuit must traverse each street exactly once")
 
     return lines((count, len(edges)), *one_based(edges)), check
+
+
+def atcoder_crystal_switches(rng, index):
+    count = rng.randint(2, 9)
+    roads = [(a, b, mode) for a, b in combinations(range(count), 2)
+             for mode in (0, 1) if rng.random() < 0.15]
+    if not roads:
+        roads = [(0, 1, rng.randrange(2))]
+    switches = [vertex for vertex in range(count) if rng.random() < 0.35 and index % 4 != 0]
+    adjacent = [[] for _ in range(count)]
+    for a, b, mode in roads:
+        adjacent[a].append((b, mode))
+        adjacent[b].append((a, mode))
+
+    # A free toggle can be applied right before taking a road.
+    queue = deque([(0, 1, 0)])
+    seen = {(0, 1)}
+    answer = -1
+    while queue:
+        vertex, mode, steps = queue.popleft()
+        if vertex == count - 1:
+            answer = steps
+            break
+        for neighbor, road_mode in adjacent[vertex]:
+            state = (neighbor, road_mode)
+            if state not in seen and (mode == road_mode or vertex in switches):
+                seen.add(state)
+                queue.append((*state, steps + 1))
+    return lines((count, len(roads), len(switches)), *one_based(roads),
+                 [vertex + 1 for vertex in switches]), [answer]
+
+
+def kattis_shortestpath3(rng, index):
+    rows, answers = [], []
+    for case in range(3):
+        count = rng.randint(1, 8)
+        source = rng.randrange(count)
+        weights = (-8, 9) if (index + case) % 2 == 0 else (0, 9)
+        edges = [(rng.randrange(count), rng.randrange(count), rng.randint(*weights))
+                 for _ in range(rng.randint(0, count * 2))]
+        queries = list(range(count))
+        rng.shuffle(queries)
+        rows.extend([(count, len(edges), count, source), *edges, *queries])
+
+        infinity = float("inf")
+        distance = [[infinity] * count for _ in range(count)]
+        for vertex in range(count):
+            distance[vertex][vertex] = 0
+        for a, b, weight in edges:
+            distance[a][b] = min(distance[a][b], weight)
+        for via, a, b in product(range(count), repeat=3):
+            distance[a][b] = min(distance[a][b], distance[a][via] + distance[via][b])
+
+        for target in queries:
+            if any(distance[source][via] < infinity and distance[via][via] < 0
+                   and distance[via][target] < infinity for via in range(count)):
+                answers.append("-Infinity")
+            elif distance[source][target] == infinity:
+                answers.append("Impossible")
+            else:
+                answers.append(distance[source][target])
+    return lines(*rows, (0, 0, 0, 0)), answers

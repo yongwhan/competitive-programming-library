@@ -60,3 +60,14 @@ Give duration zero reward zero and keep other states unreachable initially. Iter
 At state (i,j), equal final characters can extend a best solution for (i-1,j-1). Otherwise skip one of them and take the maximum of the two shorter-prefix states. Iterate both prefix lengths in increasing order. [Checked adapter](../verification.md#longest-common-subsequence)
 
 </details>
+
+### Advanced transfer
+
+**Attempt.** Choose a DP state whose allowed predecessors form one interval. Test an input where the answer exceeds 32 bits. [Flowers](https://atcoder.jp/contests/dp/tasks/dp_q)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Read flowers from left to right. At height `h`, query the best score among smaller heights and add the new flower's beauty. Earlier flowers are already in the tree, and only smaller heights can precede the new one. A max segment tree supports this prefix query and a point update in logarithmic time. Use a 64-bit score. [Checked adapter](../verification.md#atcoder-dp-flowers)
+
+</details>

@@ -277,3 +277,34 @@ def substring_distribution(rng, index):
     source = text(rng, index)
     lengths = Counter(map(len, set(substrings(source))))
     return lines(source), [lengths[i] for i in range(1, len(source) + 1)]
+
+
+def codeforces_sereja_and_brackets(rng, index):
+    brackets = word(rng, 1 if index % 9 == 0 else rng.randint(2, 10), "()")
+    queries = [(left, right) for left in range(len(brackets))
+               for right in range(left + 1, len(brackets) + 1)]
+    rng.shuffle(queries)
+
+    def balanced(subsequence):
+        balance = 0
+        for bracket in subsequence:
+            balance += 1 if bracket == "(" else -1
+            if balance < 0:
+                return False
+        return balance == 0
+
+    answers = [max(size for size in range(right - left + 1)
+                   if any(balanced(candidate)
+                          for candidate in combinations(brackets[left:right], size)))
+               for left, right in queries]
+    return lines(brackets, len(queries), *((left + 1, right) for left, right in queries)), answers
+
+
+def codeforces_prefixes_and_suffixes(rng, index):
+    source = word(rng, rng.randint(1, 35), ("A", "AB", "ABCD")[index % 3])
+    borders = [source[:length] for length in range(1, len(source) + 1)
+               if source.endswith(source[:length])]
+    answers = [len(borders)]
+    for border in borders:
+        answers.extend((len(border), occurrences(source, border)))
+    return lines(source), answers

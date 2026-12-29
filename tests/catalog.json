@@ -142,7 +142,8 @@
         "predecessor_problem",
         "static_range_sum_with_upper_bound",
         "static_rectangle_add_rectangle_sum",
-        "set_xor_min"
+        "set_xor_min",
+        "kattis_turbo"
       ],
       "keywords": [
         "dynamic rank selection order statistic multiplicity frequency frequencies"
@@ -347,7 +348,9 @@
         "cses_distinct_values_queries_ii",
         "cses_palindrome_queries",
         "cses_mountain_range",
-        "point_set_range_composite_large_array"
+        "point_set_range_composite_large_array",
+        "atcoder_dp_flowers",
+        "codeforces_sereja_and_brackets"
       ],
       "keywords": [
         "first value at least",
@@ -695,7 +698,8 @@
         "shortest_path_negative_edges",
         "luogu_difference_constraints",
         "cses_high_score",
-        "cses_cycle_finding"
+        "cses_cycle_finding",
+        "kattis_shortestpath3"
       ],
       "keywords": [
         "difference constraints negative cycle feasible inequalities"
@@ -1111,7 +1115,8 @@
         ]
       },
       "submissions": [
-        "atcoder_wizard_in_maze"
+        "atcoder_wizard_in_maze",
+        "atcoder_crystal_switches"
       ],
       "concepts": [
         "shortest_path",
@@ -1305,7 +1310,8 @@
         "string_matching",
         "cses_finding_borders",
         "cses_required_substring",
-        "cses_string_functions"
+        "cses_string_functions",
+        "codeforces_prefixes_and_suffixes"
       ],
       "concepts": [
         "pattern_matching",
@@ -3622,6 +3628,36 @@
     }
   },
   "submissions": {
+    "kattis_shortestpath3": {
+      "title": "Single source shortest path, negative weights",
+      "url": "https://open.kattis.com/problems/shortestpath3",
+      "oracle": true
+    },
+    "kattis_turbo": {
+      "title": "Turbo",
+      "url": "https://open.kattis.com/problems/turbo",
+      "oracle": true
+    },
+    "codeforces_prefixes_and_suffixes": {
+      "title": "Prefixes and Suffixes",
+      "url": "https://codeforces.com/problemset/problem/432/D",
+      "oracle": true
+    },
+    "codeforces_sereja_and_brackets": {
+      "title": "Sereja and Brackets",
+      "url": "https://codeforces.com/problemset/problem/380/C",
+      "oracle": true
+    },
+    "atcoder_crystal_switches": {
+      "title": "Crystal Switches",
+      "url": "https://atcoder.jp/contests/abc277/tasks/abc277_e",
+      "oracle": true
+    },
+    "atcoder_dp_flowers": {
+      "title": "Flowers",
+      "url": "https://atcoder.jp/contests/dp/tasks/dp_q",
+      "oracle": true
+    },
     "codeforces_mogohu_rea": {
       "title": "Mogohu-Rea Idol",
       "url": "https://codeforces.com/problemset/problem/87/E",
