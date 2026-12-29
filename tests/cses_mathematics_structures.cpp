@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 #include <cassert>
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <numeric>
+#include <random>
 #include <vector>
 
 #include "mathematics/divisibility_counts.hpp"
@@ -24,6 +28,30 @@ void test_divisibility_counts() {
             }
         }
         assert(cp::summatory_divisors_mod(n, 37) == total % 37);
+    }
+}
+
+void test_divisibility_convolution() {
+    using Op = cp::DivisibilityConvolution;
+    assert(cp::divisibility_convolution({}, {}, Op::Lcm).empty());
+    assert((cp::divisibility_convolution({3}, {4}, Op::Gcd) == std::vector<std::uint32_t>{0}));
+    constexpr std::uint32_t mod = 17;
+    std::mt19937 generator(44391);
+    for (std::size_t n = 1; n <= 64; ++n) {
+        std::vector<std::uint32_t> a(n + 1), b(n + 1), gcd(n + 1), lcm(n + 1);
+        for (auto& value : a) value = static_cast<std::uint32_t>(generator());
+        for (auto& value : b) value = static_cast<std::uint32_t>(generator());
+        for (std::size_t i = 1; i <= n; ++i) {
+            for (std::size_t j = 1; j <= n; ++j) {
+                const auto product = std::uint64_t{a[i]} * b[j] % mod;
+                const auto d = std::gcd(i, j);
+                const auto m = std::lcm(i, j);
+                gcd[d] = (gcd[d] + product) % mod;
+                if (m <= n) lcm[m] = (lcm[m] + product) % mod;
+            }
+        }
+        assert(cp::divisibility_convolution<mod>(a, b, Op::Gcd) == gcd);
+        assert(cp::divisibility_convolution<mod>(a, b, Op::Lcm) == lcm);
     }
 }
 
@@ -98,6 +126,7 @@ void test_random_walk_occupancy() {
 
 int main() {
     test_divisibility_counts();
+    test_divisibility_convolution();
     test_exact_decimal_ratio();
     test_fixed_walk_cost();
     test_four_squares();

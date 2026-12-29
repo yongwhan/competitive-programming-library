@@ -44,3 +44,5 @@ int main() {
 - A single transform residue is too small for high multiplicities in frequency tables. [CSES Apples and Bananas](https://cses.fi/problemset/task/2111/)
 
 For a product of many polynomials, multiply constant factors separately and merge the two shortest remaining factors at each step. See the [polynomial product adapter](../../../examples/library-checker/product_of_polynomial_sequence.cpp).
+
+[Stirling numbers of the second kind](../../verification.md#stirling-number-of-the-second-kind) reduce inclusion-exclusion over empty blocks to one convolution. [Wildcard Pattern Matching](../../verification.md#wildcard-pattern-matching) uses three exact convolutions to compute a nonnegative mismatch sum, using code zero for wildcards in either input.

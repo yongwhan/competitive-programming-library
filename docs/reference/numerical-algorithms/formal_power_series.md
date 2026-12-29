@@ -50,3 +50,5 @@ int main() {
 - Negative coefficients need to be normalized before forming the unsigned input vector. See [Inverse of Formal Power Series](../../verification.md#inv-of-formal-power-series).
 - A positive power of the zero series vanishes. If the shifted leading term is past the truncation bound, the entire result is zero.
 - If all input terms before the truncation are zero, the square root returned is zero. See [Sqrt of Formal Power Series](../../verification.md#sqrt-of-formal-power-series).
+
+The [Partition Function](../../verification.md#partition-function) adapter inverts Euler's pentagonal series to count integer partitions. The [Bell Number](../../verification.md#bell-number) adapter exponentiates the nonempty-block series and multiplies each coefficient by its factorial to count set partitions.
