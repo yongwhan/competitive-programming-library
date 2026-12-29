@@ -40,3 +40,5 @@ int main() {
 
 - A singleton path contributes one vertex or zero edges.
 - Build time and storage are O(V). Each path has O(log V) ranges.
+
+In [Point Set Tree Path Composite Sum (Fixed Root)](../../verification.md#point-set-tree-path-composite-sum-fixed-root), each changed edge affects one contiguous subtree. The adapter uses the old and new root-path affine maps to express the change as one affine update on that interval.

@@ -234,7 +234,9 @@
         "range_affine_point_get",
         "cses_increasing_array_queries",
         "cses_range_updates_and_sums",
-        "range_set_range_composite"
+        "range_set_range_composite",
+        "range_affine_range_sum_large_array",
+        "point_set_tree_path_composite_sum_fixed_root"
       ],
       "keywords": [
         "range update max right min left boundary search"
@@ -1369,7 +1371,8 @@
         "cses_path_queries",
         "cses_path_queries_ii",
         "cses_distinct_colors",
-        "cses_finding_a_centroid"
+        "cses_finding_a_centroid",
+        "point_set_tree_path_composite_sum_fixed_root"
       ]
     },
     "trees/link_cut_tree.hpp": {
@@ -2031,11 +2034,14 @@
     "numerical-algorithms/subset_convolution.hpp": {
       "tests": {
         "range_clamps_and_subset_convolution.cpp": [
-          "test_subset_convolution"
+          "test_subset_convolution",
+          "test_set_power_series"
         ]
       },
       "submissions": [
-        "subset_convolution"
+        "subset_convolution",
+        "exp_of_set_power_series",
+        "log_of_set_power_series"
       ],
       "keywords": [
         "subset convolution disjoint union partition bitmask mask zeta mobius set power series"
@@ -3487,6 +3493,20 @@
       ],
       "intents": [
         "union find with group potentials and difference constraints"
+      ]
+    },
+    "numerical-algorithms/polynomial_summation.hpp": {
+      "tests": {
+        "formal_power_series.cpp": [
+          "test_polynomial_summation"
+        ]
+      },
+      "submissions": [
+        "bernoulli_number",
+        "prefix_sum_of_polynomial"
+      ],
+      "intents": [
+        "bernoulli numbers and polynomial prefix sums"
       ]
     }
   },
@@ -6256,6 +6276,30 @@
     "enumerate_quotients": {
       "title": "Enumerate Quotients",
       "upstream": "number_theory/enumerate_quotients"
+    },
+    "range_affine_range_sum_large_array": {
+      "title": "Range Affine Range Sum (Large Array)",
+      "upstream": "data_structure/range_affine_range_sum_large_array"
+    },
+    "point_set_tree_path_composite_sum_fixed_root": {
+      "title": "Point Set Tree Path Composite Sum (Fixed Root)",
+      "upstream": "tree/point_set_tree_path_composite_sum_fixed_root"
+    },
+    "bernoulli_number": {
+      "title": "Bernoulli Number",
+      "upstream": "number_theory/bernoulli_number"
+    },
+    "prefix_sum_of_polynomial": {
+      "title": "Prefix Sum of Polynomial",
+      "upstream": "polynomial/prefix_sum_of_polynomial"
+    },
+    "exp_of_set_power_series": {
+      "title": "Exp of Set Power Series",
+      "upstream": "set_power_series/exp_of_set_power_series"
+    },
+    "log_of_set_power_series": {
+      "title": "Log of Set Power Series",
+      "upstream": "set_power_series/log_of_set_power_series"
     }
   }
 }

@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "numerical-algorithms/formal_power_series.hpp"
+#include "numerical-algorithms/polynomial_summation.hpp"
 #include "numerical-algorithms/sparse_formal_power_series.hpp"
 
 namespace {
@@ -140,8 +141,26 @@ void test_sparse_series_powers_and_roots() {
     }
 }
 
+void test_polynomial_summation() {
+    assert(cp::bernoulli_numbers(0).empty());
+    assert(cp::bernoulli_numbers(4) == Series({1, 499122176, 166374059, 0}));
+    assert(cp::polynomial_prefix_sum({}) == Series({0}));
+    const auto evaluate = [](const Series& input, std::uint64_t x) {
+        std::uint64_t result = 0;
+        for (auto it = input.rbegin(); it != input.rend(); ++it) result = (result * x + *it) % mod;
+        return result;
+    };
+    const Series f{5, 7, mod - 1, 14, 15, 0};
+    const auto g = cp::polynomial_prefix_sum(f);
+    assert(g.size() == f.size() + 1 && g.front() == 0 && g.back() == 0);
+    for (std::uint64_t x : {0, 1, 4, 21, 998244352}) {
+        assert((evaluate(g, x + 1) + mod - evaluate(g, x)) % mod == evaluate(f, x));
+    }
+}
+
 int main() {
     test_formal_series_operations();
     test_sparse_formal_power_series();
     test_sparse_series_powers_and_roots();
+    test_polynomial_summation();
 }

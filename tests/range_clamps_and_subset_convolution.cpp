@@ -136,10 +136,26 @@ void test_subset_convolution() {
     }
 }
 
+void test_set_power_series() {
+    assert(cp::exp_set_power_series({0}) == std::vector<std::uint32_t>({1}));
+    assert(cp::log_set_power_series({1}) == std::vector<std::uint32_t>({0}));
+    const std::vector<std::uint32_t> series{0, 2, 3, 5};
+    const std::vector<std::uint32_t> exponential{1, 2, 3, 11};
+    assert(cp::exp_set_power_series(series) == exponential);
+    assert(cp::log_set_power_series(exponential) == series);
+    std::mt19937 random(8738);
+    for (std::size_t n = 1; n <= 1024; n *= 2) {
+        std::vector<std::uint32_t> input(n);
+        for (std::size_t i = 1; i < n; ++i) input[i] = random() % 998244353;
+        assert(cp::log_set_power_series(cp::exp_set_power_series(input)) == input);
+    }
+}
+
 }  // namespace
 
 int main() {
     test_segment_tree_beats();
     test_segment_tree_beats_at_scale();
     test_subset_convolution();
+    test_set_power_series();
 }
