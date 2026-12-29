@@ -7,6 +7,7 @@
 #include <deque>
 #include <limits>
 #include <numeric>
+#include <optional>
 #include <random>
 #include <string>
 #include <utility>
@@ -15,6 +16,7 @@
 #include "data-structures/aggregate_queue.hpp"
 #include "data-structures/disjoint_set.hpp"
 #include "data-structures/fenwick_tree.hpp"
+#include "data-structures/potential_constraints.hpp"
 
 void test_known_cases() {
     cp::DisjointSet sets(6);
@@ -147,9 +149,23 @@ void test_aggregate_queue() {
     assert(queue.fold() == "again");
 }
 
+void test_potential_constraints() {
+    const std::vector<cp::PotentialQuery<int>> queries{
+        {1, 0, std::nullopt}, {1, 0, 7}, {2, 1, -3}, {2, 0, 9},
+        {2, 0, std::nullopt}, {0, 2, std::nullopt}, {3, 3, std::nullopt}
+    };
+    std::vector<std::optional<int>> answers;
+    cp::process_potential_queries(4, queries, 0,
+        [](int a, int b) { return a + b; }, [](int a) { return -a; },
+        [&](bool accepted) { answers.push_back(accepted); },
+        [&](std::optional<int> value) { answers.push_back(value); });
+    assert((answers == std::vector<std::optional<int>>{std::nullopt, 1, 1, 0, 4, -4, 0}));
+}
+
 int main() {
     test_known_cases();
     test_against_reference_models();
     test_fenwick_build_and_order();
     test_aggregate_queue();
+    test_potential_constraints();
 }

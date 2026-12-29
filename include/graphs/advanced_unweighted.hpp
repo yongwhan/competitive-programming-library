@@ -15,6 +15,30 @@
 
 namespace cp {
 
+// Emit each triangle once in a simple undirected graph.
+template<class Emit>
+void for_each_triangle(const AdjacencyList& graph, Emit emit) {
+    const auto n = graph.size();
+    AdjacencyList forward(n);
+    for (std::size_t u = 0; u < n; ++u) {
+        for (const auto v : graph[u]) {
+            if (std::pair{graph[u].size(), u} < std::pair{graph[v].size(), v}) {
+                forward[u].push_back(v);
+            }
+        }
+    }
+
+    std::vector<std::size_t> seen(n, n);
+    for (std::size_t u = 0; u < n; ++u) {
+        for (const auto w : forward[u]) seen[w] = u;
+        for (const auto v : forward[u]) {
+            for (const auto w : forward[v]) {
+                if (seen[w] == u) emit(u, v, w);
+            }
+        }
+    }
+}
+
 // For each vertex, find the distance to the nearest marked vertex other than itself.
 inline std::vector<int> distances_to_other_sources(
         const AdjacencyList& graph, const std::vector<std::size_t>& sources) {

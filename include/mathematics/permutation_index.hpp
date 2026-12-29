@@ -65,17 +65,27 @@ inline int josephus_step_two(int n, int k) {
 }
 
 
-// Count permutations of n elements with no fixed points, modulo mod.
-inline std::int64_t derangement_count_mod(int n, std::int64_t mod) {
+// Emit counts of permutations with no fixed points for sizes 0 through n.
+template<class Emit>
+void for_each_derangement_count_mod(int n, std::int64_t mod, Emit emit) {
     assert(n >= 0 && 0 < mod && mod <= 1'000'000'007);
-    if (n == 0) return 1 % mod;
     std::int64_t previous = 1 % mod, current = 0;
+    emit(0, previous);
+    if (n == 0) return;
+    emit(1, current);
     for (std::int64_t i = 2; i <= n; ++i) {
         const auto next = (i - 1) * (current + previous) % mod;
         previous = current;
         current = next;
+        emit(static_cast<int>(i), current);
     }
-    return current;
+}
+
+// Count permutations of n elements with no fixed points, modulo mod.
+inline std::int64_t derangement_count_mod(int n, std::int64_t mod) {
+    std::int64_t result = 0;
+    for_each_derangement_count_mod(n, mod, [&](int, std::int64_t value) { result = value; });
+    return result;
 }
 
 }  // namespace cp

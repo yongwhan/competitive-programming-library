@@ -37,3 +37,5 @@ int main() {
 The frequency table uses indices from 1 to its largest value. Repeated values count separately. The sum accepts `0 <= n <= 10^18` and `0 < mod <= 3 * 10^9`. The worst-case time for the three operations is O(L log L), O(k log k + 2^k), and O(sqrt(n)), respectively. [CSES task](https://cses.fi/problemset/task/1082/)
 
 Practice with [GCD Convolution](../../verification.md#gcd-convolution) and [LCM Convolution](../../verification.md#lcm-convolution).
+
+`for_each_floor_quotient_range(n, emit)` calls `emit(left, right, quotient)` for consecutive inclusive positive divisor ranges with equal floor division. It produces a decreasing list of quotients in `O(sqrt(n))` time and uses constant extra space. See [Enumerate Quotients](../../verification.md#enumerate-quotients).
