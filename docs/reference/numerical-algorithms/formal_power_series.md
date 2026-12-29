@@ -52,3 +52,5 @@ int main() {
 - If all input terms before the truncation are zero, the square root returned is zero. See [Sqrt of Formal Power Series](../../verification.md#sqrt-of-formal-power-series).
 
 The [Partition Function](../../verification.md#partition-function) adapter inverts Euler's pentagonal series to count integer partitions. The [Bell Number](../../verification.md#bell-number) adapter exponentiates the nonempty-block series and multiplies each coefficient by its factorial to count set partitions.
+
+Use the [sparse-series routines](sparse_formal_power_series.md) when a long prefix has few nonzero input coefficients.

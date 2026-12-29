@@ -33,6 +33,12 @@ public:
         return std::move(values_);
     }
 
+    Coefficients newton_coefficients(Coefficients polynomial) {
+        build(0, points_.size());
+        convert_node(0, 0, points_.size(), std::move(polynomial));
+        return std::move(values_);
+    }
+
     Coefficients interpolate(const Coefficients& values) {
         build(0, points_.size());
         const auto& product = nodes_.front().product;
@@ -63,7 +69,8 @@ private:
         return value >= product ? value - product : value + modulus - product;
     }
 
-    static Coefficients remainder(const Coefficients& polynomial, const Coefficients& divisor) {
+    static Coefficients remainder(const Coefficients& polynomial, const Coefficients& divisor,
+                                  Coefficients* quotient_out = nullptr) {
         if (polynomial.size() < divisor.size()) {
             return polynomial;
         }
@@ -71,8 +78,10 @@ private:
         const auto quotient_size = polynomial.size() - degree;
         if (degree <= leaf_size || quotient_size <= leaf_size) {
             auto result = polynomial;
+            if (quotient_out) quotient_out->resize(quotient_size);
             for (std::size_t i = quotient_size; i-- > 0;) {
                 const auto leading = result[i + degree];
+                if (quotient_out) (*quotient_out)[i] = leading;
                 for (std::size_t j = 0; j < degree; ++j) {
                     result[i + j] = subtract_product(result[i + j], leading, divisor[j]);
                 }
@@ -89,6 +98,7 @@ private:
         quotient.resize(quotient_size);
         std::reverse(quotient.begin(), quotient.end());
         auto product = convolve_mod(quotient, divisor);
+        if (quotient_out) *quotient_out = std::move(quotient);
         product.resize(degree);
         for (std::size_t i = 0; i < degree; ++i) {
             const auto value = polynomial[i];
@@ -143,6 +153,28 @@ private:
             evaluate_node(node + 1, begin, middle, reduced);
             evaluate_node(nodes_[node].right_child, middle, end, reduced);
         }
+    }
+
+    void convert_node(std::size_t node, std::size_t begin, std::size_t end,
+                      Coefficients polynomial) {
+        if (end - begin <= leaf_size) {
+            for (auto i = begin; i < end; ++i) {
+                const auto point = points_[i] % modulus;
+                for (std::size_t j = polynomial.size() - 1; j > 0; --j) {
+                    polynomial[j - 1] = (polynomial[j - 1] +
+                        ntt_multiply<modulus>(point, polynomial[j])) % modulus;
+                }
+                values_[i] = polynomial.front();
+                polynomial.erase(polynomial.begin());
+            }
+            return;
+        }
+        const auto middle = begin + (end - begin) / 2;
+        Coefficients quotient;
+        auto low = remainder(polynomial, nodes_[node + 1].product, &quotient);
+        // The left product multiplies every Newton basis element in the right half.
+        convert_node(node + 1, begin, middle, std::move(low));
+        convert_node(nodes_[node].right_child, middle, end, std::move(quotient));
     }
 
     Coefficients interpolate_node(std::size_t node, std::size_t begin, std::size_t end) const {
@@ -211,6 +243,21 @@ inline std::vector<std::uint32_t> polynomial_interpolation(
         throw std::length_error("polynomial interpolation exceeds 2^22 points");
     }
     return detail::MultipointEvaluation(points).interpolate(values);
+}
+
+// Convert to the basis 1, (x-p[0]), (x-p[0])(x-p[1]), ... over F_998244353.
+inline std::vector<std::uint32_t> monomial_to_newton_basis(
+    const std::vector<std::uint32_t>& coefficients, const std::vector<std::uint32_t>& points) {
+    if (coefficients.size() != points.size()) {
+        throw std::invalid_argument("Newton conversion needs one point per coefficient");
+    }
+    if (points.empty()) return {};
+    if (points.size() > detail::ntt_max_length / 2) {
+        throw std::length_error("Newton conversion exceeds 2^22 coefficients");
+    }
+    auto polynomial = coefficients;
+    for (auto& value : polynomial) value %= detail::MultipointEvaluation::modulus;
+    return detail::MultipointEvaluation(points).newton_coefficients(std::move(polynomial));
 }
 
 namespace detail {

@@ -123,6 +123,29 @@ void test_geometric_points() {
     }
 }
 
+void test_newton_basis() {
+    assert(cp::monomial_to_newton_basis({}, {}).empty());
+    assert((cp::monomial_to_newton_basis({3, 2, 1}, {1, 1, 1}) ==
+            std::vector<std::uint32_t>{6, 4, 1}));
+    std::mt19937 random(53901);
+    for (std::size_t n : {1, 16, 17, 32, 33, 65, 257}) {
+        std::vector<std::uint32_t> points(n), monomial(n);
+        for (auto& value : points) value = random() % 5;
+        for (auto& value : monomial) value = random() % modulus;
+        monomial.back() = 0;
+        const auto coefficients = cp::monomial_to_newton_basis(monomial, points);
+        assert(coefficients.size() == n);
+        for (std::uint32_t x : {0, 2, 7, 998244352}) {
+            std::uint64_t value = 0, basis = 1;
+            for (std::size_t i = 0; i < n; ++i) {
+                value = (value + coefficients[i] * basis) % modulus;
+                basis = basis * (x + modulus - points[i]) % modulus;
+            }
+            assert(value == horner(monomial, x));
+        }
+    }
+}
+
 std::uint64_t power(std::uint64_t base, std::size_t exponent) {
     std::uint64_t value = 1;
     for (; exponent > 0; exponent /= 2) {
@@ -158,4 +181,5 @@ int main() {
     test_multipoint_sparse_at_scale();
     test_interpolation_against_horner();
     test_geometric_points();
+    test_newton_basis();
 }
