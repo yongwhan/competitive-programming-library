@@ -1,0 +1,55 @@
+name: Verify Spring 2027 companion
+
+on:
+  push:
+    paths:
+      - 'textbook/spring-2027/**'
+      - '.github/workflows/spring-companion.yml'
+  pull_request:
+    paths:
+      - 'textbook/spring-2027/**'
+      - '.github/workflows/spring-companion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dp-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: clang++
+            flags: ''
+          - compiler: g++
+            flags: '--release'
+    defaults:
+      run:
+        working-directory: textbook/spring-2027
+    env:
+      CXX: ${{ matrix.compiler }}
+      TEST_FLAGS: ${{ matrix.flags }}
+      ASAN_OPTIONS: halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check Chapter 3 reference implementations
+        run: |
+          set -euo pipefail
+          flags=(--compiler "$CXX")
+          if [[ -n "$TEST_FLAGS" ]]; then
+            flags+=("$TEST_FLAGS")
+          fi
+          for test in \
+            test_monge_reconstruction.py \
+            test_bounded_knapsack_witness.py \
+            test_path_matching_penalty.py \
+            test_signed_block_dp.py \
+            test_dp_method_diagnostic.py; do
+            python3 "$test" "${flags[@]}"
+          done
