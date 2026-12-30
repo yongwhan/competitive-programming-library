@@ -8,9 +8,19 @@ function queryTerms(text) {
   if (!match) return words(text);
   const host = match[1].toLowerCase();
   const path = (match[2] || "").replace(/\/+$/, "");
-  const id = host === "judge.u-aizu.ac.jp" && path === "/onlinejudge/description.jsp"
-    ? (match[3] || "").match(/(?:^|&)id=([A-Za-z0-9_]+)(?:&|$)/) : null;
-  return ["url:" + host + path + (id ? "?id=" + id[1] : "")];
+  if (host === "judge.u-aizu.ac.jp" && path === "/onlinejudge/description.jsp") {
+    const id = (match[3] || "").match(/(?:^|&)id=([A-Za-z0-9_]+)(?:&|$)/);
+    if (id) return ["url:onlinejudge.u-aizu.ac.jp/problems/" + id[1].toUpperCase()];
+  }
+  if (host === "onlinejudge.u-aizu.ac.jp") {
+    const id = path.match(/^\/problems\/([A-Za-z0-9_]+)$/);
+    if (id) return ["url:" + host + "/problems/" + id[1].toUpperCase()];
+  }
+  if (host === "codeforces.com" || host === "www.codeforces.com") {
+    const id = path.match(/^\/(?:problemset\/problem\/([0-9]+)|contest\/([0-9]+)\/problem)\/([A-Za-z][0-9]*)$/);
+    if (id) return ["url:codeforces.com/problemset/problem/" + (id[1] || id[2]) + "/" + id[3].toUpperCase()];
+  }
+  return ["url:" + host + path];
 }
 const filler = new Set(SEARCH_FILLER);
 const weights = SEARCH_WEIGHTS;

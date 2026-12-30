@@ -103,6 +103,15 @@ def main():
         assert ambiguous.returncode != 0 and "multiple submissions" in ambiguous.stderr
         assert "aoj_convex_polygon_clipping, aoj_line_hull_intersection" in ambiguous.stderr
         assert not (scratch / "ambiguous").exists()
+        legacy_aoj = "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?lang=en&id=CGL_4_C"
+        alias = run("init", legacy_aoj, str(scratch / "ambiguous"))
+        assert alias.returncode != 0 and "multiple submissions" in alias.stderr
+        assert "aoj_convex_polygon_clipping, aoj_line_hull_intersection" in alias.stderr
+        cf_contest = "https://www.codeforces.com/contest/432/problem/D?locale=en"
+        created = run("init", cf_contest, str(scratch / "codeforces"), "--with-solution")
+        assert created.returncode == 0, created.stderr
+        checked = run("check", cf_contest, "--source", str(scratch / "codeforces/main.cpp"))
+        assert checked.returncode == 0 and "PASS" in checked.stdout, checked.stderr
         alias = run("init", "cgl_4_c", str(scratch / "ambiguous"))
         assert alias.returncode != 0 and "aoj_convex_polygon_clipping, aoj_line_hull_intersection" in alias.stderr
         alias = run("init", "1696", str(scratch / "school-dance"))
@@ -137,6 +146,32 @@ def main():
         assert check.returncode == 0, check.stderr
         assert "#include <data-structures/disjoint_set.hpp>" not in angled_output.read_text()
         assert "#include <iostream>" in angled_output.read_text()
+
+        annotated = scratch / "annotated.cpp"
+        annotated.write_text(r'''// Ignore this continued comment \
+#include "missing-comment.hpp"
+const char* text = R"example(
+#include "missing-raw-string.hpp"
+)example";
+#if /* preserve the inactive include */ 0
+# include "data-structures/disjoint_set.hpp"
+#endif
+/* A block comment before the directive
+   continues on this line */ #inc\
+lude /* keep token boundaries
+   across lines */ <data-structures/disjoint_set.hpp> /* after the directive
+   continues here */
+#include <iostream>
+int main() { cp::DisjointSet ds(1); std::cout << ds.find(0) << "\n"; }
+''', encoding="utf-8")
+        annotated_output = scratch / "annotated-submit.cpp"
+        check = run("check", "--source", str(annotated), "--case", str(data), str(expected),
+                    "--output", str(annotated_output))
+        assert check.returncode == 0, check.stderr
+        expanded = annotated_output.read_text(encoding="utf-8")
+        assert '#include "missing-raw-string.hpp"' in expanded
+        assert '#include "missing-comment.hpp"' in expanded
+        assert "keep token boundaries" not in expanded
 
         check = run("check", "unionfind", "--output", str(standalone))
         assert check.returncode == 0, check.stderr

@@ -23,7 +23,9 @@ Add `--portable` to limit results to headers in the portable bundle. Add `--json
 | `fewest edges to remove to separate source and sink` | [Flow network](reference/graphs/flow_network.md) | Use unit capacities for the edge count and recover the cut from source-side residual reachability. |
 
 Paste a full problem URL into CLI or browser search to match its catalog entry.
-The CLI lists only the adapters for that URL. A related problem can link to a
+Codeforces contest and problemset links resolve to the same problem. AOJ legacy
+statement links and current problem pages also share a lookup.
+The CLI lists only the adapters for that problem. A related problem can link to a
 header guide without providing an adapter.
 
 ```sh
@@ -35,7 +37,7 @@ You can also look up a known judge problem ID directly. For example, `find CGL_7
 
 ## Start a practice workspace
 
-Use a submission ID, a judge problem ID such as `CGL_7_C` or `1696`, or an exact judge URL in `init`, `check`, or `judge`. If a problem ID or URL has several adapters, choose one of the submission IDs shown in the error. A guide may list related problems for which there is no adapter.
+Use a submission ID, a judge problem ID such as `CGL_7_C` or `1696`, or an judge statement URL in `init`, `check`, or `judge`. If a problem ID or URL has several adapters, choose one of the submission IDs shown in the error. A guide may list related problems for which there is no adapter.
 
 ```sh
 python3 tools/contest.py init https://cses.fi/problemset/task/1696/ /tmp/school-dance
@@ -109,7 +111,7 @@ python3 tools/contest.py check --source main.cpp \
   --output /tmp/submit.cpp
 ```
 
-The tool compiles the bundled program once and checks each pair in order. Use a single-line include such as `#include "graphs/shortest_paths.hpp"` or `#include <graphs/shortest_paths.hpp>` for a maintained header. Conditional includes stay inside their branches. With a submission ID, custom cases run after that problem's catalog fixtures. The standalone file is written only after every case passes.
+The tool compiles the bundled program once and checks each pair in order. Use a literal include such as `#include "graphs/shortest_paths.hpp"` or `#include <graphs/shortest_paths.hpp>` for a maintained header. Conditional includes stay inside their branches. Comments and C++ line continuations are supported in source directives. With a submission ID, custom cases run after that problem's catalog fixtures. The standalone file is written only after every case passes.
 
 ## Stress-test against a slow solution
 
