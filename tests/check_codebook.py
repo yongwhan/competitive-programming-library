@@ -198,6 +198,12 @@ def check_search(index, catalog, html, node):
         "sliding gcd of the most recent entries": ["data-structures/aggregate_queue.hpp"],
         "first shared parent above two rooted vertices": ["trees/lowest_common_ancestor.hpp"],
         "count the minimum edges whose removal separates the endpoints": ["graphs/flow_network.hpp"],
+        "which vertices are connected after removing all bridges": ["graphs/biconnectivity.hpp"],
+        "cheapest circulation with supplies and lower bounds": ["graphs/min_cost_flow.hpp"],
+        "build the smallest string from a known ordering of suffixes": ["strings/suffix_array.hpp"],
+        "many queries for the longest common prefix of two suffixes": ["strings/suffix_array.hpp"],
+        "branching time travel point updates and range sums": ["data-structures/persistent_lazy_segment_tree.hpp"],
+        "maximum multiplicity in a static range": ["data-structures/mo_algorithm.hpp"],
     })
     phrases = [query_terms(query) for query in queries]
     headers = sorted(catalog["headers"])
