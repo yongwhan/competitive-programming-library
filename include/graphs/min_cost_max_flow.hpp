@@ -36,9 +36,9 @@ public:
     // means the input has a negative-cost residual cycle.
     optional<Result> send(int s, int t, I limit) {
         assert(s != t && limit >= 0);
-        const I inf = INT64_MAX;
         const int n = adj.size();
-        vector<I> price(n), dist(n);
+        vector<I> price(n);
+        vector<optional<I>> dist(n);
         Ints parent(n);
         for (int pass = n;;) {
             bool changed = false;
@@ -55,22 +55,24 @@ public:
         Result out{};
         while (out.flow < limit) {
             std::set<pair<I,int>> q{{0,s}};
-            dist.assign(n,inf);
+            dist.assign(n,std::nullopt);
             dist[s] = 0;
             while (!q.empty()) {
                 auto [d,u] = q.extract(q.begin()).value();
                 for (int e : adj[u]) {
                     auto [v,cap,c] = arcs[e];
                     if (!cap) continue;
-                    if (I next = d + (c + price[u] - price[v]); next < dist[v]) {
-                        q.erase({dist[v],v});
-                        q.emplace(dist[v] = next,v);
+                    const I next = d + (c + price[u] - price[v]);
+                    if (!dist[v] || next < *dist[v]) {
+                        if (dist[v]) q.erase({*dist[v],v});
+                        dist[v] = next;
+                        q.emplace(next,v);
                         parent[v] = e;
                     }
                 }
             }
-            if (dist[t] == inf) break;
-            for (int u = 0; u < n; ++u) if (dist[u] != inf) price[u] += dist[u];
+            if (!dist[t]) break;
+            for (int u = 0; u < n; ++u) if (dist[u]) price[u] += *dist[u];
             I sent = limit-out.flow;
             for (int v = t; v != s; v = arcs[parent[v]^1].to)
                 sent = min(sent,arcs[parent[v]].cap);

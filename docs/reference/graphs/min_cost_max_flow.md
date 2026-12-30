@@ -40,4 +40,5 @@ int main() {
 
 - Use distinct source and sink vertices, with nonnegative capacity and limit. Paired edge IDs must fit `int`.
 - Negated costs, finite intermediate distances, potentials, reduced costs, and objective arithmetic must fit signed 64-bit integers.
+- A path costing exactly `INT64_MAX` is reachable and can carry flow when the objective fits.
 - Sending less than the limit is normal when the network saturates. Repeated sends work from the current residual network using the same terminals.
