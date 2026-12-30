@@ -55,3 +55,14 @@ A point add takes `O(log n)` and a path query takes `O(log² n)` because each li
 - **1 point for the proof.** Each pair contributes at the first centroid where its vertices split into different branches or one is the centroid. Same-branch pairs are subtracted at every earlier level.
 
 </details>
+
+### Transfer to another judge
+
+**Attempt.** Count connected selected sets containing each possible root. Do not assume the modulus is prime. [AtCoder Subtree](https://atcoder.jp/contests/dp/tasks/dp_v?lang=en)
+
+<details>
+<summary>Model solution and verification</summary>
+
+The message sent across an edge is the count of connected sets containing the sender on its side of that edge. For every other neighbor, choose no vertices or one of the connected sets from that neighbor's message. Multiply those choices, then use prefix and suffix products to exclude each recipient without division. On a three-vertex path the counts are 3, 4, 3. Modulo four the middle count is zero, which illustrates why an inverse-based reroot can fail. [Checked adapter](../verification.md#atcoder-dp-subtree)
+
+</details>

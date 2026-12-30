@@ -4,6 +4,15 @@ Use the operations and constraints in the statement to choose a header. Follow t
 
 [Compare algorithms with overlapping uses](compare.md) for constraint thresholds and counterexamples.
 
+## Defaults for common problems
+
+| Before you copy | Start with | Change course when |
+| --- | --- | --- |
+| Array update and range query | [Fenwick tree](reference/data-structures/fenwick_tree.md) for point increments and sums. [Segment tree](reference/data-structures/segment_tree.md) for point replacement and an associative fold. | One update touches an interval. Choose [range add and sum](reference/data-structures/range_add_sum.md) for that exact operation, [lazy propagation](reference/data-structures/lazy_segment_tree.md) for composable actions, or [persistent lazy propagation](reference/data-structures/persistent_lazy_segment_tree.md) when an old version must remain queryable. |
+| Flow, matching, or assignment | [Flow network](reference/graphs/flow_network.md) for throughput or a cut. [Hopcroft–Karp](reference/graphs/hopcroft_karp.md) for the maximum number of disjoint pairs in a known bipartition. | Complete cost matrices use [Hungarian assignment](reference/graphs/hungarian_assignment.md). A sparse cost network uses [successive shortest paths](reference/graphs/min_cost_max_flow.md) for source-to-sink flow, or [minimum-cost b-flow](reference/graphs/min_cost_flow.md) when arcs have lower bounds or vertices have prescribed balances. |
+| Query a fixed rooted tree | [Binary lifting](reference/trees/lowest_common_ancestor.md) for ancestors and jumps. [Heavy-path layout](reference/trees/heavy_path_layout.md) for subtree intervals or commutative path folds. | Function composition and other directional folds need [ordered heavy-light segments](reference/trees/heavy_light.md). Online link and cut operations need a [link-cut tree](reference/trees/link_cut_tree.md). |
+| Index a fixed string | [Suffix array](reference/strings/suffix_array.md) for sorted suffixes and substring order. [Suffix automaton](reference/strings/suffix_automaton.md) for repeated occurrence-count queries on lowercase text. | A single pattern needs only [KMP](reference/strings/pattern_matching.md). A whole pattern dictionary against one scan favors [Aho–Corasick](reference/strings/aho_corasick.md). |
+
 ## Array and sequence queries
 
 | Operations | Choose | Check before coding |
@@ -71,6 +80,7 @@ Use the operations and constraints in the statement to choose a header. Follow t
 | Point on segment or two closed segments intersect | [Segment predicates](reference/geometry/segment_intersection.md) | Include endpoint touches, point segments, and collinear overlap. |
 | Signed area or inside/boundary/outside | [Polygon](reference/geometry/polygon.md) | Use a simple polygon. Vertices may be clockwise or counterclockwise. |
 | Find the closest two original points | [Closest pair](reference/geometry/closest_pair.md) | Compare squared distances and preserve duplicate input indices. |
+| Connect points at minimum total Manhattan distance | [Manhattan minimum spanning tree](reference/geometry/manhattan_spanning_tree.md) | Keep input IDs and duplicate positions. The complete graph is too large to construct. |
 | Find the furthest two original points | [Rotating calipers](reference/geometry/furthest_pair.md) | The convex hull contains a diameter pair. Treat equal-distance pairs as ties. |
 | Many bounded primality and divisor queries | [Prime sieve](reference/mathematics/prime_sieve.md) | Table space is proportional to the largest queried value. |
 | Repeated fixed transitions and exact-length walk counts | [Modular matrix power](reference/mathematics/modular_matrix.md) | Ensure the cubic dimension cost fits. |

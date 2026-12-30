@@ -53,3 +53,14 @@ For large inputs time is `O(L log L)` and space is `O(L)` for padded length `L`.
 Treat the two count arrays as coefficient vectors and convolve them with an NTT. Each coefficient sums all score splits. The result has length up to 200,001, and a transform of length 262,144 suffices. The identity pair at score zero is handled by the constant coefficient.
 
 </details>
+
+### Transfer to another judge
+
+**Attempt.** Determine which output coefficients can change if one high-degree input coefficient becomes zero. [AtCoder FFT](https://atcoder.jp/contests/atc001/tasks/fft_c)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Each pair of input degrees contributes to just their sum. Put both arrays in increasing degree order, including the zero constant coefficients implied by the task. Pad to cover the full product before transforming. Test sparse inputs with just one nonzero term on each side so the expected degree and value are known. This adapter uses floating-point FFT and rounds the recovered coefficients to the nearest integer. The small nonnegative coefficients and task bounds make rounding practical. Use exact modular convolution if larger coefficients make precision the limiting factor. [Checked adapter](../verification.md#fft-polynomial-product)
+
+</details>
