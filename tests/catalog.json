@@ -534,6 +534,10 @@
       "submissions": [
         "min_plus_convolution_convex_arbitrary",
         "min_plus_convolution_convex_convex"
+      ],
+      "intents": [
+        "minimum sum for each fixed index sum choosing values from two arrays one convex",
+        "combine two cost arrays by min plus when one sequence is discrete convex"
       ]
     },
     "geometry/closest_points.hpp": {
@@ -576,6 +580,10 @@
       "submissions": [
         "closest_pair",
         "cses_minimum_euclidean_distance"
+      ],
+      "intents": [
+        "smallest distance between two points in a list of coordinates",
+        "nearest pair of planar points with their original indices"
       ]
     },
     "geometry/convex_hull.hpp": {
@@ -781,6 +789,10 @@
       },
       "submissions": [
         "general_matching"
+      ],
+      "intents": [
+        "choose as many pairs of compatible people as possible using each person once",
+        "maximum number of disjoint pairs in a graph that may have odd cycles"
       ]
     },
     "graphs/dominator_tree.hpp": {
@@ -792,6 +804,10 @@
       },
       "submissions": [
         "dominatortree"
+      ],
+      "intents": [
+        "across all paths from a depot find the unavoidable junction for each stop",
+        "closest mandatory predecessor shared by all paths from a start vertex"
       ]
     },
     "graphs/eulerian_trail.hpp": {
@@ -809,7 +825,9 @@
       "intents": [
         "walk along every undirected edge exactly once",
         "find tour using every edge once",
-        "euler trail for graph with parallel edges"
+        "euler trail for graph with parallel edges",
+        "traverse every edge exactly once and return the edge IDs",
+        "list edge IDs in a walk that uses each edge one time"
       ]
     },
     "graphs/undirected_euler_vertices.hpp": {
@@ -1370,7 +1388,9 @@
         "number_of_subsequences"
       ],
       "intents": [
-        "count distinct subsequences of an integer array"
+        "count distinct subsequences of an integer array",
+        "count distinct subsequences of text with repeated letters",
+        "count unique strings obtainable by deleting characters"
       ]
     },
     "strings/inverse_burrows_wheeler.hpp": {
@@ -1549,7 +1569,9 @@
         "tree_path_composite_sum"
       ],
       "intents": [
-        "sum affine path compositions from each tree root"
+        "sum affine path compositions from each tree root",
+        "compute sum of distances to all other vertices for each possible root",
+        "run a tree DP for all roots without rebuilding the tree"
       ]
     },
     "strings/suffix_automaton.hpp": {
@@ -1591,6 +1613,10 @@
         "weighted pairs of bitmasks",
         "walsh hadamard transform",
         "subset superset transforms"
+      ],
+      "intents": [
+        "multiply sequences where positions combine using xor",
+        "sum products of entries whose indices xor to a target"
       ]
     },
     "data-structures/persistent_lazy_segment_tree.hpp": {
@@ -1611,7 +1637,9 @@
         "look up a range sum in an earlier version and branch from that version",
         "branch an array update from a historical snapshot and keep both versions",
         "branching time travel point updates and range sums",
-        "sum a subarray after branching from a past array version"
+        "sum a subarray after branching from a past array version",
+        "keep old snapshots while incrementing an interval in a new version",
+        "range addition without losing earlier array versions"
       ]
     },
     "graphs/dag_shortest_paths.hpp": {
@@ -1678,6 +1706,10 @@
         "rotating calipers",
         "diameter",
         "farthest pair"
+      ],
+      "intents": [
+        "largest squared distance between two planar points",
+        "maximum Euclidean distance between any pair of points"
       ]
     },
     "geometry/hull_diameter.hpp": {
@@ -2254,7 +2286,9 @@
         "vertex k steps after this one",
         "number of teleports until the first repeat",
         "follow one successor per vertex",
-        "minimum teleport count to reach a planet"
+        "minimum teleport count to reach a planet",
+        "each planet has one portal count visits until reaching a visited planet",
+        "follow the unique outgoing link until a vertex is visited twice"
       ],
       "concepts": [
         "successor",
@@ -3186,7 +3220,9 @@
       ],
       "intents": [
         "count adjacent equal character deletion histories",
-        "empty string by deleting equal pairs"
+        "empty string by deleting equal pairs",
+        "remove equal adjacent letters repeatedly and count deletion orders",
+        "how many ways to erase a string by removing adjacent matching characters"
       ]
     },
     "mathematics/permutation_counting.hpp": {

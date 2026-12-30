@@ -26,5 +26,47 @@
     "https://judge.yosupo.jp/problem/unused_fake_task": [],
     "convert teaspoons to fluid ounces": [],
     "where to book an outdoor swimming lane": []
+  },
+  "statement-style operation descriptions": {
+    "among all paths from the depot which junction is unavoidable on the way to each stop": [
+      "graphs/dominator_tree.hpp"
+    ],
+    "traverse every edge exactly once and return the chosen edge IDs": [
+      "graphs/eulerian_trail.hpp",
+      "graphs/eulerian_walk.hpp"
+    ],
+    "keep every old snapshot while incrementing an interval in a new version": [
+      "data-structures/persistent_lazy_segment_tree.hpp"
+    ],
+    "remove two equal adjacent letters repeatedly count deletion orders": [
+      "dynamic-programming/equal_pair_removals.hpp"
+    ],
+    "for every possible root compute the sum of distances to all other vertices": [
+      "trees/rerooting.hpp",
+      "trees/tree_distance_sums.hpp"
+    ],
+    "each planet has exactly one portal count visits until you return to a visited planet": [
+      "graphs/functional_graph.hpp"
+    ],
+    "largest squared distance between any two planar points": [
+      "geometry/furthest_pair.hpp",
+      "geometry/hull_diameter.hpp"
+    ],
+    "smallest distance between two points from a list of coordinates": [
+      "geometry/closest_pair.hpp",
+      "geometry/closest_points.hpp"
+    ],
+    "choose as many pairs of compatible people as possible each person in at most one pair": [
+      "graphs/blossom_matching.hpp"
+    ],
+    "multiply sequences where output positions are combined using xor": [
+      "numerical-algorithms/bitwise_convolution.hpp"
+    ],
+    "count distinct subsequences of the same text with repeated letters": [
+      "strings/distinct_subsequences.hpp"
+    ],
+    "minimum sum of selecting one value from each of two arrays with fixed index sum when one array is convex": [
+      "dynamic-programming/min_plus_convolution.hpp"
+    ]
   }
 }
