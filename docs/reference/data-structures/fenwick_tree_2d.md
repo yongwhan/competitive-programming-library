@@ -43,6 +43,6 @@ int main() {
 
 - With `P` declared points, preprocessing takes `O(P log²(P+1))` time and `O(P log(P+1))` space. Updates and queries take `O(log²(P+1))` time, independent of the magnitude of coordinates.
 - Collect all potential update sites first, then replay operations in their original order. Initial weights are updates too.
-- Empty rectangles sum to zero. Weights, bucket sums, and intermediate arithmetic must fit in signed 64 bits. [Library Checker adapter](../../../examples/library-checker/point_add_rectangle_sum.cpp)
+- Empty rectangles return zero before evaluating any prefixes. Weights, bucket sums, and intermediate arithmetic must fit in signed 64 bits. [Library Checker adapter](../../../examples/library-checker/point_add_rectangle_sum.cpp)
 
 For rectangle-add point queries, register each half-open rectangle’s four corners as signed updates. An inclusive prefix at the query point gives the sum of covering rectangles. See the [Library Checker adapter](../../../examples/library-checker/rectangle_add_point_get.cpp).
