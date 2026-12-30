@@ -21,6 +21,10 @@ def main():
     assert lookup.returncode == 0, lookup.stderr
     assert "data-structures/wavelet_matrix.hpp" in lookup.stdout
     assert "static_range_frequency" in lookup.stdout
+    result = run("find", "--json", "Dijkstra shortest paths")
+    assert json.loads(result.stdout)[0]["summary"] == (
+        "Use for single-source shortest paths with nonnegative edge weights."
+    )
     assert "Upstream Library Checker and local fixtures" in lookup.stdout
     virtual = run("find", "steiner")
     assert virtual.returncode == 0 and "Semantic oracle and local fixtures" in virtual.stdout

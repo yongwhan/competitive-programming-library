@@ -32,7 +32,7 @@ def find(catalog, terms, upstream_only, portable, json_output):
             submissions = [(name, spec) for name, spec in submissions if "upstream" in spec]
         if not submissions:
             continue
-        title, context, description = references.get(header) or reference_metadata(header)
+        title, context, description, summary = references.get(header) or reference_metadata(header)
         fields = search_fields(header, title, row, submissions, context, description, upstream_only=upstream_only,
                                include_urls=query_url is not None)
         score = search_score(fields, tokens)
@@ -41,6 +41,7 @@ def find(catalog, terms, upstream_only, portable, json_output):
                 "header": header,
                 "guide": guide_path(header),
                 "title": title,
+                "summary": summary,
                 "requires_int128": requires_int128,
                 "submissions": [
                     {
@@ -65,6 +66,7 @@ def find(catalog, terms, upstream_only, portable, json_output):
         raise ValueError(f"no matching header for {' '.join(terms)!r}")
     for match in matches:
         print(f"{match['title']} ({match['header']})")
+        print(f"  {match['summary']}")
         print(f"  Guide: {match['guide']}")
         if match["requires_int128"]:
             print("  Requires compiler support for 128-bit integers.")

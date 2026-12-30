@@ -419,17 +419,18 @@ def reference_metadata(header):
     start = lines.index("## API")
     end = lines.index("## Correctness sketch")
     example = lines.index("## Runnable example")
-    intro = [line for line in lines[1:start] if line and not line.startswith("[")]
+    intro = " ".join(line for line in lines[1:start] if line and not line.startswith("["))
+    summary = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", intro).replace("`", "").replace("**", "")
     sketch = re.sub(r"\]\([^)]+\)", "]", " ".join(lines[end + 1:example]))
     return (lines[0][2:], normalized_text(" ".join(lines[start + 1:end])),
-            [normalized_text(" ".join(intro)), normalized_text(sketch)])
+            [normalized_text(intro), normalized_text(sketch)], summary)
 
 
 def render_reference_index(catalog):
     headers = {}
     frequency = Counter()
     for header, row in sorted(catalog["headers"].items()):
-        title, context, description = headers[header] = reference_metadata(header)
+        title, context, description, _ = headers[header] = reference_metadata(header)
         submissions = [(name, catalog["submissions"][name]) for name in row["submissions"]]
         fields = search_fields(header, title, row, submissions, context, description, include_urls=False)
         frequency.update({

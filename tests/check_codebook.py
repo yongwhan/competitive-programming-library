@@ -387,6 +387,7 @@ def main():
         packaged = (ROOT / "codebook.html").read_text(encoding="utf-8")
         assert packaged == html
         html = packaged
+    assert "<p>Use for single-source shortest paths with nonnegative edge weights.</p>" in html
     index = Index()
     index.feed(html)
     assert index.anchors and index.anchors <= index.ids

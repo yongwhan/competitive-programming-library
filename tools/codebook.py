@@ -397,7 +397,7 @@ def render(catalog, *, downloads=False, commit=None, reference_output=None):
             content = page.read_text(encoding="utf-8")
             program, expected = example(header, page)
             _, api, correctness, _, edge_cases = re.split(r"^## .+\n", content, flags=re.MULTILINE)
-            title, context, description = references[header]
+            title, context, description, summary = references[header]
             row = catalog["headers"][header]
             complexity = bounds[header.removesuffix(".hpp")].replace("`", "")
             portable = header not in WIDE_INTEGER_HEADERS
@@ -414,6 +414,7 @@ def render(catalog, *, downloads=False, commit=None, reference_output=None):
             chunks.append(
                 f'<article id="{card_id}" data-portable="{str(portable).lower()}" data-search="{escape(json.dumps(search))}" data-upstream="{escape(json.dumps(upstream))}">\n'
                 f"<h3>{escape(title)}</h3><p><code>{escape(header)}</code></p>\n"
+                f"<p>{escape(summary)}</p>\n"
                 f"<p>{escape(complexity)} · {escape(requirement)}</p>\n"
                 f"{prose_block(api)}"
                 f'<ul class="problems">{"".join(links)}</ul>\n'
