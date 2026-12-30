@@ -107,8 +107,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Strings | [Palindrome lengths](reference/strings/palindrome_lengths.md) | O(n) time and space for every character and gap |
 | Strings | [Palindrome radii](reference/strings/palindrome_radii.md) | O(n) time and space for every center |
 | Strings | [Palindromic tree](reference/strings/palindromic_tree.md) | Amortized O(n) total appends, O(d) snapshot for d distinct palindromes |
-| Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
-| Strings | [Suffix index with adjacent LCPs](reference/strings/suffix_index.md) | O(n log²(n+1)) build, O(n) extra space |
+| Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n) suffix array and LCPs, O(n) extra space |
+| Strings | [Suffix index with adjacent LCPs](reference/strings/suffix_index.md) | O(n) build and extra space |
 | Strings | [Suffix automaton](reference/strings/suffix_automaton.md) | O(n) build for lowercase text, O(pattern length) occurrence count |
 | Mathematics | [Bouncing balls, knight moves, and the mex grid](reference/mathematics/lattice_motion.md) | Compute diagonal reflection states, infinite-board knight distances, and individual mex grid cells |
 | Mathematics | [Minimum decimal digit subtractions](reference/mathematics/decimal_digit_removal.md) | Reach zero by repeatedly subtracting a nonzero decimal digit of the current integer |
