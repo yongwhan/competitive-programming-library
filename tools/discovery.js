@@ -28,6 +28,69 @@ const numbers = SEARCH_NUMBERS;
 const conceptPatterns = SEARCH_CONCEPTS;
 const conceptGaps = new Set(SEARCH_CONCEPT_GAPS);
 const exactJudgeId = new RegExp(SEARCH_JUDGE_ID);
+const descriptionFiller = new Set(DESCRIPTION_FILLER);
+const descriptionAliases = DESCRIPTION_ALIASES;
+const descriptionWeights = DESCRIPTION_WEIGHTS;
+
+function descriptionTokens(text) {
+  return words(text).filter(term => term.length >= 3 && /^\p{L}+$/u.test(term) &&
+    !descriptionFiller.has(term)).map(term => {
+      const inflected = stem(term);
+      if (Object.hasOwn(descriptionAliases, term)) return descriptionAliases[term];
+      return Object.hasOwn(descriptionAliases, inflected) ? descriptionAliases[inflected] : inflected;
+    });
+}
+
+function adjacentPairs(tokens) {
+  return tokens.slice(1).map((term, i) => tokens[i] + " " + term);
+}
+
+function descriptionIndex(fields) {
+  const vocabulary = new Map();
+  const pairs = new Set();
+  for (const [weight, phrases] of [
+    [5, [...fields[0], ...fields[1], ...fields[4]]],
+    [4, fields[2]],
+    [3, fields[7].slice(0, 1)],
+    [2, [fields[3][1], ...fields[7].slice(1)]],
+  ]) {
+    for (const phrase of phrases) {
+      const tokens = descriptionTokens(phrase);
+      for (const term of tokens) if (!vocabulary.has(term)) vocabulary.set(term, weight);
+      for (const pair of adjacentPairs(tokens)) pairs.add(pair);
+    }
+  }
+  return {vocabulary, pairs};
+}
+
+function descriptionScore(index, prepared, terms) {
+  if (!prepared.description) {
+    const tokens = descriptionTokens(terms.join(" "));
+    const query = new Map(tokens.map(term => [term,
+      Object.hasOwn(descriptionWeights, term) ? descriptionWeights[term] : 10]));
+    prepared.description = {query, pairs: new Set(adjacentPairs(tokens))};
+  }
+  const {query, pairs} = prepared.description;
+  if (query.size < 3) return null;
+  index.description ??= descriptionIndex(index.fields);
+  const matches = [...query].filter(([term]) => index.description.vocabulary.has(term));
+  const support = matches.reduce((sum, [, rarity]) => sum + rarity, 0);
+  const mass = [...query.values()].reduce((sum, rarity) => sum + rarity, 0);
+  const commonPairs = [...pairs].filter(pair => index.description.pairs.has(pair));
+  if (matches.length < 3 || 4 * support < mass ||
+      (matches.filter(([term]) => index.description.vocabulary.get(term) >= 3).length < 2 &&
+       !commonPairs.length)) return null;
+
+  const strength = matches.reduce((sum, [term, rarity]) =>
+    sum + rarity * index.description.vocabulary.get(term), 0);
+  const adjacency = commonPairs.reduce((sum, pair) => {
+    const [a, b] = pair.split(" ");
+    return sum + Math.min(query.get(a), query.get(b));
+  }, 0);
+  const evidence = Math.floor((strength + 3 * adjacency) * 10 / Math.max(10, Math.min(20, query.size)));
+  return evidence >= 60 ? 100 + Math.min(899, evidence) : null;
+}
+
 let previousTerms = null;
 let previousConcepts = null;
 
@@ -106,7 +169,8 @@ function score(index, terms) {
   if (terms.length === 1 && terms[0].startsWith("url:")) {
     return fields[6].includes(terms[0].slice(4)) ? 7000 : null;
   }
-  const { phrase, active, normalized, query, judgeId } = prepareQuery(terms);
+  const prepared = prepareQuery(terms);
+  const { phrase, active, normalized, query, judgeId } = prepared;
   if (phrase && fields[0].includes(phrase)) return 6000;
   const exactProblem = phrase && fields[2].includes(phrase);
   if (judgeId && !exactProblem) return null;
@@ -167,5 +231,5 @@ function score(index, terms) {
     }
     if (bestTypo) return 1000 + total + bestTypo;
   }
-  return null;
+  return descriptionScore(index, prepared, terms);
 }

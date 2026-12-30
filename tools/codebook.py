@@ -17,8 +17,8 @@ from build_identity import COMMIT_FILE, COMMIT_META, source_commit
 from bundle import ROOT, WIDE_INTEGER_HEADERS, Bundler
 from catalog import cses_task_id, judge_link, load, verification_label
 from discovery import (
-    CONCEPT_GAPS, FILLER, JUDGE_ID, NUMBERS, PATTERNS, WEIGHTS,
-    normalized_text, problem_url_key, public_problem_id, search_fields,
+    CONCEPT_GAPS, DESCRIPTION_ALIASES, DESCRIPTION_FILLER, FILLER, JUDGE_ID, NUMBERS, PATTERNS, WEIGHTS,
+    problem_url_key, public_problem_id, reference_index, search_fields,
 )
 from reference_examples import example, reference_pages, standalone_example
 
@@ -255,6 +255,9 @@ def search_script():
         .replace("SEARCH_CONCEPTS", json.dumps(PATTERNS))
         .replace("SEARCH_CONCEPT_GAPS", json.dumps(sorted(CONCEPT_GAPS)))
         .replace("SEARCH_JUDGE_ID", json.dumps(JUDGE_ID))
+        .replace("DESCRIPTION_FILLER", json.dumps(sorted(DESCRIPTION_FILLER)))
+        .replace("DESCRIPTION_ALIASES", json.dumps(DESCRIPTION_ALIASES))
+        .replace("DESCRIPTION_WEIGHTS", json.dumps(reference_index()["description_weights"]))
     )
 
 
@@ -386,23 +389,23 @@ def render(catalog, *, downloads=False, commit=None, reference_output=None):
     for topic in topics:
         chunks.append(f'<li id="nav-{topic}"><a href="#{topic}">{escape(TOPICS[topic])}</a></li>\n')
     chunks.append("</ul></nav>\n<main>\n")
+    references = reference_index()["headers"]
     for topic in topics:
         chunks.append(f'<section id="{topic}"><h2>{escape(TOPICS[topic])}</h2>\n')
         for header in sorted(path for path in pages if path.startswith(topic + "/")):
             page = pages[header]
             content = page.read_text(encoding="utf-8")
             program, expected = example(header, page)
-            intro, api, correctness, _, edge_cases = re.split(r"^## .+\n", content, flags=re.MULTILINE)
-            title = intro.splitlines()[0][2:]
+            _, api, correctness, _, edge_cases = re.split(r"^## .+\n", content, flags=re.MULTILINE)
+            title, context, description = references[header]
             row = catalog["headers"][header]
             complexity = bounds[header.removesuffix(".hpp")].replace("`", "")
             portable = header not in WIDE_INTEGER_HEADERS
             requirement = "Portable C++17" if portable else "Requires 128-bit integers"
             submissions = [(name, catalog["submissions"][name]) for name in row["submissions"]]
-            context = normalized_text(api)
-            search = search_fields(header, title, row, submissions, context)
+            search = search_fields(header, title, row, submissions, context, description)
             judge_submissions = [(name, spec) for name, spec in submissions if "upstream" in spec]
-            upstream = (search_fields(header, title, row, judge_submissions, context, upstream_only=True)
+            upstream = (search_fields(header, title, row, judge_submissions, context, description, upstream_only=True)
                         if judge_submissions else None)
             links = [problem_row(judge_link(name, spec), spec["title"], name, spec, downloads=downloads)
                      for name, spec in submissions]
