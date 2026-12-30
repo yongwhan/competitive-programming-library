@@ -71,6 +71,7 @@ else
   fi
   python3 "$root/tests/check_interactive_judge.py"
   python3 "$root/tests/check_judge_downloads.py"
+  python3 "$root/tests/test_live_release.py"
   if [[ -d "$root/submissions" ]]; then
     python3 "$root/tests/check_release_docs.py" "$root"
   fi

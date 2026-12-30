@@ -36,6 +36,18 @@ python3 tests/check_cses_release.py /tmp/cp-site/index.html /tmp/cp-site/downloa
   --commit "$(git rev-parse HEAD)" --check-downloads
 ```
 
+## Verify a live tagged release
+
+GitHub Actions checks for a released tag after deploying the codebook. Publishing a release also launches the same verifier, so the check runs when either the codebook or the release becomes available first. The verifier resolves the tag, checks both live commit markers and the ZIP's embedded identity, then downloads the ZIP, four PDFs, and two printed C++ listings from both services. It compares their bytes and checks both SHA-256 manifests. A Pages build without a matching published release skips the release comparison.
+
+Recheck a live release from the [Verify live codebook release workflow](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify-live-release.yml) using its **Run workflow** button and the tag, or run the same check locally.
+
+```sh
+python3 tests/check_live_release.py v1.41.0
+```
+
+The check waits briefly for GitHub Pages after a deployment and allows up to 20 minutes when a release is published. Once the expected commit is live, missing or mismatched assets fail the check. For a failed check, open its job log to identify the missing or mismatched file, then compare the release's verification run with the live build link.
+
 ## Build version-matched assets
 
 Use a checkout whose `VERSION` agrees with the intended tag. The generated ZIP stores that metadata as `VERSION.txt` to avoid a collision with the C++ standard header `<version>` on case-insensitive filesystems. From that checkout, install ReportLab in a Python environment and stage the artifacts.
