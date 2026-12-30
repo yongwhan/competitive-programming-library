@@ -52,6 +52,9 @@ public:
     std::int64_t rectangle_sum(Coordinate x_begin, Coordinate y_begin,
                                Coordinate x_end, Coordinate y_end) const {
         assert(x_begin <= x_end && y_begin <= y_end);
+        if (x_begin == x_end || y_begin == y_end) {
+            return 0;
+        }
         return (prefix_sum(x_end, y_end) - prefix_sum(x_begin, y_end)) -
                (prefix_sum(x_end, y_begin) - prefix_sum(x_begin, y_begin));
     }

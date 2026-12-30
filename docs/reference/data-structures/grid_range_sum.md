@@ -35,4 +35,4 @@ int main() {
 
 - Both builds use `O(RC)` time and storage for a nonempty grid. Static queries take `O(1)`. Fenwick updates and queries take `O(log(R + 1) log(C + 1))`.
 - Prefix totals, update deltas, and intermediate sums must fit in signed 64 bits.
-- Convert one-based inclusive rectangles by subtracting one from the top and left coordinates. Empty rectangles sum to zero.
+- Convert one-based inclusive rectangles by subtracting one from the top and left coordinates. Empty rectangles return zero before evaluating any prefixes.
