@@ -1,0 +1,59 @@
+name: Verify published library ZIP
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag to test
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Download and extract the published ZIP
+        working-directory: ${{ runner.temp }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: |
+          mkdir -p consumer/external/cp
+          asset="cp-library-${RELEASE_TAG}.zip"
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern "$asset" -- "$RELEASE_TAG"
+          unzip -q "$asset" -d consumer/external/cp
+
+      - name: Build and run a CMake consumer
+        working-directory: ${{ runner.temp }}/consumer
+        run: |
+          cp external/cp/examples/dynamic_connectivity.cpp main.cpp
+          cat > CMakeLists.txt <<'EOF'
+          cmake_minimum_required(VERSION 3.15)
+          project(release_consumer LANGUAGES CXX)
+          add_subdirectory(external/cp)
+          add_executable(solution main.cpp)
+          target_link_libraries(solution PRIVATE cp::library)
+          EOF
+          cmake -S . -B build
+          cmake --build build
+          printf 'true\nfalse\n' > expected.txt
+          build/solution > actual.txt
+          diff -u expected.txt actual.txt
+
+      - name: Bundle and check a contest solution
+        working-directory: ${{ runner.temp }}/consumer/external/cp
+        run: |
+          workspace="$RUNNER_TEMP/school-dance"
+          python3 tools/contest.py init https://cses.fi/problemset/task/1696/ "$workspace" --with-solution
+          python3 tools/contest.py check cses_school_dance --source "$workspace/main.cpp" \
+            --output "$workspace/submit.cpp"
+          test -s "$workspace/submit.cpp"
