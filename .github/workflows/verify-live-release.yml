@@ -1,0 +1,43 @@
+name: Verify live codebook release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag to compare with the live codebook
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      deployment_commit:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the deployed commit and compare all seven release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          DEPLOYMENT_COMMIT: ${{ inputs.deployment_commit }}
+        run: |
+          args=("$RELEASE_TAG" --repo "$GITHUB_REPOSITORY")
+          if [[ -n "$DEPLOYMENT_COMMIT" ]]; then
+            args+=(--deployment-commit "$DEPLOYMENT_COMMIT" --wait-seconds 180)
+          elif [[ "$GITHUB_EVENT_NAME" == release ]]; then
+            args+=(--wait-seconds 1200)
+          fi
+          python3 tests/check_live_release.py "${args[@]}"

@@ -43,5 +43,11 @@ python3 test_signed_block_dp.py
 python3 test_dp_method_diagnostic.py
 ```
 
+For the Chapter 2 exact orientation predicate, run
+`python3 test_dyadic_orientation.py`. The oracle checks both the
+certified floating-point signs and the exact fallback against Python
+rational arithmetic. If Boost is outside the compiler's include search
+path, pass `--boost-include /path/to/boost/include`.
+
 These are local oracle checks and regressions. Some handwritten
 listings in the book are independent examples with their own contracts.

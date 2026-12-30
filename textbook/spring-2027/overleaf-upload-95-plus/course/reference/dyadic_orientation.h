@@ -33,14 +33,17 @@ inline int dyadic_orientation(double ax, double ay, double bx, double by,
                   std::numeric_limits<double>::max_exponent == 1024);
     if (auto sign = orientation_filter(ax, ay, bx, by, cx, cy)) return *sign;
 
-    // Return x scaled by the common positive factor 2^1126.
+    // Return x in units of the smallest positive subnormal, 2^-1074.
     auto integer = [](double x) -> cpp_int {
         if (x == 0) return 0;
         int exponent;
         double fraction = std::frexp(x, &exponent);
         auto significand = static_cast<std::int64_t>(std::ldexp(fraction, 53));
+        const int shift = exponent + 1021;
+        if (shift < 0)
+            return cpp_int(significand / (std::int64_t{1} << -shift));
         cpp_int result = significand;
-        return result << (exponent + 1073);
+        return result << shift;
     };
     cpp_int x = integer(ax), y = integer(ay);
     cpp_int det = (integer(bx) - x) * (integer(cy) - y)
