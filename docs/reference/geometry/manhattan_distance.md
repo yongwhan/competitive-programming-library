@@ -34,6 +34,7 @@ int main() {
 
 ## Contest edge cases
 
+- To connect all points at minimum total cost, use the [Manhattan MST](manhattan_spanning_tree.md).
 - Duplicate coordinates are allowed. Pairs of equal points contribute zero.
 - Diameter updates and queries take constant time and storage. The total takes `O(n log n)` time and `O(n)` scratch storage.
 - The exact total can exceed an unsigned 64-bit integer even when every individual coordinate fits its documented bound.

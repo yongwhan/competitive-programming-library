@@ -121,6 +121,107 @@ def cses_segment_intersection(rng, index):
     return data, ["YES" if segment_intersection(*pair) else "NO" for pair in pairs]
 
 
+def aoj_convex_polygon_queries(rng, index):
+    if index % 3 == 0:
+        data, expected = cses_point_in_polygon(rng, index)
+        first, *points = data.splitlines()
+        n, q = map(int, first.split())
+        classification = {"OUTSIDE": 0, "BOUNDARY": 1, "INSIDE": 2}
+        return lines(n, *points[:n], q, *points[n:]), [classification[value] for value in expected]
+
+    width, height = rng.randint(2, 15), rng.randint(2, 15)
+    shift_x, shift_y = rng.randint(-20, 20), rng.randint(-20, 20)
+    shear = rng.randint(-4, 4)
+
+    def transform(point):
+        x, y = point
+        return x + shear * y + shift_x, y + shift_y
+
+    polygon = [(0, 0), (width, 0), (width, height), (0, height)]
+    if index % 5 == 0:
+        polygon.insert(1, (1, 0))
+    if index % 2 == 0:
+        polygon.reverse()
+    pivot = rng.randrange(len(polygon))
+    polygon = polygon[pivot:] + polygon[:pivot]
+    queries = [*polygon, (-1, 0), (width + 1, 0), (1, 1), (width, height - 1)]
+    queries += [(rng.randint(-2, width + 2), rng.randint(-2, height + 2)) for _ in range(24)]
+    expected = [2 if 0 < x < width and 0 < y < height else
+                1 if 0 <= x <= width and 0 <= y <= height else 0 for x, y in queries]
+    return lines(len(polygon), *map(transform, polygon), len(queries), *map(transform, queries)), expected
+
+
+def float_check(expected, output):
+    values = list(map(float, output.split()))
+    if len(values) != len(expected):
+        raise ValueError(f"expected {len(expected)} coordinates or distances, got {len(values)}")
+    for index, (value, answer) in enumerate(zip(values, expected)):
+        if not isfinite(value) or abs(value - answer) > 1e-8:
+            raise ValueError(f"output index {index}: expected {answer}, got {value}")
+
+
+def aoj_segment_distance(rng, index):
+    axis = range(-15, 16)
+    points = list(product(axis, repeat=2))
+    pairs = [rng.sample(points, 4) for _ in range(22)]
+    pairs += [
+        [(-1, 0), (1, 0), (0, -1), (0, 1)],
+        [(0, 0), (2, 0), (2, 0), (4, 0)],
+        [(0, 0), (1, 0), (2, 0), (4, 0)],
+        [(0, 0), (3, 0), (1, 1), (3, 1)],
+    ]
+    if index % 4 == 0:
+        pairs.append([(1, 1), (1, 1), (-1, -1), (2, -1)])
+
+    def squared_to_segment(point, a, b):
+        direction = difference(b, a)
+        offset = difference(point, a)
+        length = sum(coordinate**2 for coordinate in direction)
+        dot_product = sum(x * y for x, y in zip(offset, direction))
+        projection = max(0, min(1, Fraction(dot_product, length))) if length else 0
+        return sum((x - projection * y)**2 for x, y in zip(offset, direction))
+
+    expected = []
+    for a, b, c, d in pairs:
+        squared = 0 if segment_intersection(a, b, c, d) else min(
+            squared_to_segment(a, c, d), squared_to_segment(b, c, d),
+            squared_to_segment(c, a, b), squared_to_segment(d, a, b),
+        )
+        expected.append(sqrt(squared))
+    data = lines(len(pairs), *((coordinate for point in pair for coordinate in point) for pair in pairs))
+    return data, lambda output: float_check(expected, output)
+
+
+def aoj_line_circle_intersection(rng, index):
+    center = rng.randint(-30, 30), rng.randint(-30, 30)
+    cx, cy = center
+    radius = rng.randint(1, 40)
+    lines_through_circle = [
+        (cx, cy + radius, cx + 2, cy + radius),
+        (cx + radius, cy + 2, cx + radius, cy - 2),
+        (cx, cy + radius - 1, cx + 5, cy + radius - 1),
+    ]
+    for _ in range(16):
+        dx, dy = rng.sample(range(-9, 10), 2)
+        k = rng.randint(1, 5)
+        lines_through_circle.append((cx - dx, cy - dy, cx + k * dx, cy + k * dy))
+    if index % 2 == 0:
+        lines_through_circle = [(bx, by, ax, ay) for ax, ay, bx, by in lines_through_circle]
+
+    expected = []
+    for ax, ay, bx, by in lines_through_circle:
+        dx, dy = bx - ax, by - ay
+        a = dx * dx + dy * dy
+        b = dx * (ax - cx) + dy * (ay - cy)
+        c = (ax - cx)**2 + (ay - cy)**2 - radius**2
+        root = sqrt(b * b - a * c)
+        x1, x2 = (-b - root) / a, (-b + root) / a
+        first, second = sorted([(ax + dx * t, ay + dy * t) for t in (x1, x2)])
+        expected.extend((*first, *second))
+    data = lines((*center, radius), len(lines_through_circle), *lines_through_circle)
+    return data, lambda output: float_check(expected, output)
+
+
 def aoj_closest_points(rng, case):
     scale = 10**6
     bound = 100 * scale

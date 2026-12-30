@@ -1,5 +1,22 @@
 {
   "headers": {
+    "geometry/manhattan_spanning_tree.hpp": {
+      "tests": {
+        "manhattan_spanning_tree.cpp": [
+          "test_manhattan_spanning_tree"
+        ]
+      },
+      "submissions": [
+        "manhattanmst"
+      ],
+      "keywords": [
+        "manhattan mst taxicab minimum spanning tree"
+      ],
+      "intents": [
+        "connect all points at minimum cost using manhattan distance",
+        "minimum cost to connect all grid points with horizontal and vertical lengths"
+      ]
+    },
     "geometry/minkowski_sum.hpp": {
       "tests": {
         "minkowski_and_polygon_distance.cpp": [
@@ -3643,6 +3660,10 @@
     }
   },
   "submissions": {
+    "manhattanmst": {
+      "title": "Manhattan MST",
+      "upstream": "geo/manhattanmst"
+    },
     "kattis_shortestpath3": {
       "title": "Single source shortest path, negative weights",
       "url": "https://open.kattis.com/problems/shortestpath3",
@@ -3681,7 +3702,8 @@
     "aoj_segment_distance": {
       "title": "Distance between Segments",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_2_D",
-      "contest_data": true
+      "contest_data": true,
+      "oracle": true
     },
     "aho_corasick": {
       "title": "Aho Corasick",
@@ -4551,7 +4573,8 @@
     "aoj_convex_polygon_queries": {
       "title": "Polygon-Point Containment (CGL_3_C)",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_3_C",
-      "contest_data": true
+      "contest_data": true,
+      "oracle": true
     },
     "minimum_enclosing_circle": {
       "title": "Minimum Enclosing Circle",
@@ -4604,7 +4627,8 @@
     "aoj_line_circle_intersection": {
       "title": "Cross Points of a Circle and a Line",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_D",
-      "contest_data": true
+      "contest_data": true,
+      "oracle": true
     },
     "aoj_circumcircle": {
       "title": "Circumscribed Circle of a Triangle",
