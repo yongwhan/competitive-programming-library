@@ -311,11 +311,16 @@ def run_fixture(name, binary, input_file, expected_file, timeout):
     print(f"PASS {input_file.name}")
 
 
-def run_generated(name, binary, rng, cases, seed, timeout):
+def run_generated(name, binary, rng, cases, seed, timeout, case_index=None):
     for case in range(cases):
         data = GENERATORS[name](rng, case)
+        if case_index is not None and case != case_index:
+            continue
         try:
             play([binary], JUDGES[name](data), timeout)
         except ValueError as error:
             raise ValueError(f"{name} oracle seed {seed}, case {case}: {error}\nHidden judge data:\n{data}") from error
-    print(f"{name}: {cases} interactive oracle cases passed.")
+    if case_index is None:
+        print(f"{name}: {cases} interactive oracle cases passed.")
+    else:
+        print(f"{name}: interactive oracle seed {seed}, case {case_index} passed.")

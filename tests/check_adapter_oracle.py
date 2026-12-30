@@ -568,10 +568,12 @@ def preview(text, limit=8000):
     return text[:limit] + f"\n… ({len(text) - limit} more characters)\n"
 
 
-def run(name, binary, repeats, seed, timeout=5):
+def run(name, binary, repeats, seed, timeout=5, case_index=None):
     rng = random.Random(seed)
+    if case_index is not None:
+        repeats = case_index + 1
     if name in cses_interactive.JUDGES:
-        cses_interactive.run_generated(name, binary, rng, repeats, seed, timeout)
+        cses_interactive.run_generated(name, binary, rng, repeats, seed, timeout, case_index)
         return
     graph_check = GRAPH_CHECKS.get(name)
     for case in range(repeats):
@@ -595,6 +597,8 @@ def run(name, binary, repeats, seed, timeout=5):
                 expected = [partition(values, groups)]
                 data = f"{count} {groups}\n"
             data += " ".join(map(str, values)) + "\n"
+        if case_index is not None and case != case_index:
+            continue
         output = ""
         try:
             output = subprocess.run([binary], text=True, input=data, stdout=subprocess.PIPE,
@@ -612,7 +616,10 @@ def run(name, binary, repeats, seed, timeout=5):
                 f"{name} oracle seed {seed}, case {case}: {error}\n"
                 f"Input:\n{preview(data)}Output:\n{preview(output)}"
             ) from error
-    print(f"{name}: {repeats} semantic oracle cases passed.")
+    if case_index is None:
+        print(f"{name}: {repeats} semantic oracle cases passed.")
+    else:
+        print(f"{name}: semantic oracle seed {seed}, case {case_index} passed.")
 
 
 def main():
@@ -625,6 +632,7 @@ def main():
                         metavar=("HIDDEN_INPUT", "EXPECTED"), help="run an interactive fixture")
     parser.add_argument("--cases", type=int, default=48)
     parser.add_argument("--seed", type=int, default=80881)
+    parser.add_argument("--case-index", type=int, help="replay only this zero-based generated case")
     parser.add_argument("--timeout", type=float, default=5)
     args = parser.parse_args()
     if args.list:
@@ -634,6 +642,8 @@ def main():
     else:
         if args.name is None or args.binary is None or args.cases < 1:
             parser.error("a submission ID, binary, and positive case count are required")
+        if args.case_index is not None and (args.case_index < 0 or args.fixture):
+            parser.error("--case-index requires a nonnegative generated case index")
         if not 0 < args.timeout < float("inf"):
             parser.error("--timeout must be positive and finite")
         try:
@@ -643,7 +653,7 @@ def main():
                 for input_file, expected_file in args.fixture:
                     cses_interactive.run_fixture(args.name, args.binary, input_file, expected_file, args.timeout)
             else:
-                run(args.name, args.binary, args.cases, args.seed, args.timeout)
+                run(args.name, args.binary, args.cases, args.seed, args.timeout, args.case_index)
         except (OSError, ValueError) as error:
             parser.exit(1, f"{error}\n")
 

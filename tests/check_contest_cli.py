@@ -103,6 +103,11 @@ def main():
         assert ambiguous.returncode != 0 and "multiple submissions" in ambiguous.stderr
         assert "aoj_convex_polygon_clipping, aoj_line_hull_intersection" in ambiguous.stderr
         assert not (scratch / "ambiguous").exists()
+        alias = run("init", "cgl_4_c", str(scratch / "ambiguous"))
+        assert alias.returncode != 0 and "aoj_convex_polygon_clipping, aoj_line_hull_intersection" in alias.stderr
+        alias = run("init", "1696", str(scratch / "school-dance"))
+        assert alias.returncode == 0, alias.stderr
+        assert (scratch / "school-dance" / "cses_school_dance.in").is_file()
         unknown = run("check", "https://other.example/problem/unionfind")
         assert unknown.returncode != 0 and "no submission for" in unknown.stderr
         interactive = scratch / "interactive"
@@ -180,6 +185,14 @@ def main():
                     "--oracle", "--output", str(standalone))
         assert check.returncode != 0 and "oracle seed 80881, case 0" in check.stderr
         assert standalone.read_bytes() == previous
+        replay_case = ("--oracle", "--oracle-seed", "2017", "--oracle-case", "17")
+        check = run("check", "cses_building_teams", "--source", str(alternate), *replay_case)
+        assert check.returncode == 0 and "seed 2017, case 17 passed" in check.stdout, check.stderr
+        check = run("check", "cses_building_teams", "--source", str(incorrect), *replay_case)
+        assert check.returncode != 0 and "seed 2017, case 17:" in check.stderr, check.stderr
+        live = run("check", "cses_inversion_sorting", *replay_case)
+        assert live.returncode == 0 and "interactive oracle seed 2017, case 17 passed" in live.stdout, live.stderr
+        assert run("check", "cses_building_teams", *replay_case, "--oracle-cases", "48").returncode != 0
         fixture_output = root / "tests/fixtures/cses_building_teams.out"
         check = run("check", "cses_building_teams", "--oracle", "--output", str(fixture_output))
         assert check.returncode != 0 and "source and fixture paths" in check.stderr
