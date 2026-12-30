@@ -20,9 +20,12 @@ The [Chapter 3 headers](overleaf-upload-95-plus/course/reference) include:
 - [Signed partition layers](overleaf-upload-95-plus/course/reference/signed_exact_layers.h) for the exercise on invalid monotone pruning.
 
 [Cascaded range counts](overleaf-upload-95-plus/course/reference/cascaded_range_counts.h)
-implements Chapter 4’s static position and value interval queries. Both
-intervals are half-open. Build in O(n log(n+1)) time and space and
-answer each query in O(log(n+1)) time.
+implements Chapter 4’s static queries on up to 200,000 positions.
+Position and value intervals are half-open. An empty position interval or
+a value interval with `low >= high` returns zero. The upper value bound
+is excluded even when it is `INT_MAX`. Build in O(n log(n+1)) time and
+space and answer each query in O(log(n+1)) time. Run
+`python3 test_cascaded_range_counts.py` for the independent regression.
 
 The [library](library) also covers range queries, graph algorithms,
 geometry, number theory, formal series, and strings.
