@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       sha: ${{ steps.verified.outputs.sha }}
+      version: ${{ steps.assemble.outputs.version }}
     steps:
       - name: Select artifacts from a verified master push
         id: verified
@@ -50,6 +51,7 @@ jobs:
           ref: ${{ steps.verified.outputs.sha }}
           persist-credentials: false
       - name: Assemble the codebook and checked downloads
+        id: assemble
         if: steps.verified.outputs.sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -70,6 +72,9 @@ jobs:
           printf '%s\n%s/%s/actions/runs/%s\n' "$VERIFIED_SHA" "$GITHUB_SERVER_URL" "$GH_REPO" "$RUN_ID" \
             > site/downloads/build.txt
           (cd site/downloads && sha256sum cp-library.zip *.pdf *.hpp > SHA256SUMS)
+          version=$(cat VERSION)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: steps.verified.outputs.sha != ''
         with:
@@ -88,3 +93,11 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify-release:
+    needs: [build, deploy]
+    if: needs.deploy.result == 'success'
+    uses: ./.github/workflows/verify-live-release.yml
+    with:
+      tag: v${{ needs.build.outputs.version }}
+      deployment_commit: ${{ needs.build.outputs.sha }}
