@@ -107,8 +107,8 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Strings | [Palindrome lengths](reference/strings/palindrome_lengths.md) | O(n) time and space for every character and gap |
 | Strings | [Palindrome radii](reference/strings/palindrome_radii.md) | O(n) time and space for every center |
 | Strings | [Palindromic tree](reference/strings/palindromic_tree.md) | Amortized O(n) total appends, O(d) snapshot for d distinct palindromes |
-| Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n log(n+1)) suffix array, O(n) LCPs, O(n) extra space |
-| Strings | [Suffix index with adjacent LCPs](reference/strings/suffix_index.md) | O(n log²(n+1)) build, O(n) extra space |
+| Strings | [Suffix array and adjacent LCPs](reference/strings/suffix_array.md) | O(n) suffix array and LCPs, O(n) extra space |
+| Strings | [Suffix index with adjacent LCPs](reference/strings/suffix_index.md) | O(n) build and extra space |
 | Strings | [Suffix automaton](reference/strings/suffix_automaton.md) | O(n) build for lowercase text, O(pattern length) occurrence count |
 | Mathematics | [Bouncing balls, knight moves, and the mex grid](reference/mathematics/lattice_motion.md) | Compute diagonal reflection states, infinite-board knight distances, and individual mex grid cells |
 | Mathematics | [Minimum decimal digit subtractions](reference/mathematics/decimal_digit_removal.md) | Reach zero by repeatedly subtracting a nonzero decimal digit of the current integer |
@@ -139,6 +139,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Convex hull diameter](reference/geometry/hull_diameter.md) | O(n) furthest pair on a strict convex hull |
 | Geometry | [Convex hull](reference/geometry/convex_hull.md) | O(n log n) time and O(n) extra space |
 | Geometry | [Manhattan distances](reference/geometry/manhattan_distance.md) | Insertion-only diameter and exact pairwise distance total |
+| Geometry | [Manhattan minimum spanning tree](reference/geometry/manhattan_spanning_tree.md) | O(n log(n+1)) time, O(n) extra space |
 | Geometry | [Orthogonal path](reference/geometry/orthogonal_path.md) | Find the first repeated point in an integer orthogonal walk |
 | Geometry | [Closed segment intersection](reference/geometry/segment_intersection.md) | O(1) with exact integer predicates |
 | Geometry | [Polygon area and point location](reference/geometry/polygon.md) | O(n) time and O(1) extra space |

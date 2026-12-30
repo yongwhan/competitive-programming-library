@@ -15,6 +15,16 @@ Keep branching versions of a fixed-size array with ordered folds, range actions,
 
 Each stored node includes its own pending action in its aggregate. A traversal carries an ancestor action separately, composing it after a node's older pending action when it descends. In an updated or copied version, a disjoint or fully covered subtree stops the traversal. It reuses the stored root or materializes a fresh root if it carries an ancestor action. Partial overlaps join new child roots in order. Original nodes are immutable, so a later edit cannot change an earlier version.
 
+### Worked proof
+
+Call the root for `[1,2,3]` A. Adding five everywhere creates root B for `[6,7,8]` with a pending tag. Copying positions `[1,3)` from B into A creates C for `[1,7,8]`. When the copy crosses a partition boundary, the source descent carries the five from B. Every fully contained subtree is transferred with that ancestor action applied. The portion outside the copy comes from A, including any actions on A's ancestors. Induct on the two child calls, then concatenate their ordered folds to recover the edited parent.
+
+### Counterexample
+
+Copy the same interval from B by assigning pointers to its old children and ignoring B's pending tag. The copied leaves still contain 2 and 3, so the new sum is 6 instead of 16. As a second check, branch again from A after the copy and verify it still sums to 6.
+
+For 100,000 branching edits on 200,000 values, budget for the initial tree plus nodes allocated by each edit. A history of whole-range updates may keep very few new nodes per edit. Small overlapping ranges can allocate nodes on both boundaries. Keep a root ID per historical version and measure the expected update pattern if memory is tight. [Contest-scale history benchmark](../../../benchmarks/README.md)
+
 ## Runnable example
 
 ```cpp

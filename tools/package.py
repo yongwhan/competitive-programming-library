@@ -12,6 +12,22 @@ from codebook import render as render_codebook
 from editor_snippets import render as render_snippets
 
 
+def maintained_members(paths):
+    members = {}
+    for path in paths:
+        name = path.relative_to(ROOT)
+        if name.parts[0] == "legacy":
+            raise ValueError(f"{name}: archive files are outside the maintained release")
+        data = path.read_bytes()
+        source = name.suffix in {".hpp", ".cpp", ".py", ".sh", ".js"} or name.name.endswith(".cpp.in")
+        source = source or name.name == "CMakeLists.txt"
+        if source and not any(line in (b"// SPDX-License-Identifier: MIT", b"# SPDX-License-Identifier: MIT")
+                              for line in data.splitlines()[:3]):
+            raise ValueError(f"{name}: maintained source must declare its MIT identifier")
+        members[name.as_posix()] = data
+    return members
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", help="output ZIP file")
@@ -48,7 +64,10 @@ def main():
             "tests/catalog.json", "benchmarks/run.sh", "benchmarks/README.md",
         )),
     ]
-    members = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in paths}
+    try:
+        members = maintained_members(paths)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"package: {error}\n")
     version = ROOT / "VERSION"
     if not version.is_file():
         version = ROOT / "VERSION.txt"

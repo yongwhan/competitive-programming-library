@@ -35,9 +35,7 @@ You can also look up a known judge problem ID directly. For example, `find CGL_7
 
 ## Start a practice workspace
 
-Use a submission ID or paste an exact judge URL into `init`, `check`, or
-`judge`. When a single URL has several adapters, choose from the IDs in the
-error message. A guide may list related problems for which there is no adapter.
+Use a submission ID, a judge problem ID such as `CGL_7_C` or `1696`, or an exact judge URL in `init`, `check`, or `judge`. If a problem ID or URL has several adapters, choose one of the submission IDs shown in the error. A guide may list related problems for which there is no adapter.
 
 ```sh
 python3 tools/contest.py init https://cses.fi/problemset/task/1696/ /tmp/school-dance
@@ -75,6 +73,22 @@ python3 tools/contest.py check cses_building_teams --source main.cpp --oracle --
 ```
 
 The oracle defaults to 48 reproducible cases with seed 80881. Set `--oracle-seed` and `--oracle-cases` to repeat a reported seed or test a longer run. This mode replaces the catalog's fixed fixtures. Explicit `--case` pairs still run before the generated cases, with exact or token comparison. On rejection, the tool prints the failing seed, case index, and input and output previews. The standalone file is written after all checks pass.
+
+After a failure at seed 80881, case 17, rerun that one generated case. The generator advances to the same input and the candidate runs once. This also works for interactive judge sessions.
+
+```sh
+python3 tools/contest.py check cses_building_teams --source main.cpp --oracle \
+  --oracle-seed 80881 --oracle-case 17
+```
+
+### Save a counterexample
+
+Add `--failure-dir /tmp/cp-counterexample` to an oracle run. The directory is created on the first generated failure. It must be a new path with an existing parent. A passing run leaves it absent. The `case.json` records the submission ID, seed, index, and failure reason.
+
+- Batch runs save the full `input.in`, candidate `actual.out`, and `stderr.txt`. For a token oracle, they also save `expected.out`. Replay that pair with `--case /tmp/cp-counterexample/input.in /tmp/cp-counterexample/expected.out --tokens`. For a semantic witness, use the recorded seed and index because there can be several correct outputs.
+- Interactive runs save `judge.in`, the expected outcome, the observed `dialogue.log`, and stderr. Replay with the same submission ID and `--case /tmp/cp-counterexample/judge.in /tmp/cp-counterexample/expected.out`. The judge reads the hidden data and starts a live session.
+
+For a fixed batch regression, copy a confirmed input and reference output to a new fixture pair named `SUBMISSION.case-name.in` and `SUBMISSION.case-name.out`. Run the reference adapter against the pair and use its exact formatting for the expected file. For problems with multiple valid answers, keep the independent oracle for candidate checking.
 
 ## Check an interactive submission
 

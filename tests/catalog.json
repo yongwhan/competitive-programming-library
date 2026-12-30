@@ -1,5 +1,22 @@
 {
   "headers": {
+    "geometry/manhattan_spanning_tree.hpp": {
+      "tests": {
+        "manhattan_spanning_tree.cpp": [
+          "test_manhattan_spanning_tree"
+        ]
+      },
+      "submissions": [
+        "manhattanmst"
+      ],
+      "keywords": [
+        "manhattan mst taxicab minimum spanning tree"
+      ],
+      "intents": [
+        "connect all points at minimum cost using manhattan distance",
+        "minimum cost to connect all grid points with horizontal and vertical lengths"
+      ]
+    },
     "geometry/minkowski_sum.hpp": {
       "tests": {
         "minkowski_and_polygon_distance.cpp": [
@@ -727,6 +744,10 @@
         "two_edge_connected_components",
         "cses_necessary_cities",
         "cses_necessary_roads"
+      ],
+      "intents": [
+        "find which vertices are still connected after removing every bridge",
+        "connected components after removing all bridges from an undirected graph"
       ]
     },
     "graphs/vertex_blocks.hpp": {
@@ -972,6 +993,10 @@
       "submissions": [
         "min_cost_b_flow",
         "cses_distinct_routes_ii"
+      ],
+      "intents": [
+        "minimum cost circulation with supplies and lower bounds",
+        "minimum cost shipment with vertex demands and capacity lower bounds"
       ]
     },
     "graphs/minimum_spanning_forest.hpp": {
@@ -1382,7 +1407,10 @@
         "lyndon_factorization"
       ],
       "intents": [
-        "find longest common substring with offsets in two strings"
+        "find longest common substring with offsets in two strings",
+        "build the smallest string for a given ordering of suffixes",
+        "answer many longest common prefix queries between suffixes with adjacent LCP range minimum",
+        "many queries for the longest common prefix of two suffixes"
       ]
     },
     "trees/centroid_decomposition.hpp": {
@@ -1581,7 +1609,9 @@
       ],
       "intents": [
         "look up a range sum in an earlier version and branch from that version",
-        "branch an array update from a historical snapshot and keep both versions"
+        "branch an array update from a historical snapshot and keep both versions",
+        "branching time travel point updates and range sums",
+        "sum a subarray after branching from a past array version"
       ]
     },
     "graphs/dag_shortest_paths.hpp": {
@@ -2178,7 +2208,9 @@
       ],
       "intents": [
         "how many colors are present between two array indices without updates",
-        "count distinct colors in many static subarray queries"
+        "count distinct colors in many static subarray queries",
+        "find the maximum multiplicity in a static range",
+        "find the most frequent value in each offline subarray query"
       ]
     },
     "numerical-algorithms/multipoint_evaluation.hpp": {
@@ -3628,6 +3660,10 @@
     }
   },
   "submissions": {
+    "manhattanmst": {
+      "title": "Manhattan MST",
+      "upstream": "geo/manhattanmst"
+    },
     "kattis_shortestpath3": {
       "title": "Single source shortest path, negative weights",
       "url": "https://open.kattis.com/problems/shortestpath3",
@@ -3666,7 +3702,8 @@
     "aoj_segment_distance": {
       "title": "Distance between Segments",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_2_D",
-      "contest_data": true
+      "contest_data": true,
+      "oracle": true
     },
     "aho_corasick": {
       "title": "Aho Corasick",
@@ -4536,7 +4573,8 @@
     "aoj_convex_polygon_queries": {
       "title": "Polygon-Point Containment (CGL_3_C)",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_3_C",
-      "contest_data": true
+      "contest_data": true,
+      "oracle": true
     },
     "minimum_enclosing_circle": {
       "title": "Minimum Enclosing Circle",
@@ -4589,7 +4627,8 @@
     "aoj_line_circle_intersection": {
       "title": "Cross Points of a Circle and a Line",
       "url": "https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_D",
-      "contest_data": true
+      "contest_data": true,
+      "oracle": true
     },
     "aoj_circumcircle": {
       "title": "Circumscribed Circle of a Triangle",

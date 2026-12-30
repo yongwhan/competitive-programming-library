@@ -10,6 +10,8 @@ from threading import Event, Thread, Timer
 from time import monotonic
 from typing import Callable
 
+from .common import lines, save_failure
+
 
 MAX_LINE = 16384
 
@@ -22,8 +24,9 @@ def require(condition, message):
 class Conversation:
     """Read complete lines with a whole-session deadline, even on pipe platforms."""
 
-    def __init__(self, process, timeout):
+    def __init__(self, process, timeout, transcript):
         self.process = process
+        self.transcript = transcript
         self.deadline = monotonic() + timeout
         self.lines = Queue(maxsize=4)
         self.stopped = Event()
@@ -60,12 +63,17 @@ class Conversation:
         except Empty as error:
             raise ValueError("timed out waiting for a flushed line") from error
         require(not self.expired.is_set(), "timed out waiting for a flushed line")
+        if self.transcript is not None and line:
+            self.transcript.append(b"solver> " + line)
         return line
 
     def send(self, message):
         try:
-            self.process.stdin.write((message + "\n").encode("ascii"))
+            line = (message + "\n").encode("ascii")
+            self.process.stdin.write(line)
             self.process.stdin.flush()
+            if self.transcript is not None:
+                self.transcript.append(b"judge> " + line)
         except BrokenPipeError as error:
             if self.expired.is_set():
                 raise ValueError("timed out sending a judge reply") from error
@@ -109,13 +117,14 @@ class Scenario:
     finish_at_zero: bool = False
 
 
-def play(command, scenario, timeout):
+def play(command, scenario, timeout, failure=None):
     exchanges = 0
     last_line = []
     # Keeping stderr separate prevents a full pipe from blocking the solver.
     with TemporaryFile() as stderr:
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr)
-        channel = Conversation(process, timeout)
+        transcript = [] if failure is not None else None
+        channel = Conversation(process, timeout, transcript)
         try:
             if scenario.initial:
                 channel.send(scenario.initial)
@@ -141,6 +150,9 @@ def play(command, scenario, timeout):
             channel.close()
             stderr.seek(0)
             diagnostics = stderr.read(2000).decode("utf-8", errors="replace").strip()
+            if failure is not None:
+                stderr.seek(0)
+                failure.update({"dialogue.log": b"".join(transcript), "stderr.txt": stderr.read()})
             detail = f" after {exchanges} queries"
             if last_line:
                 detail += f"; last line: {' '.join(last_line)[:120]}"
@@ -311,11 +323,24 @@ def run_fixture(name, binary, input_file, expected_file, timeout):
     print(f"PASS {input_file.name}")
 
 
-def run_generated(name, binary, rng, cases, seed, timeout):
+def run_generated(name, binary, rng, cases, seed, timeout, case_index=None, failure_dir=None):
     for case in range(cases):
         data = GENERATORS[name](rng, case)
+        if case_index is not None and case != case_index:
+            continue
+        scenario = JUDGES[name](data)
+        failure = {} if failure_dir is not None else None
         try:
-            play([binary], JUDGES[name](data), timeout)
+            play([binary], scenario, timeout, failure)
         except ValueError as error:
-            raise ValueError(f"{name} oracle seed {seed}, case {case}: {error}\nHidden judge data:\n{data}") from error
-    print(f"{name}: {cases} interactive oracle cases passed.")
+            suffix = ""
+            if failure is not None:
+                failure.update({"judge.in": data.encode("utf-8"), "expected.out": lines(scenario.answer).encode("utf-8")})
+                suffix = save_failure(failure_dir, name, seed, case, error, failure, interactive=True)
+            raise ValueError(
+                f"{name} oracle seed {seed}, case {case}: {error}\nHidden judge data:\n{data}{suffix}"
+            ) from error
+    if case_index is None:
+        print(f"{name}: {cases} interactive oracle cases passed.")
+    else:
+        print(f"{name}: interactive oracle seed {seed}, case {case_index} passed.")

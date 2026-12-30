@@ -58,3 +58,7 @@ Half of the participants use paper for Set A and the codebook for Set B. The oth
 | | | | | | | | |
 
 Compare by task and format across participants. Keep first-check pass rates and timeouts alongside median timings. These exercises measure retrieving and checking a reference, so start a separate trial with a blank solution if you want to measure independent problem solving.
+
+### Compare two paper booklets
+
+Use the same printed-page cap and paper size for the two references. Give one group our booklet for Set A and KACTL for Set B, then swap the assignments for the other group. Record the exact source revisions, page limit, first check, and elapsed time through the first accepted check. Keep the six tasks and judging conditions unchanged. The [automated workflow probe](../benchmarks/README.md) measures lookup and build costs before recruiting. Its timings omit reading, typing, and repair decisions.

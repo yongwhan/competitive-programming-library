@@ -4,7 +4,9 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
+from statistics import median
 import subprocess
 import sys
 import tempfile
@@ -13,6 +15,8 @@ from time import perf_counter
 
 TASKS = (
     ("first value at least", "data-structures/segment_tree.hpp", "atcoder_segment_tree"),
+    ("connect all points at minimum cost using manhattan distance",
+     "geometry/manhattan_spanning_tree.hpp", "manhattanmst"),
     ("fixed text overlapping occurrences", "strings/suffix_automaton.hpp", "cses_counting_patterns"),
     ("maximum flow minimum cut", "graphs/flow_network.hpp", "download_speed"),
     ("branching historical versions", "data-structures/persistent_lazy_segment_tree.hpp",
@@ -97,11 +101,35 @@ def benchmark_search(tool, baseline):
             raise RuntimeError(f"expected first-ranked results for {failures}")
 
 
+def measure_task(tool, case, destination):
+    query, header, submission = case
+    lookup, lookup_ms = timed(tool, "find", "--json", query)
+    matches = json.loads(lookup.stdout) if lookup.returncode == 0 else []
+    position = next((index for index, match in enumerate(matches, 1)
+                     if match["header"] == header and
+                     any(row["id"] == submission for row in match["submissions"])), None)
+    result = {"rank": position, "lookup_ms": lookup_ms, "check_ms": None}
+    if position is not None:
+        output = destination / f"{submission}.cpp"
+        output.unlink(missing_ok=True)
+        check, check_ms = timed(tool, "check", submission, "--output", str(output))
+        if check.returncode != 0 or not output.is_file():
+            raise RuntimeError(f"{submission}: {check.stderr or check.stdout}")
+        result["check_ms"] = check_ms
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, help="optional earlier library checkout")
     parser.add_argument("--search-only", action="store_true", help="only benchmark ranked lookup")
+    parser.add_argument("--repetitions", type=int, default=1)
+    parser.add_argument("--json", type=Path, help="write the machine probe and stage timings")
     args = parser.parse_args()
+    if args.repetitions < 1:
+        parser.error("--repetitions must be positive")
+    if args.search_only and args.json:
+        parser.error("--json requires the full workflow")
     root = Path(__file__).resolve().parents[1]
     tool = root / "tools/contest.py"
     baseline = args.baseline / "tools/contest.py" if args.baseline else None
@@ -112,21 +140,38 @@ def main():
     if args.search_only:
         return
 
+    targets = {"current": tool}
+    if baseline:
+        targets["baseline"] = baseline
+    cases = []
     with tempfile.TemporaryDirectory(prefix="cp-workflow-") as temp:
         for query, header, submission in TASKS:
-            if baseline:
-                earlier, elapsed = timed(baseline, "find", query)
-                status = "match" if earlier.returncode == 0 and header in earlier.stdout else "miss"
-                print(f"baseline {status} {elapsed:.0f} ms", flush=True)
-            lookup, lookup_ms = timed(tool, "find", query)
-            if lookup.returncode != 0 or header not in lookup.stdout or submission not in lookup.stdout:
-                raise RuntimeError(f"{query!r}: expected {header} and {submission}")
-            output = Path(temp) / (submission + ".cpp")
-            check, check_ms = timed(tool, "check", submission, "--output", str(output))
-            if check.returncode != 0 or not output.is_file():
-                raise RuntimeError(f"{submission}: {check.stderr or check.stdout}")
-            print(f"{query!r} → {submission}: lookup {lookup_ms:.0f} ms, checked build {check_ms:.0f} ms",
-                  flush=True)
+            trials = {label: [] for label in targets}
+            for repetition in range(args.repetitions):
+                ordered = tuple(targets.items())
+                for label, target in (ordered if repetition % 2 == 0 else reversed(ordered)):
+                    result = measure_task(target, (query, header, submission), Path(temp))
+                    if label == "current" and result["rank"] is None:
+                        raise RuntimeError(f"{query!r}: expected {header} and {submission}")
+                    trials[label].append(result)
+            totals = {}
+            for label, samples in trials.items():
+                lookup = median(item["lookup_ms"] for item in samples)
+                checks = [item["check_ms"] for item in samples if item["check_ms"] is not None]
+                totals[label] = {"lookup_ms": lookup, "check_ms": median(checks) if checks else None}
+            current = totals["current"]
+            print(f"{query!r} → {submission}: lookup {current['lookup_ms']:.0f} ms, "
+                  f"checked build {current['check_ms']:.0f} ms", flush=True)
+            cases.append({"query": query, "header": header, "submission": submission,
+                          "samples": trials, "medians": totals})
+    if args.json:
+        compiler = os.environ.get("CXX", "c++")
+        compiler_version = subprocess.check_output([compiler, "--version"], text=True).splitlines()[0]
+        sys.path.insert(0, str(root / "tools"))
+        from build_identity import source_commit
+        report = {"kind": "automated reference workflow", "compiler": compiler_version,
+                  "commit": source_commit(), "cases": cases}
+        args.json.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

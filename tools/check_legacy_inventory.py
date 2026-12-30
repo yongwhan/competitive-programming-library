@@ -4,6 +4,7 @@
 
 import argparse
 from collections import Counter
+import json
 import sys
 from pathlib import Path
 import re
@@ -43,9 +44,30 @@ def render(index, audit):
     return "\n".join(rendered) + "\n"
 
 
+def reuse_report(audit):
+    commits = dict(re.findall(r"^\[([0-9a-f]+)\]: (https?://\S+)", audit, re.MULTILINE))
+    rows = []
+    for line in audit.splitlines():
+        if (match := ROW.match(line)):
+            _, first_seen, evidence, syntax, maintained = cells(line)
+            revision = re.match(r"\[([0-9a-f]+)\]", first_seen)[1]
+            rows.append({
+                "file": match[1],
+                "first_visible_commit": commits[revision],
+                "source_evidence": evidence.split(" ·", 1)[0],
+                "upstream_leads": sorted(set(re.findall(r"\]\((https?://[^)]+)\)", evidence))),
+                "maintained_headers": re.findall(r"\]\(\.\./(include/[^)]+)\)", maintained),
+                "release_scope": "historical archive",
+                "gnu_syntax": syntax,
+            })
+    return sorted(rows, key=lambda row: row["file"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--render", action="store_true", help="print the refreshed historical index")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--render", action="store_true", help="print the refreshed historical index")
+    output.add_argument("--reuse-report", action="store_true", help="print file-by-file source evidence as JSON")
     args = parser.parse_args()
     audit = (ROOT / "docs/legacy-audit.md").read_text(encoding="utf-8")
     index = INDEX.read_text(encoding="utf-8")
@@ -67,6 +89,9 @@ def main():
         sys.stdout.write(refreshed)
     elif index != refreshed:
         parser.exit(1, "Historical index evidence is stale. Render it with --render.\n")
+    elif args.reuse_report:
+        json.dump(reuse_report(audit), sys.stdout, indent=2)
+        print()
     else:
         print(f"Both legacy indexes cover {len(expected)} files with matching evidence.")
 

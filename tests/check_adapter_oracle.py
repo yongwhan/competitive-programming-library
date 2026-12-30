@@ -12,6 +12,8 @@ import subprocess
 
 from adapter_oracles import arrays, cses_additional_i, cses_additional_ii, cses_advanced, cses_advanced_graph, cses_bitwise, cses_construction, cses_counting, cses_dp, cses_graphs, cses_interactive, cses_intro, cses_ranges, cses_sorting, cses_windows, geometry, graphs, mathematics, strings, trees
 
+from adapter_oracles.common import save_failure
+
 
 def make_graph(rng, directed):
     count = rng.randrange(2, 9)
@@ -143,6 +145,9 @@ def steiner_case(rng):
 
 
 GENERATORS = {
+    "aoj_convex_polygon_queries": geometry.aoj_convex_polygon_queries,
+    "aoj_line_circle_intersection": geometry.aoj_line_circle_intersection,
+    "aoj_segment_distance": geometry.aoj_segment_distance,
     "atcoder_crystal_switches": graphs.atcoder_crystal_switches,
     "atcoder_dp_flowers": arrays.atcoder_dp_flowers,
     "codeforces_prefixes_and_suffixes": strings.codeforces_prefixes_and_suffixes,
@@ -568,10 +573,12 @@ def preview(text, limit=8000):
     return text[:limit] + f"\n… ({len(text) - limit} more characters)\n"
 
 
-def run(name, binary, repeats, seed, timeout=5):
+def run(name, binary, repeats, seed, timeout=5, case_index=None, failure_dir=None):
     rng = random.Random(seed)
+    if case_index is not None:
+        repeats = case_index + 1
     if name in cses_interactive.JUDGES:
-        cses_interactive.run_generated(name, binary, rng, repeats, seed, timeout)
+        cses_interactive.run_generated(name, binary, rng, repeats, seed, timeout, case_index, failure_dir)
         return
     graph_check = GRAPH_CHECKS.get(name)
     for case in range(repeats):
@@ -595,24 +602,43 @@ def run(name, binary, repeats, seed, timeout=5):
                 expected = [partition(values, groups)]
                 data = f"{count} {groups}\n"
             data += " ".join(map(str, values)) + "\n"
+        if case_index is not None and case != case_index:
+            continue
+        expected_text = None if graph_check or callable(expected) else " ".join(map(str, expected))
+        actual = stderr = b""
         output = ""
         try:
-            output = subprocess.run([binary], text=True, input=data, stdout=subprocess.PIPE,
-                                    check=True, timeout=timeout).stdout
+            result = subprocess.run([binary], input=data.encode("utf-8"), capture_output=True, timeout=timeout)
+            actual, stderr = result.stdout, result.stderr
+            output = actual.decode("utf-8")
+            result.check_returncode()
             if graph_check:
                 graph_check(count, edges, output)
-            elif callable(expected):
+            elif expected_text is None:
                 expected(output)
-            else:
-                tokens = " ".join(map(str, expected)).split()
-                if output.split() != tokens:
-                    raise ValueError(f"expected {preview(' '.join(tokens))}")
+            elif output.split() != expected_text.split():
+                raise ValueError(f"expected {preview(expected_text)}")
         except (AssertionError, ValueError, subprocess.SubprocessError) as error:
+            if isinstance(error, subprocess.TimeoutExpired):
+                actual, stderr = error.stdout or b"", error.stderr or b""
+                output = actual.decode("utf-8", errors="replace")
+            suffix = ""
+            if failure_dir is not None:
+                files = {"input.in": data.encode("utf-8"), "actual.out": actual, "stderr.txt": stderr}
+                if expected_text is not None:
+                    files["expected.out"] = (expected_text + "\n").encode("utf-8")
+                suffix = save_failure(failure_dir, name, seed, case, error, files)
+            diagnostics = preview(stderr.decode("utf-8", errors="replace"))
+            if diagnostics:
+                suffix = "\nStderr:\n" + diagnostics + suffix
             raise ValueError(
                 f"{name} oracle seed {seed}, case {case}: {error}\n"
-                f"Input:\n{preview(data)}Output:\n{preview(output)}"
+                f"Input:\n{preview(data)}Output:\n{preview(output)}{suffix}"
             ) from error
-    print(f"{name}: {repeats} semantic oracle cases passed.")
+    if case_index is None:
+        print(f"{name}: {repeats} semantic oracle cases passed.")
+    else:
+        print(f"{name}: semantic oracle seed {seed}, case {case_index} passed.")
 
 
 def main():
@@ -625,6 +651,8 @@ def main():
                         metavar=("HIDDEN_INPUT", "EXPECTED"), help="run an interactive fixture")
     parser.add_argument("--cases", type=int, default=48)
     parser.add_argument("--seed", type=int, default=80881)
+    parser.add_argument("--case-index", type=int, help="replay only this zero-based generated case")
+    parser.add_argument("--failure-dir", type=Path, help="save the generated counterexample on rejection")
     parser.add_argument("--timeout", type=float, default=5)
     args = parser.parse_args()
     if args.list:
@@ -634,6 +662,10 @@ def main():
     else:
         if args.name is None or args.binary is None or args.cases < 1:
             parser.error("a submission ID, binary, and positive case count are required")
+        if args.case_index is not None and (args.case_index < 0 or args.fixture):
+            parser.error("--case-index requires a nonnegative generated case index")
+        if args.failure_dir is not None and args.fixture:
+            parser.error("--failure-dir requires a generated case")
         if not 0 < args.timeout < float("inf"):
             parser.error("--timeout must be positive and finite")
         try:
@@ -643,7 +675,7 @@ def main():
                 for input_file, expected_file in args.fixture:
                     cses_interactive.run_fixture(args.name, args.binary, input_file, expected_file, args.timeout)
             else:
-                run(args.name, args.binary, args.cases, args.seed, args.timeout)
+                run(args.name, args.binary, args.cases, args.seed, args.timeout, args.case_index, args.failure_dir)
         except (OSError, ValueError) as error:
             parser.exit(1, f"{error}\n")
 

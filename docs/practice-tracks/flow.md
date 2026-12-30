@@ -53,3 +53,14 @@ Cut recovery adds `O(n + m)` time to Dinic. Keep the original street list and pr
 Find maximum unit-capacity flow, then decompose positive-flow arcs into source-to-sink paths and cycles. Output only the path components. Flow conservation bounds the path count by the flow value, and unit capacities prevent any repeated arc.
 
 </details>
+
+### Transfer to another judge
+
+**Attempt.** Answer many minimum-cut queries on an undirected network. Work out which cuts can be reused when the queried endpoints change. [Luogu Gomory–Hu Tree](https://www.luogu.com.cn/problem/P4897)
+
+<details>
+<summary>Model solution and verification</summary>
+
+Build a Gomory–Hu tree with a sequence of maximum-flow calls. For each flow, the residual source side partitions the vertices. Use that partition to update which surviving vertices share a parent. In the result, the minimum edge weight on the path between two vertices is their cut value in the original graph. This requires undirected capacities. For a triangle with capacities 2, 3, and 7, a cut between the endpoints of the lightest edge can cost 5, since removing the lightest edge alone leaves an alternate route. [Checked adapter](../verification.md#gomory-hu-min-cut)
+
+</details>

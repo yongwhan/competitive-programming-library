@@ -4,7 +4,7 @@ Every row links a public header to named regression tests and a complete judge s
 
 All submissions are bundled, compiled without the library include path, and run against local fixtures. **Upstream** means CI also runs the pinned Library Checker generators and checkers. **Semantic oracle** marks adapters tested on seeded inputs against an independent answer or witness validator. **Contest data** means CI checks the standalone adapter or exact booklet code against published judge data. **Fixtures** means CI checks the input/output fixtures locally. **Interactive judge** means fixtures and seeded tests use a live local protocol judge to check messages, query limits, and the final result.
 
-Coverage across 605 submissions includes 159 pinned Library Checker adapters, 423 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
+Coverage across 606 submissions includes 160 pinned Library Checker adapters, 426 adapters with an independent oracle, and 24 adapters with published judge data. 0 submissions have local fixtures as their only evidence. An adapter can have more than one type of evidence. See [replay instructions](practice.md#replay-independent-adapters-and-published-aoj-cases).
 
 The ZIP includes ready-to-submit C++17 files under `submissions/`. To export them from a checkout, run `python3 tools/catalog.py export /tmp/submissions`. Pass an ID after the directory to export one file.
 
@@ -78,6 +78,7 @@ The ZIP includes ready-to-submit C++17 files under `submissions/`. To export the
 | [`geometry/line_circle_intersection.hpp`](../include/geometry/line_circle_intersection.hpp) · [Guide](reference/geometry/line_circle_intersection.md) | [circle_line_and_circumcircle.cpp](../tests/circle_line_and_circumcircle.cpp) (`test_line_circle_intersection`) | [`aoj_line_circle_intersection`](#aoj-line-circle-intersection) |
 | [`geometry/line_hull_intersection.hpp`](../include/geometry/line_hull_intersection.hpp) · [Guide](reference/geometry/line_hull_intersection.md) | [geometry_intersections.cpp](../tests/geometry_intersections.cpp) (`test_line_hull_intersections`) | [`aoj_line_hull_intersection`](#aoj-line-hull-intersection) |
 | [`geometry/manhattan_distance.hpp`](../include/geometry/manhattan_distance.hpp) · [Guide](reference/geometry/manhattan_distance.md) | [cses_geometry_structures.cpp](../tests/cses_geometry_structures.cpp) (`test_manhattan_distance`) | [`cses_maximum_manhattan_distances`](#cses-maximum-manhattan-distances), [`cses_all_manhattan_distances`](#cses-all-manhattan-distances) |
+| [`geometry/manhattan_spanning_tree.hpp`](../include/geometry/manhattan_spanning_tree.hpp) · [Guide](reference/geometry/manhattan_spanning_tree.md) | [manhattan_spanning_tree.cpp](../tests/manhattan_spanning_tree.cpp) (`test_manhattan_spanning_tree`) | [`manhattanmst`](#manhattanmst) |
 | [`geometry/minimum_enclosing_circle.hpp`](../include/geometry/minimum_enclosing_circle.hpp) · [Guide](reference/geometry/minimum_enclosing_circle.md) · **128-bit integers** | [convex_queries_and_circle.cpp](../tests/convex_queries_and_circle.cpp) (`test_enclosing_circle`, `test_circle_against_oracle`) | [`minimum_enclosing_circle`](#minimum-enclosing-circle) |
 | [`geometry/minkowski_sum.hpp`](../include/geometry/minkowski_sum.hpp) · [Guide](reference/geometry/minkowski_sum.md) · **128-bit integers** | [minkowski_and_polygon_distance.cpp](../tests/minkowski_and_polygon_distance.cpp) (`test_minkowski_sum`) | [`codeforces_mogohu_rea`](#codeforces-mogohu-rea) |
 | [`geometry/nearest_manhattan.hpp`](../include/geometry/nearest_manhattan.hpp) · [Guide](reference/geometry/nearest_manhattan.md) | [cses_additional_i.cpp](../tests/cses_additional_i.cpp) (`test_nearest_manhattan`) | [`cses_nearest_campsites_i`](#cses-nearest-campsites-i), [`cses_nearest_campsites_ii`](#cses-nearest-campsites-ii) |
@@ -274,11 +275,11 @@ Published judge data and local fixtures. [Convex Cut](https://onlinejudge.u-aizu
 
 ### aoj-convex-polygon-queries
 
-Published judge data and local fixtures. [Polygon-Point Containment (CGL_3_C)](https://onlinejudge.u-aizu.ac.jp/problems/CGL_3_C) · [Adapter source](../examples/judges/aoj_convex_polygon_queries.cpp)
+Semantic oracle, published judge data, and local fixtures. [Polygon-Point Containment (CGL_3_C)](https://onlinejudge.u-aizu.ac.jp/problems/CGL_3_C) · [Adapter source](../examples/judges/aoj_convex_polygon_queries.cpp)
 
 ### aoj-line-circle-intersection
 
-Published judge data and local fixtures. [Cross Points of a Circle and a Line](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_D) · [Adapter source](../examples/judges/aoj_line_circle_intersection.cpp)
+Semantic oracle, published judge data, and local fixtures. [Cross Points of a Circle and a Line](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_D) · [Adapter source](../examples/judges/aoj_line_circle_intersection.cpp)
 
 ### aoj-line-hull-intersection
 
@@ -294,7 +295,7 @@ Published judge data and local fixtures. [Tangent to a Circle](https://onlinejud
 
 ### aoj-segment-distance
 
-Published judge data and local fixtures. [Distance between Segments](https://onlinejudge.u-aizu.ac.jp/problems/CGL_2_D) · [Adapter source](../examples/judges/aoj_segment_distance.cpp)
+Semantic oracle, published judge data, and local fixtures. [Distance between Segments](https://onlinejudge.u-aizu.ac.jp/problems/CGL_2_D) · [Adapter source](../examples/judges/aoj_segment_distance.cpp)
 
 ### aoj-spherical-distance
 
@@ -2239,6 +2240,10 @@ Semantic oracle and local fixtures. [Luogu Difference Constraints](https://www.l
 ### lyndon-factorization
 
 Upstream Library Checker and local fixtures. [Lyndon Factorization](https://judge.yosupo.jp/problem/lyndon_factorization) · [Adapter source](../examples/library-checker/lyndon_factorization.cpp)
+
+### manhattanmst
+
+Upstream Library Checker and local fixtures. [Manhattan MST](https://judge.yosupo.jp/problem/manhattanmst) · [Adapter source](../examples/library-checker/manhattanmst.cpp)
 
 ### matrix-det
 

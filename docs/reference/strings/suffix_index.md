@@ -6,11 +6,11 @@
 
 `cp::suffix_index(text)` returns `{order, lcp}`. The order holds the starting offsets of suffixes sorted by unsigned byte value. Entry `lcp[i]` compares offsets `order[i]` and `order[i+1]`.
 
-The index uses O(n log²(n+1)) time and O(n) space. For O(n log(n+1)) construction and a standalone LCP routine, use the [radix-sorted suffix array](suffix_array.md).
+The index uses O(n) time and space. To build just the ordering, call [`suffix_array`](suffix_array.md).
 
 ## Correctness sketch
 
-A suffix's first `2*w` bytes are determined by the ranks of its first and second `w`-byte prefixes. Rank zero marks a missing second half. Sorting those pairs and assigning contiguous ranks doubles the known prefix length until all suffixes have distinct ranks. The adjacent LCP pass reuses these ranks and drops the previous common length by at most one after shifting both suffixes forward.
+The wrapper calls [the induced suffix sorter](suffix_array.md) and passes its output to the adjacent LCP scan. Both routines use the same unsigned-byte ordering and zero-based offsets.
 
 ## Runnable example
 
@@ -32,4 +32,4 @@ int main() {
 
 - Empty and one-byte texts have no adjacent LCPs.
 - Every byte value is supported, including zero bytes.
-- All-equal text needs the full doubling schedule. Use the radix-sorted implementation when the input size or time limit makes comparison sorting unsuitable.
+- All-equal text orders suffixes by increasing length, so the offsets are descending and the LCPs are 1 through n−1.

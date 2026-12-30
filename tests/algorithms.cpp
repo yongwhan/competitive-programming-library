@@ -175,6 +175,16 @@ void test_suffix_array() {
             assert(order[i] == i);
         }
     }
+    std::string periodic;
+    for (unsigned i = 0; i < 100'000; ++i) {
+        periodic += "ab";
+    }
+    const auto order = cp::suffix_array(periodic);
+    assert(order.size() == periodic.size());
+    for (std::size_t i = 0; i < 100'000; ++i) {
+        assert(order[i] == periodic.size() - 2 - 2 * i);
+        assert(order[100'000 + i] == periodic.size() - 1 - 2 * i);
+    }
     const std::string high_bytes{static_cast<char>(255), static_cast<char>(128), 'a'};
     assert((cp::suffix_array(high_bytes) == std::vector<std::size_t>{2, 1, 0}));
 }
@@ -194,6 +204,15 @@ void test_suffix_array_random_bytes() {
             });
             const auto order = cp::suffix_array(text);
             assert(order == expected);
+            // Also compare the fallback directly on inputs where doubling exits early.
+            std::vector<std::size_t> symbols(length + 1);
+            for (std::size_t i = 0; i < length; ++i) {
+                symbols[i] = static_cast<unsigned char>(text[i]) + 1u;
+            }
+            auto induced = cp::detail::induce_suffix_order(symbols, 257);
+            assert(induced.front() == length);
+            induced.erase(induced.begin());
+            assert(induced == expected);
             const auto prefixes = cp::longest_common_prefixes(text, order);
             assert(prefixes.size() == length - 1);
             for (std::size_t i = 0; i + 1 < length; ++i) {
