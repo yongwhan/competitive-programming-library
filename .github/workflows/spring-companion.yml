@@ -45,6 +45,14 @@ jobs:
           if [[ -n "$TEST_FLAGS" ]]; then
             flags+=("$TEST_FLAGS")
           fi
+          cxx_flags=(-O2)
+          if [[ -z "$TEST_FLAGS" ]]; then
+            cxx_flags=(-O1 -g -fsanitize=address,undefined)
+          fi
+          "$CXX" -std=c++17 -Wall -Wextra -Werror "${cxx_flags[@]}" \
+            overleaf-upload-95-plus/course/reference/test_cht_reference.cpp \
+            -o "$RUNNER_TEMP/test_cht_reference"
+          "$RUNNER_TEMP/test_cht_reference"
           for test in \
             test_monge_reconstruction.py \
             test_bounded_knapsack_witness.py \
