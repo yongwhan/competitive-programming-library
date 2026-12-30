@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include <cassert>
+#include <cstdint>
+#include <limits>
 
 #include "graphs/min_cost_max_flow.hpp"
 
@@ -29,6 +31,21 @@ void test_cost_flow() {
     cycle.add_arc(1,2,1,-2);
     cycle.add_arc(2,1,1,1);
     assert(!cycle.send(0,2,1));
+
+    const auto maximum = std::numeric_limits<std::int64_t>::max();
+    cp::MinCostMaxFlow upper_limit(3);
+    upper_limit.add_arc(0,1,1,maximum - 1);
+    upper_limit.add_arc(1,2,1,1);
+    const auto upper = upper_limit.send(0,2,1);
+    assert(upper && upper->flow == 1 && upper->cost == maximum);
+    const auto exhausted = upper_limit.send(0,2,1);
+    assert(exhausted && exhausted->flow == 0 && exhausted->cost == 0);
+
+    cp::MinCostMaxFlow lower_limit(3);
+    lower_limit.add_arc(0,1,1,-maximum);
+    lower_limit.add_arc(1,2,1,-1);
+    const auto lower = lower_limit.send(0,2,1);
+    assert(lower && lower->flow == 1 && lower->cost == std::numeric_limits<std::int64_t>::min());
 }
 
 int main() {
