@@ -2,7 +2,9 @@
 #include <algorithm>
 #include <cassert>
 #include <cstdint>
+#include <limits>
 #include <random>
+#include <stdexcept>
 #include <vector>
 
 #include "graphs/general_weighted_matching.hpp"
@@ -27,6 +29,22 @@ void test_weighted_blossom() {
     matching.add_edge(0, 3, 3'000'000'000LL);
     assert(matching.solve().first == 3'000'000'009LL);
     assert(cp::GeneralWeightedMatching(0).solve().second.empty());
+
+    constexpr auto maximum = std::numeric_limits<std::int64_t>::max();
+    cp::GeneralWeightedMatching at_limit(10);
+    for (int u = 0; u < 8; u += 2) {
+        at_limit.add_edge(u, u + 1, maximum / 4);
+    }
+    at_limit.add_edge(8, 9, 3);
+    assert(at_limit.solve().first == maximum);
+    at_limit.add_edge(8, 9, 4);
+    bool overflow = false;
+    try {
+        at_limit.solve();
+    } catch (const std::overflow_error&) {
+        overflow = true;
+    }
+    assert(overflow);
 }
 
 void test_weighted_blossom_against_subsets() {
