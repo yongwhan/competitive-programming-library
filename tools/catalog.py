@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sys
 
-from bundle import INCLUDE, LOCAL_INCLUDE, ROOT, WIDE_INTEGER_HEADERS, Bundler, bundle
+from bundle import INCLUDE, LOCAL_INCLUDE, ROOT, WIDE_INTEGER_HEADERS, Bundler
 
 MANIFEST = ROOT / "tests/catalog.json"
 MATRIX = ROOT / "docs/verification.md"
@@ -33,11 +33,13 @@ def source(name, submission):
     return ROOT / "examples" / directory / (stem + ".cpp")
 
 
-def exported_sources(catalog):
+def exported_sources(catalog, names=None):
+    submissions = catalog["submissions"]
+    selected = sorted(submissions) if names is None else names
     bundler = Bundler()
     return {
-        name + ".cpp": bundler.bundle([], source(name, spec))
-        for name, spec in sorted(catalog["submissions"].items())
+        name + ".cpp": bundler.bundle([], source(name, submissions[name]))
+        for name in selected
     }
 
 
@@ -302,7 +304,7 @@ def main():
     focus.add_argument("kind", choices=("tests", "submissions"))
     export = commands.add_parser("export", help="write ready-to-submit standalone C++ files")
     export.add_argument("directory", type=Path)
-    export.add_argument("name", nargs="?", help="export a single submission ID")
+    export.add_argument("names", nargs="*", metavar="ID", help="export these submission IDs, or all if omitted")
     args = parser.parse_args()
 
     try:
@@ -326,12 +328,9 @@ def main():
             else:
                 print(json.dumps(sorted({problem.split("/", 1)[0] for problem in problems})))
         else:
-            if args.name is None:
-                contents = exported_sources(catalog)
-            else:
-                require(args.name in catalog["submissions"], f"unknown submission: {args.name}")
-                selected = source(args.name, catalog["submissions"][args.name])
-                contents = {args.name + ".cpp": bundle([], selected)}
+            for name in args.names:
+                require(name in catalog["submissions"], f"unknown submission: {name}")
+            contents = exported_sources(catalog, args.names or None)
             args.directory.mkdir(parents=True, exist_ok=True)
             for name, content in contents.items():
                 (args.directory / name).write_text(content, encoding="utf-8")

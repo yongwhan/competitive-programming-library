@@ -22,7 +22,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Check headers, examples and bundled submissions
-        run: tests/run.sh
+        run: tests/run.sh --jobs 2
       - name: Smoke-test legacy examples with GNU C++
         if: matrix.compiler == 'g++'
         run: |
@@ -89,7 +89,7 @@ jobs:
           persist-credentials: false
       - name: Check textbook cascaded range counts
         run: python3 textbook/spring-2027/test_cascaded_range_counts.py
-      - run: tests/run.sh
+      - run: tests/run.sh --jobs 2
 
   package:
     runs-on: ubuntu-latest
@@ -108,7 +108,7 @@ jobs:
           python3 -m zipfile -e cp-library.zip packaged
           g++ -x c++ -std=c++17 -pedantic-errors -Ipackaged packaged/tests/portability.cpp.in -o "$RUNNER_TEMP/portable"
           "$RUNNER_TEMP/portable"
-          bash packaged/tests/run.sh
+          bash packaged/tests/run.sh --jobs 2
           bash packaged/benchmarks/run.sh
           bash packaged/tests/cmake_consumer.sh
           python3 packaged/benchmarks/contest_workflow.py

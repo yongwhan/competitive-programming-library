@@ -18,18 +18,50 @@ WIDE_INTEGER_HEADERS = frozenset({
     "geometry/minkowski_sum.hpp",
 })
 SOURCE_CONDITIONAL = re.compile(r"^\s*#\s*(if|ifdef|ifndef|endif)\b")
-# Preserve the line count while hiding tokens that can contain fake directives.
+# Comments are whitespace in directives, but literals can contain directive-like text.
 CPP_TEXT = re.compile(
-    r'//(?:\\\n|[^\n])*|/\*[\s\S]*?\*/'
+    r'//[^\n]*|/\*[\s\S]*?\*/'
     r'|R"(?P<delimiter>[^ ()\\\s]{0,16})\([\s\S]*?\)(?P=delimiter)"'
-    r'|"(?:\\[\s\S]|[^"\\\n])*"'
-    r"|(?<![\w'])'(?:\\[\s\S]|[^'\\\n])*'"
+    r'|"(?:\\[^\n]|[^"\\\n])*"'
+    r"|(?<![\w'])'(?:\\[^\n]|[^'\\\n])*'"
 )
+SPLICED_NEWLINE = re.compile(r"\\\n")
+INCLUDE_DIRECTIVE = re.compile(r'^\s*(#\s*include\s*(?:"([^"]+)"|<([^<>]+)>))\s*$')
 
 
-def directive_lines(content):
-    masked = CPP_TEXT.sub(lambda match: re.sub(r"[^\n]", " ", match[0]), content)
-    return (line.lstrip().startswith("#") for line in masked.split("\n"))
+def source_lines(content):
+    """Yield original lines, plus a view with comments blanked on directive lines."""
+    logical = SPLICED_NEWLINE.sub("", content)
+
+    def blank(match):
+        if match[0].startswith("/"):
+            # Even a multiline block comment is whitespace within a directive.
+            return " " * len(match[0])
+        # A literal is a token. Its contents cannot start a directive.
+        return re.sub(r"[^\n]", "~", match[0])
+
+    masked = CPP_TEXT.sub(blank, logical)
+    splices = iter(SPLICED_NEWLINE.finditer(content))
+    splice = next(splices, None)
+    original_start = skipped = 0
+    for span in re.finditer(r"[^\n]*\n|[^\n]+$", masked):
+        while splice and splice.start() < span.end() + skipped:
+            skipped += len(splice[0])
+            splice = next(splices, None)
+        original_end = span.end() + skipped
+        original = content[original_start:original_end]
+        original_start = original_end
+        line = logical[span.start():span.end()].removesuffix("\n")
+        tokens = span[0].removesuffix("\n")
+        if tokens.lstrip().startswith("#"):
+            yield original, line, "".join(
+                character if token != " " else " "
+                for character, token in zip(line, tokens)
+            )
+        else:
+            yield original, line, None
+    if original_start < len(content):
+        yield content[original_start:], "", None
 
 
 def all_headers(portable=False):
@@ -67,29 +99,39 @@ class Bundler:
 
         def append_lines(content, origin, seen, source_file=False):
             depth = 0
-            lines = content.split("\n")
-            if lines[-1] == "":
-                lines.pop()
-            directives = directive_lines(content) if source_file else iter((True,) * len(lines))
-            for line, is_directive in zip(lines, directives):
-                if not is_directive:
-                    output.append(line + "\n")
+            lines = source_lines(content) if source_file else (
+                (line + "\n", line, line) for line in content.splitlines()
+            )
+            for original, line, directive_line in lines:
+                if directive_line is None:
+                    output.append(original if original.endswith("\n") else original + "\n")
                     continue
-                if source_file and (directive := SOURCE_CONDITIONAL.match(line)):
+                if source_file and (directive := SOURCE_CONDITIONAL.match(directive_line)):
                     depth += -1 if directive[1] == "endif" else 1
-                match = LOCAL_INCLUDE.fullmatch(line)
-                if match is None:
-                    angled = ANGLE_INCLUDE.fullmatch(line)
-                    if angled and angled.group(1) in self.available:
-                        match = angled
-                if match:
-                    dependency = match.group(1)
-                    if dependency not in self.available:
-                        raise ValueError(f"{origin}: unsupported local include {dependency!r}")
-                    # A source include in an inactive branch must not suppress a later include.
-                    append_header(dependency, set() if depth else seen)
+                if source_file:
+                    match = INCLUDE_DIRECTIVE.fullmatch(directive_line)
+                    quoted, angled = match.groups()[1:] if match else (None, None)
                 else:
-                    output.append(line + "\n")
+                    local_match = LOCAL_INCLUDE.fullmatch(line)
+                    angle_match = ANGLE_INCLUDE.fullmatch(line)
+                    quoted = local_match[1] if local_match else None
+                    angled = angle_match[1] if angle_match else None
+                dependency = quoted or (angled if angled in self.available else None)
+                if dependency is None:
+                    output.append(original if original.endswith("\n") else original + "\n")
+                    continue
+                if dependency not in self.available:
+                    raise ValueError(f"{origin}: unsupported local include {dependency!r}")
+                if source_file:
+                    prefix = line[:match.start(1)]
+                    if prefix.strip():
+                        output.append(prefix + "\n")
+                # A source include in an inactive branch must not suppress a later include.
+                append_header(dependency, set() if depth else seen)
+                if source_file:
+                    suffix = line[match.end(1):].lstrip()
+                    if suffix and not suffix.startswith("//"):
+                        output.append(suffix + "\n")
 
         for name in headers:
             append_header(name, emitted)

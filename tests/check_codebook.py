@@ -261,6 +261,11 @@ def check_contest_search(index, catalog, html, node):
         "https://atcoder.jp/contests/abc277/tasks/abc277_e": ["graphs/zero_one_bfs.hpp"],
         "https://codeforces.com/problemset/problem/380/C": ["data-structures/segment_tree.hpp"],
         "https://codeforces.com/problemset/problem/432/D": ["strings/pattern_matching.hpp"],
+        "https://www.codeforces.com/contest/432/problem/D?locale=en": ["strings/pattern_matching.hpp"],
+        "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_4_C":
+            ["geometry/convex_polygon_clipping.hpp", "geometry/line_hull_intersection.hpp"],
+        "https://onlinejudge.u-aizu.ac.jp/problems/GRL_1_B": ["graphs/bellman_ford.hpp"],
+        "https://codeforces.com/gym/432/problem/D": [],
         "https://open.kattis.com/problems/turbo": ["data-structures/fenwick_tree.hpp"],
         "https://open.kattis.com/problems/shortestpath3": ["graphs/bellman_ford.hpp"],
         "http://judge.u-aizu.ac.jp/onlinejudge/description.jsp?lang=en&id=GRL_1_B":

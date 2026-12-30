@@ -121,7 +121,7 @@ def normalized_text(text):
 
 @lru_cache(maxsize=256)
 # Keep URL lookup exact even when two judges use the same numeric task ID.
-# AOJ's legacy statement route identifies the task in its id query parameter.
+# Canonicalize only known equivalent statement routes.
 def problem_url_key(text):
     match = re.fullmatch(r"https?://([^/?#]+)(/[^?#]*)?(?:\?([^#]*))?(?:#.*)?",
                          text.strip(), re.IGNORECASE)
@@ -130,12 +130,19 @@ def problem_url_key(text):
     host, path, query = match.groups()
     host = host.lower()
     path = (path or "").rstrip("/")
-    suffix = ""
     if host == "judge.u-aizu.ac.jp" and path == "/onlinejudge/description.jsp":
-        match = re.search(r"(?:^|&)id=([A-Za-z0-9_]+)(?:&|$)", query or "")
-        if match:
-            suffix = "?id=" + match[1]
-    return host + path + suffix
+        identifier = re.search(r"(?:^|&)id=([A-Za-z0-9_]+)(?:&|$)", query or "")
+        if identifier:
+            return "onlinejudge.u-aizu.ac.jp/problems/" + identifier[1].upper()
+    if host == "onlinejudge.u-aizu.ac.jp":
+        identifier = re.fullmatch(r"/problems/([A-Za-z0-9_]+)", path)
+        if identifier:
+            return host + "/problems/" + identifier[1].upper()
+    if host in {"codeforces.com", "www.codeforces.com"}:
+        identifier = re.fullmatch(r"/(?:problemset/problem/([0-9]+)|contest/([0-9]+)/problem)/([A-Za-z][0-9]*)", path)
+        if identifier:
+            return f"codeforces.com/problemset/problem/{identifier[1] or identifier[2]}/{identifier[3].upper()}"
+    return host + path
 
 
 def query_terms(text):
