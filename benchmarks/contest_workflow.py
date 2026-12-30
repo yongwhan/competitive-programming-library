@@ -111,6 +111,7 @@ def measure_task(tool, case, destination):
     result = {"rank": position, "lookup_ms": lookup_ms, "check_ms": None}
     if position is not None:
         output = destination / f"{submission}.cpp"
+        output.unlink(missing_ok=True)
         check, check_ms = timed(tool, "check", submission, "--output", str(output))
         if check.returncode != 0 or not output.is_file():
             raise RuntimeError(f"{submission}: {check.stderr or check.stdout}")
