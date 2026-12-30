@@ -54,3 +54,7 @@ path, pass `--boost-include /path/to/boost/include`.
 
 These are local oracle checks and regressions. Some handwritten
 listings in the book are independent examples with their own contracts.
+
+The Spring companion workflow runs these five Chapter 3 checks with
+Clang sanitizers and with optimized GCC. The manuscript release has
+a separate verification bundle for printed listings.
