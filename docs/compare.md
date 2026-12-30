@@ -77,7 +77,7 @@ A matching returns pairs. A flow can also certify a minimum cut, split capacity 
 | One pattern or one prefix calculation | [KMP or Z](reference/strings/pattern_matching.md) | Linear. Verify overlaps and the empty-input convention. |
 | One scan against many fixed patterns | [Aho–Corasick](reference/strings/aho_corasick.md) | Linear in the scan plus the trie-state count after construction. Check the alphabet before indexing a transition. |
 | Many patterns against one fixed text | [Suffix automaton](reference/strings/suffix_automaton.md) | O(n) build for the documented alphabet and O(pattern length) query. If space is tight, budget for all states and transitions. |
-| Suffix ranks, LCP, or substring ordering | [Suffix array](reference/strings/suffix_array.md) | O(n log n) build. Adjacent LCP is a different order from original offsets. Add RMQ for nonadjacent LCP queries. |
+| Suffix ranks, LCP, or substring ordering | [Suffix array](reference/strings/suffix_array.md) | O(n) build. Adjacent LCP is a different order from original offsets. Add RMQ for nonadjacent LCP queries. |
 | Canonical representative under rotation | [Minimum rotation](reference/strings/minimum_rotation.md) | O(n) time and O(1) auxiliary space. A periodic string can have several equivalent starts. Use the earliest offset. |
 
 
