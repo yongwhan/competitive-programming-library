@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Check Chapter 3 reference implementations
+      - name: Check textbook reference implementations
         run: |
           set -euo pipefail
           flags=(--compiler "$CXX")
@@ -50,6 +50,7 @@ jobs:
             test_bounded_knapsack_witness.py \
             test_path_matching_penalty.py \
             test_signed_block_dp.py \
-            test_dp_method_diagnostic.py; do
+            test_dp_method_diagnostic.py \
+            test_wavelet.py; do
             python3 "$test" "${flags[@]}"
           done
