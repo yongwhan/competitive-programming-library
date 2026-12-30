@@ -10,7 +10,7 @@ The optional CMake target `cp::library` supplies the include directory and C++17
 | macOS Apple Clang | Focused verification, CMake installation, and the portable header. |
 | Windows MSVC x64 | Portable single-header smoke test in strict C++17 mode. |
 
-The full `cp.hpp` requires the 128-bit integer extension used by `convex_hull_3d.hpp`, `delaunay.hpp`, `minimum_enclosing_circle.hpp`, and `polyhedron_volume.hpp`. The [catalog](verification.md) marks them. Use `cp-portable.hpp` from the release ZIP or generate it with `python3 tools/bundle.py --portable -o cp-portable.hpp`. You can also include individual topic headers.
+The full `cp.hpp` requires the 128-bit integer extension used by six geometry headers. The [verification catalog](verification.md) marks every affected header and its dependent headers. Use `cp-portable.hpp` from the release ZIP or generate it with `python3 tools/bundle.py --portable -o cp-portable.hpp`. You can also include individual topic headers.
 
 ## Source checkout or extracted ZIP
 

@@ -2,9 +2,13 @@
 
 C++ reference implementations and contest snippets for data structures, graphs, strings, geometry, and dynamic programming. Start with the C++17 release for runnable examples, or use the historical index to find the older standalone programs.
 
-## Textbook companion
-
-Read the [Spring 2027 companion guide](textbook/spring-2027/) for the code used in *Competitive Programming: Beyond the Basics*, including the Chapter 3 DP implementations and reproducible checks.
+| What you need | Start here |
+| --- | --- |
+| Find code for a contest problem | [Search by operation or judge URL](https://yongwhan.github.io/competitive-programming-library/) |
+| Choose between similar algorithms | [Compare their constraints and costs](docs/compare.md) |
+| Learn an unfamiliar topic | [Start with a practice checkpoint](docs/learning-path.md) |
+| Prepare for a paper-only contest | [Get the booklet and rehearse typing it](docs/paper-practice.md) |
+| Follow the Spring 2027 textbook | [Companion code and reproducible checks](textbook/spring-2027/) |
 
 ## Use it in a contest
 
