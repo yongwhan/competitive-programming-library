@@ -47,5 +47,6 @@ int main() {
 
 - The objective is weight, with any matching cardinality allowed. The empty graph and graphs with only nonpositive edges return weight zero. Tied optima may return different valid partners.
 - Four times the largest supplied positive weight must fit in `std::int64_t`. Keep vertex counts within the limits of quadratic storage and cubic running time.
+- An optimum of exactly `INT64_MAX` is valid. If the optimum exceeds that value, `solve()` throws `std::overflow_error`.
 - For complete bipartite minimum-cost assignment where each row must receive a column, use [Hungarian assignment](hungarian_assignment.md).
 - [Library Checker adapter](../../../examples/library-checker/general_weighted_matching.cpp)

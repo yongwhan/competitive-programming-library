@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <limits>
 #include <queue>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 
@@ -246,7 +247,12 @@ public:
         std::vector<int> partner(n);
         for (int u = 1; u <= n; ++u) {
             partner[u - 1] = mate[u] - 1;
-            if (u < mate[u]) total += edge[u][mate[u]].weight;
+            if (u >= mate[u]) continue;
+            const auto weight = edge[u][mate[u]].weight;
+            if (weight > std::numeric_limits<Weight>::max() - total) {
+                throw std::overflow_error("weighted matching total exceeds int64_t");
+            }
+            total += weight;
         }
         return {total, partner};
     }
