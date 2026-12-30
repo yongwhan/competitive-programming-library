@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <limits>
 #include <numeric>
 #include <random>
 #include <string>
@@ -32,6 +33,19 @@ void test_prefix_fold() {
 void test_grid_range_sum() {
     const cp::GridPrefixSum empty({});
     assert(empty.sum(0, 0, 0, 0) == 0);
+    constexpr auto high = std::numeric_limits<std::int64_t>::max();
+    constexpr auto low = std::numeric_limits<std::int64_t>::min();
+    const std::vector<std::vector<std::int64_t>> horizontal{{-high, high, 1}};
+    const cp::GridPrefixSum horizontal_prefix(horizontal);
+    const cp::GridFenwickTree horizontal_fenwick(horizontal);
+    assert(horizontal_prefix.sum(1, 1, 1, 3) == 0);
+    assert(horizontal_fenwick.sum(1, 1, 1, 3) == 0);
+    const std::vector<std::vector<std::int64_t>> vertical{{low}, {1}};
+    const cp::GridPrefixSum vertical_prefix(vertical);
+    const cp::GridFenwickTree vertical_fenwick(vertical);
+    assert(vertical_prefix.sum(1, 1, 2, 1) == 0);
+    assert(vertical_fenwick.sum(1, 1, 2, 1) == 0);
+
     constexpr std::size_t rows = 4, cols = 7;
     std::mt19937 rng(38104);
     std::vector<std::vector<std::int64_t>> values(rows, std::vector<std::int64_t>(cols));

@@ -28,6 +28,9 @@ public:
     std::int64_t sum(std::size_t top, std::size_t left,
                      std::size_t bottom, std::size_t right) const {
         assert(top <= bottom && bottom <= rows_ && left <= right && right <= cols_);
+        if (top == bottom || left == right) {
+            return 0;
+        }
         return at(bottom, right) - at(bottom, left) - at(top, right) + at(top, left);
     }
 
@@ -65,6 +68,9 @@ public:
     std::int64_t sum(std::size_t top, std::size_t left,
                      std::size_t bottom, std::size_t right) const {
         assert(top <= bottom && bottom <= rows_ && left <= right && right <= cols_);
+        if (top == bottom || left == right) {
+            return 0;
+        }
         return prefix(bottom, right) - prefix(bottom, left) -
                prefix(top, right) + prefix(top, left);
     }

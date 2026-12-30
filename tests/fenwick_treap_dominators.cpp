@@ -73,6 +73,14 @@ void test_fenwick_tree_2d() {
     assert(extremes.add(high, high, 29));
     assert(extremes.rectangle_sum(low, low, high, high) == 20);
     assert(extremes.prefix_sum(low, high) == 0);
+
+    cp::FenwickTree2D cancellations({{0, 0}, {1, 0}, {2, 0}});
+    assert(cancellations.add(0, 0, -high));
+    assert(cancellations.add(1, 0, high));
+    assert(cancellations.add(2, 0, 1));
+    assert(cancellations.rectangle_sum(1, 1, 3, 1) == 0);
+    assert(cancellations.rectangle_sum(1, 0, 1, 1) == 0);
+    assert(cancellations.rectangle_sum(1, 0, 2, 1) == high);
 }
 
 void test_fenwick_tree_2d_at_scale() {
