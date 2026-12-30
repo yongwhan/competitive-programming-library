@@ -204,6 +204,13 @@ def check_search(index, catalog, html, node):
         "many queries for the longest common prefix of two suffixes": ["strings/suffix_array.hpp"],
         "branching time travel point updates and range sums": ["data-structures/persistent_lazy_segment_tree.hpp"],
         "maximum multiplicity in a static range": ["data-structures/mo_algorithm.hpp"],
+        "need to walk all the roads without using a road twice and print their numbers":
+            ["graphs/eulerian_trail.hpp"],
+        "maximum number of disjoint friendships in an arbitrary network with odd cycles":
+            ["graphs/blossom_matching.hpp"],
+        "sum products by xor of the two indices": ["numerical-algorithms/bitwise_convolution.hpp"],
+        "merge convex cost functions by splitting a budget to get the least total cost":
+            ["dynamic-programming/min_plus_convolution.hpp"],
     })
     phrases = [query_terms(query) for query in queries]
     headers = sorted(catalog["headers"])
@@ -372,7 +379,7 @@ def main():
     if args.require_node and node is None:
         parser.error("Node.js is required for offline search parity")
     catalog = load()
-    assert REFERENCE_INDEX.read_text(encoding="utf-8") == render_reference_index(catalog["headers"]), (
+    assert REFERENCE_INDEX.read_text(encoding="utf-8") == render_reference_index(catalog), (
         "stale search references; run python3 tools/discovery.py > tools/search_reference.json"
     )
     html = render(catalog, commit=source_commit())
@@ -380,6 +387,7 @@ def main():
         packaged = (ROOT / "codebook.html").read_text(encoding="utf-8")
         assert packaged == html
         html = packaged
+    assert "<p>Use for single-source shortest paths with nonnegative edge weights.</p>" in html
     index = Index()
     index.feed(html)
     assert index.anchors and index.anchors <= index.ids

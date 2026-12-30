@@ -11,7 +11,7 @@ import sys
 from bundle import ROOT, WIDE_INTEGER_HEADERS, bundle
 from catalog import FIXTURES, judge_link, load, source, verification_label
 from discovery import (
-    REFERENCE_INDEX, guide_path, problem_url_key, public_problem_id, query_terms, reference_title_and_context,
+    guide_path, problem_url_key, public_problem_id, query_terms, reference_index, reference_metadata,
     search_fields, search_score,
 )
 
@@ -21,7 +21,7 @@ def find(catalog, terms, upstream_only, portable, json_output):
     if not tokens:
         raise ValueError("enter at least one search term")
     query_url = tokens[0][4:] if tokens[0].startswith("url:") else None
-    references = json.loads(REFERENCE_INDEX.read_text(encoding="utf-8"))
+    references = reference_index()["headers"]
     ranked = []
     for header, row in catalog["headers"].items():
         requires_int128 = header in WIDE_INTEGER_HEADERS
@@ -32,8 +32,8 @@ def find(catalog, terms, upstream_only, portable, json_output):
             submissions = [(name, spec) for name, spec in submissions if "upstream" in spec]
         if not submissions:
             continue
-        title, context = references.get(header) or reference_title_and_context(header)
-        fields = search_fields(header, title, row, submissions, context, upstream_only=upstream_only,
+        title, context, description, summary = references.get(header) or reference_metadata(header)
+        fields = search_fields(header, title, row, submissions, context, description, upstream_only=upstream_only,
                                include_urls=query_url is not None)
         score = search_score(fields, tokens)
         if score is not None:
@@ -41,6 +41,7 @@ def find(catalog, terms, upstream_only, portable, json_output):
                 "header": header,
                 "guide": guide_path(header),
                 "title": title,
+                "summary": summary,
                 "requires_int128": requires_int128,
                 "submissions": [
                     {
@@ -65,6 +66,7 @@ def find(catalog, terms, upstream_only, portable, json_output):
         raise ValueError(f"no matching header for {' '.join(terms)!r}")
     for match in matches:
         print(f"{match['title']} ({match['header']})")
+        print(f"  {match['summary']}")
         print(f"  Guide: {match['guide']}")
         if match["requires_int128"]:
             print("  Requires compiler support for 128-bit integers.")

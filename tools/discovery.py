@@ -2,6 +2,7 @@
 """Shared catalog fields and ranking rules for CLI search and the offline codebook."""
 
 from bisect import bisect_left
+from collections import Counter
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -24,6 +25,39 @@ WORD = re.compile(r"[^\W_]+")
 JUDGE_ID = (r"^(?:(?:cgl|alds|dsl|grl|dpl|itp|ntl)\d* \d+ [a-z]|"
             r"(?:abc|arc|agc)\d+ [a-z][0-9]*|p\d+|[0-9]{3,6}|cf [0-9]+ [a-z][0-9]*)$")
 EXACT_JUDGE_ID = re.compile(JUDGE_ID)
+
+# Normalize phrasing common in problem statements only for the lexical fallback.
+DESCRIPTION_FILLER = FILLER | frozenset(
+    "all also among another any answer asked case contain contains could determine find "
+    "first given input instance let must need output possible print process problem second "
+    "some suppose task test want way whether will would".split()
+)
+DESCRIPTION_ALIASES = {
+    alias: canonical
+    for canonical, aliases in {
+        "add": "adding adds increment incrementing increase increases",
+        "array": "sequence sequences",
+        "change": "changes changing modify modifies replace replacing update updates",
+        "character": "letter letters symbol symbols",
+        "count": "counts counting amount",
+        "distance": "distances hop hops length lengths separation",
+        "edge": "arc arcs bridge bridges link links road roads",
+        "equal": "identical same",
+        "maximum": "greatest largest longest maximal most",
+        "minimum": "cheapest closest fewest least minimal shortest smallest",
+        "path": "paths journey journeys route routes walk walks",
+        "position": "index indexes indices positions",
+        "range": "interval intervals subarray subarrays subsegment subsegments",
+        "remove": "delete deleted deleting deletion deletions erase pop popping removing removed",
+        "sort": "sorted sorting order ordering",
+        "sum": "sums total totals",
+        "vertex": "vertices node nodes city cities town towns junction junctions",
+        "version": "snapshot snapshots history",
+        "weight": "weights cost costs price prices",
+    }.items()
+    for alias in aliases.split()
+}
+
 
 # Names describe operation or constraint concepts that can appear across topics.
 CONCEPTS = {
@@ -171,7 +205,66 @@ def public_problem_id(url):
     return ""
 
 
-def search_fields(header, title, row, submissions, context, *, upstream_only=False, include_urls=True):
+@lru_cache(maxsize=2048)
+def description_tokens(text):
+    return tuple(
+        DESCRIPTION_ALIASES.get(term, DESCRIPTION_ALIASES.get(stem(term), stem(term)))
+        for term in words(text)
+        if len(term) >= 3 and term.isalpha() and term not in DESCRIPTION_FILLER
+    )
+
+
+def description_fields(fields):
+    # Use the strongest occurrence of each token. Repetition in a long guide
+    # should not drown out the algorithm name or the operation it supports.
+    return (
+        (5, (*fields[0], *fields[1], *fields[4])),
+        (4, fields[2]),
+        (3, fields[7][:1]),
+        (2, (fields[3][1], *fields[7][1:])),
+    )
+
+
+@lru_cache(maxsize=1)
+def reference_index():
+    return json.loads(REFERENCE_INDEX.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=32)
+def description_query(terms):
+    words_ = description_tokens(" ".join(terms))
+    rarity = reference_index()["description_weights"]
+    return {word: rarity.get(word, 10) for word in words_}, set(zip(words_, words_[1:]))
+
+
+def description_score(fields, terms):
+    query, pairs = description_query(terms)
+    if len(query) < 3:
+        return None
+
+    matches = {}
+    pair_bonus = set()
+    for weight, phrases in description_fields(fields):
+        for phrase in phrases:
+            tokens = description_tokens(phrase)
+            for term in query.keys() & set(tokens):
+                matches.setdefault(term, weight)
+            pair_bonus.update(pairs.intersection(zip(tokens, tokens[1:])))
+
+    # Require several supporting words and a strong field or an ordered phrase.
+    # Limit fallback matches for questions with only incidental vocabulary overlap.
+    support = sum(query[word] for word in matches)
+    if (len(matches) < 3 or 4 * support < sum(query.values())
+            or (sum(weight >= 3 for weight in matches.values()) < 2 and not pair_bonus)):
+        return None
+
+    strength = sum(query[word] * weight for word, weight in matches.items())
+    adjacency = sum(min(query[first], query[second]) for first, second in pair_bonus)
+    evidence = (strength + 3 * adjacency) * 10 // max(10, min(20, len(query)))
+    return 100 + min(899, evidence) if evidence >= 60 else None
+
+
+def search_fields(header, title, row, submissions, context, description, *, upstream_only=False, include_urls=True):
     """Return normalized phrases, followed by curated descriptions of use cases."""
     identity = [header.rsplit("/", 1)[-1].removesuffix(".hpp"), title]
     problems = [text for name, spec in submissions
@@ -193,6 +286,7 @@ def search_fields(header, title, row, submissions, context, *, upstream_only=Fal
         list(map(normalized_text, row.get("intents", []))),
         row.get("concepts", []),
         sorted(set(map(problem_url_key, urls)) - {""}),
+        description,
     ]
 
 
@@ -313,29 +407,44 @@ def search_score(fields, terms):
                     best_typo = max(best_typo, weight + 8 - min(8, extra_words))
         if best_typo:
             return 1000 + total + best_typo
-    return None
+    return description_score(fields, terms)
 
 
 def guide_path(header):
     return "docs/reference/" + header.removesuffix(".hpp") + ".md"
 
 
-def reference_title_and_context(header):
+def reference_metadata(header):
     lines = (ROOT / guide_path(header)).read_text(encoding="utf-8").splitlines()
     start = lines.index("## API")
     end = lines.index("## Correctness sketch")
-    return lines[0][2:], normalized_text(" ".join(lines[start + 1:end]))
+    example = lines.index("## Runnable example")
+    intro = " ".join(line for line in lines[1:start] if line and not line.startswith("["))
+    summary = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", intro).replace("`", "").replace("**", "")
+    sketch = re.sub(r"\]\([^)]+\)", "]", " ".join(lines[end + 1:example]))
+    return (lines[0][2:], normalized_text(" ".join(lines[start + 1:end])),
+            [normalized_text(intro), normalized_text(sketch)], summary)
 
 
-def render_reference_index(headers):
-    rows = {}
-    for header in sorted(headers):
-        rows[header] = reference_title_and_context(header)
-    entries = (f"  {json.dumps(header)}: {json.dumps(value, ensure_ascii=False)}"
-               for header, value in rows.items())
-    return "{\n" + ",\n".join(entries) + "\n}\n"
+def render_reference_index(catalog):
+    headers = {}
+    frequency = Counter()
+    for header, row in sorted(catalog["headers"].items()):
+        title, context, description, _ = headers[header] = reference_metadata(header)
+        submissions = [(name, catalog["submissions"][name]) for name in row["submissions"]]
+        fields = search_fields(header, title, row, submissions, context, description, include_urls=False)
+        frequency.update({
+            token for _, phrases in description_fields(fields)
+            for phrase in phrases for token in description_tokens(phrase)
+        })
+    # Small integer rarity buckets let both clients produce identical scores.
+    weights = {token: max(1, 10 - count.bit_length()) for token, count in sorted(frequency.items())}
+    entries = (f"    {json.dumps(header)}: {json.dumps(value, ensure_ascii=False)}"
+               for header, value in headers.items())
+    return ('{\n  "headers": {\n' + ",\n".join(entries)
+            + '\n  },\n  "description_weights": ' + json.dumps(weights, ensure_ascii=False) + "\n}\n")
 
 
 if __name__ == "__main__":
     from catalog import load
-    print(render_reference_index(load()["headers"]), end="")
+    print(render_reference_index(load()), end="")
