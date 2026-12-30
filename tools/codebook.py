@@ -102,6 +102,7 @@ BUILD_SUMMARY
 <label><input type="checkbox" id="upstream"> Upstream Library Checker</label>
 </div>
 <p id="count" role="status"></p>
+<a id="search-link" hidden>Link to this search</a>
 <ol id="ranked" aria-label="Best matches" hidden></ol>
 </div>
 </header>
@@ -113,6 +114,8 @@ const query = document.getElementById("query");
 const portable = document.getElementById("portable");
 const upstream = document.getElementById("upstream");
 const count = document.getElementById("count");
+const searchLink = document.getElementById("search-link");
+const searchParams = new URLSearchParams(location.search);
 const ranked = document.getElementById("ranked");
 const cards = Array.from(document.querySelectorAll("article"));
 const sections = Array.from(document.querySelectorAll("main > section"), section => ({
@@ -155,6 +158,12 @@ function filter() {
     if (nav.hidden !== hidden) nav.hidden = hidden;
   });
   count.textContent = matches.length === 0 ? "No matching headers" : `${matches.length} of ${cards.length} headers`;
+  const params = new URLSearchParams();
+  if (query.value.trim()) params.set("q", query.value.trim());
+  if (portable.checked) params.set("portable", "1");
+  if (upstream.checked) params.set("upstream", "1");
+  searchLink.hidden = !params.toString();
+  searchLink.href = "?" + params.toString();
   ranked.replaceChildren();
   ranked.hidden = !terms.length || !matches.length;
   if (!ranked.hidden) {
@@ -171,6 +180,9 @@ function filter() {
   }
 }
 
+query.value = searchParams.get("q") || "";
+portable.checked = searchParams.get("portable") === "1";
+upstream.checked = searchParams.get("upstream") === "1";
 searchArea.hidden = false;
 query.addEventListener("input", filter);
 portable.addEventListener("change", filter);
@@ -188,8 +200,30 @@ for (const link of document.querySelectorAll("[data-practice-reference]")) {
   });
 }
 
+for (const panel of document.querySelectorAll("details[data-source]")) {
+  const status = panel.querySelector("[role=status]");
+  const code = panel.querySelector("pre");
+  const button = panel.querySelector("button");
+  panel.addEventListener("toggle", async () => {
+    if (!panel.open || panel.dataset.state) return;
+    panel.dataset.state = "loading";
+    status.textContent = "Loading C++…";
+    try {
+      const response = await fetch(panel.dataset.source);
+      if (!response.ok) throw new Error("Source unavailable");
+      code.textContent = await response.text();
+      code.hidden = button.hidden = false;
+      panel.dataset.state = "loaded";
+      status.textContent = "";
+    } catch {
+      delete panel.dataset.state;
+      status.textContent = "Preview unavailable. Use the download link or reopen to retry.";
+    }
+  });
+}
+
 for (const button of document.querySelectorAll("button[data-copy]")) {
-  button.hidden = false;
+  if (!button.closest("[data-source]")) button.hidden = false;
   button.addEventListener("click", async () => {
     const code = button.nextElementSibling;
     const status = button.parentElement.querySelector("[role=status]");
@@ -228,6 +262,20 @@ def code_block(title, code, copy=False):
     button = '<button type="button" data-copy hidden>Copy C++</button>' if copy else ""
     status = '<span role="status"></span>' if copy else ""
     return f"<details><summary>{title}</summary>{button}<pre>{escape(code)}</pre>{status}</details>\n"
+
+
+def source_path(header, commit, suffix):
+    return f"reference/{commit or 'current'}/{Path(header).with_suffix(suffix).as_posix()}"
+
+
+def source_block(title, path):
+    url = escape(path)
+    return (
+        f'<details data-source="{url}"><summary>{title}</summary>'
+        f'<p><a class="reference-download" href="{url}" download>Download C++</a></p>'
+        '<button type="button" data-copy hidden>Copy C++</button><pre hidden></pre>'
+        '<span role="status"></span></details>\n'
+    )
 
 
 def prose_block(text):
@@ -289,7 +337,7 @@ def problem_row(url, title, name=None, spec=None, *, downloads=False):
     )
 
 
-def render(catalog, *, downloads=False, commit=None):
+def render(catalog, *, downloads=False, commit=None, reference_output=None):
     pages = reference_pages()
     practice = practice_codebook.load_exercises(catalog)
     practice_by_header = defaultdict(list)
@@ -376,9 +424,21 @@ def render(catalog, *, downloads=False, commit=None):
                     chunks.append(f'<li><a href="#practice-{name}" data-reference-exercise>{label}</a></li>\n')
                 chunks.append("</ul></details>\n")
             chunks.append(code_block("Example walkthrough", program))
-            chunks.append(code_block("Standalone runnable example", standalone_example(header, program, bundler), copy=True))
-            chunks.append(code_block("Expected output", expected))
-            chunks.append(code_block("Standalone header", bundler.bundle([header], None), copy=True))
+            for label, suffix, make_source in (
+                ("Standalone runnable example", ".cpp", partial(standalone_example, header, program, bundler)),
+                ("Standalone header", ".hpp", partial(bundler.bundle, [header], None)),
+            ):
+                if downloads:
+                    path = source_path(header, commit, suffix)
+                    chunks.append(source_block(label, path))
+                    if reference_output is not None:
+                        destination = reference_output / path
+                        destination.parent.mkdir(parents=True, exist_ok=True)
+                        destination.write_bytes(make_source().encode("utf-8"))
+                else:
+                    chunks.append(code_block(label, make_source(), copy=True))
+                if suffix == ".cpp":
+                    chunks.append(code_block("Expected output", expected))
             chunks.append("</article>\n")
         chunks.append("</section>\n")
     page_end = PAGE_END.replace("SEARCH_IMPLEMENTATION", search_script())
@@ -400,7 +460,9 @@ def main():
         commit = source_commit()
         if args.verified_zip:
             stage_downloads(catalog, args.verified_zip, args.output.parent / "downloads", commit)
-        args.output.write_text(render(catalog, downloads=args.downloads, commit=commit), encoding="utf-8")
+        html = render(catalog, downloads=args.downloads, commit=commit,
+                      reference_output=args.output.parent if args.downloads else None)
+        args.output.write_text(html, encoding="utf-8")
     except (BadZipFile, KeyError, OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"codebook: {error}\n")
 

@@ -47,7 +47,7 @@ For interactive tasks, the downloads are judge data and the expected outcome. Us
 to replay the dialogue. Each header entry includes the API,
 a short example, a standalone copy of that example, and a standalone header. Compile the standalone
 example directly with `c++ -std=c++17 example.cpp` and compare its output to the displayed result.
-Search and copy work offline. To print a subset, filter
+Use **Link to this search** to bookmark a query together with the portability and upstream filters. The hosted codebook loads a standalone source preview when you open it. Each preview also has a direct download. The offline ZIP includes all source inline, so search and copy work without a server. To print a subset, filter
 the entries, open the source blocks you want to include, and use your browser’s print dialog.
 
 Generate a fresh codebook with its offline downloads from a checkout with Python 3.

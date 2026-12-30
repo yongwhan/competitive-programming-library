@@ -9,13 +9,14 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from build_identity import source_commit
 from bundle import ROOT, WIDE_INTEGER_HEADERS, Bundler
 from catalog import load
-from codebook import render, search_script
+from codebook import render, search_script, source_path
 from discovery import (
     PATTERNS, REFERENCE_INDEX, problem_url_key, query_terms, render_reference_index, search_score, words,
 )
@@ -47,7 +48,7 @@ class Index(HTMLParser):
                 self.practice_links[element_id] = set()
         if tag == "li" and "data-problem-url" in attrs:
             self.problems[self.active_card].append(attrs)
-        if tag == "a" and attrs["href"].startswith("#"):
+        if tag == "a" and attrs.get("href", "").startswith("#"):
             self.anchors.add(attrs["href"][1:])
             if "data-reference-exercise" in attrs:
                 self.practice_links[self.active_card].add(attrs["href"][1:])
@@ -83,13 +84,12 @@ class PracticeIndex(HTMLParser):
             self.active = None
 
 
-def check_practice(catalog, html, node):
+def check_practice(catalog, html, hosted_html, node):
     from catalog import judge_link
     from codebook import submission_paths
 
     groups = load_exercises(catalog)
     exercises = {exercise["submission"]: exercise for group in groups.values() for exercise in group}
-    hosted_html = render(catalog, downloads=True)
     offline = PracticeIndex(html).exercises
     hosted = PracticeIndex(hosted_html).exercises
     assert len(groups) >= 7 and len(exercises) >= 22
@@ -276,7 +276,7 @@ function element() {
            replaceChildren() { this.children = []; },
            append(child) { this.children.push(child); } };
 }
-const elements = Object.fromEntries(["search-area", "query", "portable", "upstream", "count", "ranked"]
+const elements = Object.fromEntries(["search-area", "query", "portable", "upstream", "count", "ranked", "search-link"]
   .map(id => [id, element()]));
 const articles = cards.map(card => ({
   id: card.id,
@@ -293,8 +293,14 @@ const document = {
   querySelectorAll(selector) { return selector === "article" ? articles : []; },
   createElement: element,
 };
-const context = vm.createContext({document});
+const location = {search: "?q=wavelet&portable=1&upstream=1"};
+const context = vm.createContext({document, location, URLSearchParams});
 vm.runInContext(script, context);
+const assert = require("node:assert/strict");
+assert.equal(elements.query.value, "wavelet");
+assert.equal(elements.portable.checked, true);
+assert.equal(elements.upstream.checked, true);
+assert.equal(elements["search-link"].href, location.search);
 const result = modes.map(flags => prompts.map(prompt => {
   elements.query.value = prompt;
   elements.portable.checked = flags.includes("--portable");
@@ -368,12 +374,21 @@ def main():
     assert index.anchors and index.anchors <= index.ids
     assert index.cards.keys() == {name[:-4].replace("/", "-") for name in catalog["headers"]}
     bundler = Bundler()
-    for header, page in reference_pages().items():
-        program, _ = example(header, page)
-        assert escape(standalone_example(header, program, bundler)) in html, header
-        assert escape(bundler.bundle([header], None)) in html, header
-        card = index.cards[header[:-4].replace("/", "-")]
-        assert card["data-portable"] == str(header not in WIDE_INTEGER_HEADERS).lower()
+    commit = source_commit()
+    with tempfile.TemporaryDirectory(prefix="cp-codebook-") as directory:
+        stage = Path(directory)
+        hosted_html = render(catalog, downloads=True, commit=commit, reference_output=stage)
+        for header, page in reference_pages().items():
+            program, _ = example(header, page)
+            for suffix, source in ((".cpp", standalone_example(header, program, bundler)),
+                                   (".hpp", bundler.bundle([header], None))):
+                path = source_path(header, commit, suffix)
+                assert escape(source) in html and escape(source) not in hosted_html, header
+                assert f'href="{path}" download' in hosted_html, path
+                assert (stage / path).read_bytes() == source.encode("utf-8"), path
+            card = index.cards[header[:-4].replace("/", "-")]
+            assert card["data-portable"] == str(header not in WIDE_INTEGER_HEADERS).lower()
+        assert len(hosted_html) * 10 < len(html) * 6, "hosted index embeds too much source"
     for query, card_id in (
         ("weights within a distance band", "trees-tree_distance_sums"),
         ("first value at least", "data-structures-segment_tree"),
@@ -383,7 +398,7 @@ def main():
         assert search_score(search, words(query)) is not None, query
     assert json.loads(index.cards["strings-minimum_rotation"]["data-upstream"]) is None
     assert json.loads(index.cards["data-structures-static_range_minimum"]["data-upstream"])
-    check_practice(catalog, html, node)
+    check_practice(catalog, html, hosted_html, node)
     check_search(index, catalog, html, node)
     if node:
         check_contest_search(index, catalog, html, node)
