@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: MIT
 
+import json
+
 MOD = 1_000_000_007
 
 
@@ -29,3 +31,13 @@ def parents_from(graph, start):
 
 def one_based(edges):
     return [(a + 1, b + 1, *weight) for a, b, *weight in edges]
+
+
+def save_failure(directory, name, seed, case, reason, files, *, interactive=False):
+    directory.mkdir()
+    metadata = {"submission": name, "seed": seed, "case": case,
+                "interactive": interactive, "reason": str(reason)}
+    for filename, content in files.items():
+        (directory / filename).write_bytes(content)
+    (directory / "case.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    return f"\nSaved counterexample to {directory}"

@@ -42,7 +42,7 @@ python3 benchmarks/contest_workflow.py
 python3 benchmarks/contest_workflow.py --baseline /path/to/previous/checkout
 ```
 
-The workflow probe first reports top-one, top-three, and missed results on 28 queries. It then checks twelve statement-style search phrases for the intended header and judge adapter, exports the submissions, and runs their fixtures. It times lookup separately from bundling, compilation, and fixture execution. Use `--search-only` to skip the submission builds. The optional `--baseline` reports the same metrics on an earlier checkout. The fixed prompts are a regression workload and include queries for newly added features. Use these measurements for tool latency and discoverability. Human solution-writing time depends on the problem and contestant.
+The workflow probe first reports top-one, top-three, and missed results on 28 queries. It then checks thirteen statement-style search phrases for the intended header and judge adapter, exports the submissions, and runs their fixtures. It times lookup separately from bundling, compilation, and fixture execution. Use `--search-only` to skip the submission builds. The optional `--baseline` reports the same metrics on an earlier checkout. With `--repetitions 3 --json workflow.json`, both checkouts run on alternating orders and the report preserves each query’s lookup rank, lookup time, checked build time, and the median by stage. The fixed prompts are a regression workload and include queries for newly added features. Use these measurements for tool latency and discoverability. Human solution-writing time depends on the problem and contestant.
 
 ## Compare a baseline
 
@@ -117,3 +117,10 @@ Composition is compared with convolution-based Horner evaluation using the same 
 To reproduce the faster lookup comparison against the merged PR #75 checkout, pass
 `--queries benchmarks/search_fresh_evaluation.json --repetitions 5`. Use
 `--queries benchmarks/search_fresh_holdout.json` for the untuned follow-up set.
+
+### Compiler and input comparisons
+
+CI records three trials per workload on GCC and Clang. Open the benchmark artifacts for the source commit, flags, machine, elapsed times, peak RSS, and per-workload medians. Compare baseline and candidate runs on the same runner or local machine with the same compiler and flags. The CI compiler results are separate series because runner hardware can vary.
+
+- `random-suffixes` checks the permutation and adjacent ordering of 400,000 seeded random bytes. Compare it with `periodic-suffixes` when changing the suffix sorter.
+- `grid-manhattan-mst` connects a shuffled 400 × 500 lattice. A spanning tree needs exactly 199,999 unit-length edges. The check also verifies that every edge joins previously separate components.

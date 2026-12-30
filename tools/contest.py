@@ -163,12 +163,14 @@ def init_workspace(catalog, name, directory, with_solution):
 
 
 def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False, sanitize=False,
-          oracle_seed=None, oracle_cases=None, oracle_case=None):
+          oracle_seed=None, oracle_cases=None, oracle_case=None, failure_dir=None):
     from difflib import unified_diff
     from itertools import islice
     import subprocess
     import tempfile
 
+    if failure_dir is not None:
+        validate_failure_dir(failure_dir)
     catalog_fixtures = []
     interactive = False
     if oracle and name is None:
@@ -224,6 +226,8 @@ def check(catalog, name, solution, output, timeout, cases, tokens, oracle=False,
                 oracle_args += ["--cases", str(oracle_cases)]
             if oracle_case is not None:
                 oracle_args += ["--case-index", str(oracle_case)]
+            if failure_dir is not None:
+                oracle_args += ["--failure-dir", str(failure_dir)]
             run_oracle(name, binary, timeout, oracle_args)
     if output is not None:
         output.write_text(text, encoding="utf-8")
@@ -284,13 +288,17 @@ def stress_check(checker, directory, files, timeout):
     return f"checker {error}" if error else None
 
 
+def validate_failure_dir(directory):
+    if directory.exists() or directory.is_symlink():
+        raise ValueError(f"--failure-dir already exists: {directory}")
+    if not directory.parent.is_dir():
+        raise ValueError(f"--failure-dir parent does not exist: {directory.parent}")
+
+
 def stress(args):
     import tempfile
 
-    if args.failure_dir.exists() or args.failure_dir.is_symlink():
-        raise ValueError(f"--failure-dir already exists: {args.failure_dir}")
-    if not args.failure_dir.parent.is_dir():
-        raise ValueError(f"--failure-dir parent does not exist: {args.failure_dir.parent}")
+    validate_failure_dir(args.failure_dir)
     if not args.generator.is_file():
         raise ValueError(f"generator file does not exist: {args.generator}")
     checker = args.checker.resolve() if args.checker is not None else None
@@ -374,6 +382,7 @@ def main():
     test.add_argument("--oracle-seed", type=int, help="seed for generated semantic cases")
     test.add_argument("--oracle-cases", type=int, help="number of generated semantic cases (default: 48)")
     test.add_argument("--oracle-case", type=int, help="replay one zero-based generated case")
+    test.add_argument("--failure-dir", type=Path, help="save the first generated failure in a new directory")
     upstream = commands.add_parser("judge", help="verify with the Library Checker generators and checker")
     upstream.add_argument("name", help="submission ID, judge problem ID, or exact judge URL with upstream verification")
     upstream.add_argument("--upstream", type=Path, required=True, help="Library Checker problems checkout")
@@ -406,6 +415,8 @@ def main():
         if args.command == "check":
             if any(value is not None for value in (args.oracle_seed, args.oracle_cases, args.oracle_case)) and not args.oracle:
                 raise ValueError("--oracle-seed, --oracle-cases and --oracle-case require --oracle")
+            if args.failure_dir is not None and not args.oracle:
+                raise ValueError("--failure-dir requires --oracle")
             if args.oracle_cases is not None and args.oracle_cases < 1:
                 raise ValueError("--oracle-cases must be positive")
             if args.oracle_case is not None:
@@ -429,7 +440,8 @@ def main():
             else:
                 check(catalog, name, args.source, args.output, args.timeout, args.case, args.tokens,
                       oracle=args.oracle, sanitize=args.sanitize,
-                      oracle_seed=args.oracle_seed, oracle_cases=args.oracle_cases, oracle_case=args.oracle_case)
+                      oracle_seed=args.oracle_seed, oracle_cases=args.oracle_cases, oracle_case=args.oracle_case,
+                      failure_dir=args.failure_dir)
     except errors as error:
         parser.exit(1, f"contest: {error}\n")
 

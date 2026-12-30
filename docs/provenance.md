@@ -14,3 +14,9 @@ The [per-file audit](legacy-audit.md) records the first visible repository commi
 | [BigInt fork](https://gist.github.com/syntaxhacker/e3e65ed1e61a06d8ad620cf6dba7d938#file-bigint-cpp) | Near-complete overlap points to a shared implementation. | The gist is itself a fork. Original authorship and reuse terms remain unresolved. |
 
 The MIT distribution is built from maintained sources by [the packaging tool](../tools/package.py). Historical files retain their in-file credit and individual terms. Source matching used file headers, commit history and token comparisons with the snapshots above, followed by inspection of the strongest candidate matches. Common formulas, generic algorithm names and import commits alone were treated as weak evidence.
+
+## Review a historical file
+
+Run `python3 tools/check_legacy_inventory.py --reuse-report` to export the audit as JSON. Each row gives the first visible commit, source evidence, any upstream leads, related maintained headers, GNU syntax status, and distribution scope. A matching algorithm or source lead does not establish reuse terms. Give preference to the independently maintained replacement when one exists. To import an adaptation, record the exact upstream file and revision and verify its applicable terms and attribution first.
+
+The ZIP packager rejects archived paths and checks the license identifier on every maintained source input it distributes. Generated bundles are built from those inputs. Historical code with unresolved origin or terms stays in the archive, with its source leads in the inventory.

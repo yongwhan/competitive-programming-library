@@ -14,7 +14,19 @@ Number a rooted tree so each subtree is contiguous and each path covers logarith
 
 ## Correctness sketch
 
+### When to choose it
+
+Use the compact layout for subtree intervals and path operations where segment order is immaterial, such as sum, minimum, or bitwise OR. When composing functions along a directed path, use [the ordered segments](heavy_light.md) with aggregates in both directions.
+
+### Worked proof
+
 Each vertex chooses its largest child as heavy. Along a light edge, the child has at most half the parent's subtree size, so a path crosses logarithmically many light edges. Visit the heavy child first in preorder to make each chain and subtree contiguous.
+
+The logarithmic bound comes from halving. If the chosen path leaves a vertex by a light edge, there is a sibling subtree at least as large as the chosen subtree. The parent contains both subtrees and itself, so the chosen subtree has fewer than half as many vertices as its parent. Applying this argument on both sides of the LCA bounds the number of visited intervals.
+
+### Counterexample
+
+On the path with functions `2x` and `x+1`, traversing in one direction gives `2x+1` and reversing it gives `2x+2`. A callback receiving just unordered half-open ranges cannot recover that direction. For edge queries, store each edge at its child and exclude the LCA position. [Checked directional path query](../../verification.md#vertex-set-path-composite)
 
 ## Runnable example
 

@@ -17,7 +17,8 @@ from time import perf_counter
 WORKLOADS = ("boundary", "text-index", "xor", "flow", "dynamic-tree",
              "wide-bfs", "collinear-hull", "periodic-suffixes", "equal-rmq",
              "deep-flow", "long-shared-prefixes", "cocircular-grid", "dense-apsp",
-             "dominated-dijkstra", "duplicate-matching", "persistent-histories")
+             "dominated-dijkstra", "duplicate-matching", "persistent-histories",
+             "grid-manhattan-mst", "random-suffixes")
 
 
 def cpu_model():
@@ -101,7 +102,9 @@ def run():
         for name, trials in samples.items()
     }
     if args.json:
-        data = {"environment": environment, "samples": samples, "medians": medians}
+        sys.path.insert(0, str(root / "tools"))
+        from build_identity import source_commit
+        data = {"commit": source_commit(), "environment": environment, "samples": samples, "medians": medians}
         args.json.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     if baseline and regression(baseline, medians, args.max_ratio):
         raise SystemExit(1)
