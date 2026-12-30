@@ -193,6 +193,50 @@ def main():
         live = run("check", "cses_inversion_sorting", *replay_case)
         assert live.returncode == 0 and "interactive oracle seed 2017, case 17 passed" in live.stdout, live.stderr
         assert run("check", "cses_building_teams", *replay_case, "--oracle-cases", "48").returncode != 0
+        saved = scratch / "generated failure"
+        bad_reply = scratch / "bad-reply.cpp"
+        bad_reply.write_text(
+            '#include <iostream>\nint main() { std::cout << "BAD\\n"; std::cerr << "diagnosis\\n"; }\n',
+            encoding="utf-8",
+        )
+        captured = run("check", "cses_subarray_divisibility", "--source", str(bad_reply),
+                       *replay_case, "--failure-dir", str(saved))
+        assert captured.returncode != 0 and "Saved counterexample" in captured.stderr, captured.stderr
+        details = json.loads((saved / "case.json").read_text())
+        assert (details["submission"], details["seed"], details["case"], details["interactive"]) == (
+            "cses_subarray_divisibility", 2017, 17, False
+        )
+        assert (saved / "input.in").stat().st_size > 0
+        assert (saved / "actual.out").read_bytes() == b"BAD\n"
+        assert (saved / "stderr.txt").read_bytes() == b"diagnosis\n"
+        replay_files = ("--case", str(saved / "input.in"), str(saved / "expected.out"), "--tokens")
+        assert run("check", "cses_subarray_divisibility", *replay_files).returncode == 0
+        assert run("check", "--source", str(bad_reply), *replay_files).returncode != 0
+        prior = (saved / "case.json").read_bytes()
+        repeated = run("check", "cses_subarray_divisibility", *replay_case, "--failure-dir", str(saved))
+        assert repeated.returncode != 0 and "already exists" in repeated.stderr
+        assert (saved / "case.json").read_bytes() == prior
+
+        oracle_witness = scratch / "oracle witness failure"
+        check = run("check", "cses_building_teams", "--source", str(bad_reply),
+                    *replay_case, "--failure-dir", str(oracle_witness))
+        assert check.returncode != 0 and (oracle_witness / "input.in").is_file()
+        assert not (oracle_witness / "expected.out").exists()
+        passing = scratch / "passing"
+        assert run("check", "cses_building_teams", *replay_case, "--failure-dir", str(passing)).returncode == 0
+        assert not passing.exists()
+
+        dialogue = scratch / "dialogue failure"
+        live = run("check", "cses_inversion_sorting", "--source", str(bad_reply),
+                   *replay_case, "--failure-dir", str(dialogue))
+        assert live.returncode != 0 and "Saved counterexample" in live.stderr, live.stderr
+        assert "judge> " in (dialogue / "dialogue.log").read_text()
+        assert "solver> BAD" in (dialogue / "dialogue.log").read_text()
+        assert (dialogue / "stderr.txt").read_bytes() == b"diagnosis\n"
+        retry = run("check", "cses_inversion_sorting", "--case",
+                    str(dialogue / "judge.in"), str(dialogue / "expected.out"))
+        assert retry.returncode == 0 and "PASS judge.in" in retry.stdout, retry.stderr
+
         fixture_output = root / "tests/fixtures/cses_building_teams.out"
         check = run("check", "cses_building_teams", "--oracle", "--output", str(fixture_output))
         assert check.returncode != 0 and "source and fixture paths" in check.stderr

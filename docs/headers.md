@@ -139,6 +139,7 @@ Add `-Iinclude` when compiling. Public declarations live in `namespace cp`. Indi
 | Geometry | [Convex hull diameter](reference/geometry/hull_diameter.md) | O(n) furthest pair on a strict convex hull |
 | Geometry | [Convex hull](reference/geometry/convex_hull.md) | O(n log n) time and O(n) extra space |
 | Geometry | [Manhattan distances](reference/geometry/manhattan_distance.md) | Insertion-only diameter and exact pairwise distance total |
+| Geometry | [Manhattan minimum spanning tree](reference/geometry/manhattan_spanning_tree.md) | O(n log(n+1)) time, O(n) extra space |
 | Geometry | [Orthogonal path](reference/geometry/orthogonal_path.md) | Find the first repeated point in an integer orthogonal walk |
 | Geometry | [Closed segment intersection](reference/geometry/segment_intersection.md) | O(1) with exact integer predicates |
 | Geometry | [Polygon area and point location](reference/geometry/polygon.md) | O(n) time and O(1) extra space |

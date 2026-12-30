@@ -18,6 +18,7 @@
 #include "data-structures/static_range_minimum.hpp"
 #include "geometry/convex_hull.hpp"
 #include "geometry/delaunay.hpp"
+#include "geometry/manhattan_spanning_tree.hpp"
 #include "graphs/floyd_warshall.hpp"
 #include "graphs/hopcroft_karp.hpp"
 #include "graphs/shortest_paths.hpp"
@@ -323,6 +324,59 @@ bool persistent_histories() {
     return tree.fold(original,0,size) == 0 && tree.fold(parent,0,size) == 3*static_cast<Value>(size);
 }
 
+bool grid_manhattan_mst() {
+    constexpr std::int64_t rows = 400, columns = 500;
+    std::vector<cp::Point> points;
+    points.reserve(rows * columns);
+    for (std::int64_t x = 0; x < rows; ++x) {
+        for (std::int64_t y = 0; y < columns; ++y) {
+            points.push_back({x, y});
+        }
+    }
+    std::mt19937 random(748);
+    std::shuffle(points.begin(), points.end(), random);
+    const auto tree = cp::manhattan_spanning_tree(points);
+    if (tree.size() != points.size() - 1) {
+        return false;
+    }
+    cp::DisjointSet components(points.size());
+    for (const auto& edge : tree) {
+        if (edge.weight != 1 || !components.unite(edge.first, edge.second)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool random_suffixes() {
+    constexpr std::size_t size = 400'000;
+    std::mt19937 random(107);
+    std::string text(size, '\0');
+    for (auto& byte : text) {
+        byte = static_cast<char>(random() % 256);
+    }
+    const auto suffixes = cp::suffix_array(text);
+    if (suffixes.size() != size) {
+        return false;
+    }
+    std::vector<std::size_t> rank(size + 1, 0);
+    for (std::size_t i = 0; i < size; ++i) {
+        const auto offset = suffixes[i];
+        if (offset >= size || rank[offset] != 0) {
+            return false;
+        }
+        rank[offset] = i + 1;
+    }
+    for (std::size_t i = 1; i < size; ++i) {
+        const auto a = suffixes[i - 1], b = suffixes[i];
+        const auto first = static_cast<unsigned char>(text[a]), second = static_cast<unsigned char>(text[b]);
+        if (first > second || (first == second && rank[a + 1] >= rank[b + 1])) {
+            return false;
+        }
+    }
+    return true;
+}
+
 struct Workload {
     std::string_view name;
     bool (*check)();
@@ -338,7 +392,8 @@ int main(int argc, char** argv) {
                                {"deep-flow", deep_flow}, {"long-shared-prefixes", long_shared_prefixes},
                                {"cocircular-grid", cocircular_grid}, {"dense-apsp", dense_apsp},
                                {"dominated-dijkstra", dominated_dijkstra}, {"duplicate-matching", duplicate_matching},
-                               {"persistent-histories", persistent_histories}};
+                               {"persistent-histories", persistent_histories},
+                               {"grid-manhattan-mst", grid_manhattan_mst}, {"random-suffixes", random_suffixes}};
     if (argc > 2) {
         return 2;
     }

@@ -8,7 +8,7 @@ The optional CMake target `cp::library` supplies the include directory and C++17
 | --- | --- |
 | Linux GCC and Clang | Full header, example, and submission suite. The package also checks the portable header. |
 | macOS Apple Clang | Focused verification, CMake installation, and the portable header. |
-| Windows MSVC x64 | Portable single-header smoke test in strict C++17 mode. |
+| Windows MSVC x64 | Strict C++17 portable bundle and unpacked ZIP clients. CI builds connectivity, lazy range updates, and modular convolution against a relocated install. |
 
 The full `cp.hpp` requires the 128-bit integer extension used by six geometry headers. The [verification catalog](verification.md) marks every affected header and its dependent headers. Use `cp-portable.hpp` from the release ZIP or generate it with `python3 tools/bundle.py --portable -o cp-portable.hpp`. You can also include individual topic headers.
 

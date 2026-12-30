@@ -24,6 +24,12 @@ Initially, placing LMS positions in input order is enough for the passes to sort
 
 The LCP pass reuses a match when advancing a starting offset by one. Dropping the leading byte leaves a lower bound of the previous match length minus one for the next adjacent comparison.
 
+### Answer LCP queries between arbitrary suffixes
+
+Build inverse ranks so each starting offset maps to its position in the suffix order. If the two ranks are `a < b`, their common-prefix length is the minimum of the adjacent LCP values on `[a,b)`. Every suffix lexicographically between them shares any common prefix of the endpoints. Conversely, if every adjacent pair shares at least k bytes, transitivity gives k bytes at the endpoints. On `banana`, suffixes at offsets 5 and 1 have ranks 0 and 2. Take the minimum of 1 and 3 to get one byte.
+
+Use [linear-space static minimum queries](../data-structures/static_range_minimum.md) for many such comparisons. Equal offsets have LCP `n-offset`. Return that directly, since the adjacent interval is empty in this case.
+
 ## Runnable example
 
 The smallest suffix of `banana` is `a` at offset 5. Its next neighbor is `ana` at offset 3.

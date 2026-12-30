@@ -51,3 +51,14 @@ With positive rewards one can collect every vertex reward in an SCC before leavi
 Replay [`cses_planets_cycles`](../verification.md#cses-planets-cycles) after submitting. [Functional graph guide](../reference/graphs/functional_graph.md)
 
 </details>
+
+### Transfer to another judge
+
+**Attempt.** A gold vendor can buy in one town and sell in another after traveling along one or more allowed roads. Decide what to propagate through a chain of towns. [AtCoder Peddler](https://atcoder.jp/contests/abc188/tasks/abc188_e?lang=en)
+
+<details>
+<summary>Model solution and verification</summary>
+
+The roads go from smaller to larger town IDs, so visit towns in that order. For each town, keep the minimum price reaching it from a strict predecessor. Compare selling there with that predecessor price before allowing the current price to flow along outgoing edges. A one-edge graph with prices 7 and 3 yields −4. Including the selling town in the minimum before evaluating the sale would incorrectly yield zero. Time is linear in the graph size. [Checked adapter](../verification.md#atcoder-peddler)
+
+</details>

@@ -81,6 +81,15 @@ python3 tools/contest.py check cses_building_teams --source main.cpp --oracle \
   --oracle-seed 80881 --oracle-case 17
 ```
 
+### Save a counterexample
+
+Add `--failure-dir /tmp/cp-counterexample` to an oracle run. The directory is created on the first generated failure. It must be a new path with an existing parent. A passing run leaves it absent. The `case.json` records the submission ID, seed, index, and failure reason.
+
+- Batch runs save the full `input.in`, candidate `actual.out`, and `stderr.txt`. For a token oracle, they also save `expected.out`. Replay that pair with `--case /tmp/cp-counterexample/input.in /tmp/cp-counterexample/expected.out --tokens`. For a semantic witness, use the recorded seed and index because there can be several correct outputs.
+- Interactive runs save `judge.in`, the expected outcome, the observed `dialogue.log`, and stderr. Replay with the same submission ID and `--case /tmp/cp-counterexample/judge.in /tmp/cp-counterexample/expected.out`. The judge reads the hidden data and starts a live session.
+
+For a fixed batch regression, copy a confirmed input and reference output to a new fixture pair named `SUBMISSION.case-name.in` and `SUBMISSION.case-name.out`. Run the reference adapter against the pair and use its exact formatting for the expected file. For problems with multiple valid answers, keep the independent oracle for candidate checking.
+
 ## Check an interactive submission
 
 ```sh
