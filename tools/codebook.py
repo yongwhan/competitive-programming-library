@@ -282,7 +282,7 @@ def source_block(title, path):
 
 
 def prose_block(text):
-    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text.strip())
+    text = re.sub(r"\[([^\[\]\n]+)\]\([^)\n]+\)", r"\1", text.strip())
     text = text.replace("`", "").replace("**", "")
     return f'<pre class="api">{escape(text)}</pre>\n'
 
@@ -321,7 +321,8 @@ def artifact_links(name, spec, *, downloads):
     input_label, output_label = ("Judge data", "Expected outcome") if spec.get("interactive") else (
         "Fixture input", "Fixture output")
     return tuple(
-        f'<a {attributes} href="{prefix}{path}">{label}</a>'
+        f'<a {attributes} href="{prefix}{path}" '
+        f'aria-label="{escape(label)} for {escape(spec["title"])}">{label}</a>'
         for path, label in zip(submission_paths(name), ("Standalone C++", input_label, output_label))
     )
 
@@ -363,12 +364,12 @@ def render(catalog, *, downloads=False, commit=None, reference_output=None):
         chunks.append('''<nav aria-label="Verified downloads">
   <ul>
     <li><a href="downloads/cp-library.zip">Library ZIP</a></li>
-    <li>General booklet <a href="downloads/icpc-reference-a4.pdf">A4</a> ·
-      <a href="downloads/icpc-reference-letter.pdf">US Letter</a> ·
-      <a href="downloads/icpc-source.hpp">C++ source</a></li>
-    <li>Geometry booklet <a href="downloads/icpc-geometry-a4.pdf">A4</a> ·
-      <a href="downloads/icpc-geometry-letter.pdf">US Letter</a> ·
-      <a href="downloads/icpc-geometry-source.hpp">C++ source</a></li>
+    <li>General booklet <a href="downloads/icpc-reference-a4.pdf" aria-label="A4 general booklet">A4</a> ·
+      <a href="downloads/icpc-reference-letter.pdf" aria-label="US Letter general booklet">US Letter</a> ·
+      <a href="downloads/icpc-source.hpp" aria-label="C++ source for the general booklet">C++ source</a></li>
+    <li>Geometry booklet <a href="downloads/icpc-geometry-a4.pdf" aria-label="A4 geometry booklet">A4</a> ·
+      <a href="downloads/icpc-geometry-letter.pdf" aria-label="US Letter geometry booklet">US Letter</a> ·
+      <a href="downloads/icpc-geometry-source.hpp" aria-label="C++ source for the geometry booklet">C++ source</a></li>
     <li><a href="downloads/build.txt">Verified commit and CI run</a> ·
       <a href="downloads/SHA256SUMS">Checksums</a></li>
   </ul>

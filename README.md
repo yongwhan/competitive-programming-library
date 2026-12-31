@@ -43,7 +43,7 @@ For other workflows, see the [CMake target](docs/cmake.md), [VS Code snippets](d
 ## Learn and verify
 
 - Try **Algorithm practice** in the [codebook](https://yongwhan.github.io/competitive-programming-library/), then follow the [learning paths and self-checks](docs/learning-path.md), work through the [practice tracks](docs/practice-tracks.md), or look up problems by algorithm in the [practice guide](docs/practice.md).
-- See which regression tests and judges cover each header in the [verification catalog](docs/verification.md). Run `CXX=c++ tests/run.sh` for all maintained checks, add `--jobs 4` to run independent C++ checks concurrently, or add `--header data-structures/static_range_minimum.hpp` for one header.
+- See which regression tests and judges cover each header in the [verification catalog](docs/verification.md). Run `CXX=c++ bash tests/run.sh` for all maintained checks, add `--jobs 4` to run independent C++ checks concurrently, or add `--header data-structures/static_range_minimum.hpp` for one header.
 - Use the [benchmarks](benchmarks/README.md) to reproduce time and memory measurements. Use the [verification workflow](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) to find CI results and branch ZIPs.
 - Build a local ZIP with `python3 tools/package.py /tmp/cp-library.zip` or export the standalone sample submissions with `python3 tools/catalog.py export /tmp/cp-submissions`.
 

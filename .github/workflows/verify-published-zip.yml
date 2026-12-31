@@ -30,7 +30,7 @@ jobs:
           mkdir -p consumer/external/cp
           asset="cp-library-${RELEASE_TAG}.zip"
           gh release download --repo "$GITHUB_REPOSITORY" --pattern "$asset" -- "$RELEASE_TAG"
-          unzip -q "$asset" -d consumer/external/cp
+          python3 -m zipfile -e "$asset" consumer/external/cp
 
       - name: Build and run a CMake consumer
         working-directory: ${{ runner.temp }}/consumer
@@ -48,6 +48,10 @@ jobs:
           printf 'true\nfalse\n' > expected.txt
           build/solution > actual.txt
           diff -u expected.txt actual.txt
+
+      - name: Run the documented focused header check
+        working-directory: ${{ runner.temp }}/consumer/external/cp
+        run: CXX=c++ bash tests/run.sh --header data-structures/static_range_minimum.hpp
 
       - name: Bundle and check a contest solution
         working-directory: ${{ runner.temp }}/consumer/external/cp
