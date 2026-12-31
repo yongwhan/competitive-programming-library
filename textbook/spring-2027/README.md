@@ -8,6 +8,12 @@ Read the applicable header for indexing, arithmetic bounds, and input
 preconditions. Some exact geometry and numerical routines use Boost
 Multiprecision. Several headers use the GCC/Clang `__int128` extension.
 
+## Quick start
+
+From the repository root, change into `textbook/spring-2027`.
+From the companion ZIP, change into `spring-2027` directly.
+Both layouts support the commands below.
+
 ## Start with Chapter 3
 
 The [Chapter 3 headers](overleaf-upload-95-plus/course/reference) include:
@@ -55,6 +61,16 @@ path, pass `--boost-include /path/to/boost/include`.
 These are local oracle checks and regressions. Some handwritten
 listings in the book are independent examples with their own contracts.
 
-The Spring companion workflow runs these five Chapter 3 checks with
-Clang sanitizers and with optimized GCC. The manuscript release has
-a separate verification bundle for printed listings.
+The [wavelet matrix reference](overleaf-upload-95-plus/course/reference/wavelet_reference.h)
+includes the Chapter 4 endpoint arithmetic checks. Verify it with
+`python3 test_wavelet.py`.
+
+For Chapter 15, run `python3 test_rotation_and_squares.py` to check
+minimum rotation, square groups, and occurrence counts against direct
+oracles. For either test, use `--compiler g++ --release` for an
+optimized GCC build.
+
+The Spring companion workflow checks the Chapter 3 references, the
+wavelet matrix, and the string examples with Clang sanitizers and
+optimized GCC. The manuscript release separately records evidence
+for printed listings.

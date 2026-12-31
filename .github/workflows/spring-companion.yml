@@ -59,6 +59,7 @@ jobs:
             test_path_matching_penalty.py \
             test_signed_block_dp.py \
             test_dp_method_diagnostic.py \
-            test_wavelet.py; do
+            test_wavelet.py \
+            test_rotation_and_squares.py; do
             python3 "$test" "${flags[@]}"
           done
