@@ -27,7 +27,7 @@ Paste a judge URL into the [searchable C++17 codebook](https://yongwhan.github.i
      --oracle --output /tmp/school-dance/submit.cpp
    ```
 
-3. Get the [verified ZIP and PDFs from the codebook](https://yongwhan.github.io/competitive-programming-library/) for offline use. The ZIP includes searchable `codebook.html`, full and portable single-header builds, and prebundled judge solutions. The [print guide](docs/codebook.md#compact-icpc-booklet) covers the A4 and US Letter references. The [paper drills](docs/paper-practice.md) check code typed from the booklet. [Tagged versions](https://github.com/yongwhan/competitive-programming-library/releases)
+3. Get the [verified ZIP and PDFs from the codebook](https://yongwhan.github.io/competitive-programming-library/) for offline use. The ZIP includes searchable `codebook.html`, full and portable single-header builds, and prebundled judge solutions. The [print guide](docs/codebook.md#compact-icpc-booklet) covers the A4 and US Letter references. The [paper drills](docs/paper-practice.md) check code typed from the booklet. [Tagged versions](https://github.com/yongwhan/competitive-programming-library/releases) · [Published ZIP checks](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify-published-zip.yml)
 
 ## Use it in a C++17 project
 
@@ -46,6 +46,10 @@ For other workflows, see the [CMake target](docs/cmake.md), [VS Code snippets](d
 - See which regression tests and judges cover each header in the [verification catalog](docs/verification.md). Run `CXX=c++ tests/run.sh` for all maintained checks, add `--jobs 4` to run independent C++ checks concurrently, or add `--header data-structures/static_range_minimum.hpp` for one header.
 - Use the [benchmarks](benchmarks/README.md) to reproduce time and memory measurements. Use the [verification workflow](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) to find CI results and branch ZIPs.
 - Build a local ZIP with `python3 tools/package.py /tmp/cp-library.zip` or export the standalone sample submissions with `python3 tools/catalog.py export /tmp/cp-submissions`.
+
+### Why an empty rectangle needs an early return
+
+Take a one-row grid `[-INT64_MAX, INT64_MAX, 1]`. For `sum(1, 1, 1, 3)`, the top and bottom bounds coincide, so the answer is zero. The prefix-sum formula would evaluate `1 - (-INT64_MAX)` before subtracting the matching terms. That intermediate exceeds the range of `int64_t` even though every prefix fits. The grid routines validate the bounds and return zero before doing any prefix arithmetic. See the [regression case](https://github.com/yongwhan/competitive-programming-library/blob/a335016cc1648202991dc3d960e0002eb2b2369c/tests/range_query_structures.cpp#L33-L46) and [fix in PR #129](https://github.com/yongwhan/competitive-programming-library/pull/129).
 
 ## Directory layout
 
