@@ -1,7 +1,9 @@
 #pragma once
 #include <algorithm>
+#include <cassert>
 #include <deque>
 #include <optional>
+#include <utility>
 #include <vector>
 
 namespace course_ref {
@@ -81,6 +83,45 @@ inline std::optional<std::vector<int>> bounded_knapsack_choices(
         int take = used[i - 1][target];
         answer[i - 1] = take;
         target -= take * items[i - 1].weight;
+    }
+    return answer;
+}
+
+// Same exact-weight and reverse-lexicographic contract as the full table.
+// block_size must be positive. Save block starts, then store parents for
+// only the block being replayed.
+inline std::optional<std::vector<int>> bounded_knapsack_checkpoint_choices(
+    const std::vector<BoundedItem>& items, int target, std::size_t block_size
+) {
+    assert(block_size > 0);
+    const std::size_t count = items.size();
+    ExactWeights values(target + 1);
+    values[0] = 0;
+    std::vector<ExactWeights> checkpoints;
+    for (std::size_t i = 0; i < count; ++i) {
+        if (i % block_size == 0) checkpoints.push_back(values);
+        values = bounded_item_choices(values, items[i], [](int, int) {});
+    }
+    if (!values[target]) return std::nullopt;
+
+    std::vector<int> answer(count);
+    for (std::size_t end = count; end > 0;) {
+        const std::size_t block = (end - 1) / block_size;
+        const std::size_t start = block * block_size;
+        values = std::move(checkpoints[block]);
+        std::vector<std::vector<int>> used(end - start, std::vector<int>(values.size()));
+        for (std::size_t i = start; i < end; ++i) {
+            auto& row = used[i - start];
+            values = bounded_item_choices(values, items[i], [&](int weight, int copies) {
+                row[weight] = copies;
+            });
+        }
+        for (std::size_t i = end; i > start; --i) {
+            const int copies = used[i - 1 - start][target];
+            answer[i - 1] = copies;
+            target -= copies * items[i - 1].weight;
+        }
+        end = start;
     }
     return answer;
 }

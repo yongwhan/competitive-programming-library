@@ -14,7 +14,7 @@ The [Chapter 3 headers](overleaf-upload-95-plus/course/reference) include:
 
 - [Affine lines](overleaf-upload-95-plus/course/reference/cht_reference.h) for the hull and Li Chao exercises.
 - [Fixed-layer search and reconstruction](overleaf-upload-95-plus/course/reference/dnc_dp_reference.h) for Monge partitioning.
-- [Bounded-knapsack witnesses](overleaf-upload-95-plus/course/reference/bounded_knapsack_witness.h) for exact weights and tie-breaking.
+- [Bounded-knapsack witnesses](overleaf-upload-95-plus/course/reference/bounded_knapsack_witness.h) for exact weights and tie-breaking. Use `bounded_knapsack_choices` for full parent storage or `bounded_knapsack_checkpoint_choices` to replay blocks with reduced storage. Both prefer fewer copies of the latest item on a value tie. For `m` items, a block size near `sqrt(m)` uses `O((W+1) sqrt(m))` workspace and `O(m(W+1))` time.
 - [Path-matching penalty recovery](overleaf-upload-95-plus/course/reference/path_matching_penalty.h) for exact cardinality.
 - [Signed blocks](overleaf-upload-95-plus/course/reference/signed_block_dp_reference.h) for affine candidates that expire.
 - [Signed partition layers](overleaf-upload-95-plus/course/reference/signed_exact_layers.h) for the exercise on invalid monotone pruning.
