@@ -40,13 +40,15 @@ python3 tests/check_cses_release.py /tmp/cp-site/index.html /tmp/cp-site/downloa
 
 GitHub Actions checks for a released tag after deploying the codebook. Publishing a release also launches the same verifier, so the check runs when either the codebook or the release becomes available first. The verifier resolves the tag, checks both live commit markers and the ZIP's embedded identity, then downloads the ZIP, four PDFs, and two printed C++ listings from both services. It compares their bytes and checks both SHA-256 manifests. A Pages build without a matching published release skips the release comparison.
 
-Recheck a live release from the [Verify live codebook release workflow](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify-live-release.yml) using its **Run workflow** button and the tag, or run the same check locally.
+Compare a release while Pages serves its tagged commit. Check the first line of [build.txt](https://yongwhan.github.io/competitive-programming-library/downloads/build.txt) against the release tag’s commit. Supply the matching tag in the [Verify live codebook release workflow](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify-live-release.yml) or set `tag` to that release tag and run the same check locally.
 
 ```sh
-python3 tests/check_live_release.py v1.41.0
+python3 tests/check_live_release.py "$tag"
 ```
 
 The check waits briefly for GitHub Pages after a deployment and allows up to 20 minutes when a release is published. Once the expected commit is live, missing or mismatched assets fail the check. For a failed check, open its job log to identify the missing or mismatched file, then compare the release's verification run with the live build link.
+
+After Pages advances, verify a tagged download using the `SHA256SUMS` from that same release. Save all seven assets and the manifest in one directory, then run `shasum -a 256 -c SHA256SUMS` there.
 
 ## Build version-matched assets
 
