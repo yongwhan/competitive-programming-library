@@ -6,6 +6,7 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 | What you need | Start here |
 | --- | --- |
+| Check what you can reuse | [License map](#license) |
 | Find code for a contest problem | [Search by operation or judge URL](https://yongwhan.github.io/competitive-programming-library/) |
 | Choose between similar algorithms | [Compare their constraints and costs](docs/compare.md) |
 | Learn an unfamiliar topic | [Start with a practice checkpoint](docs/learning-path.md) |
@@ -65,9 +66,14 @@ Take a one-row grid `[-INT64_MAX, INT64_MAX, 1]`. For `sum(1, 1, 1, 3)`, the top
 
 The packaging tool adds the generated `cp.hpp` at the root of the ZIP and prebundled judge solutions under `submissions/`.
 
-### License
+## License
 
-The [MIT license](LICENSES/MIT.txt) applies to the newly written C++17 headers, their examples, benchmark, tests, and release documentation. The historical snippets under `legacy/` retain their existing terms. See the [source notes](docs/provenance.md) and [per-file inventory](docs/legacy-audit.md) for attribution and review status.
+| Material | Reuse terms |
+| --- | --- |
+| Maintained C++17 headers and examples (`include/`, `examples/`), including the generated `cp.hpp`, `cp-portable.hpp`, and `submissions/` in the release ZIP | [MIT license](LICENSES/MIT.txt). The license also covers the maintained benchmarks, tests, and release documentation. |
+| Historical snippets (`legacy/`), available in the repository | Each file retains its own terms. Start with the [per-file audit](https://github.com/yongwhan/competitive-programming-library/blob/master/docs/legacy-audit.md), then check the file's notices and the cited upstream terms. The [source notes](https://github.com/yongwhan/competitive-programming-library/blob/master/docs/provenance.md) record attribution evidence and unresolved reuse terms. |
+
+The maintained release ZIP excludes `legacy/`.
 
 ## Historical snippets
 
