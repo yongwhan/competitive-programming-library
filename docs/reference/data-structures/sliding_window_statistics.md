@@ -33,4 +33,4 @@ int main() {
 
 ## Contest edge cases
 
-Modes break ties toward the smaller value. Even windows use the lower median. Equal values never form an inversion. Mex ignores negative numbers and numbers beyond the window width. Coordinate compression and ordered updates take O(n log(n+1)) time and O(n) space. Mex uses O(n log(width+1)) time and O(width) working space beyond its result. Intermediate sums, differences, and costs must fit in signed 64 bits. [CSES Sliding Window Cost](https://cses.fi/problemset/task/1077/)
+Modes break ties toward the smaller value. Even windows use the lower median. Equal values never form an inversion. Mex ignores negative numbers and numbers beyond the window width. Coordinate compression and ordered updates take O(n log(n+1)) time and O(n) space. Mex uses O(n log(width+1)) time and O(width) working space beyond its result. For median costs, width one takes O(n) time and accepts the entire signed 64-bit range. For wider windows, the Fenwick value sums and all cost arithmetic must fit in signed 64 bits. [CSES Sliding Window Cost](https://cses.fi/problemset/task/1077/)
