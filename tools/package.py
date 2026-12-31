@@ -28,6 +28,16 @@ def maintained_members(paths):
     return members
 
 
+def license_map():
+    heading = "## License\n"
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    _, _, details = readme.partition("\n" + heading)
+    section = details.partition("\n## ")[0].strip()
+    if not section:
+        raise ValueError("README.md: missing license map")
+    return heading + "\n" + section
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", help="output ZIP file")
@@ -66,6 +76,7 @@ def main():
     ]
     try:
         members = maintained_members(paths)
+        licenses = license_map()
     except (OSError, ValueError) as error:
         parser.exit(1, f"package: {error}\n")
     version = ROOT / "VERSION"
@@ -87,6 +98,8 @@ def main():
         "# Competitive Programming Library\n\n"
         "Compile with C++17. Use `cp.hpp` on a compiler with 128-bit integers, `cp-portable.hpp` "
         "for the portable subset, or add `-Iinclude` and select topic headers.\n\n"
+        f"{licenses}\n\n"
+        "## Documentation and verification\n\n"
         "- [Choose an algorithm](docs/choose.md)\n"
         "- [Compare overlapping algorithms](docs/compare.md)\n"
         "- [Release assets and verification](docs/releases.md)\n"
@@ -102,7 +115,7 @@ def main():
         "- [Practice and submission workflow](docs/practice.md)\n"
         "- [Verification and submission catalog](docs/verification.md) with standalone files in `submissions/`\n"
         "- [Benchmarks](benchmarks/README.md)\n"
-        "- [MIT license](LICENSES/MIT.txt)\n\n"
+        "\n"
         "Verify with `bash tests/run.sh` (requires Python 3).\n"
     ).encode("utf-8")
     with ZipFile(args.output, "w", compression=ZIP_DEFLATED) as archive:
