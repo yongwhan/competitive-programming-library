@@ -2,6 +2,7 @@ name: Verify Spring 2027 companion
 
 on:
   push:
+    branches: ['**']
     paths:
       - 'textbook/spring-2027/**'
       - '.github/workflows/spring-companion.yml'
