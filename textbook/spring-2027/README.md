@@ -8,6 +8,11 @@ Read the applicable header for indexing, arithmetic bounds, and input
 preconditions. Some exact geometry and numerical routines use Boost
 Multiprecision. Several headers use the GCC/Clang `__int128` extension.
 
+For a fixed reader edition, download the ZIP and checksum from the
+[Spring 2027 companion release](https://github.com/yongwhan/competitive-programming-library/releases/tag/spring-2027-reader-rc1).
+Inside the extracted `spring-2027` directory, follow its README to run the
+checks included in that edition.
+
 ## Start with Chapter 3
 
 The [Chapter 3 headers](overleaf-upload-95-plus/course/reference) include:
@@ -26,6 +31,10 @@ a value interval with `low >= high` returns zero. The upper value bound
 is excluded even when it is `INT_MAX`. Build in O(n log(n+1)) time and
 space and answer each query in O(log(n+1)) time. Run
 `python3 test_cascaded_range_counts.py` for the independent regression.
+
+Run `python3 test_wavelet.py` for the
+[wavelet matrix reference](overleaf-upload-95-plus/course/reference/wavelet_reference.h).
+It checks order statistics and half-open value counts, including signed endpoint values.
 
 The [library](library) also covers range queries, graph algorithms,
 geometry, number theory, formal series, and strings.

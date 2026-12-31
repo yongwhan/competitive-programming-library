@@ -76,6 +76,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/tags/${{ inputs.tag || github.event.release.tag_name }}
+          persist-credentials: false
       - name: Download and verify the published companion ZIP
         working-directory: ${{ runner.temp }}
         env:
@@ -86,7 +90,11 @@ jobs:
             --pattern SHA256SUMS.txt --pattern spring-2027-companion.zip -- "$RELEASE_TAG"
           python3 - <<'PY'
           from hashlib import sha256
-          from pathlib import Path
+          from io import BytesIO
+          import os
+          from pathlib import Path, PurePosixPath
+          from stat import S_ISLNK
+          from subprocess import check_output
           from zipfile import ZipFile
 
           archive = Path("spring-2027-companion.zip")
@@ -94,8 +102,25 @@ jobs:
           if Path("SHA256SUMS.txt").read_text(encoding="ascii").split() != expected:
               raise SystemExit("Companion ZIP checksum does not match SHA256SUMS.txt")
 
-          with ZipFile(archive) as package:
-              if not package.namelist() or package.testzip() is not None:
-                  raise SystemExit("Companion ZIP is empty or has a corrupt member")
-          print(f"Verified {archive.name}")
+          source = check_output(
+              ["git", "archive", "--format=zip", "HEAD", "textbook/spring-2027", "LICENSES/MIT.txt"],
+              cwd=os.environ["GITHUB_WORKSPACE"],
+          )
+          with ZipFile(BytesIO(source)) as tagged, ZipFile(archive) as package:
+              files = {name.removeprefix("textbook/"): name for name in tagged.namelist()
+                       if name.startswith("textbook/spring-2027/") and not name.endswith("/")}
+              if not files:
+                  raise SystemExit("Tagged source has no companion files")
+              files["spring-2027/LICENSES/MIT.txt"] = "LICENSES/MIT.txt"
+              directories = {f"{parent}/" for name in files for parent in PurePosixPath(name).parents
+                             if parent != PurePosixPath(".")}
+              published = [item.filename for item in package.infolist() if not item.is_dir()]
+              if len(published) != len(files) or set(published) != files.keys():
+                  raise SystemExit("Companion ZIP file list differs from the tag")
+              for item in package.infolist():
+                  if S_ISLNK(item.external_attr >> 16) or (item.is_dir() and item.filename not in directories):
+                      raise SystemExit("Companion ZIP contains an unexpected directory or symlink")
+              if any(package.read(name) != tagged.read(path) for name, path in files.items()):
+                  raise SystemExit("Companion ZIP file contents differ from the tag")
+              print(f"Verified {len(files)} files in {archive.name} against the tag")
           PY
