@@ -37,6 +37,8 @@ void check(const vector<BoundedItem>& items, int capacity) {
         layer = bounded_item_choices(layer,item,[](int,int){});
     for (int x = 0; x <= capacity; ++x) {
         auto recovered = bounded_knapsack_choices(items,x);
+        for (size_t block = 1; block <= items.size() + 2; ++block)
+            assert(bounded_knapsack_checkpoint_choices(items,x,block) == recovered);
         assert(bool(recovered) == bool(best[x]));
         assert(bool(layer[x]) == bool(best[x]));
         if (best[x]) {
@@ -70,8 +72,18 @@ int main() {
     sparse[4] = LLONG_MIN;
     assert(bounded_item_choices(sparse,{1,0,1},[](int,int){}) == sparse);
 
+    auto signed_limit = bounded_knapsack_checkpoint_choices(
+        {{1,LLONG_MIN,1},{0,0,3}},1,1);
+    assert((signed_limit && *signed_limit == vector<int>{1,0}));
+    auto boundary = bounded_knapsack_checkpoint_choices(
+        {{0,5,2},{2,-4,1},{1,-2,2},{0,0,3}},2,2);
+    assert((boundary && *boundary == vector<int>{2,1,0,0}));
+
     auto large = bounded_knapsack_choices({{1,-3,200000},{1,-3,200000},{0,5,2}},200000);
     assert((large && *large == vector<int>{200000,0,2}));
+    auto large_replay = bounded_knapsack_checkpoint_choices(
+        {{1,-3,200000},{1,-3,200000},{0,5,2}},200000,2);
+    assert(large_replay == large);
     cout << checks << " exact-weight oracle queries, wide keys and a 200,000-weight test\n";
 }
 """

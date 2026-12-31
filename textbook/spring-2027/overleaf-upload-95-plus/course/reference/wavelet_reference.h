@@ -50,8 +50,8 @@ public:
             } else {
                 k -= b-a;
                 rank |= 1;
-                l = level.split + l-a;
-                r = level.split + r-b;
+                l = level.split + (l - a);
+                r = level.split + (r - b);
             }
         }
         return values[rank];
@@ -67,8 +67,8 @@ public:
             int a = level.zeros[l], b = level.zeros[r];
             if (threshold >> bit & 1) {
                 count += b-a;
-                l = level.split + l-a;
-                r = level.split + r-b;
+                l = level.split + (l - a);
+                r = level.split + (r - b);
             } else {
                 l = a; r = b;
             }

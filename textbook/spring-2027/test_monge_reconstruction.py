@@ -16,16 +16,29 @@ using namespace std;
 template<class Cost>
 void check(int n, const Cost& cost) {
     vector<vector<long long>> best(n+1, vector<long long>(n+1));
+    vector<vector<int>> parent(n+1, vector<int>(n+1));
     for (int i = 1; i <= n; ++i) best[1][i] = cost(0,i);
     for (int g = 2; g <= n; ++g)
         for (int i = g; i <= n; ++i) {
             best[g][i] = best[g-1][g-1] + cost(g-1,i);
-            for (int j = g; j < i; ++j)
-                best[g][i] = min(best[g][i], best[g-1][j] + cost(j,i));
+            parent[g][i] = g-1;
+            for (int j = g; j < i; ++j) {
+                const long long candidate = best[g-1][j] + cost(j,i);
+                if (candidate < best[g][i]) {
+                    best[g][i] = candidate;
+                    parent[g][i] = j;
+                }
+            }
         }
     for (int g = 1; g <= n; ++g) {
         const auto ends = course_ref::reconstruct_monge_partition(n,g,cost);
         assert(ends.size() == static_cast<size_t>(g));
+        int end = n;
+        for (int layer = g; layer >= 1; --layer) {
+            assert(ends[layer-1] == end);
+            end = parent[layer][end];
+        }
+        assert(end == 0);
         int left = 0;
         long long value = 0;
         for (int right : ends) {
@@ -62,7 +75,7 @@ int main() {
         int n = 1 + rng()%26;
         vector<vector<int>> u(n, vector<int>(n));
         for (int i = 0; i < n; ++i)
-            for (int j = i+1; j < n; ++j) u[i][j] = u[j][i] = rng()%10;
+                for (int j = i+1; j < n; ++j) u[i][j] = u[j][i] = rng()%3;
         check(n,[&](int l,int r) {
             long long sum = 0;
             for (int i = l; i < r; ++i) for (int j = i+1; j < r; ++j) sum += u[i][j];
@@ -83,7 +96,7 @@ int main() {
         return sum*sum;
     });
     assert((wide == vector<int>{100000,longN}));
-    cout << "1211 small oracle inputs, two teaching traces and two scale cases; "
+    cout << "1211 small inputs with exact witness agreement, two teaching traces and two scale cases; "
          << evaluations << " evaluated intervals on the 4000-by-800 instance\n";
 }
 """

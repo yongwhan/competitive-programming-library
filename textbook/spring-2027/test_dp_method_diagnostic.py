@@ -30,10 +30,15 @@ void compare(const vector<int>& input) {
                 oracle[g][i] = min(oracle[g][i], pair(value,j));
             }
     vector<vector<int>> parent(n+1, vector<int>(n+1,-1));
+    int expected_layer = 1, expected_end = 1;
     course_ref::signed_square_layers(input,n,[&](int g,int i,long long value,int j) {
+        assert(g == expected_layer && i == expected_end);
         assert((oracle[g][i] == pair(value,j)));
         parent[g][i] = j;
+        if (i == n) expected_end = ++expected_layer;
+        else ++expected_end;
     });
+    assert(expected_layer == n+1);
     for (int g = 1; g <= n; ++g) {
         int i = n;
         long long total = 0;
@@ -60,6 +65,29 @@ int main() {
         return prefix[j]*prefix[j] + (prefix[4]-prefix[j])*(prefix[4]-prefix[j]);
     };
     assert(min(restricted(2),restricted(3)) == 20);
+
+    // Correct exact-layer parents need not agree with earliest-first recovery.
+    const vector<int> signed_ties{-2,1,-1,-1,-1};
+    const vector<long long> signed_prefix{0,-2,-1,-2,-3,-4};
+    const auto block = [&](int l,int r) {
+        const long long sum = signed_prefix[r]-signed_prefix[l];
+        return sum*sum;
+    };
+    vector<pair<int,int>> optimal;
+    for (int a=1; a<4; ++a)
+        for (int b=a+1; b<5; ++b)
+            if (block(0,a)+block(a,b)+block(b,5)==6) optimal.emplace_back(a,b);
+    assert((optimal == vector<pair<int,int>>{{1,4},{2,3},{2,4},{3,4}}));
+    assert(block(0,1)+block(1,3)+block(3,5)==8);
+    int last_cut=-1, middle_parent=-1;
+    course_ref::signed_square_layers(signed_ties,3,[&](int g,int i,long long value,int j) {
+        if (g==3 && i==5) {
+            assert(value==6);
+            last_cut=j;
+        }
+        if (g==2 && i==3) middle_parent=j;
+    });
+    assert(last_cut==3 && middle_parent==2);
 
     for (int n = 1, cases = 3; n <= 8; ++n, cases *= 3)
         for (int code = 0; code < cases; ++code) {

@@ -38,18 +38,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Check Chapter 3 reference implementations
+      - name: Check textbook reference implementations
         run: |
           set -euo pipefail
           flags=(--compiler "$CXX")
           if [[ -n "$TEST_FLAGS" ]]; then
             flags+=("$TEST_FLAGS")
           fi
+          cxx_flags=(-O2)
+          if [[ -z "$TEST_FLAGS" ]]; then
+            cxx_flags=(-O1 -g -fsanitize=address,undefined)
+          fi
+          "$CXX" -std=c++17 -Wall -Wextra -Werror "${cxx_flags[@]}" \
+            overleaf-upload-95-plus/course/reference/test_cht_reference.cpp \
+            -o "$RUNNER_TEMP/test_cht_reference"
+          "$RUNNER_TEMP/test_cht_reference"
           for test in \
             test_monge_reconstruction.py \
             test_bounded_knapsack_witness.py \
             test_path_matching_penalty.py \
             test_signed_block_dp.py \
-            test_dp_method_diagnostic.py; do
+            test_dp_method_diagnostic.py \
+            test_wavelet.py; do
             python3 "$test" "${flags[@]}"
           done
