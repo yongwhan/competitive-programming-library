@@ -15,10 +15,10 @@ Start by compiling the connectivity example from the extracted ZIP or a fresh ch
 ```sh
 c++ -std=c++17 -Iinclude examples/dynamic_connectivity.cpp -o /tmp/cp-connectivity
 /tmp/cp-connectivity
-CXX=c++ tests/run.sh --header data-structures/static_range_minimum.hpp
+CXX=c++ bash tests/run.sh --header data-structures/static_range_minimum.hpp
 ```
 
-The example prints `true` and then `false`. The focused check compiles one public header on its own, runs its regression translation units and guide example, and verifies its bundled adapters. Run `tests/run.sh` without arguments for the full local suite. See [CMake installation](cmake.md) for version selection and [compiler support](cmake.md#compiler-support) for the portable bundle.
+The example prints `true` and then `false`. The focused check compiles one public header on its own, runs its regression translation units and guide example, and verifies its bundled adapters. Run `bash tests/run.sh` without arguments for the full local suite. See [CMake installation](cmake.md) for version selection and [compiler support](cmake.md#compiler-support) for the portable bundle.
 
 ## Verify the CSES distribution
 

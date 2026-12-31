@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from build_identity import source_commit
 from bundle import ROOT, WIDE_INTEGER_HEADERS, Bundler
 from catalog import load
-from codebook import render, search_script, source_path
+from codebook import prose_block, render, search_script, source_path
 from discovery import (
     PATTERNS, REFERENCE_INDEX, problem_url_key, query_terms, render_reference_index, search_score, words,
 )
@@ -114,6 +114,7 @@ def check_practice(catalog, html, hosted_html, node):
             assert judge_link(name, spec) in links
             for path in submission_paths(name):
                 artifact = links[prefix + path]
+                assert artifact["aria-label"].endswith(f' for {spec["title"]}')
                 if prefix:
                     assert "download" in artifact
                 else:
@@ -372,6 +373,8 @@ process.stdout.write(JSON.stringify(result));
 
 
 def main():
+    prose = prose_block("Use `[begin, end)` with a [lazy action](lazy_action.md).")
+    assert prose == '<pre class="api">Use [begin, end) with a lazy action.</pre>\n'
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-node", action="store_true", help="require JavaScript parity tests")
     args = parser.parse_args()
