@@ -2,6 +2,48 @@
 
 From a checkout or extracted release ZIP, run the tool with Python 3 and a C++17 compiler. Set `CXX` to another compiler executable if needed.
 
+## Five-minute walkthrough: CSES School Dance
+
+In [CSES School Dance](https://cses.fi/problemset/task/1696/), find as many disjoint pairs as possible from a list of allowed pairs. You'll run the library's bipartite matching solution on the included fixture, then check it against generated cases. Run these commands from the root of a library checkout or extracted release ZIP using a POSIX shell.
+
+### 1. Start from the judge URL
+
+```sh
+scratch=$(mktemp -d)
+workspace="$scratch/school-dance"
+python3 tools/contest.py init 'https://cses.fi/problemset/task/1696/' "$workspace" --with-solution
+```
+
+The CLI looks up the judge URL in the local catalog and writes a standalone `main.cpp` and the fixture files into the new workspace.
+
+### 2. Compile and run the fixture
+
+```sh
+c++ -std=c++17 "$workspace/main.cpp" -o "$workspace/school-dance"
+"$workspace/school-dance" < "$workspace/cses_school_dance.in"
+```
+
+The reference solution prints two pairs for this fixture.
+
+```text
+2
+2 1
+1 2
+```
+
+The first line gives the number of pairs. Each following line names one pair. Other maximum matchings and different pair orderings can also be valid.
+
+### 3. Run the local checker
+
+```sh
+python3 tools/contest.py check cses_school_dance --source "$workspace/main.cpp" \
+  --oracle --output "$workspace/submit.cpp"
+```
+
+Look for `cses_school_dance: 48 semantic oracle cases passed.` The oracle checks that the pairs are allowed, that no participant is used twice, and that the number of pairs is optimal. When the checks pass, the CLI writes `submit.cpp` as a single file ready for CSES.
+
+[See the verification catalog entry](verification.md#cses-school-dance) or [read the matching algorithm guide](reference/graphs/bipartite_right_matching.md).
+
 ## Find a header or judge solution
 
 ```sh
