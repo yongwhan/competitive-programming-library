@@ -46,6 +46,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Install Boost headers for exact orientation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libboost-dev
       - name: Check textbook reference implementations
         run: |
           set -euo pipefail
@@ -67,7 +71,9 @@ jobs:
             test_path_matching_penalty.py \
             test_signed_block_dp.py \
             test_dp_method_diagnostic.py \
-            test_wavelet.py; do
+            test_wavelet.py \
+            test_cascaded_range_counts.py \
+            test_dyadic_orientation.py; do
             python3 "$test" "${flags[@]}"
           done
 
