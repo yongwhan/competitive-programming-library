@@ -46,6 +46,7 @@ PAGE_START = """<!doctype html>
   :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif; color: #172529; background: #f3f7f5; }
   body { max-width: 68rem; margin: auto; padding: 2rem max(1rem, min(4vw, 3rem)); }
   header { border-top: .35rem solid #17745e; padding-top: 1rem; }
+  header code { overflow-wrap: anywhere; }
   h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.045em; margin: 0; }
   h2 { font-size: 1.3rem; margin: 2rem 0 .5rem; }
   h3 { font-size: 1rem; margin: 0; }
