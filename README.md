@@ -2,6 +2,8 @@
 
 C++ reference implementations and contest snippets for data structures, graphs, strings, geometry, and dynamic programming. Start with the C++17 release for runnable examples, or use the historical index to find the older standalone programs.
 
+**[Try it](docs/contest.md#five-minute-walkthrough-cses-school-dance)** — Build and check a C++17 solution for CSES School Dance in five minutes.
+
 | What you need | Start here |
 | --- | --- |
 | Find code for a contest problem | [Search by operation or judge URL](https://yongwhan.github.io/competitive-programming-library/) |
