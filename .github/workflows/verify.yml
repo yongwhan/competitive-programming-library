@@ -196,12 +196,18 @@ jobs:
   library-checker:
     needs: judge-matrix
     runs-on: ubuntu-latest
-    # This shard generates and runs the largest group of pinned cases.
-    timeout-minutes: ${{ matrix.category == 'data_structure' && 16 || 12 }}
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
         category: ${{ fromJSON(needs.judge-matrix.outputs.categories) }}
+        exclude:
+          - category: data_structure
+        include:
+          - category: data_structure
+            shard: '1'
+          - category: data_structure
+            shard: '2'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -213,7 +219,10 @@ jobs:
           path: upstream
           persist-credentials: false
       - name: Generate upstream cases and check each bundled submission
-        run: bash tools/verify_judge.sh upstream "${{ matrix.category }}"
+        env:
+          CATEGORY: ${{ matrix.category }}
+          JUDGE_SHARD: ${{ matrix.shard }}
+        run: bash tools/verify_judge.sh upstream "$CATEGORY"
 
   print-judge:
     needs: judge-matrix

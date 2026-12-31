@@ -98,11 +98,17 @@ struct SlidingMedianCost {
 inline std::vector<SlidingMedianCost> sliding_median_costs(const std::vector<std::int64_t>& values,
                                                          std::size_t width) {
     assert(1 <= width && width <= values.size());
+    std::vector<SlidingMedianCost> result;
+    result.reserve(values.size() - width + 1);
+    if (width == 1) {
+        for (const auto value : values) {
+            result.push_back({value, 0});
+        }
+        return result;
+    }
     const auto ranked = window_stat_detail::compress(values);
     FenwickTree counts(ranked.values.size()), sums(ranked.values.size());
     std::int64_t total = 0;
-    std::vector<SlidingMedianCost> result;
-    result.reserve(values.size() - width + 1);
     const auto update = [&](std::size_t p, std::int64_t delta) {
         counts.add(p, delta);
         const auto change = ranked.values[p] * delta;
