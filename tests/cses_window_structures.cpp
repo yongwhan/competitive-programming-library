@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cstdint>
+#include <limits>
 #include <vector>
 
 #include "data-structures/sliding_window_folds.hpp"
@@ -32,6 +33,14 @@ void test_sliding_window_statistics() {
     assert(costs[1].median == 1 && costs[1].cost == 1);
     assert(costs[2].median == -8 && costs[2].cost == 10);
     assert(costs[3].median == -8 && costs[3].cost == 9);
+    const std::vector<std::int64_t> extremes{
+        std::numeric_limits<std::int64_t>::min(), 0, std::numeric_limits<std::int64_t>::max()
+    };
+    const auto singleton_costs = cp::sliding_median_costs(extremes, 1);
+    assert(singleton_costs.size() == extremes.size());
+    for (std::size_t i = 0; i < extremes.size(); ++i) {
+        assert(singleton_costs[i].median == extremes[i] && singleton_costs[i].cost == 0);
+    }
     assert((cp::sliding_inversion_counts({3, 3, 1, 2, 2, 1}, 4) == std::vector<std::int64_t>{4, 3, 2}));
 }
 

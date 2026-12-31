@@ -2,6 +2,7 @@ name: Verify Spring 2027 companion
 
 on:
   push:
+    branches: ['**']
     paths:
       - 'textbook/spring-2027/**'
       - '.github/workflows/spring-companion.yml'
@@ -9,13 +10,20 @@ on:
     paths:
       - 'textbook/spring-2027/**'
       - '.github/workflows/spring-companion.yml'
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Companion release tag to verify (leave empty to run source tests)
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   dp-reference:
+    if: ${{ github.event_name != 'release' && !inputs.tag }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -61,3 +69,32 @@ jobs:
             test_dp_method_diagnostic.py; do
             python3 "$test" "${flags[@]}"
           done
+
+  release-archive:
+    if: ${{ (github.event_name == 'release' && startsWith(github.event.release.tag_name, 'spring-2027-')) || (github.event_name == 'workflow_dispatch' && inputs.tag != '') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download and verify the published companion ZIP
+        working-directory: ${{ runner.temp }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: |
+          gh release download --repo "$GITHUB_REPOSITORY" \
+            --pattern SHA256SUMS.txt --pattern spring-2027-companion.zip -- "$RELEASE_TAG"
+          python3 - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          archive = Path("spring-2027-companion.zip")
+          expected = [sha256(archive.read_bytes()).hexdigest(), archive.name]
+          if Path("SHA256SUMS.txt").read_text(encoding="ascii").split() != expected:
+              raise SystemExit("Companion ZIP checksum does not match SHA256SUMS.txt")
+
+          with ZipFile(archive) as package:
+              if not package.namelist() or package.testzip() is not None:
+                  raise SystemExit("Companion ZIP is empty or has a corrupt member")
+          print(f"Verified {archive.name}")
+          PY

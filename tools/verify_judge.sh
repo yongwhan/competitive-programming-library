@@ -10,6 +10,11 @@ fi
 upstream="$(cd "$1" && pwd)"
 selection="${2:-}"
 solution="${3:-}"
+shard="${JUDGE_SHARD:-}"
+if [[ -n "$shard" && "$shard" != 1 && "$shard" != 2 ]]; then
+  echo "JUDGE_SHARD must be 1 or 2 when set." >&2
+  exit 2
+fi
 if [[ -n "$solution" && ( "$selection" != */* || ! -f "$solution" ) ]]; then
   echo "A custom source file requires one exact CATEGORY/PROBLEM." >&2
   exit 2
@@ -18,10 +23,15 @@ compiler="${CXX:-g++}"
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 total=0
+matched=0
 python3 "$root/tools/catalog.py" upstream > "$build/problems"
 
 while IFS= read -r problem; do
   if [[ -n "$selection" && "$problem" != "$selection" && "$problem" != "$selection/"* ]]; then
+    continue
+  fi
+  matched=$((matched + 1))
+  if [[ -n "$shard" ]] && (( (matched - 1) % 2 + 1 != shard )); then
     continue
   fi
   name="${problem##*/}"
