@@ -2,7 +2,7 @@
 
 C++ reference implementations and contest snippets for data structures, graphs, strings, geometry, and dynamic programming. Start with the C++17 release for runnable examples, or use the historical index to find the older standalone programs.
 
-**[Try it](docs/contest.md#five-minute-walkthrough-cses-school-dance)** — Build and check a C++17 solution for CSES School Dance in five minutes.
+**[Build and check CSES School Dance](docs/contest.md#five-minute-walkthrough-cses-school-dance)** with C++17 in five minutes.
 
 | What you need | Start here |
 | --- | --- |
@@ -17,17 +17,19 @@ C++ reference implementations and contest snippets for data structures, graphs, 
 
 Paste a judge URL into the [searchable C++17 codebook](https://yongwhan.github.io/competitive-programming-library/) to download the matching standalone C++, fixture input, and expected output. Search by operation to compare implementations and constraints.
 
-1. Find a header from the [selection guide](docs/choose.md), [API reference](docs/headers.md), or CLI. For a single-file submission, run these commands from a checkout or extracted release ZIP.
+1. Find a header from the [selection guide](docs/choose.md), [API reference](docs/headers.md), or CLI. To try the bundled School Dance solution, run these commands in a POSIX shell from the root of a checkout or extracted release ZIP.
 
    ```sh
-   python3 tools/contest.py init https://cses.fi/problemset/task/1696/ /tmp/school-dance
+   scratch=$(mktemp -d "${TMPDIR:-/tmp}/cp-library.XXXXXXXX")
+   workspace="$scratch/school-dance"
+   python3 tools/contest.py init https://cses.fi/problemset/task/1696/ "$workspace" --with-solution
    ```
 
-2. Write your solution in the workspace, check it against samples or a catalog oracle, then [stress-test it against a slow reference](docs/contest.md#stress-test-against-a-slow-solution) or [run the upstream judge checker](docs/contest.md#verify-with-a-judge-checker).
+2. Check the bundled solution against the local oracle. To practice from a starter file, omit `--with-solution` and write your solution before checking. For more checks, [stress-test against a slow reference](docs/contest.md#stress-test-against-a-slow-solution) or [run the upstream judge checker](docs/contest.md#verify-with-a-judge-checker).
 
    ```sh
-   python3 tools/contest.py check cses_school_dance --source /tmp/school-dance/main.cpp \
-     --oracle --output /tmp/school-dance/submit.cpp
+   python3 tools/contest.py check cses_school_dance --source "$workspace/main.cpp" \
+     --oracle --output "$workspace/submit.cpp"
    ```
 
 3. Get the [verified ZIP and PDFs from the codebook](https://yongwhan.github.io/competitive-programming-library/) for offline use. The ZIP includes searchable `codebook.html`, full and portable single-header builds, and prebundled judge solutions. The [print guide](docs/codebook.md#compact-icpc-booklet) covers the A4 and US Letter references. The [paper drills](docs/paper-practice.md) check code typed from the booklet. [Tagged versions](https://github.com/yongwhan/competitive-programming-library/releases) · [Published ZIP checks](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify-published-zip.yml)
