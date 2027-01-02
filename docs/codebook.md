@@ -4,6 +4,8 @@ From an extracted release or checkout of Competitive Programming Library.
 
 ## Compact ICPC booklet
 
+For a linear reading order, use the [general booklet's plain-text C++ source](https://yongwhan.github.io/competitive-programming-library/downloads/icpc-source.hpp) or the [geometry booklet's plain-text C++ source](https://yongwhan.github.io/competitive-programming-library/downloads/icpc-geometry-source.hpp). Both files list the printed implementations in dependency order. The [header index](headers.md) links to searchable text guides for the maintained APIs. For an offline index, open `codebook.html` from the library ZIP. The print PDFs use a compact multi-column layout and have no document tags.
+
 Get the A4 or US Letter booklet and its matching C++ source from the [online codebook](https://yongwhan.github.io/competitive-programming-library/). Downloads publish after the full verification run on the default branch passes. [Tagged releases](https://github.com/yongwhan/competitive-programming-library/releases) contain earlier snapshots.
 
 The general booklet fits 98 implementations and an index into 25 pages. Page 2 groups disjoint set union, Fenwick, static minimum, lowest common ancestor, and minimum enclosing circle as typing starters. It includes 0–1 BFS and knapsack alongside the graph, matching, range, string, and geometry routines. Use the [geometry profile](icpc-geometry-profile.json) for exact minimum-circle boundary predicates, Delaunay triangulation, 3D convex hull, polyhedron volume, spherical distance, Minkowski sum, convex polygon distance, and the supporting numerical routines. Both profiles have their own exact printed source. The index shows the first page of each listing, and an asterisk marks general-profile listings checked by pinned Library Checker cases.
@@ -11,7 +13,7 @@ The general booklet fits 98 implementations and an index into 25 pages. Page 2 g
 To build locally, install ReportLab in a Python environment and run:
 
 ```sh
-python3 -m pip install reportlab
+python3 -m pip install reportlab==4.4.10
 python3 tools/icpc_reference.py /tmp/icpc-a4.pdf --source-output /tmp/icpc-source.hpp
 python3 tools/icpc_reference.py /tmp/icpc-letter.pdf --paper letter
 python3 tools/icpc_reference.py /tmp/icpc-geometry.pdf --profile docs/icpc-geometry-profile.json

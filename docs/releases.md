@@ -10,6 +10,8 @@ Take the ZIP, booklet, or exact printed source from the [latest GitHub release](
 | `icpc-reference-source.hpp`, `icpc-geometry-source.hpp` | Exact C++ printed in each booklet. Older releases call the general source `icpc-source.hpp`. |
 | `SHA256SUMS` | Digests for the files distributed together |
 
+For a text-based alternative to a tagged release's PDF booklets, open the matching `.hpp` assets from that same release in a text editor, or open `codebook.html` from the release ZIP. The [booklet guide](codebook.md#compact-icpc-booklet) describes the hosted equivalents.
+
 Start by compiling the connectivity example from the extracted ZIP or a fresh checkout.
 
 ```sh
@@ -52,12 +54,12 @@ After Pages advances, verify a tagged download using the `SHA256SUMS` from that 
 
 ## Build version-matched assets
 
-Use a checkout whose `VERSION` agrees with the intended tag. The generated ZIP stores that metadata as `VERSION.txt` to avoid a collision with the C++ standard header `<version>` on case-insensitive filesystems. From that checkout, install ReportLab in a Python environment and stage the artifacts.
+Use a checkout whose `VERSION` agrees with the intended tag. The generated ZIP stores that metadata as `VERSION.txt` to avoid a collision with the C++ standard header `<version>` on case-insensitive filesystems. From that checkout, install the ReportLab version used by the verified print workflow and stage the artifacts. The current documented renderer is 4.4.10. See the [print-reference job](https://github.com/yongwhan/competitive-programming-library/actions/workflows/verify.yml) for the distro package and Poppler versions used in CI.
 
 ```sh
-python3 -m pip install reportlab
+python3 -m pip install reportlab==4.4.10
 python3 tools/release_bundle.py /tmp/cp-release
 (cd /tmp/cp-release && shasum -a 256 -c SHA256SUMS)
 ```
 
-Use a new output directory for each build. The compiler and checker jobs validate the [catalog’s evidence](verification.md), and the print jobs compile the exact exported listings. The stage command creates local assets for review. Publishing uses the repository's normal release workflow.
+Use a new output directory for each build. The compiler and checker jobs validate the [catalog’s evidence](verification.md), and the print jobs compile the exact exported listings. The stage command creates local assets for review. When updating the renderer, rebuild both profiles in both paper sizes and run the print checks. Compare the exported C++ and PDF pagination against the previous build, then update the documented version. Publishing uses the repository's normal release workflow.
