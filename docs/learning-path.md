@@ -17,12 +17,16 @@ These levels describe prerequisites within this library. Suggested session lengt
 
 Try the statement first. Write down the model, complexity, and one edge case before coding. If you can explain all three after solving, move on. If you get a working answer by trial and error, replay a related track and retry the checkpoint on a later day.
 
-For CSES problems, start from an empty workspace and use the checked-in semantic oracle. Some tasks accept many valid outputs.
+From the repository root, run this worked checkpoint in a POSIX shell. It checks the bundled Subarray Divisibility solution against the local oracle.
 
 ```sh
-python3 tools/contest.py init cses_subarray_divisibility /tmp/subarray-divisibility
-python3 tools/contest.py check cses_subarray_divisibility --source /tmp/subarray-divisibility/main.cpp --oracle
+scratch=$(mktemp -d "${TMPDIR:-/tmp}/cp-checkpoint.XXXXXXXX")
+workspace="$scratch/subarray-divisibility"
+python3 tools/contest.py init cses_subarray_divisibility "$workspace" --with-solution
+python3 tools/contest.py check cses_subarray_divisibility --source "$workspace/main.cpp" --oracle
 ```
+
+To solve the exercise yourself, omit `--with-solution` and implement your answer in `"$workspace/main.cpp"` before running the check. Some CSES tasks accept many valid outputs.
 
 Complete one round with the [printed reference drills](paper-practice.md) before using the booklet in a mock contest. Record how long lookup and transcription took separately.
 

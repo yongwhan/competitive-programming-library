@@ -365,12 +365,12 @@ def render(catalog, *, downloads=False, commit=None, reference_output=None):
         chunks.append('''<nav aria-label="Verified downloads">
   <ul>
     <li><a href="downloads/cp-library.zip">Library ZIP</a></li>
-    <li>General booklet <a href="downloads/icpc-reference-a4.pdf" aria-label="A4 general booklet">A4</a> ·
-      <a href="downloads/icpc-reference-letter.pdf" aria-label="US Letter general booklet">US Letter</a> ·
-      <a href="downloads/icpc-source.hpp" aria-label="C++ source for the general booklet">C++ source</a></li>
-    <li>Geometry booklet <a href="downloads/icpc-geometry-a4.pdf" aria-label="A4 geometry booklet">A4</a> ·
-      <a href="downloads/icpc-geometry-letter.pdf" aria-label="US Letter geometry booklet">US Letter</a> ·
-      <a href="downloads/icpc-geometry-source.hpp" aria-label="C++ source for the geometry booklet">C++ source</a></li>
+    <li><a href="downloads/icpc-source.hpp">General booklet plain-text C++ source</a> ·
+      <a href="downloads/icpc-reference-a4.pdf">General booklet A4 PDF</a> ·
+      <a href="downloads/icpc-reference-letter.pdf">General booklet US Letter PDF</a></li>
+    <li><a href="downloads/icpc-geometry-source.hpp">Geometry booklet plain-text C++ source</a> ·
+      <a href="downloads/icpc-geometry-a4.pdf">Geometry booklet A4 PDF</a> ·
+      <a href="downloads/icpc-geometry-letter.pdf">Geometry booklet US Letter PDF</a></li>
     <li><a href="downloads/build.txt">Verified commit and CI run</a> ·
       <a href="downloads/SHA256SUMS">Checksums</a></li>
   </ul>
